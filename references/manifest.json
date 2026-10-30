@@ -1,0 +1,52 @@
+{
+  "base_version": "v6-maritime-shoulders",
+  "source_sha256": "6f5b6be7afc9ddcd20e1bb49d63f4c04306251f2b8d4802fe1f7c0da0edf9f02",
+  "references": [
+    {
+      "file": "references/techdown-bakside-full-transparent-bg (2).png",
+      "original": "/Users/kristofferohnstadhjelmeland/blender/png/techdown-bakside-full-transparent-bg (2).png",
+      "sha256": "b8317786af24fd606fc0c9f51336dc2b6e5148b1d05c4fe475035dbd085f66c8"
+    },
+    {
+      "file": "references/Design uten navn (23).svg",
+      "original": "/Users/kristofferohnstadhjelmeland/blender/svg/Design uten navn (23).svg",
+      "sha256": "a8dd63e283c94816db6089c00dcbd6766b6accd366648d3af909d73e8c64dd7d"
+    },
+    {
+      "file": "references/Design uten navn (19) copy.svg",
+      "original": "/Users/kristofferohnstadhjelmeland/blender/svg/Design uten navn (19) copy.svg",
+      "role": "Original artwork used by current model",
+      "sha256": "6bdf2764ccf67bd82d2bb30db3f52d84f8e93ae2dfed600379faa67f25d3650d"
+    },
+    {
+      "file": "references/utekos-logo-orange.png",
+      "original": "/Users/kristofferohnstadhjelmeland/blender/techdown-model-v3-color/textures/utekos-logo-orange.png",
+      "role": "Exact orange logo texture used by current model",
+      "sha256": "1c01eba4582f5273a3f1e8ece0a7f70dee0654148c9f370f7c90b898fb60d67d"
+    },
+    {
+      "file": "references/techdown-forside-full (1).jpg",
+      "original": "/Users/kristofferohnstadhjelmeland/blender/jpg/techdown-forside-full (1).jpg",
+      "role": "Original product reference, unchanged",
+      "sha256": "a62a3f93d1e483aa29dca84fe92a88dab4608f317e248f9b832408dd6afa8128"
+    },
+    {
+      "file": "references/techdown-full-diagonal (1) (2).jpg",
+      "original": "/Users/kristofferohnstadhjelmeland/blender/jpg/techdown-full-diagonal (1) (2).jpg",
+      "role": "Original product reference, unchanged",
+      "sha256": "d95fb65947667b6e59567e38e2f1f084147272e75b33928bea63f564335f28c5"
+    },
+    {
+      "file": "references/techdown-closeup-logo-arm (1).jpg",
+      "original": "/Users/kristofferohnstadhjelmeland/blender/jpg/techdown-closeup-logo-arm (1).jpg",
+      "role": "Original product reference, unchanged",
+      "sha256": "220a1824566bd2248b9754c372fb8b0b3377059b082df73a9c8f7d944524c6f9"
+    },
+    {
+      "file": "references/techdown-closeup-glidelas-hals-transparent-bg.png",
+      "original": "/Users/kristofferohnstadhjelmeland/blender/png/techdown-closeup-glidelas-hals-transparent-bg.png",
+      "role": "Original product reference, unchanged",
+      "sha256": "c7b4d2c0a093cb6f066d9a103f7b85870db2e178acb5c0f1659f111fc9cb328a"
+    }
+  ]
+}

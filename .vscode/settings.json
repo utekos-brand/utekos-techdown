@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.analysis.extraPaths": ["${workspaceFolder}/scripts"],
+  "python.analysis.diagnosticSeverityOverrides": {"reportMissingImports": "none"},
+  "files.exclude": {"**/__pycache__": true, "**/.ruff_cache": true},
+  "search.exclude": {"build": true, ".venv": true, "node_modules": true, "uv.lock": true, "package-lock.json": true},
+  "editor.formatOnSave": false,
+  "files.associations": {"*.blend": "binary"}
+}

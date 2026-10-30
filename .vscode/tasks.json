@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"TechDown: kontroller miljø","type":"process","command":"${workspaceFolder}/.venv/bin/python","args":["scripts/project.py","doctor"],"problemMatcher":[]},
+    {"label":"TechDown: kontroller modell","type":"process","command":"${workspaceFolder}/.venv/bin/python","args":["scripts/project.py","inspect"],"problemMatcher":[]},
+    {"label":"TechDown: bygg Blender + GLB + forhåndsvisning","type":"process","command":"${workspaceFolder}/.venv/bin/python","args":["scripts/project.py","build"],"group":{"kind":"build","isDefault":true},"problemMatcher":[]},
+    {"label":"TechDown: render kontrollbilder","type":"process","command":"${workspaceFolder}/.venv/bin/python","args":["scripts/project.py","render"],"problemMatcher":[]},
+    {"label":"TechDown: lokal forhåndsvisning","type":"process","command":"${workspaceFolder}/.venv/bin/python","args":["scripts/project.py","serve"],"problemMatcher":[]},
+    {"label":"TechDown: tester","type":"process","command":"npm","args":["test"],"group":"test","problemMatcher":[]},
+    {"label":"TechDown: lint","type":"process","command":"${workspaceFolder}/.venv/bin/ruff","args":["check","scripts","addon","tests"],"problemMatcher":[]}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-31",
+  "source_sha256": "6f5b6be7afc9ddcd20e1bb49d63f4c04306251f2b8d4802fe1f7c0da0edf9f02",
+  "reference_count": 8,
+  "reference_hashes": "PASS",
+  "skills": [
+    "utekos-blender-delivery",
+    "utekos-blender-project",
+    "utekos-material-color",
+    "utekos-product-geometry"
+  ],
+  "skill_metadata_and_links": "PASS",
+  "tests": {
+    "python": 19,
+    "orbit_controls": 20,
+    "failures": 0
+  },
+  "delivery": {
+    "preview.html": "72fe3931c7145db31de15d818fbc289d271e0c347cfd079c94fb41edc3df461e",
+    "techdown.blend": "380cf31e32d290cf293ee25ce49eabdec687704de3f0bcb69a8804f2845cc8e7",
+    "techdown.glb": "33e8e33dfb4e913d1b468af7520aced1416039dceab834f088b90f69f4b85951"
+  },
+  "review_run": "20261031-003907-4acfecbf",
+  "resolved_findings": [
+    1,
+    2,
+    3
+  ],
+  "review_residuals": [],
+  "source_preserved": "PASS",
+  "addon_validation": "addon-validation.json",
+  "native_glb_checks": [
+    "native reopen",
+    "same counts and bounds",
+    "zero degenerates",
+    "gltf validator zero errors and warnings",
+    "encoded colors match targets"
+  ],
+  "browser": {
+    "supported_entry": "http://127.0.0.1:8766/preview.html via npm run preview",
+    "earlier_visual_check": "Safari desktop and 390x844 passed",
+    "latest_http_sha256": "PASS",
+    "direct_file_safari": "blank page; not supported as default",
+    "final_ui_reopen": "unverified; Computer Use timeoutReached",
+    "temporary_validation_server": "stopped; user starts preview task when needed"
+  }
+}

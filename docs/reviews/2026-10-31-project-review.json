@@ -1,0 +1,276 @@
+{
+  "status": "complete",
+  "verdict": "Ready with fixes",
+  "scope": {
+    "base": "d786fe3abd53fe48586221b56f37add1bd86b331",
+    "branch": "feat/local-blender-workflow",
+    "head_sha": "d786fe3abd53fe48586221b56f37add1bd86b331",
+    "pr_url": null,
+    "files_changed": 34,
+    "diff_sha256": "c337fa7977eba051005e69a9f32b6562783c1e5fe599f2a7cad8ff44e614c220"
+  },
+  "intent": "Create a standalone local TechDown Blender authoring project with locked dependencies, VS Code tasks, four local skills and a sidebar that frames the product without moving geometry. Build verified editable native/GLB/offline preview deliveries from saved source, preserve source and previous delivery on failures, exact color targets #27293D and #b94700. No remote publishing or changes to sibling model/storefront folders.",
+  "intent_confidence": "explicit",
+  "reviewers": [
+    "correctness",
+    "project-standards",
+    "testing",
+    "maintainability",
+    "agent-native",
+    "performance",
+    "reliability",
+    "adversarial",
+    "julik-frontend-races"
+  ],
+  "findings": [
+    {
+      "#": 1,
+      "autofix_class": "gated_auto",
+      "confidence": 100,
+      "file": "package.json",
+      "first_evidence": "package.json:8 --     \"build\": \"python3 scripts/project.py build\",",
+      "independent_reviewers": [
+        "correctness",
+        "project-standards"
+      ],
+      "line": 8,
+      "owner": "downstream-resolver",
+      "pre_existing": false,
+      "requires_verification": true,
+      "reviewers": [
+        "correctness",
+        "project-standards"
+      ],
+      "severity": "P2",
+      "suggested_fix": "Run all npm host aliases through uv run --locked (or .venv/bin/python), matching the project environment used by VS Code. Verify npm build from a shell without an activated virtual environment.",
+      "title": "Run npm commands with the locked Python environment",
+      "why_it_matters": "Running npm run build after the documented dependency installation can fail the color-validation stage despite a healthy project environment. The npm script selects python3 from PATH, doctor only checks that .venv exists, and subsequent Python jobs inherit sys.executable. On the reviewed machine PATH selects Python 3.14 without Pillow, while the locked .venv has Pillow, so verify_colors.py cannot import PIL. Using the project interpreter makes this entry point run the dependencies and Python version that uv actually prepared.",
+      "evidence": [
+        "package.json:8 --     \"build\": \"python3 scripts/project.py build\",",
+        "scripts/project.py:98 --         run([sys.executable, ROOT / \"scripts/verify_colors.py\", candidate / \"techdown.glb\"])",
+        "scripts/verify_colors.py:8 -- from PIL import Image, ImageStat",
+        "Current read-only interpreter check: PATH python3 is /opt/homebrew/opt/python@3.14/bin/python3.14 and importlib.util.find_spec('PIL') is None; .venv/bin/python reports PIL available.",
+        "pyproject.toml:5 -- requires-python = \">=3.11,<3.14\"",
+        "AGENTS.md:9 -- - Blender Python runs inside Blender. Host tools use .venv. Resolve paths relative to this project; no dependencies on /tmp or sibling repositories.",
+        "pyproject.toml:6 -- dependencies = [\"pillow>=11,<13\"]"
+      ]
+    },
+    {
+      "#": 2,
+      "autofix_class": "manual",
+      "confidence": 100,
+      "file": "scripts/project.py",
+      "first_evidence": "scripts/project.py:102 --             os.replace(path, destination / path.name)",
+      "independent_reviewers": [
+        "correctness",
+        "reliability",
+        "adversarial",
+        "testing"
+      ],
+      "line": 102,
+      "owner": "downstream-resolver",
+      "pre_existing": false,
+      "requires_verification": true,
+      "reviewers": [
+        "correctness",
+        "reliability",
+        "adversarial",
+        "testing"
+      ],
+      "severity": "P2",
+      "suggested_fix": "Prepare each complete validated generation and its checksums under .deliveries/<id>, then atomically replace one build symlink to publish it. Preserve the previous generation, migrate the existing build directory once without losing it, and test failed publication plus a successful full-generation switch.",
+      "title": "Preserve complete deliveries during promotion failures",
+      "why_it_matters": "A failed or cancelled promotion can leave the editable Blender file, GLB and offline preview from different builds while the old checksum manifest remains. Files are replaced individually and the remaining candidate is removed on exit. Retaining complete generations and atomically switching one pointer keeps the previous complete delivery available until the whole new delivery, including checksums, is ready.",
+      "evidence": [
+        "scripts/project.py:102 --             os.replace(path, destination / path.name)",
+        "scripts/project.py:93 --     with tempfile.TemporaryDirectory(prefix=\"candidate-\", dir=destination) as temp:",
+        "scripts/project.py:105 --     (destination / \"checksums.json\").write_text(json.dumps(manifest, indent=2) + \"\\n\")",
+        "Read-only in-memory reproduction mocked all filesystem operations: first replace published new techdown.glb, second replace raised OSError; build exited with new GLB and old native still published, with no recovery path in the code.",
+        "tests/test_project.py:33 --                  patch.object(project, \"blender_job\", side_effect=RuntimeError(\"export failed\")): The existing preservation test fails before promotion and does not exercise this state.",
+        "tests/test_project.py:33 --                  patch.object(project, \"blender_job\", side_effect=RuntimeError(\"export failed\")):",
+        "tests/test_project.py:36 --             self.assertEqual(previous.read_bytes(), b\"last verified delivery\")",
+        "scripts/project.py:101 --         for path in candidate.iterdir():",
+        "docs/workflow.md:19 -- Deretter kontrolleres innkodede materialverdier, .blend-filen \u00e5pnes p\u00e5 nytt, og GLB importeres til en tom scene. Geometrimengde og grenser sammenlignes. F\u00f8rst etter alle kontrollene erstatter kandidatfilene leveransen. Byggfeil viser slutten av Blender-loggen i terminalen; den tidligere leveransen bevares.",
+        "The first replacement permanently replaces one previously published artifact. A KeyboardInterrupt or subsequent replacement error then exits this loop with that artifact new and every unprocessed artifact old; no backup or rollback is present in build().",
+        "Leaving this context on failure deletes the remaining candidate files rather than restoring the already replaced destination files.",
+        "The checksum manifest is written only after promotion, so cancellation inside the loop also retains a manifest describing the previous artifacts. tests/test_project.py:32-35 injects failure before export and does not exercise this publication phase."
+      ]
+    },
+    {
+      "#": 3,
+      "autofix_class": "gated_auto",
+      "confidence": 75,
+      "file": "web/viewer.js",
+      "first_evidence": "web/viewer.js:18 -- controls.enableDamping = true;\nweb/viewer.js:38 -- document.querySelector('#front').onclick = () => { camera.position.set(0,1.03,4.8); controls.target.set(0,1.03,0); controls.update(); };",
+      "independent_reviewers": [
+        "julik-frontend-races"
+      ],
+      "line": 38,
+      "owner": "downstream-resolver",
+      "pre_existing": false,
+      "requires_verification": true,
+      "reviewers": [
+        "julik-frontend-races"
+      ],
+      "severity": "P2",
+      "suggested_fix": "Route all preset buttons and the load-time reset through one setView helper. Before assigning its camera position and target, temporarily set enableDamping=false and call controls.update() to consume and clear the old deltas; then assign the requested position/target, call controls.update(), and restore the previous damping setting. Verify a preset immediately after rotating and panning, including after the following animation frames; no dependency is needed.",
+      "title": "Clear orbit inertia before applying preset views",
+      "why_it_matters": "Clicking Forfra, Bakfra, Skulder, Baklomme or Sentrer shortly after dragging does not hold the requested view: the previous drag continues rotating or panning the new camera position. With the installed OrbitControls, a 150-pixel horizontal drag followed by 15 updates and Forfra settled approximately 29.7 degrees away from the front, so detail inspection can land on the wrong angle. Draining the previous motion before assigning each preset prevents the animation loop from applying stale interaction state to the new view.",
+      "evidence": [
+        "web/viewer.js:18 -- controls.enableDamping = true;\nweb/viewer.js:38 -- document.querySelector('#front').onclick = () => { camera.position.set(0,1.03,4.8); controls.target.set(0,1.03,0); controls.update(); };",
+        "web/viewer.js:60 -- renderer.setAnimationLoop(()=>{controls.update();});",
+        "Installed node_modules/three/examples/jsm/controls/OrbitControls.js:615-618 applies _sphericalDelta on every update; lines 699-711 decay deltas with damping enabled and clear them only when damping is disabled. Lines 660-667 likewise apply the prior _panOffset to the newly assigned target.",
+        "Read-only Node reproduction using installed three 0.180.0: initialize the viewer camera/target and damping, invoke _handleMouseMoveRotate({clientX:150,clientY:0}) with clientHeight=800, run 15 updates, execute the exact Forfra handler, then run 200 updates. Camera immediately after preset: [-0.12442894382837283,1.0300000000000002,4.798386962088172]; settled: [-2.3787517922653123,1.0300000000000002,4.169117401896296], azimuth=-29.70756083829619 degrees."
+      ]
+    }
+  ],
+  "actionable_findings": [
+    {
+      "#": 1,
+      "autofix_class": "gated_auto",
+      "confidence": 100,
+      "file": "package.json",
+      "first_evidence": "package.json:8 --     \"build\": \"python3 scripts/project.py build\",",
+      "independent_reviewers": [
+        "correctness",
+        "project-standards"
+      ],
+      "line": 8,
+      "owner": "downstream-resolver",
+      "pre_existing": false,
+      "requires_verification": true,
+      "reviewers": [
+        "correctness",
+        "project-standards"
+      ],
+      "severity": "P2",
+      "suggested_fix": "Run all npm host aliases through uv run --locked (or .venv/bin/python), matching the project environment used by VS Code. Verify npm build from a shell without an activated virtual environment.",
+      "title": "Run npm commands with the locked Python environment",
+      "why_it_matters": "Running npm run build after the documented dependency installation can fail the color-validation stage despite a healthy project environment. The npm script selects python3 from PATH, doctor only checks that .venv exists, and subsequent Python jobs inherit sys.executable. On the reviewed machine PATH selects Python 3.14 without Pillow, while the locked .venv has Pillow, so verify_colors.py cannot import PIL. Using the project interpreter makes this entry point run the dependencies and Python version that uv actually prepared.",
+      "evidence": [
+        "package.json:8 --     \"build\": \"python3 scripts/project.py build\",",
+        "scripts/project.py:98 --         run([sys.executable, ROOT / \"scripts/verify_colors.py\", candidate / \"techdown.glb\"])",
+        "scripts/verify_colors.py:8 -- from PIL import Image, ImageStat",
+        "Current read-only interpreter check: PATH python3 is /opt/homebrew/opt/python@3.14/bin/python3.14 and importlib.util.find_spec('PIL') is None; .venv/bin/python reports PIL available.",
+        "pyproject.toml:5 -- requires-python = \">=3.11,<3.14\"",
+        "AGENTS.md:9 -- - Blender Python runs inside Blender. Host tools use .venv. Resolve paths relative to this project; no dependencies on /tmp or sibling repositories.",
+        "pyproject.toml:6 -- dependencies = [\"pillow>=11,<13\"]"
+      ]
+    },
+    {
+      "#": 2,
+      "autofix_class": "manual",
+      "confidence": 100,
+      "file": "scripts/project.py",
+      "first_evidence": "scripts/project.py:102 --             os.replace(path, destination / path.name)",
+      "independent_reviewers": [
+        "correctness",
+        "reliability",
+        "adversarial",
+        "testing"
+      ],
+      "line": 102,
+      "owner": "downstream-resolver",
+      "pre_existing": false,
+      "requires_verification": true,
+      "reviewers": [
+        "correctness",
+        "reliability",
+        "adversarial",
+        "testing"
+      ],
+      "severity": "P2",
+      "suggested_fix": "Prepare each complete validated generation and its checksums under .deliveries/<id>, then atomically replace one build symlink to publish it. Preserve the previous generation, migrate the existing build directory once without losing it, and test failed publication plus a successful full-generation switch.",
+      "title": "Preserve complete deliveries during promotion failures",
+      "why_it_matters": "A failed or cancelled promotion can leave the editable Blender file, GLB and offline preview from different builds while the old checksum manifest remains. Files are replaced individually and the remaining candidate is removed on exit. Retaining complete generations and atomically switching one pointer keeps the previous complete delivery available until the whole new delivery, including checksums, is ready.",
+      "evidence": [
+        "scripts/project.py:102 --             os.replace(path, destination / path.name)",
+        "scripts/project.py:93 --     with tempfile.TemporaryDirectory(prefix=\"candidate-\", dir=destination) as temp:",
+        "scripts/project.py:105 --     (destination / \"checksums.json\").write_text(json.dumps(manifest, indent=2) + \"\\n\")",
+        "Read-only in-memory reproduction mocked all filesystem operations: first replace published new techdown.glb, second replace raised OSError; build exited with new GLB and old native still published, with no recovery path in the code.",
+        "tests/test_project.py:33 --                  patch.object(project, \"blender_job\", side_effect=RuntimeError(\"export failed\")): The existing preservation test fails before promotion and does not exercise this state.",
+        "tests/test_project.py:33 --                  patch.object(project, \"blender_job\", side_effect=RuntimeError(\"export failed\")):",
+        "tests/test_project.py:36 --             self.assertEqual(previous.read_bytes(), b\"last verified delivery\")",
+        "scripts/project.py:101 --         for path in candidate.iterdir():",
+        "docs/workflow.md:19 -- Deretter kontrolleres innkodede materialverdier, .blend-filen \u00e5pnes p\u00e5 nytt, og GLB importeres til en tom scene. Geometrimengde og grenser sammenlignes. F\u00f8rst etter alle kontrollene erstatter kandidatfilene leveransen. Byggfeil viser slutten av Blender-loggen i terminalen; den tidligere leveransen bevares.",
+        "The first replacement permanently replaces one previously published artifact. A KeyboardInterrupt or subsequent replacement error then exits this loop with that artifact new and every unprocessed artifact old; no backup or rollback is present in build().",
+        "Leaving this context on failure deletes the remaining candidate files rather than restoring the already replaced destination files.",
+        "The checksum manifest is written only after promotion, so cancellation inside the loop also retains a manifest describing the previous artifacts. tests/test_project.py:32-35 injects failure before export and does not exercise this publication phase."
+      ]
+    },
+    {
+      "#": 3,
+      "autofix_class": "gated_auto",
+      "confidence": 75,
+      "file": "web/viewer.js",
+      "first_evidence": "web/viewer.js:18 -- controls.enableDamping = true;\nweb/viewer.js:38 -- document.querySelector('#front').onclick = () => { camera.position.set(0,1.03,4.8); controls.target.set(0,1.03,0); controls.update(); };",
+      "independent_reviewers": [
+        "julik-frontend-races"
+      ],
+      "line": 38,
+      "owner": "downstream-resolver",
+      "pre_existing": false,
+      "requires_verification": true,
+      "reviewers": [
+        "julik-frontend-races"
+      ],
+      "severity": "P2",
+      "suggested_fix": "Route all preset buttons and the load-time reset through one setView helper. Before assigning its camera position and target, temporarily set enableDamping=false and call controls.update() to consume and clear the old deltas; then assign the requested position/target, call controls.update(), and restore the previous damping setting. Verify a preset immediately after rotating and panning, including after the following animation frames; no dependency is needed.",
+      "title": "Clear orbit inertia before applying preset views",
+      "why_it_matters": "Clicking Forfra, Bakfra, Skulder, Baklomme or Sentrer shortly after dragging does not hold the requested view: the previous drag continues rotating or panning the new camera position. With the installed OrbitControls, a 150-pixel horizontal drag followed by 15 updates and Forfra settled approximately 29.7 degrees away from the front, so detail inspection can land on the wrong angle. Draining the previous motion before assigning each preset prevents the animation loop from applying stale interaction state to the new view.",
+      "evidence": [
+        "web/viewer.js:18 -- controls.enableDamping = true;\nweb/viewer.js:38 -- document.querySelector('#front').onclick = () => { camera.position.set(0,1.03,4.8); controls.target.set(0,1.03,0); controls.update(); };",
+        "web/viewer.js:60 -- renderer.setAnimationLoop(()=>{controls.update();});",
+        "Installed node_modules/three/examples/jsm/controls/OrbitControls.js:615-618 applies _sphericalDelta on every update; lines 699-711 decay deltas with damping enabled and clear them only when damping is disabled. Lines 660-667 likewise apply the prior _panOffset to the newly assigned target.",
+        "Read-only Node reproduction using installed three 0.180.0: initialize the viewer camera/target and damping, invoke _handleMouseMoveRotate({clientX:150,clientY:0}) with clientHeight=800, run 15 updates, execute the exact Forfra handler, then run 200 updates. Camera immediately after preset: [-0.12442894382837283,1.0300000000000002,4.798386962088172]; settled: [-2.3787517922653123,1.0300000000000002,4.169117401896296], azimuth=-29.70756083829619 degrees."
+      ]
+    }
+  ],
+  "triage_groups": [],
+  "pre_existing_findings": [],
+  "requirements_completeness": null,
+  "learnings": [],
+  "agent_native_gaps": [],
+  "deployment_notes": [],
+  "residual_risks": [],
+  "testing_gaps": [
+    "The four host tests never exercise scripts/verify_colors.py rejection behavior. Add tiny synthetic GLBs covering a wrong opaque logo pixel, changed BLEND mode, unexpected baseColorFactor and cloth median outside tolerance, plus a valid control. Actual-model success establishes acceptance of the current source but does not establish that these delivery gates reject a consequential color regression."
+  ],
+  "coverage": {
+    "roster": "Full risk-based roster: correctness, project standards, testing, structure, agent surfaces, performance, reliability, adversarial verification and frontend timing.",
+    "standards": "AGENTS.md governs all reviewed paths; instruction-file fallback because no CODING_STANDARDS.md exists.",
+    "cross_model": {
+      "status": "not_run",
+      "reason": "disabled by checkout config",
+      "local_adversarial_completed": true
+    },
+    "validator": {
+      "batch_count": 1,
+      "selected_findings": [
+        1,
+        2,
+        3
+      ],
+      "validated_findings": [
+        1,
+        2,
+        3
+      ],
+      "rejected_findings": [],
+      "cross_model_shortcuts": 0,
+      "infrastructure_failures": []
+    },
+    "malformed_findings": 0,
+    "malformed_returns": 0,
+    "suppressed_by_confidence": {},
+    "mode_aware_demotions": 0,
+    "validator_drops": 0,
+    "failed_reviewers": [],
+    "settlement_suppression": "Not evaluated; no plan discovered. Intent is explicit from the goal and product contract.",
+    "binary_boundary": "Source .blend and reference images are unchanged checkpoints; their shape/fabric fidelity is not established by this code review.",
+    "runtime_evidence": "Root reports native reopen, GLB validation, encoded colors, source hashes and desktop/mobile Safari review passing. Review independently checked the three failure cases.",
+    "concurrent_docs": "Root completed docs/learning.md and docs/verification.md after the initial staged scope capture; those companion documents were not part of the original reviewed diff."
+  },
+  "artifact_path": "/tmp/compound-engineering-501/ce-code-review/20261031-003907-4acfecbf",
+  "run_id": "20261031-003907-4acfecbf"
+}

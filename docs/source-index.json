@@ -1,0 +1,150 @@
+{
+  "checked_date": "2026-10-31",
+  "note": "Skiller gjennomgåtte kilder fra brukerens øvrige lenker. Dokumentasjon kan beskrive fremtidige funksjoner.",
+  "sources": [
+    {
+      "url": "https://developer.blender.org/docs/features/asset_system/fundamentals/architectural_overview/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/asset_system/backend/asset_catalogs/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/asset_system/backend/asset_index/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/asset_system/backend/asset_list_api/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/objects/attributes/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/objects/curve/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/objects/curves/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/objects/geometry_sets/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/objects/instances/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/objects/transform/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/animation/active_keyframe/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/animation/animation_system/animato/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/animation/animation_system/layered/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/animation/armatures/bone_collections/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/objects/pointcloud/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/cycles/design_goals/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/cycles/units/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/cycles/sampling_patterns/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/cycles/standalone/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://summerofcode.withgoogle.com/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/eevee/view/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/eevee/modules/lightprobe_sphere/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/eevee/modules/lookdev/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/eevee/modules/pipeline/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/eevee/modules/film/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/eevee/pipelines/background/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/eevee/pipelines/probe/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/eevee/pipelines/deferred/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/compositor/realtime/userexperience/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/gpu/color_management/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/gpu/viewports/color_management/",
+      "status": "Gjennomgått relevant innhold"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/gpu/viewports/image_engine/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/gpu/viewports/xr/openxr/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://github.com/KhronosGroup/OpenXR-SDK",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/gpu/tools/shader_builder/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    },
+    {
+      "url": "https://developer.blender.org/docs/features/gpu/shading_language/",
+      "status": "Registrert for fordypning; ikke lagt til grunn som API-bevis"
+    }
+  ]
+}

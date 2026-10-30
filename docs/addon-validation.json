@@ -1,0 +1,22 @@
+{
+  "file": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/techdown.blend",
+  "addon_enabled": true,
+  "operators": {
+    "FRONT": [
+      "FINISHED"
+    ],
+    "BACK": [
+      "FINISHED"
+    ],
+    "SHOULDER": [
+      "FINISHED"
+    ],
+    "POCKET": [
+      "FINISHED"
+    ],
+    "CENTER": [
+      "FINISHED"
+    ]
+  },
+  "unchanged_product_objects": true
+}

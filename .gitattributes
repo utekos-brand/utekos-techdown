@@ -1,0 +1,9 @@
+*.py text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.blend binary
+references/** binary
+references/manifest.json text diff merge eol=lf
+assets/fonts/** binary

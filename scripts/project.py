@@ -1,0 +1,171 @@
+"""Portable host CLI. Blender work always executes in Blender's own Python."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(args, **kwargs):
+    subprocess.run([str(a) for a in args], cwd=ROOT, check=True, **kwargs)
+
+
+def blender_path():
+    candidates = [os.environ.get("BLENDER_BIN"), shutil.which("blender"),
+                  "/Applications/Blender.app/Contents/MacOS/Blender"]
+    for candidate in candidates:
+        if candidate and Path(candidate).is_file():
+            return candidate
+    raise RuntimeError("Blender not found. Set BLENDER_BIN to the Blender executable.")
+
+
+def source_path(value=None):
+    config = json.loads((ROOT / "product.json").read_text())
+    source = Path(value).expanduser().resolve() if value else ROOT / config["source"]
+    if not source.is_file() or source.suffix != ".blend":
+        raise RuntimeError(f"Expected an existing .blend source: {source}")
+    return source
+
+
+def blender_job(action, source=None, out=None):
+    source = source_path(source)
+    out = Path(out).resolve() if out else ROOT / "build"
+    out.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    log = out / f"{action}.log"
+    with log.open("w") as stream:
+        try:
+            run([blender_path(), "--background", "--factory-startup", source,
+                 "--disable-autoexec", "--python-exit-code", "1", "--python",
+                 ROOT / "scripts/blender_job.py", "--", action, str(out)],
+                stdout=stream, stderr=subprocess.STDOUT)
+        except subprocess.CalledProcessError:
+            print(log.read_text()[-6000:], file=sys.stderr)
+            raise
+        finally:
+            if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+                raise RuntimeError("Source changed during job; inspect concurrent edits before retrying")
+    print(f"{action}: OK ({log.relative_to(ROOT) if log.is_relative_to(ROOT) else log})")
+
+
+def preview(out):
+    out.mkdir(parents=True, exist_ok=True)
+    run([ROOT / "node_modules/.bin/esbuild", ROOT / "web/viewer.js", "--bundle",
+         "--minify", f"--outfile={out / 'viewer.bundle.js'}"])
+    import base64
+    template = (ROOT / "web/template.html").read_text()
+    values = {
+        "__FONT__": base64.b64encode((ROOT / "assets/fonts/GoogleSansFlex120pt-Latin.woff2").read_bytes()).decode(),
+        "__MODEL__": base64.b64encode((out / "techdown.glb").read_bytes()).decode(),
+        "__SCRIPT__": (out / "viewer.bundle.js").read_text(),
+        "__EXPOSURE__": str(json.loads((ROOT / "product.json").read_text())["presentation"]["web_exposure"]),
+    }
+    for key, value in values.items():
+        template = template.replace(key, value)
+    (out / "preview.html").write_text(template)
+    print(f"Offline preview: {out / 'preview.html'}")
+
+
+def doctor(source=None):
+    config = json.loads((ROOT / "product.json").read_text())
+    source = source_path(source)
+    version = subprocess.check_output([blender_path(), "--version"], text=True).splitlines()[0]
+    status = {"blender": version, "python": sys.version.split()[0],
+              "node": subprocess.check_output(["node", "--version"], text=True).strip(),
+              "source": str(source), "product": config["name"],
+              "local_dependencies": all((ROOT / p).exists() for p in
+                 [".venv/bin/python", "node_modules/three", "node_modules/gltf-validator", "node_modules/.bin/esbuild"])}
+    print(json.dumps(status, indent=2))
+    if not status["local_dependencies"]:
+        raise RuntimeError("Install project dependencies with uv sync and npm ci")
+
+
+def migrate_delivery_directory(destination, deliveries):
+    """Retain every legacy artifact and restore the directory if link installation fails."""
+    previous = deliveries / f"legacy-{uuid.uuid4().hex}"
+    link = deliveries / f".migrate-{uuid.uuid4().hex}"
+    try:
+        # This target is relative to the link's final location at project/build.
+        link.symlink_to(os.path.relpath(previous, destination.parent), target_is_directory=True)
+        os.replace(destination, previous)
+        os.replace(link, destination)
+    except BaseException:
+        if previous.exists() and not destination.exists() and not destination.is_symlink():
+            os.replace(previous, destination)
+        raise
+    finally:
+        link.unlink(missing_ok=True)
+
+
+def publish_delivery(candidate, destination, deliveries):
+    """Switch one symlink only after a complete generation, including checksums, exists."""
+    generation = deliveries / f"delivery-{uuid.uuid4().hex}"
+    link = deliveries / f".publish-{uuid.uuid4().hex}"
+    try:
+        os.replace(candidate, generation)
+        link.symlink_to(os.path.relpath(generation, destination.parent), target_is_directory=True)
+        if destination.exists() and not destination.is_symlink():
+            if not destination.is_dir():
+                raise RuntimeError(f"Expected a delivery directory or symlink: {destination}")
+            migrate_delivery_directory(destination, deliveries)
+        os.replace(link, destination)
+    except BaseException:
+        # A cancellation may arrive just after replace succeeds; never delete a live generation.
+        published = destination.is_symlink() and destination.resolve() == generation
+        if generation.exists() and not published:
+            shutil.rmtree(generation)
+        raise
+    finally:
+        link.unlink(missing_ok=True)
+
+
+def build(source=None):
+    source = source_path(source)
+    doctor(source)
+    destination = ROOT / "build"
+    deliveries = ROOT / ".deliveries"
+    deliveries.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".candidate-", dir=deliveries) as temp:
+        candidate = Path(temp)
+        blender_job("export", source, candidate)
+        run([sys.executable, ROOT / "scripts/sanitize_glb.py", candidate / "techdown.glb"])
+        run(["node", ROOT / "scripts/validate_glb.cjs", candidate / "techdown.glb"])
+        run([sys.executable, ROOT / "scripts/verify_colors.py", candidate / "techdown.glb"])
+        blender_job("verify", source, candidate)
+        preview(candidate)
+        manifest = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in candidate.iterdir()
+                    if p.is_file() and p.suffix in {".blend", ".glb", ".html"}}
+        (candidate / "checksums.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        publish_delivery(candidate, destination, deliveries)
+    print("Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["doctor", "inspect", "build", "render", "serve"])
+    parser.add_argument("--source", help="Saved .blend to inspect/build; default product.json source")
+    args = parser.parse_args()
+    if args.command == "doctor": doctor(args.source)
+    elif args.command == "build": build(args.source)
+    elif args.command in {"inspect", "render"}: blender_job(args.command, args.source)
+    else:
+        import functools
+        import http.server
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "build"))
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 8766), handler)
+        print("TechDown preview: http://127.0.0.1:8766/preview.html", flush=True)
+        try: server.serve_forever()
+        except KeyboardInterrupt: pass
+        finally: server.server_close()
+
+
+if __name__ == "__main__":
+    main()
