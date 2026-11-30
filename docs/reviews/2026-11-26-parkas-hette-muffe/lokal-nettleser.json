@@ -1,0 +1,51 @@
+{
+  "timeline": {
+    "longOpen": {
+      "time": 2.0416666666666665,
+      "opening": "1000",
+      "disabled": false,
+      "playing": false
+    },
+    "longPart": {
+      "time": 0.8016666666666665,
+      "opening": "380",
+      "disabled": false,
+      "playing": false
+    },
+    "longClosed": {
+      "time": 0.041666666666666664,
+      "opening": "0",
+      "disabled": false,
+      "playing": false
+    },
+    "lifting": {
+      "time": 5.6875,
+      "opening": "1000",
+      "disabled": true,
+      "playing": false
+    },
+    "parkaOpen": {
+      "time": 9.041666666666666,
+      "opening": "1000",
+      "disabled": false,
+      "playing": false
+    },
+    "parkaClosed": {
+      "time": 11.041666666666666,
+      "opening": "0",
+      "disabled": false,
+      "playing": false
+    }
+  },
+  "mobileSlider": {
+    "x": 27,
+    "y": 617,
+    "width": 340,
+    "height": 32
+  },
+  "loaded": {
+    "loaded": true,
+    "triangles": 236958
+  },
+  "pageErrors": []
+}

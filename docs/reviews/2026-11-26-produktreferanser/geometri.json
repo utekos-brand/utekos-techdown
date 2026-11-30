@@ -1,0 +1,15 @@
+{
+  "source_sha256": "0920c6fb85cd828b3a3f709fb9d79fea45fac9ec7db4b089d6827eb0ecb1a26d",
+  "study_sha256": "7e635e08f120994e9689ea12dd611917d96214ec514385cf0751bab17f3b55f2",
+  "changed_object": "01 | continuous quilted body",
+  "protected_objects": 90,
+  "shape_key": "Stoffolder | front under deles\u00f8m",
+  "changed_vertices": 3807,
+  "body_vertices": 30080,
+  "min_max_y_delta_model_units": [
+    -0.003390364348888397,
+    0.006242737174034119
+  ],
+  "original_at_zero": true,
+  "body_basis_topology_uv_materials_identical": true
+}
