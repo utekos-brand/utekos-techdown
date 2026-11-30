@@ -1,0 +1,14 @@
+{
+  "source_sha256": "12755819ad5dcd4265f3e1ceec96bf7bb5d08f21e1fd4a1fbd3de93e66674d79",
+  "candidate_sha256": "3ed76b3916d96a7c1fd6022f2b05de053cccc42ddeeb45089acb347d602357db",
+  "edited_object": "04 | hood dark inner lining",
+  "shape_key": "Folder i fôret | kinn og nakke",
+  "protected_objects": 91,
+  "lining_points": 5560,
+  "moved_over_one_micromodelunit": 1507,
+  "locked_boundary_and_first_ring_points": 352,
+  "peak_relief_model_units": 0.010918273892709128,
+  "new_shell_or_binding_intersections": 0,
+  "zero_restores_source": true,
+  "topology_uv_materials_unchanged": true
+}

@@ -1,0 +1,17 @@
+{
+  "sample_count": 2156,
+  "covered_by_body": 0,
+  "min_max_front_clearance": [
+    0.0022219419479370117,
+    0.012647628784179688
+  ],
+  "x_interval": [
+    -0.12,
+    0.12
+  ],
+  "z_interval": [
+    1.027,
+    1.242
+  ],
+  "spacing": 0.005
+}
