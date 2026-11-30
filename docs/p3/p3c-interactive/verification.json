@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-07",
+  "actor": "Codex",
+  "status": "Til vurdering - technical trial; full UI/mobile acceptance incomplete",
+  "source": "source/studies/techdown-parkas-p3c.blend",
+  "source_sha256": "b68a40c28ccf2105d996a1fcbeda84a26ab4a7696de5434dc501603c7f4aca59",
+  "sources_sha256": {
+    "source/techdown.blend": "de61364f577094382ef4e0f080923ada5c6f7f6d03135f57aa0994e2336e2a8a",
+    "source/studies/techdown-parkas-p3a.blend": "726ce5655bc33961061cdec4b300e5fb8b3603714eeded8172507273cd9127fb",
+    "source/studies/techdown-parkas-p3b.blend": "209bd5d30f3fe2af02d22f53d03db6ff8d6f24da400c1246c72b8baa85ba1ad5",
+    "source/studies/techdown-parkas-p3c.blend": "b68a40c28ccf2105d996a1fcbeda84a26ab4a7696de5434dc501603c7f4aca59"
+  },
+  "delivery": {
+    "previous_generation": ".deliveries/delivery-ba4ba88b1e7a42d4a2ccc7311984ac8e",
+    "generation": ".deliveries/delivery-703acaf7d6da402ebe05481d50c1190c",
+    "native_and_glb_byte_identical": true,
+    "source_sha256": "b68a40c28ccf2105d996a1fcbeda84a26ab4a7696de5434dc501603c7f4aca59",
+    "checksums": {
+      "preview.html": "c5876ad74643b381688cba538b346e488bc214f745471d2612ca04094bfc4fe7",
+      "techdown.blend": "d4496bcb00c703529b0d3a4edf43e7583d97a252d6802ba2389bc09bbeec7a24",
+      "techdown.glb": "8b0d1aeb81ababf548cce4506ce5d8e822917879b64b038c15b247aa512a8d00"
+    },
+    "preview_bytes": 696395,
+    "external_same_folder_model": true
+  },
+  "native_reopen": "PASS",
+  "live_mcp_readback": {
+    "filepath": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-p3c.blend",
+    "is_dirty": false,
+    "frame": 1,
+    "product_objects": 95,
+    "protected_comparison": []
+  },
+  "native_glb_geometry": {
+    "frames": 27,
+    "maximum_vertex_error_model_units": 4.668214387493208e-05,
+    "triangles": 236909,
+    "degenerates": 0,
+    "file_bytes": 63389916
+  },
+  "three_geometry_transport": {
+    "status": "PASS",
+    "repeated_reverse_samples": 10,
+    "maximum_sample_error": 3.30411900739309e-05,
+    "placeholder_textures": true,
+    "webgl_visual_proof": false
+  },
+  "gltf_errors": 0,
+  "gltf_warnings": 0,
+  "exact_original_rgba": "PASS",
+  "encoded_original_colors": "PASS",
+  "rendered_and_visually_inspected": {
+    "native-long.png": "77c069db9fd1324b4a391acc84a1a6e00841ab9e9dd9d1cb5d6b797a34e3ed48",
+    "native-lift.png": "199d5642888c3867bd5e0ab63145fe949aed487ce49e0a6a71f91772c792ea2a",
+    "native-parka.png": "09f7fd34094f83c941a86d97fc1a6899d0d0f7f7dab2f578db1cde58f472f864",
+    "glb-long.png": "38ffd594a208e80d1737852aed6fa7edcb9ebf82e30a602f8f463d35c7351f4b",
+    "glb-lift.png": "39293b3611522200bd6d734331b725fff48f384ec3083d5632bfaf83c3ce0970",
+    "glb-parka.png": "c095edb6e0cfa7e54695520606eab2e2b22d531f3a4503217b6a96e979c95a14"
+  },
+  "whole_product_render_framing": {
+    "native": {
+      "long": {
+        "frame": 1,
+        "whole_product_in_frame": true,
+        "position": [
+          1.7885185480117798,
+          -3.5792181491851807,
+          1.1167337894439697
+        ],
+        "target": [
+          5.3510069847106934e-05,
+          -0.0022883042693138123,
+          1.0332720279693604
+        ],
+        "scale": 2.310057945251465
+      },
+      "lift": {
+        "frame": 97,
+        "whole_product_in_frame": true,
+        "position": [
+          2.0608201026916504,
+          -3.6202480792999268,
+          1.4498471021652222
+        ],
+        "target": [
+          5.3510069847106934e-05,
+          -0.20710280537605286,
+          1.127852439880371
+        ],
+        "scale": 2.0961958408355716
+      },
+      "parka": {
+        "frame": 273,
+        "whole_product_in_frame": true,
+        "position": [
+          1.788709044456482,
+          -3.5801618099212646,
+          1.230098009109497
+        ],
+        "target": [
+          5.3510069847106934e-05,
+          -0.002850361168384552,
+          1.289719820022583
+        ],
+        "scale": 1.7386060142517092
+      }
+    },
+    "glb": {
+      "long": {
+        "frame": 1,
+        "whole_product_in_frame": true,
+        "position": [
+          1.7885185480117798,
+          -3.5792181491851807,
+          1.1167337894439697
+        ],
+        "target": [
+          5.3510069847106934e-05,
+          -0.0022883042693138123,
+          1.0332720279693604
+        ],
+        "scale": 2.310057945251465
+      },
+      "lift": {
+        "frame": 97,
+        "whole_product_in_frame": true,
+        "position": [
+          2.0608201026916504,
+          -3.6202478408813477,
+          1.4498471021652222
+        ],
+        "target": [
+          5.3510069847106934e-05,
+          -0.20710262656211853,
+          1.127852439880371
+        ],
+        "scale": 2.0961957073211672
+      },
+      "parka": {
+        "frame": 273,
+        "whole_product_in_frame": true,
+        "position": [
+          1.788709044456482,
+          -3.5801618099212646,
+          1.230098009109497
+        ],
+        "target": [
+          5.3510069847106934e-05,
+          -0.002850361168384552,
+          1.289719820022583
+        ],
+        "scale": 1.7386060142517092
+      }
+    }
+  },
+  "browser": "PARTIAL - browser-review.json; latest full UI/mobile NOT_CHECKED",
+  "checks": {
+    "ruff": "PASS",
+    "python_tests": 26,
+    "javascript_tests": 27,
+    "static_main_build": "PASS",
+    "animated_core_pipeline": "PASS",
+    "final_same_asset_preview_promotion": "PASS",
+    "final_http_byte_readback": "PASS",
+    "diff_check": "PASS"
+  },
+  "limits": [
+    "Large local review GLB, not production mobile size approval",
+    "No person, hands or real-time cloth physics",
+    "Own oppfestet state and donning are reference-backed future scope, not implemented",
+    "Controlled mechanism, no measured manufacturing/physical calibration",
+    "Owner visual approval remains pending"
+  ],
+  "next_action": "Full end-to-end review of final local preview on desktop and mobile with actual playback, reverse, scrub, navigation and color/logo checks",
+  "follow_up_2026_11_08": "../p3c-browser-2026-11-08/verification.json"
+}

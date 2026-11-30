@@ -1,0 +1,37 @@
+{
+  "changed": [
+    "04 | hood dark inner lining",
+    "04 | hood outer shell",
+    "Hood opening | bound fabric edge",
+    "Hood panel stitch -0.038",
+    "Hood panel stitch 0.038",
+    "Neck inner facing"
+  ],
+  "protected_objects": 69,
+  "protected_comparison": "PASS",
+  "hidden_construction": "interpretation from existing geometry, not a verified sewing pattern",
+  "repair": {
+    "04 | hood outer shell": {
+      "cut_z": 1.78,
+      "root_vertices": 95,
+      "cut_vertices": 108,
+      "new_faces": 1057,
+      "body_root_inset_fraction": 0.0,
+      "body_root_drop": 0.0
+    },
+    "04 | hood dark inner lining": {
+      "cut_z": 1.78,
+      "root_vertices": 97,
+      "cut_vertices": 105,
+      "new_faces": 1032,
+      "body_root_inset_fraction": 0.035,
+      "body_root_drop": 0.012
+    }
+  },
+  "trim": "Existing lower hood binding and stitch tails seated on repaired surface; upper coordinates preserved",
+  "material_dependencies": "PASS",
+  "transforms": "PASS",
+  "outer_collar_root_count": 95,
+  "outer_collar_root_max_vertex_distance": 0.0,
+  "source_sha256": "407827289803285965c7a05422a42d1389ff05f9d58ab7484cf7382958ec83eb"
+}

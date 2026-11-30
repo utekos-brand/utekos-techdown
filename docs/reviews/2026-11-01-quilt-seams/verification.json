@@ -1,0 +1,58 @@
+{
+  "source_sha256": "a79a0d4be296e83f8d2dd3fe6806599a4de5ed5d80c5d01990d688986de7c7e7",
+  "date": "2026-11-01",
+  "checks": {
+    "protected_objects": "PASS: 47",
+    "original_thread_material": "PASS",
+    "ruff": "PASS",
+    "python_tests": "PASS: 19",
+    "orbit_tests": "PASS: 20",
+    "build": "PASS",
+    "native_reopen": "PASS",
+    "glTF": "PASS: 0 errors, 0 warnings",
+    "encoded_colors": "PASS",
+    "reimport": {
+      "native_reopen": "PASS",
+      "before": {
+        "objects": 74,
+        "triangles": 201751,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          -0.0009106788784265518
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "reimport": {
+        "objects": 74,
+        "triangles": 201751,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          -0.0009106788784265518
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "max_bounds_error_m": 0.0
+    },
+    "manual_pan_zoom_rotation": "NOT_CHECKED: noWindowsAvailable",
+    "browser": "PASS: loaded model, preset buttons, 390x844 layout",
+    "visual_approval": "UNKNOWN: user review pending"
+  },
+  "max_outward_thread_geometry_model_units": 0.00013698292514163768,
+  "delivery_checksums": {
+    "preview.html": "b2bd5b8bd4e77d48d41d79247400e1ae683948b93ebaf7cb45aa6783346becf8",
+    "techdown.blend": "78cc90ea4616cf5825c8ec8e759815a55a3c30aa067997f75f4f147d53c929fc",
+    "techdown.glb": "524c250eea41f7297bcca4d4b98232850146769238faad3667e6b07b4744e445"
+  }
+}

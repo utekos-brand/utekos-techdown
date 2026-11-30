@@ -1,0 +1,13 @@
+{
+  "previous_generation": ".deliveries/delivery-ba4ba88b1e7a42d4a2ccc7311984ac8e",
+  "generation": ".deliveries/delivery-703acaf7d6da402ebe05481d50c1190c",
+  "native_and_glb_byte_identical": true,
+  "source_sha256": "b68a40c28ccf2105d996a1fcbeda84a26ab4a7696de5434dc501603c7f4aca59",
+  "checksums": {
+    "preview.html": "c5876ad74643b381688cba538b346e488bc214f745471d2612ca04094bfc4fe7",
+    "techdown.blend": "d4496bcb00c703529b0d3a4edf43e7583d97a252d6802ba2389bc09bbeec7a24",
+    "techdown.glb": "8b0d1aeb81ababf548cce4506ce5d8e822917879b64b038c15b247aa512a8d00"
+  },
+  "preview_bytes": 696395,
+  "external_same_folder_model": true
+}

@@ -1,0 +1,28 @@
+00:00.599  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-p3b.blend"
+{
+  "native_reopen_without_autoexec": "PASS",
+  "all_225_frames_geometry": "PASS",
+  "max_triangles": 236909,
+  "limit": 237000,
+  "degenerate_frames": [],
+  "protected_objects": 56,
+  "protected_materials": "PASS",
+  "unchanged_body_polygons_with_exact_uvs": 29692,
+  "other_original_mesh_sources": "PASS",
+  "reverse_and_repeated_scrubbing": "PASS",
+  "original_endpoint_mode_max_errors": {
+    "0": 0.0,
+    "1": 5.960464477539063e-08,
+    "2": 5.960464477539063e-08
+  },
+  "source_sha256": "7dfe66f2bf4b847b3f363ef8803253945287eb1c8f58a3e459b60d8ff906b323",
+  "main_sha256": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+  "p3a_sha256": "8c73aaa589e806db33f1d8370ebf93d7b88117224d585b291b16c0eca7fb0456",
+  "limits": [
+    "Body self-overlap checked at eleven frames, not continuous physical collision certification.",
+    "No human body, hands, measured cloth tension or explicit cinching animation."
+  ]
+}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-07",
+  "actor": "Codex",
+  "status": "PARTIAL",
+  "prior_actual_loading": {
+    "chrome": "Observed visible product and controls on earlier HTML",
+    "safari": {
+      "loaded": true,
+      "draw_calls": 92,
+      "triangles": 236909,
+      "frames": 6,
+      "time": 0,
+      "controls_visible": true,
+      "play_click_enabled_stop": true,
+      "actual_time_progress_observed": false
+    }
+  },
+  "same_glb_sha256": "8b0d1aeb81ababf548cce4506ce5d8e822917879b64b038c15b247aa512a8d00",
+  "same_glb_as_prior_browser_candidate": true,
+  "latest_html_sha256": "c5876ad74643b381688cba538b346e488bc214f745471d2612ca04094bfc4fe7",
+  "latest_local_http": "PASS; HTML and GLB HTTP 200 and byte-identical to delivery",
+  "latest_ui_status": "NOT_CHECKED",
+  "mobile_ui_status": "NOT_CHECKED",
+  "latest_attempt": "Native Chrome retry interrupted by concurrent user app change; fresh accessibility read timed out and kernel reset. No successful final-HTML playback or screenshot observed.",
+  "access_limit": "Browser access host unavailable; earlier Safari window access ended with noWindowsAvailable.",
+  "remaining": [
+    "Full forward/reverse playback of latest HTML",
+    "Scrubbing, navigation and repeat operation in actual browser",
+    "Actual narrow/mobile layout and touch use",
+    "Web color/logo visual review and resource use"
+  ],
+  "mathematical_framing": "PASS for 1440x900 and 390x426 canvas; does not establish mobile UI acceptance",
+  "owner_visual_approval": "Pending",
+  "follow_up_2026_11_08": "../p3c-browser-2026-11-08/verification.json"
+}

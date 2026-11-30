@@ -1,0 +1,20 @@
+{
+  "view_transform": "Standard",
+  "exposure": 0.0,
+  "samples": 96,
+  "denoising": false,
+  "neutral_lighting": true,
+  "views": {
+    "parka": {
+      "artwork_width_px": 18.407917022705078,
+      "artwork_height_px": 44.56675052642822,
+      "in_frame": true,
+      "identity_detail": false,
+      "resolution": [
+        1600,
+        2000
+      ]
+    }
+  },
+  "limit": "Projected size does not establish visibility, physical color calibration or owner approval."
+}

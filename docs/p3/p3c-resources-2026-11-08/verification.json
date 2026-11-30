@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-08",
+  "actor": "Codex",
+  "status": "Til vurdering",
+  "scope": "Lossless P3c HTTP transfer and CPU buffer storage; context restoration fix",
+  "sources_sha256": {
+    "source/techdown.blend": "de61364f577094382ef4e0f080923ada5c6f7f6d03135f57aa0994e2336e2a8a",
+    "source/studies/techdown-parkas-p3a.blend": "726ce5655bc33961061cdec4b300e5fb8b3603714eeded8172507273cd9127fb",
+    "source/studies/techdown-parkas-p3b.blend": "209bd5d30f3fe2af02d22f53d03db6ff8d6f24da400c1246c72b8baa85ba1ad5",
+    "source/studies/techdown-parkas-p3c.blend": "b68a40c28ccf2105d996a1fcbeda84a26ab4a7696de5434dc501603c7f4aca59"
+  },
+  "native_sources_unchanged": true,
+  "raw_glb_unchanged": true,
+  "original_artwork_texture_and_animation_bytes": "Preserved by exact unchanged GLB hash",
+  "delivery": {
+    "date": "2026-11-08",
+    "previous_generation": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/delivery-a32e8eedc4c74255aea1feebaa31f85a",
+    "generation": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/delivery-3d80ac878fe64dd2844c7f54e768aea0",
+    "checksums": {
+      "preview.html": "9b3297a55f83445b01c99c5bacf245ff2082a3f14e083482ce40d2187978e0b4",
+      "preview.html.gz": "67bcc2e587f28deaf7d0383c33ff63e0383e573c368aacab148bf6bd914793f8",
+      "techdown.blend": "d4496bcb00c703529b0d3a4edf43e7583d97a252d6802ba2389bc09bbeec7a24",
+      "techdown.glb.gz": "b2ac2e76fc0b78caac2b6b22dcca2c4db2d598b6580a929aecd568fc7aa3adce",
+      "techdown.glb": "8b0d1aeb81ababf548cce4506ce5d8e822917879b64b038c15b247aa512a8d00"
+    },
+    "native_and_glb_byte_identical": true,
+    "native_sources_unchanged": true,
+    "scope": "Lossless HTTP gzip and shared CPU morph/texture storage; environment context restoration"
+  },
+  "transfer": {
+    "before_bytes": 63389916,
+    "after_bytes": 37569042,
+    "reduction_percent": 40.73340939590455,
+    "http_readback": {
+      "gzip": {
+        "encoded_bytes": 37569042,
+        "decoded_bytes": 63389916,
+        "content_encoding": "gzip",
+        "vary": "Accept-Encoding",
+        "decoded_sha256": "8b0d1aeb81ababf548cce4506ce5d8e822917879b64b038c15b247aa512a8d00"
+      },
+      "identity": {
+        "encoded_bytes": 63389916,
+        "decoded_bytes": 63389916,
+        "content_encoding": null,
+        "vary": "Accept-Encoding",
+        "decoded_sha256": "8b0d1aeb81ababf548cce4506ce5d8e822917879b64b038c15b247aa512a8d00"
+      }
+    }
+  },
+  "memory": {
+    "metric": "CDP Runtime.getHeapUsage.backingStorageSize after explicit GC",
+    "before_bytes": 162457957,
+    "after_bytes": 98568626,
+    "reduction_percent": 39.32668622688637,
+    "context_restore_before_bytes": 98568626,
+    "context_restore_after_bytes": 98568630,
+    "limit": "Same Chromium and viewport; not total GPU/process/peak memory or physical device performance"
+  },
+  "morph_values": {
+    "status": "PASS",
+    "geometries": 28,
+    "exact_components_checked": 15970224,
+    "logical_attribute_bytes_shared": 63880896,
+    "limit": "Actual GLTFLoader values with placeholder textures; browser render/context restoration checked separately."
+  },
+  "pixel_comparison": {
+    "long": {
+      "size": [
+        1440,
+        900
+      ],
+      "all_rgba_pixels_identical": true
+    },
+    "lift": {
+      "size": [
+        1440,
+        900
+      ],
+      "all_rgba_pixels_identical": true
+    },
+    "parka": {
+      "size": [
+        1440,
+        900
+      ],
+      "all_rgba_pixels_identical": true
+    },
+    "restored_parka": {
+      "size": [
+        1440,
+        900
+      ],
+      "all_rgba_pixels_identical": true
+    }
+  },
+  "visually_inspected": {
+    "before-long.png": "b04d299a5ffa90f6f5795e4f389b11f246d32ae7cabe56d553c58a45acfc9086",
+    "before-lift.png": "acdeb58d1c663a839ff2e558707c59b1da80f7832250b079b7172fa4bf093305",
+    "before-parka.png": "974814560d842130f788ce6e294f6d78fbe518bf2d9b44b75064c3fe3f9ad3e7",
+    "after-long.png": "b04d299a5ffa90f6f5795e4f389b11f246d32ae7cabe56d553c58a45acfc9086",
+    "after-lift.png": "acdeb58d1c663a839ff2e558707c59b1da80f7832250b079b7172fa4bf093305",
+    "after-parka.png": "974814560d842130f788ce6e294f6d78fbe518bf2d9b44b75064c3fe3f9ad3e7",
+    "restored-parka.png": "974814560d842130f788ce6e294f6d78fbe518bf2d9b44b75064c3fe3f9ad3e7",
+    "mobile-logo-final.png": "253ac554f3ade7a9f46a198bef21f756a09a7851d487226c432ecb467eaaedc6"
+  },
+  "rejected_trial": {
+    "image": "rejected-restored-parka.png",
+    "issue": "Lost GPU environment lighting after context loss; fixed by rebuilding same environment"
+  },
+  "browser": {
+    "engine": "Chromium 157.0.8103.38",
+    "forward_reverse_scrubbing": "PASS",
+    "context_loss_restore_render_and_reverse": "PASS",
+    "emulated_mobile_dpr2": "PASS",
+    "physical_mobile": "NOT_CHECKED",
+    "safari": "NOT_CHECKED",
+    "errors": []
+  },
+  "checks": {
+    "ruff": "PASS",
+    "python_tests": 31,
+    "javascript_tests": 30,
+    "static_main_build": "PASS",
+    "actual_static_browser": "PASS",
+    "diff_check": "PASS"
+  },
+  "live_native_readback": {
+    "filepath": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/techdown.blend",
+    "is_dirty": false,
+    "frame": 0,
+    "product_objects": 91,
+    "protected_comparison": []
+  },
+  "owner_visual_approval": "Pending",
+  "next_action": "Actual Safari review of this final delivery, then physical mobile before production integration"
+}

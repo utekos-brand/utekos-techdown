@@ -1,0 +1,30 @@
+{
+  "long": {
+    "size": [
+      1440,
+      900
+    ],
+    "all_rgba_pixels_identical": true
+  },
+  "lift": {
+    "size": [
+      1440,
+      900
+    ],
+    "all_rgba_pixels_identical": true
+  },
+  "parka": {
+    "size": [
+      1440,
+      900
+    ],
+    "all_rgba_pixels_identical": true
+  },
+  "restored_parka": {
+    "size": [
+      1440,
+      900
+    ],
+    "all_rgba_pixels_identical": true
+  }
+}

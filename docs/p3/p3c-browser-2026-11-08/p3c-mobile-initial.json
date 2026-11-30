@@ -1,0 +1,237 @@
+{
+  "results": [
+    {
+      "step": "mobile-loaded",
+      "state": {
+        "diagnostics": {
+          "frames": 7,
+          "drawCalls": 92,
+          "triangles": 236909,
+          "loaded": {
+            "loaded": true,
+            "triangles": 236909
+          },
+          "camera": [
+            1.6289037407749114,
+            1.5219271102193956,
+            3.8600914822549903
+          ],
+          "target": [
+            0.00005351006984710693,
+            1.0332720410078764,
+            0.0022883042693138123
+          ],
+          "bounds": {
+            "isBox3": true,
+            "min": {
+              "x": -0.2957286834716797,
+              "y": -0.9842299856245518,
+              "z": -0.6152039766311646
+            },
+            "max": {
+              "x": 0.2958357036113739,
+              "y": 2.789315342903137,
+              "z": 0.6158191561698914
+            }
+          },
+          "size": [
+            390,
+            444.5
+          ],
+          "visibility": "visible",
+          "animation": {
+            "time": 0,
+            "duration": 11.375,
+            "playing": false,
+            "step": "Langform"
+          }
+        },
+        "touch": 1,
+        "dpr": 2,
+        "viewport": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "step": "touch-forward-complete",
+      "state": {
+        "time": 11.375,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Parkasmodus"
+      }
+    },
+    {
+      "step": "touch-scrub",
+      "state": {
+        "time": 5.096,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Løfter nederdelen på innsiden"
+      }
+    },
+    {
+      "step": "touch-orbit",
+      "cameraBefore": [
+        1.6289037407749114,
+        1.5219271102193956,
+        3.8600914822549903
+      ],
+      "cameraAfter": [
+        0.304244746322035,
+        1.8610751827679366,
+        4.125004867542853
+      ]
+    },
+    {
+      "step": "layout",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "header": {
+          "x": 8,
+          "y": 8,
+          "width": 182.65625,
+          "height": 66,
+          "right": 190.65625,
+          "bottom": 74
+        },
+        "#status": {
+          "x": 16,
+          "y": 82,
+          "width": 358,
+          "height": 15,
+          "right": 374,
+          "bottom": 97
+        },
+        "canvas": {
+          "x": 0,
+          "y": 100,
+          "width": 390,
+          "height": 444.5,
+          "right": 390,
+          "bottom": 544.5
+        },
+        "#motion": {
+          "x": 12,
+          "y": 556.5,
+          "width": 366,
+          "height": 161.5,
+          "right": 378,
+          "bottom": 718
+        },
+        "nav": {
+          "x": 16,
+          "y": 734,
+          "width": 358,
+          "height": 94,
+          "right": 374,
+          "bottom": 828
+        }
+      }
+    },
+    {
+      "step": "layout",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "layout": {
+        "header": {
+          "x": 8,
+          "y": 8,
+          "width": 182.65625,
+          "height": 66,
+          "right": 190.65625,
+          "bottom": 74
+        },
+        "#status": {
+          "x": 16,
+          "y": 82,
+          "width": 288,
+          "height": 30,
+          "right": 304,
+          "bottom": 112
+        },
+        "canvas": {
+          "x": 0,
+          "y": 100,
+          "width": 390,
+          "height": 240.5,
+          "right": 390,
+          "bottom": 340.5
+        },
+        "#motion": {
+          "x": 12,
+          "y": 228.5,
+          "width": 296,
+          "height": 213.5,
+          "right": 308,
+          "bottom": 442
+        },
+        "nav": {
+          "x": 16,
+          "y": 458,
+          "width": 288,
+          "height": 94,
+          "right": 304,
+          "bottom": 552
+        }
+      }
+    },
+    {
+      "step": "layout",
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "layout": {
+        "header": {
+          "x": 20,
+          "y": 20,
+          "width": 230.796875,
+          "height": 75.5,
+          "right": 250.796875,
+          "bottom": 95.5
+        },
+        "#status": {
+          "x": 24,
+          "y": 85,
+          "width": 303.8359375,
+          "height": 32,
+          "right": 327.8359375,
+          "bottom": 117
+        },
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "right": 844,
+          "bottom": 390
+        },
+        "#motion": {
+          "x": 20,
+          "y": 118.5,
+          "width": 430,
+          "height": 181.5,
+          "right": 450,
+          "bottom": 300
+        },
+        "nav": {
+          "x": 16,
+          "y": 326,
+          "width": 812,
+          "height": 44,
+          "right": 828,
+          "bottom": 370
+        }
+      }
+    }
+  ],
+  "errors": []
+}

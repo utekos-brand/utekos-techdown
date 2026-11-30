@@ -1,0 +1,172 @@
+{
+  "beforeRestore": {
+    "usedSize": 6456400,
+    "totalSize": 7241728,
+    "embedderHeapUsedSize": 627168,
+    "backingStorageSize": 98568626
+  },
+  "afterRestore": {
+    "usedSize": 7248612,
+    "totalSize": 8028160,
+    "embedderHeapUsedSize": 706616,
+    "backingStorageSize": 98568630
+  },
+  "heap": {
+    "usedSize": 6456400,
+    "totalSize": 7241728,
+    "embedderHeapUsedSize": 627168,
+    "backingStorageSize": 98568626
+  },
+  "shots": [
+    {
+      "name": "long",
+      "diagnostics": {
+        "frames": 9,
+        "drawCalls": 92,
+        "triangles": 236909,
+        "loaded": {
+          "loaded": true,
+          "triangles": 236909
+        },
+        "camera": [
+          1.6289037407749114,
+          1.5219271102193956,
+          3.8600914822549903
+        ],
+        "target": [
+          0.00005351006984710693,
+          1.0332720410078764,
+          0.0022883042693138123
+        ],
+        "bounds": {
+          "isBox3": true,
+          "min": {
+            "x": -0.2957286834716797,
+            "y": -0.9842299856245518,
+            "z": -0.6152039766311646
+          },
+          "max": {
+            "x": 0.2958357036113739,
+            "y": 2.789315342903137,
+            "z": 0.6158191561698914
+          }
+        },
+        "size": [
+          1440,
+          900
+        ],
+        "visibility": "visible",
+        "animation": {
+          "time": 0,
+          "duration": 11.375,
+          "playing": false,
+          "step": "Langform"
+        }
+      }
+    },
+    {
+      "name": "lift",
+      "diagnostics": {
+        "frames": 11,
+        "drawCalls": 92,
+        "triangles": 236909,
+        "loaded": {
+          "loaded": true,
+          "triangles": 236909
+        },
+        "camera": [
+          1.4798237682556752,
+          1.5715802693354861,
+          3.711821654336633
+        ],
+        "target": [
+          0.000053510069847106934,
+          1.1276491918797376,
+          0.20710262179125116
+        ],
+        "bounds": {
+          "isBox3": true,
+          "min": {
+            "x": -0.2957286834716797,
+            "y": -0.9842299856245518,
+            "z": -0.6152039766311646
+          },
+          "max": {
+            "x": 0.2958357036113739,
+            "y": 2.789315342903137,
+            "z": 0.6158191561698914
+          }
+        },
+        "size": [
+          1440,
+          900
+        ],
+        "visibility": "visible",
+        "animation": {
+          "time": 4.038125,
+          "duration": 11.375,
+          "playing": false,
+          "step": "Løfter nederdelen på innsiden"
+        }
+      }
+    },
+    {
+      "name": "parka",
+      "diagnostics": {
+        "frames": 13,
+        "drawCalls": 92,
+        "triangles": 236909,
+        "loaded": {
+          "loaded": true,
+          "triangles": 236909
+        },
+        "camera": [
+          1.2238138229518076,
+          1.6568479436894936,
+          2.9012300495730274
+        ],
+        "target": [
+          0.000053510069847106934,
+          1.2897198498249054,
+          0.002850361168384552
+        ],
+        "bounds": {
+          "isBox3": true,
+          "min": {
+            "x": -0.2957286834716797,
+            "y": -0.9842299856245518,
+            "z": -0.6152039766311646
+          },
+          "max": {
+            "x": 0.2958357036113739,
+            "y": 2.789315342903137,
+            "z": 0.6158191561698914
+          }
+        },
+        "size": [
+          1440,
+          900
+        ],
+        "visibility": "visible",
+        "animation": {
+          "time": 11.375,
+          "duration": 11.375,
+          "playing": false,
+          "step": "Parkasmodus"
+        }
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "http://127.0.0.1:8771/techdown.glb",
+      "encoded": 37569042,
+      "decoded": 63389916,
+      "transfer": 37569342
+    }
+  ],
+  "context_restoration": "PASS, render inspected separately",
+  "reverse_after_restore": "PASS",
+  "errors": [],
+  "browser": "157.0.8103.38"
+}

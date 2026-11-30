@@ -1,0 +1,117 @@
+[
+  {
+    "step": "loaded",
+    "state": {
+      "frames": 7,
+      "drawCalls": 92,
+      "triangles": 236909,
+      "loaded": {
+        "loaded": true,
+        "triangles": 236909
+      },
+      "camera": [
+        1.6289037407749114,
+        1.5219271102193956,
+        3.8600914822549903
+      ],
+      "target": [
+        0.00005351006984710693,
+        1.0332720410078764,
+        0.0022883042693138123
+      ],
+      "bounds": {
+        "isBox3": true,
+        "min": {
+          "x": -0.2957286834716797,
+          "y": -0.9842299856245518,
+          "z": -0.6152039766311646
+        },
+        "max": {
+          "x": 0.2958357036113739,
+          "y": 2.789315342903137,
+          "z": 0.6158191561698914
+        }
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "visibility": "visible",
+      "animation": {
+        "time": 0,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Langform"
+      }
+    }
+  },
+  {
+    "step": "play-pause",
+    "paused": 1.050599999999998,
+    "stable": 1.050599999999998
+  },
+  {
+    "step": "keyboard-end",
+    "state": {
+      "time": 11.375,
+      "duration": 11.375,
+      "playing": false,
+      "step": "Parkasmodus"
+    }
+  },
+  {
+    "step": "keyboard-home-right",
+    "state": {
+      "time": 0.011375,
+      "duration": 11.375,
+      "playing": false,
+      "step": "Åpner glidelåsene"
+    }
+  },
+  {
+    "step": "forward-complete",
+    "state": {
+      "frames": 759,
+      "drawCalls": 92,
+      "triangles": 236909,
+      "loaded": {
+        "loaded": true,
+        "triangles": 236909
+      },
+      "camera": [
+        1.6289037407749114,
+        1.5219271102193956,
+        3.8600914822549903
+      ],
+      "target": [
+        0.00005351006984710693,
+        1.0332720410078764,
+        0.0022883042693138123
+      ],
+      "bounds": {
+        "isBox3": true,
+        "min": {
+          "x": -0.2957286834716797,
+          "y": -0.9842299856245518,
+          "z": -0.6152039766311646
+        },
+        "max": {
+          "x": 0.2958357036113739,
+          "y": 2.789315342903137,
+          "z": 0.6158191561698914
+        }
+      },
+      "size": [
+        1440,
+        900
+      ],
+      "visibility": "visible",
+      "animation": {
+        "time": 11.375,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Parkasmodus"
+      }
+    }
+  }
+]

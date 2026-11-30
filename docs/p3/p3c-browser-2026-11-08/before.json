@@ -1,0 +1,15 @@
+{
+  "sources_sha256": {
+    "source/techdown.blend": "de61364f577094382ef4e0f080923ada5c6f7f6d03135f57aa0994e2336e2a8a",
+    "source/studies/techdown-parkas-p3a.blend": "726ce5655bc33961061cdec4b300e5fb8b3603714eeded8172507273cd9127fb",
+    "source/studies/techdown-parkas-p3b.blend": "209bd5d30f3fe2af02d22f53d03db6ff8d6f24da400c1246c72b8baa85ba1ad5",
+    "source/studies/techdown-parkas-p3c.blend": "b68a40c28ccf2105d996a1fcbeda84a26ab4a7696de5434dc501603c7f4aca59"
+  },
+  "animation_generation": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/delivery-703acaf7d6da402ebe05481d50c1190c",
+  "delivery_checksums": {
+    "preview.html": "c5876ad74643b381688cba538b346e488bc214f745471d2612ca04094bfc4fe7",
+    "techdown.blend": "d4496bcb00c703529b0d3a4edf43e7583d97a252d6802ba2389bc09bbeec7a24",
+    "techdown.glb": "8b0d1aeb81ababf548cce4506ce5d8e822917879b64b038c15b247aa512a8d00"
+  },
+  "scope": "P3c browser interaction, responsive layout and resource review; no native product edits"
+}

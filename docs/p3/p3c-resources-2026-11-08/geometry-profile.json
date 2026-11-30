@@ -1,0 +1,285 @@
+{
+  "meshes": [
+    {
+      "name": "01_|_continuous_quilted_body_|_P3c",
+      "vertices": 30833,
+      "staticVertices": 0,
+      "activeVertices": 30833,
+      "staticTriangles": 0,
+      "activeTriangles": 60422,
+      "morphBytes": 24419736,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "05_|_insulated_hand_muff_|_P3c",
+      "vertices": 2009,
+      "staticVertices": 0,
+      "activeVertices": 2009,
+      "staticTriangles": 0,
+      "activeTriangles": 3840,
+      "morphBytes": 771456,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "06_|_V_zipper_tape_1_|_P3c",
+      "vertices": 2542,
+      "staticVertices": 0,
+      "activeVertices": 2542,
+      "staticTriangles": 0,
+      "activeTriangles": 2168,
+      "morphBytes": 976128,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "06_|_V_zipper_tape_-1_|_P3c",
+      "vertices": 2542,
+      "staticVertices": 0,
+      "activeVertices": 2542,
+      "staticTriangles": 0,
+      "activeTriangles": 2168,
+      "morphBytes": 976128,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "06_|_zipper_teeth_|_P3c",
+      "vertices": 9940,
+      "staticVertices": 0,
+      "activeVertices": 9940,
+      "staticTriangles": 0,
+      "activeTriangles": 7952,
+      "morphBytes": 3816960,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "10_|_rear_pocket_|_double_mouth_topstitch_|_P3c",
+      "vertices": 3600,
+      "staticVertices": 0,
+      "activeVertices": 3600,
+      "staticTriangles": 0,
+      "activeTriangles": 2880,
+      "morphBytes": 4320000,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "10_|_rear_pocket_|_folded_mouth_binding_|_P3c",
+      "vertices": 814,
+      "staticVertices": 0,
+      "activeVertices": 814,
+      "staticTriangles": 0,
+      "activeTriangles": 1292,
+      "morphBytes": 1094016,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "10_|_rear_pocket_|_inner_mouth_facing_|_P3c",
+      "vertices": 814,
+      "staticVertices": 0,
+      "activeVertices": 814,
+      "staticTriangles": 0,
+      "activeTriangles": 1292,
+      "morphBytes": 1054944,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "10_|_rear_pocket_|_side_and_lower_attachment_stitches_|_P3c",
+      "vertices": 3100,
+      "staticVertices": 0,
+      "activeVertices": 3100,
+      "staticTriangles": 0,
+      "activeTriangles": 2480,
+      "morphBytes": 7142400,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "10_|_rear_pocket_|_unquilted_outer_panel_|_P3c",
+      "vertices": 4914,
+      "staticVertices": 0,
+      "activeVertices": 4914,
+      "staticTriangles": 0,
+      "activeTriangles": 9392,
+      "morphBytes": 11085984,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Body_seam_0060_|_P3c",
+      "vertices": 645,
+      "staticVertices": 0,
+      "activeVertices": 645,
+      "staticTriangles": 0,
+      "activeTriangles": 1024,
+      "morphBytes": 1532520,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Body_seam_0200_|_P3c",
+      "vertices": 645,
+      "staticVertices": 0,
+      "activeVertices": 645,
+      "staticTriangles": 0,
+      "activeTriangles": 1024,
+      "morphBytes": 851400,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Body_seam_0350_|_P3c",
+      "vertices": 645,
+      "staticVertices": 0,
+      "activeVertices": 645,
+      "staticTriangles": 0,
+      "activeTriangles": 1024,
+      "morphBytes": 696600,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Body_seam_0500_|_P3c",
+      "vertices": 645,
+      "staticVertices": 0,
+      "activeVertices": 645,
+      "staticTriangles": 0,
+      "activeTriangles": 1024,
+      "morphBytes": 433440,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Body_seam_1155_|_P3c",
+      "vertices": 645,
+      "staticVertices": 0,
+      "activeVertices": 645,
+      "staticTriangles": 0,
+      "activeTriangles": 1016,
+      "morphBytes": 356040,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Body_seam_1315_|_P3c",
+      "vertices": 650,
+      "staticVertices": 0,
+      "activeVertices": 650,
+      "staticTriangles": 0,
+      "activeTriangles": 1024,
+      "morphBytes": 468000,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Body_seam_1465_|_P3c",
+      "vertices": 645,
+      "staticVertices": 0,
+      "activeVertices": 645,
+      "staticTriangles": 0,
+      "activeTriangles": 1016,
+      "morphBytes": 619200,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Body_seam_1595_|_P3c",
+      "vertices": 640,
+      "staticVertices": 0,
+      "activeVertices": 640,
+      "staticTriangles": 0,
+      "activeTriangles": 1008,
+      "morphBytes": 768000,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Body_seam_1745_|_P3c",
+      "vertices": 615,
+      "staticVertices": 0,
+      "activeVertices": 615,
+      "staticTriangles": 0,
+      "activeTriangles": 968,
+      "morphBytes": 944640,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Bottom_drawcord_loop_|_P3c",
+      "vertices": 257,
+      "staticVertices": 0,
+      "activeVertices": 257,
+      "staticTriangles": 0,
+      "activeTriangles": 416,
+      "morphBytes": 647640,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Bottom_drawcord_|_bored_barrel_and_push-button_|_P3c",
+      "vertices": 144,
+      "staticVertices": 0,
+      "activeVertices": 144,
+      "staticTriangles": 0,
+      "activeTriangles": 288,
+      "morphBytes": 62208,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Bottom_drawcord_|_textile_outlet_surrounds_|_P3c",
+      "vertices": 48,
+      "staticVertices": 0,
+      "activeVertices": 48,
+      "staticTriangles": 0,
+      "activeTriangles": 96,
+      "morphBytes": 19584,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Hem_lining_|_open_underside_|_P3c",
+      "vertices": 195,
+      "staticVertices": 0,
+      "activeVertices": 195,
+      "staticTriangles": 0,
+      "activeTriangles": 256,
+      "morphBytes": 79560,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Muff_horizontal_seam_1015_|_P3c",
+      "vertices": 245,
+      "staticVertices": 0,
+      "activeVertices": 245,
+      "staticTriangles": 0,
+      "activeTriangles": 384,
+      "morphBytes": 29400,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Muff_horizontal_seam_1250_|_P3c",
+      "vertices": 245,
+      "staticVertices": 0,
+      "activeVertices": 245,
+      "staticTriangles": 0,
+      "activeTriangles": 384,
+      "morphBytes": 164640,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Muff_side_opening_1_|_P3c",
+      "vertices": 255,
+      "staticVertices": 0,
+      "activeVertices": 255,
+      "staticTriangles": 0,
+      "activeTriangles": 400,
+      "morphBytes": 146880,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Muff_side_opening_-1_|_P3c",
+      "vertices": 255,
+      "staticVertices": 0,
+      "activeVertices": 255,
+      "staticTriangles": 0,
+      "activeTriangles": 400,
+      "morphBytes": 146880,
+      "potentialMorphSavings": 0
+    },
+    {
+      "name": "Neck_inner_facing_|_P3c",
+      "vertices": 668,
+      "staticVertices": 0,
+      "activeVertices": 668,
+      "staticTriangles": 0,
+      "activeTriangles": 1048,
+      "morphBytes": 256512,
+      "potentialMorphSavings": 0
+    }
+  ],
+  "potentialMorphSavings": 0
+}
