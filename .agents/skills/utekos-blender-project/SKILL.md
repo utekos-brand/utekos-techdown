@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # TechDown project workflow
 
+Read `../../../docs/development-plan.md` before work. Follow and maintain its phase/status, scope, evidence and next action at task start, material changes and handoff. A new user priority takes precedence and must be recorded; future phases do not authorize automatic execution.
+
 Read `../../../docs/workflow.md` and `../../../product.json` first. Resolve paths from this skill directory, not from the caller's current directory.
 
 1. Inspect the project Git status and the live Blender filepath/dirty state. Keep external version folders and the storefront outside the mutation scope.

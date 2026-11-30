@@ -1,6 +1,7 @@
 .venv/
 node_modules/
 /build
+/animation
 /.deliveries/
 __pycache__/
 *.py[cod]
@@ -9,3 +10,7 @@ __pycache__/
 .env
 .env.*
 .ruff_cache/
+.vercel/
+/.playwright-mcp/
+/*.log
+/references/final-cut/*.mov

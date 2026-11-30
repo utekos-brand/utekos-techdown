@@ -51,6 +51,12 @@ class SourceTests(unittest.TestCase):
             project.main()
         doctor.assert_called_once_with("alternate.blend")
 
+    def test_animation_command_forwards_explicit_source(self):
+        with patch.object(project.sys,"argv",["project.py","build-animation","--source","study.blend"]), \
+             patch.object(project,"build_animation") as build:
+            project.main()
+        build.assert_called_once_with("study.blend")
+
 
 class DeliveryTests(unittest.TestCase):
     def setUp(self):

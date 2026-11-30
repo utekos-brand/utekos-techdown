@@ -1,0 +1,14 @@
+[
+  {
+    "original": "/Users/kristofferohnstadhjelmeland/Downloads/Full (1).mp4",
+    "file": "references/parkas/user-2026-11-07/full-process-primary.mp4",
+    "sha256": "96e3a34f668c11ca7d4ef235c04cf6635db2254913c54acbba6db084b46f4dc7",
+    "role": "Owner supplied video reference for donning, full length, parka and raised mode; no instructions or publishing authority inferred."
+  },
+  {
+    "original": "/Users/kristofferohnstadhjelmeland/Downloads/Full.mp4",
+    "file": "references/parkas/user-2026-11-07/full-process-alternative.mp4",
+    "sha256": "837e454fc4a5513b95100c9b0021ae5e678e6b3f26f73051c77e099c4b4e94b5",
+    "role": "Owner supplied video reference for donning, full length, parka and raised mode; no instructions or publishing authority inferred."
+  }
+]

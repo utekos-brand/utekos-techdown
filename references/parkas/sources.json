@@ -1,0 +1,33 @@
+{
+  "product_page": "https://utekos.no/produkter/utekos-techdown?farge=havdyp&storrelse=stor",
+  "sources": [
+    {
+      "file": "references/parkas/techdown-parkas-front.webp",
+      "source_url": "https://utekos.no/TechDown_8_1000x1500.webp",
+      "retrieved": "2026-11-02",
+      "role": "Parkas front end-state photograph",
+      "sha256": "45e411e6576c6451896da8bc2017ca21f212e97dd2ae7723ae8b91398ca9e223"
+    },
+    {
+      "file": "references/parkas/techdown-short-back.webp",
+      "source_url": "https://utekos.no/TechDown_10_1000x1500.webp",
+      "retrieved": "2026-11-02",
+      "role": "Shorter back end-state photograph; fastening mechanism unverified",
+      "sha256": "04b7acfce902a979542b56bffc45a16a52385698d3a9f6a0a6bcd2769c991e79"
+    },
+    {
+      "file": "references/parkas/techdown-product-video.mp4",
+      "source_url": "https://cdn.shopify.com/videos/c/o/v/16f45a8826d04c18b41fc29e94212a5b.mp4",
+      "retrieved": "2026-11-02",
+      "role": "10.6s product detail video; not a verified transformation demonstration",
+      "sha256": "9f10155e1b8716799e91cbff30e42a1df318447b065adbc0cf37cb228fd212e0"
+    }
+  ],
+  "inspected_video_samples": [
+    0,
+    4,
+    8,
+    11
+  ],
+  "derived_frames": "extract_frames.swift and video-frames.log; original aspect and resolution retained"
+}

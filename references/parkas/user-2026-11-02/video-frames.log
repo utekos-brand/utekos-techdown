@@ -1,0 +1,30 @@
+references/parkas/user-2026-11-02/extract_frames.swift:7:39: warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+ 5 | let folder = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+ 6 | let asset = AVURLAsset(url: folder.appendingPathComponent("parkas-demonstration.mp4"))
+ 7 | let duration = CMTimeGetSeconds(asset.duration)
+   |                                       `- warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+ 8 | let generator = AVAssetImageGenerator(asset: asset)
+ 9 | generator.appliesPreferredTrackTransform = true
+
+references/parkas/user-2026-11-02/extract_frames.swift:13:31: warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+11 | for index in 0..<12 {
+12 |     let second = duration * (Double(index) + 0.5) / 12
+13 |     let image = try generator.copyCGImage(at: CMTime(seconds: second, preferredTimescale: 600), actualTime: nil)
+   |                               `- warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+14 |     let bitmap = NSBitmapImageRep(cgImage: image)
+15 |     let data = bitmap.representation(using: .png, properties: [:])!
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+duration_seconds=32.434
+frame-00=1.351s 1920x1080
+frame-01=4.054s 1920x1080
+frame-02=6.757s 1920x1080
+frame-03=9.460s 1920x1080
+frame-04=12.163s 1920x1080
+frame-05=14.866s 1920x1080
+frame-06=17.568s 1920x1080
+frame-07=20.271s 1920x1080
+frame-08=22.974s 1920x1080
+frame-09=25.677s 1920x1080
+frame-10=28.380s 1920x1080
+frame-11=31.083s 1920x1080

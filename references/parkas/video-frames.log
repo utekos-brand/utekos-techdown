@@ -1,0 +1,30 @@
+references/parkas/extract_frames.swift:7:39: warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+ 5 | let folder = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+ 6 | let asset = AVURLAsset(url: folder.appendingPathComponent("techdown-product-video.mp4"))
+ 7 | let duration = CMTimeGetSeconds(asset.duration)
+   |                                       `- warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+ 8 | let generator = AVAssetImageGenerator(asset: asset)
+ 9 | generator.appliesPreferredTrackTransform = true
+
+references/parkas/extract_frames.swift:13:31: warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+11 | for index in 0..<12 {
+12 |     let second = duration * (Double(index) + 0.5) / 12
+13 |     let image = try generator.copyCGImage(at: CMTime(seconds: second, preferredTimescale: 600), actualTime: nil)
+   |                               `- warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+14 |     let bitmap = NSBitmapImageRep(cgImage: image)
+15 |     let data = bitmap.representation(using: .png, properties: [:])!
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+duration_seconds=10.6
+frame-00=0.442s 1440x1800
+frame-01=1.325s 1440x1800
+frame-02=2.208s 1440x1800
+frame-03=3.092s 1440x1800
+frame-04=3.975s 1440x1800
+frame-05=4.858s 1440x1800
+frame-06=5.742s 1440x1800
+frame-07=6.625s 1440x1800
+frame-08=7.508s 1440x1800
+frame-09=8.392s 1440x1800
+frame-10=9.275s 1440x1800
+frame-11=10.158s 1440x1800

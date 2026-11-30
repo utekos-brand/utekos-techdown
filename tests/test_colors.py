@@ -15,8 +15,20 @@ colors = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(colors)
 
 
-def fixture(path, *, bad_pixel=False, alpha="BLEND", factor=None, outer=(39,41,61)):
-    images = [Image.new("RGB", (2,2), outer), Image.new("RGBA", (2,2), (185,71,0,255))]
+def fixture(path, *, bad_pixel=False, alpha="BLEND", factor=None, outer=(39,41,61),
+            changed_silhouette=False, changed_wordmark=False, replaced_low_resolution=False):
+    artwork = Image.open(ROOT / "references/utekos-logo-orange.png").convert("RGBA")
+    if changed_silhouette:
+        artwork.putpixel((0,0), (185,71,0,255))
+    if changed_wordmark:
+        # Delete one opaque wordmark pixel while retaining the correct orange.
+        mask = artwork.getchannel("A")
+        point = next((x,y) for y in range(artwork.height * 4 // 5, artwork.height)
+                     for x in range(artwork.width) if mask.getpixel((x,y)) == 255)
+        artwork.putpixel(point, (185,71,0,0))
+    if replaced_low_resolution:
+        artwork = Image.new("RGBA", (2,2), (185,71,0,255))
+    images = [Image.new("RGB", (2,2), outer), artwork]
     if bad_pixel: images[1].putpixel((0,0), (184,71,0,255))
     binary = bytearray()
     views = []
@@ -65,6 +77,12 @@ class ColorGateTests(unittest.TestCase):
     def test_changed_alpha_mode_fails(self): self.check_fixture("Logo alpha", alpha="MASK")
     def test_nonwhite_multiplier_fails(self): self.check_fixture("color multiplier", factor=[.5,1,1,1])
     def test_wrong_cloth_median_fails(self): self.check_fixture("Outer color", outer=(30,41,61))
+    def test_correct_color_with_changed_silhouette_fails(self):
+        self.check_fixture("artwork or alpha silhouette", changed_silhouette=True)
+    def test_erased_wordmark_pixel_fails(self):
+        self.check_fixture("artwork or alpha silhouette", changed_wordmark=True)
+    def test_low_resolution_logo_replacement_fails(self):
+        self.check_fixture("artwork resolution", replaced_low_resolution=True)
 
 
 if __name__ == "__main__": unittest.main()

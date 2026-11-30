@@ -3,6 +3,8 @@
 Standalone local Blender authoring project. Reply in Norwegian Bokmal unless requested otherwise.
 
 - Read README.md, docs/product-contract.md and product.json before changing the product.
+- Read docs/development-plan.md before any project work. It is the official roadmap and shared status authority. Follow its priority and scope unless the user's latest instruction overrides them; record that override.
+- Maintain docs/development-plan.md at task start, material findings/scope changes, and before handoff/completion. Record phase/status, date, actor, evidence, remaining limits and next action. Do not mark planned phases started by documentation alone, or visual approval obtained from build/test success. Future phases do not authorize automatic execution.
 - The current v6 working model is source/techdown.blend. A build does not establish the user's visual approval.
 - Keep previous sibling version folders and the separate utekos-v2 storefront out of scope.
 - Use Blender MCP for live inspection and changes; inspect filepath and dirty state before switching or saving files. Preserve unexpected edits.

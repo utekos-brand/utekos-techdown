@@ -11,6 +11,8 @@ import tempfile
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from delivery_transport import DeliveryHandler, prepare_transport  # noqa: E402
 
 
 def run(args, **kwargs):
@@ -55,21 +57,22 @@ def blender_job(action, source=None, out=None):
     print(f"{action}: OK ({log.relative_to(ROOT) if log.is_relative_to(ROOT) else log})")
 
 
-def preview(out):
+def preview(out, *, external_model=False):
     out.mkdir(parents=True, exist_ok=True)
-    run([ROOT / "node_modules/.bin/esbuild", ROOT / "web/viewer.js", "--bundle",
-         "--minify", f"--outfile={out / 'viewer.bundle.js'}"])
+    run(["node", ROOT / "scripts/bundle_viewer.mjs", out / "viewer.bundle.js"])
     import base64
     template = (ROOT / "web/template.html").read_text()
     values = {
         "__FONT__": base64.b64encode((ROOT / "assets/fonts/GoogleSansFlex120pt-Latin.woff2").read_bytes()).decode(),
-        "__MODEL__": base64.b64encode((out / "techdown.glb").read_bytes()).decode(),
+        "__MODEL__": '' if external_model else base64.b64encode((out / "techdown.glb").read_bytes()).decode(),
+        "__MODEL_URL__": 'techdown.glb' if external_model else '',
         "__SCRIPT__": (out / "viewer.bundle.js").read_text(),
         "__EXPOSURE__": str(json.loads((ROOT / "product.json").read_text())["presentation"]["web_exposure"]),
     }
     for key, value in values.items():
         template = template.replace(key, value)
     (out / "preview.html").write_text(template)
+    prepare_transport(out)
     print(f"Offline preview: {out / 'preview.html'}")
 
 
@@ -142,26 +145,72 @@ def build(source=None):
         preview(candidate)
         manifest = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in candidate.iterdir()
-                    if p.is_file() and p.suffix in {".blend", ".glb", ".html"}}
+                    if p.is_file() and p.suffix in {".blend", ".glb", ".html", ".gz"}}
         (candidate / "checksums.json").write_text(json.dumps(manifest, indent=2) + "\n")
         publish_delivery(candidate, destination, deliveries)
     print("Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html")
 
 
+def build_animation(source=None):
+    config = json.loads((ROOT/'product.json').read_text())
+    source = source_path(source or ROOT / config['animation_review']['source'])
+    doctor(source)
+    deliveries = ROOT / '.deliveries'
+    deliveries.mkdir(exist_ok=True)
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    with tempfile.TemporaryDirectory(prefix='.animation-candidate-', dir=deliveries) as temp:
+        candidate = Path(temp)
+
+        def native(script, name):
+            log = candidate / name
+            with log.open('w') as stream:
+                try:
+                    run([blender_path(), '--background', '--factory-startup', source,
+                         '--disable-autoexec', '--python-exit-code', '1', '--python',
+                         ROOT / 'scripts' / script, '--', candidate],
+                        stdout=stream, stderr=subprocess.STDOUT)
+                except subprocess.CalledProcessError:
+                    print(log.read_text()[-6000:], file=sys.stderr)
+                    raise
+                finally:
+                    if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+                        raise RuntimeError('Animation source changed during job')
+
+        native('export_animation.py', 'animation-export.log')
+        run([sys.executable, ROOT/'scripts/compress_morphs.py', candidate/'techdown.glb'])
+        run([sys.executable, ROOT/'scripts/sanitize_glb.py', candidate/'techdown.glb', '--animated'])
+        run(['node', ROOT/'scripts/validate_glb.cjs', candidate/'techdown.glb'])
+        run([sys.executable, ROOT/'scripts/verify_colors.py', candidate/'techdown.glb'])
+        native('verify_animation.py', 'animation-verify.log')
+        run(['node', ROOT/'scripts/verify_animation.mjs', candidate])
+        if (candidate/'back-length-validation.json').is_file():
+            native('verify_back_length.py', 'back-length-verify.log')
+        run(['node', ROOT/'scripts/verify_morph_storage.mjs', candidate])
+        preview(candidate, external_model=True)
+        (candidate/'checksums.json').write_text(json.dumps({
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in candidate.iterdir()
+            if p.suffix in {'.blend','.glb','.html','.gz'}}, indent=2)+'\n')
+        publish_delivery(candidate, ROOT/'animation', deliveries)
+    print('Verified animated local review: animation/preview.html; static build preserved')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["doctor", "inspect", "build", "render", "serve"])
+    parser.add_argument("command", choices=["doctor", "inspect", "build", "build-animation", "render", "serve"])
     parser.add_argument("--source", help="Saved .blend to inspect/build; default product.json source")
+    parser.add_argument('--animated', action='store_true', help='Serve the separate animation review on port 8769')
     args = parser.parse_args()
     if args.command == "doctor": doctor(args.source)
     elif args.command == "build": build(args.source)
+    elif args.command == 'build-animation': build_animation(args.source)
     elif args.command in {"inspect", "render"}: blender_job(args.command, args.source)
     else:
         import functools
         import http.server
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "build"))
-        server = http.server.ThreadingHTTPServer(("127.0.0.1", 8766), handler)
-        print("TechDown preview: http://127.0.0.1:8766/preview.html", flush=True)
+        directory, port = ('animation',8769) if args.animated else ('build',8766)
+        handler = functools.partial(DeliveryHandler, directory=str(ROOT / directory))
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+        print(f"TechDown preview: http://127.0.0.1:{port}/preview.html", flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass
         finally: server.server_close()

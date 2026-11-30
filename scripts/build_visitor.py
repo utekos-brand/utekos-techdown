@@ -1,0 +1,62 @@
+"""Build the two static size-guide assets from the calibrated Liten GLB."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def build(source, output, *, mode_review=False, standalone=False):
+    with tempfile.TemporaryDirectory() as temp:
+        folder = Path(temp)
+        glb = folder / 'techdown.glb'
+        bundle = folder / 'viewer.js'
+        for script, args in [
+            ('pack-visitor-model.mjs', [source, glb]),
+            ('validate_glb.cjs', [glb]),
+            ('bundle_viewer.mjs', [bundle]),
+        ]:
+            subprocess.run(['node', ROOT / 'scripts' / script, *args], check=True)
+        compressed = gzip.compress(glb.read_bytes(), compresslevel=9, mtime=0)
+        name = f'liten-{hashlib.sha256(compressed).hexdigest()[:12]}.bin'
+        font = ROOT / 'assets/fonts/GoogleSansFlex120pt-Latin.woff2'
+        html = (ROOT / 'web/template.html').read_text()
+        back_link = '/handlehjelp/storrelsesguide#techdown-3d'
+        back_label = 'Størrelsesguiden'
+        model_url = name
+        if mode_review:
+            back_link, back_label = 'designskisse.html', 'Designskissen'
+            model_url = 'data:application/octet-stream;base64,' + base64.b64encode(compressed).decode()
+            html = html.replace('<script>window.MODEL_BASE64', '<script>window.START_MODE_GUIDE=true;window.MODEL_BASE64')
+        if not standalone:
+            html = html.replace('<header>', f'<header><a class="return-link" href="{back_link}">← {back_label}</a>')
+        for token, value in {
+            '__FONT__': base64.b64encode(font.read_bytes()).decode(),
+            '__MODEL__': '', '__MODEL_URL__': model_url,
+            '__EXPOSURE__': str(json.loads((ROOT / 'product.json').read_text())['presentation']['web_exposure']),
+            '__SCRIPT__': bundle.read_text(),
+        }.items():
+            html = html.replace(token, value)
+        output.mkdir(parents=True, exist_ok=True)
+        if mode_review:
+            (output / 'modusskifte.html').write_text(html)
+        else:
+            (output / name).write_bytes(compressed)
+            (output / ('index.html' if standalone else 'viser.html')).write_text(html)
+        print(f'{name}: {len(compressed):,} bytes')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--source', type=Path, default=ROOT / 'animation/techdown.glb')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--mode-review', action='store_true', help='Build a standalone local review with interactive grips')
+    mode.add_argument('--standalone', action='store_true', help='Build the standalone website homepage')
+    args = parser.parse_args()
+    build(args.source, args.output, mode_review=args.mode_review, standalone=args.standalone)

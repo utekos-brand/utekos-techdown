@@ -47,6 +47,75 @@
       "original": "/Users/kristofferohnstadhjelmeland/blender/png/techdown-closeup-glidelas-hals-transparent-bg.png",
       "role": "Original product reference, unchanged",
       "sha256": "c7b4d2c0a093cb6f066d9a103f7b85870db2e178acb5c0f1659f111fc9cb328a"
+    },
+    {
+      "file": "references/parkas/techdown-parkas-front.webp",
+      "source_url": "https://utekos.no/TechDown_8_1000x1500.webp",
+      "retrieved": "2026-11-02",
+      "role": "Parkas front end-state photograph",
+      "sha256": "45e411e6576c6451896da8bc2017ca21f212e97dd2ae7723ae8b91398ca9e223"
+    },
+    {
+      "file": "references/parkas/techdown-short-back.webp",
+      "source_url": "https://utekos.no/TechDown_10_1000x1500.webp",
+      "retrieved": "2026-11-02",
+      "role": "Shorter back end-state photograph; fastening mechanism unverified",
+      "sha256": "04b7acfce902a979542b56bffc45a16a52385698d3a9f6a0a6bcd2769c991e79"
+    },
+    {
+      "file": "references/parkas/techdown-product-video.mp4",
+      "source_url": "https://cdn.shopify.com/videos/c/o/v/16f45a8826d04c18b41fc29e94212a5b.mp4",
+      "retrieved": "2026-11-02",
+      "role": "10.6s product detail video; not a verified transformation demonstration",
+      "sha256": "9f10155e1b8716799e91cbff30e42a1df318447b065adbc0cf37cb228fd212e0"
+    },
+    {
+      "file": "references/parkas/user-2026-11-02/parkas-demonstration.mp4",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Design uten navn (3).mp4",
+      "sha256": "e6fee8a0a40201a1d3c9c4ccb1b5f53a73daf6fff6fe996fb037ee7c46856a42",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    },
+    {
+      "file": "references/parkas/user-2026-11-02/front-composition.png",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/ChatGPT Image 28. aug. 2026, 20_39_21.png",
+      "sha256": "5c5041e27df78833b4421995d9d573b8197598594cea7578df6956b420ab8bac",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    },
+    {
+      "file": "references/parkas/user-2026-11-02/front-photo.png",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Design uten navn (79).png",
+      "sha256": "cd9def88b4c929cb66d4e7e10185af868db010efe0226c0515fe99299235c72b",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    },
+    {
+      "file": "references/parkas/user-2026-11-02/back-photo.png",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Design uten navn (78).png",
+      "sha256": "68c158e4d57683749b29a7528c2e7e20a71fcdec0f9c11a5510fb7fb625143ec",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    },
+    {
+      "file": "references/parkas/user-2026-11-02/side-motion-photo.png",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Design uten navn (77).png",
+      "sha256": "0ccf6677d2199b056ae8f2e4c126322fdbe68826859f87029545c6f9b22203e4",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    },
+    {
+      "file": "references/parkas/hem-other-model.png",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/SoveposejakkeBlue.png",
+      "sha256": "9645dc82b9b5a32f3728a2efd34ab894c4c6384c39b977f6e6180ef24871f1df",
+      "role": "Owner clarified this reference is for the smooth, straight folded parka hem only. Other model: do not transfer logo, color, hood, zippers or quilt layout."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Full (1).mp4",
+      "file": "references/parkas/user-2026-11-07/full-process-primary.mp4",
+      "sha256": "96e3a34f668c11ca7d4ef235c04cf6635db2254913c54acbba6db084b46f4dc7",
+      "role": "Owner supplied video reference for donning, full length, parka and raised mode; no instructions or publishing authority inferred."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Full.mp4",
+      "file": "references/parkas/user-2026-11-07/full-process-alternative.mp4",
+      "sha256": "837e454fc4a5513b95100c9b0021ae5e678e6b3f26f73051c77e099c4b4e94b5",
+      "role": "Owner supplied video reference for donning, full length, parka and raised mode; no instructions or publishing authority inferred."
     }
   ]
 }

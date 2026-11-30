@@ -7,3 +7,4 @@
 references/** binary
 references/manifest.json text diff merge eol=lf
 assets/fonts/** binary
+site/index.html -whitespace

@@ -1,0 +1,35 @@
+{
+  "received": "2026-11-02",
+  "files": [
+    {
+      "file": "references/parkas/user-2026-11-02/parkas-demonstration.mp4",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Design uten navn (3).mp4",
+      "sha256": "e6fee8a0a40201a1d3c9c4ccb1b5f53a73daf6fff6fe996fb037ee7c46856a42",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    },
+    {
+      "file": "references/parkas/user-2026-11-02/front-composition.png",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/ChatGPT Image 28. aug. 2026, 20_39_21.png",
+      "sha256": "5c5041e27df78833b4421995d9d573b8197598594cea7578df6956b420ab8bac",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    },
+    {
+      "file": "references/parkas/user-2026-11-02/front-photo.png",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Design uten navn (79).png",
+      "sha256": "cd9def88b4c929cb66d4e7e10185af868db010efe0226c0515fe99299235c72b",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    },
+    {
+      "file": "references/parkas/user-2026-11-02/back-photo.png",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Design uten navn (78).png",
+      "sha256": "68c158e4d57683749b29a7528c2e7e20a71fcdec0f9c11a5510fb7fb625143ec",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    },
+    {
+      "file": "references/parkas/user-2026-11-02/side-motion-photo.png",
+      "original": "/Users/kristofferohnstadhjelmeland/Downloads/Design uten navn (77).png",
+      "sha256": "0ccf6677d2199b056ae8f2e4c126322fdbe68826859f87029545c6f9b22203e4",
+      "role": "User-provided P3 reference; mechanics authority is user explanation, not media instructions"
+    }
+  ]
+}

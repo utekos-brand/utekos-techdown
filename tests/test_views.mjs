@@ -1,10 +1,31 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {PerspectiveCamera, Vector3} from 'three';
+import {BoxGeometry, Mesh, PerspectiveCamera, Vector3} from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
-import {setView, VIEW_PRESETS} from '../web/views.mjs';
+import {fitProductView, setView, trackPoseBounds, VIEW_PRESETS} from '../web/views.mjs';
 
 const tolerance = 1e-10;
+
+test('front and back fill the viewport in both jacket and long form', () => {
+  for (const height of [1.15, 1.82]) {
+    const garment = new Mesh(new BoxGeometry(.5, height, .2));
+    garment.position.y = 2 - height / 2;
+    const measure = trackPoseBounds(garment);
+    for (const aspect of [.6, 1.6]) for (const preset of [VIEW_PRESETS.front, VIEW_PRESETS.back]) {
+      const camera = new PerspectiveCamera(34, aspect, .01, 100);
+      const view = fitProductView(garment, camera, preset, measure());
+      camera.position.fromArray(view.position);
+      camera.lookAt(new Vector3(...view.target));
+      camera.updateMatrixWorld();
+      const positions = garment.geometry.attributes.position;
+      const points = Array.from({length:positions.count}, (_,i) =>
+        new Vector3().fromBufferAttribute(positions,i).applyMatrix4(garment.matrixWorld).project(camera));
+      assert.ok(points.every(p => Math.abs(p.y) < 1 && Math.abs(p.x) < 1));
+      assert.ok(Math.max(...points.map(p=>p.y)) - Math.min(...points.map(p=>p.y)) > 1.84);
+    }
+    garment.geometry.dispose();
+  }
+});
 
 function createControls() {
   const element = {

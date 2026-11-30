@@ -2,16 +2,59 @@
 <html lang="nb">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Utekos TechDown™ – Produktvisning</title>
 <style>
 @font-face{font-family:GoogleSansFlex;src:url(data:font/woff2;base64,__FONT__) format('woff2');font-weight:100 1000}
-*{box-sizing:border-box}body{margin:0;background:#f0eee9;color:#010b0a;font:500 14px GoogleSansFlex,sans-serif;overflow:hidden}canvas{display:block;touch-action:none}
-header{position:absolute;top:20px;left:20px;background:#f0eee9;padding:12px 16px;border-radius:12px;pointer-events:none}h1{font-size:22px;font-weight:800;margin:0 0 6px}p{margin:0}
-nav{position:absolute;bottom:20px;left:16px;right:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}button{min-height:44px;border:1px solid #001a18;border-radius:8px;background:#f0eee9;color:#010b0a;padding:10px 16px;font:500 14px GoogleSansFlex;cursor:pointer}button:hover,button:focus-visible{background:#001a18;color:#f0eee9}#status{position:absolute;top:32px;right:24px;max-width:36vw;text-align:right;font-size:13px}
-@media(max-width:600px){header{top:8px;left:8px;padding:10px}h1{font-size:18px}#status{top:auto;bottom:128px;left:16px;right:16px;max-width:none;text-align:center;font-size:12px}nav{gap:6px;bottom:16px}button{padding:8px 12px}}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;background:#f0eee9;color:#010b0a;font:500 14px GoogleSansFlex,sans-serif;display:grid;grid-template-columns:clamp(260px,26vw,350px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"header stage" "status stage" "motion stage" "nav stage";gap:10px 0;padding:18px;overflow:hidden}
+.return-link{display:inline-block;color:inherit;font-size:13px;padding:4px 0}header{grid-area:header}h1{font-size:22px;font-weight:800;margin:0 0 4px}p{margin:0}#status{grid-area:status;font-size:13px}
+#stage{grid-area:stage;min-width:0;min-height:0;position:relative}canvas{display:block;position:absolute;inset:0;touch-action:none}
+#motion{grid-area:motion;align-self:start;max-height:100%;overflow:auto;display:grid;gap:10px;padding:12px;border:1px solid #001a18;border-radius:12px}
+[hidden],#motion[hidden],#length[hidden]{display:none}
+#length{display:grid;grid-template-columns:1fr auto auto;gap:2px 6px;align-items:center}#length-range{grid-column:1/-1}#length-number{width:4.1em;padding:5px;border:1px solid #001a18;border-radius:6px;font:inherit}#length small{display:block;font-weight:500}
+.waist-heading,.ends{display:flex;align-items:center;justify-content:space-between;gap:6px}.ends{font-size:12px}.waist-heading button{min-height:32px}label{font-weight:800}input[type=range]{display:block;width:100%;margin:0;min-height:30px;accent-color:#b44701}summary{cursor:pointer;font-weight:800;padding:8px 0}
+.motion-controls{display:grid;gap:6px}#step{min-height:18px}.actions,nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+nav{grid-area:nav}
+button{min-height:44px;border:1px solid #001a18;border-radius:8px;background:#f0eee9;color:#010b0a;padding:6px 10px;font:inherit;cursor:pointer}button:hover,button:focus-visible{background:#001a18;color:#f0eee9}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #b44701;outline-offset:2px}
+@media(max-width:600px) and (orientation:portrait){
+ body{padding:8px 10px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"header" "status" "stage" "motion" "nav";gap:4px}
+ header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}h1{font-size:18px;margin:0}header p,#status{font-size:12px}
+ #motion{padding:6px 10px;gap:0;max-height:38dvh}#motion summary{padding:6px 0}.actions{grid-template-columns:repeat(4,1fr)}
+ nav{display:flex;overflow-x:auto;padding:2px;gap:5px}nav button{flex:none;min-height:40px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ body{grid-template-columns:clamp(210px,32vw,285px) minmax(0,1fr);padding:6px;gap:4px}
+ h1{font-size:17px}nav{grid-template-columns:repeat(3,1fr)}nav button{min-height:34px;padding:3px;font-size:12px}
+}
+#guide-start{background:#082421;color:#f0eee9;font-weight:750}
+#guide-panel select{display:block;width:100%;font:inherit;min-height:44px;padding:6px;color:#001715;background:white}
+#guide-title{margin:4px 0;font-size:17px}#guide-buttons{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}#guide-next{background:#082421;color:white}
+.guide-active #motion>:not(#guide-panel),.guide-active nav,.guide-active #status{display:none}
+#guide-panel{border-top:3px solid #e35205;padding-top:8px}#guide-panel label{display:block;margin-bottom:6px}
+#guide-text{line-height:1.4}#guide-close{float:right;border:0;text-decoration:underline;background:transparent;min-height:36px}#stage{overflow:hidden}
+.grip{position:absolute;z-index:1;transform:translate(-50%,-50%);border:0;background:transparent;color:white;border-radius:50%;width:48px;height:48px;padding:0;display:grid;place-items:center;font:bold 17px/1 sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate}
+.grip::before{content:'';position:absolute;z-index:-1;inset:10px;border:2px solid white;border-radius:50%;background:#a83c05;box-shadow:0 0 0 2px #082421aa,0 2px 5px #001a1855}
+.grip[data-part=bottom],.grip[data-part=waist]{width:76px;padding-left:36px}
+.grip[data-part=bottom]::before,.grip[data-part=waist]::before{inset:10px 5px 10px auto;width:28px;box-sizing:border-box}
+.grip[data-part=bottom]::after,.grip[data-part=waist]::after{content:'';position:absolute;left:50%;width:10px;height:2px;background:white;box-shadow:0 1px #082421}
+.grip:hover,.grip:focus-visible{background:#e3520522}.grip:active{cursor:grabbing}.grip[hidden]{display:none}
+@media(max-width:600px) and (orientation:portrait){.guide-active #motion{max-height:38dvh}}
 </style>
 <header><h1>Utekos TechDown™</h1><p>Havdyp · Maritime Blue</p></header>
 <p id="status" role="status">Åpner modellen …</p>
-<nav aria-label="Velg visning"><button id="reset">Sentrer modellen</button><button id="front">Forfra</button><button id="back">Bakfra</button><button id="shoulder">Skulder</button><button id="pocket">Baklomme</button></nav>
-<script>window.MODEL_BASE64='__MODEL__';window.WEB_EXPOSURE=__EXPOSURE__;</script><script>__SCRIPT__</script>
+<main id="stage" aria-label="3D-modell"></main>
+<section id="motion" aria-label="Juster plagget" hidden>
+<button id="guide-start" hidden>Slik bytter du modus</button>
+<div id="guide-panel" hidden><button id="guide-close">Lukk</button><label for="guide-route">Slik bytter du modus</label><select id="guide-route"></select><div aria-live="polite"><h2 id="guide-title"></h2><p id="guide-text"></p></div><div id="guide-buttons"><button id="guide-prev">Gjenta forrige grep</button><button id="guide-replay">Prøv igjen</button></div></div>
+<div id="length" hidden>
+<label for="length-range">Rygglengde · Liten<small>Fra hettesømmen midt bak</small></label>
+<input id="length-number" aria-label="Skriv rygglengde i centimeter" type="number" inputmode="numeric" min="80" max="152" step="1" value="152"><span>cm</span>
+<input id="length-range" type="range" min="80" max="152" step="1" value="152">
+</div>
+<div id="waist" hidden><div class="waist-heading"><label for="waist-range">Stram livet i langform</label><button id="show-waist">Se snoren</button></div><input id="waist-range" type="range" min="0" max="100" value="0" aria-valuetext="Slakk"><div class="ends"><span>Slakk</span><span>Stram</span></div></div>
+<details id="extra-controls" open><summary>Glidelås og omstilling</summary><div class="motion-controls">
+<label for="progress">Fra langform til parkas</label><input id="progress" type="range" min="0" max="1000" step="1" value="0" aria-valuetext="Langform"><p id="step">Langform</p><label for="opening">Åpne fronten</label><input id="opening" type="range" min="0" max="1000" step="1" value="0" aria-valuetext="Lukket"><div class="actions"><button id="long">Langform</button><button id="play">Spill av</button><button id="pause">Stopp</button><button id="parka">Parkas</button></div></div></details></section>
+<nav aria-label="Velg visning"><button id="reset">Sentrer modellen</button><button id="front">Forfra</button><button id="back">Bakfra</button><button id="shoulder">Skulder</button><button id="badge">Armlogo</button><button id="pocket">Baklomme</button></nav>
+<script>window.MODEL_BASE64='__MODEL__';window.MODEL_URL='__MODEL_URL__';window.WEB_EXPOSURE=__EXPOSURE__;</script><script>__SCRIPT__</script>
 </html>

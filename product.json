@@ -4,8 +4,9 @@
   "source": "source/techdown.blend",
   "product_collection": "TechDown | product geometry",
   "colors": {"outer_srgb": "#27293D", "logo_srgb": "#b94700"},
-  "presentation": {"blender_exposure": -1.3, "web_exposure": 0.65},
-  "limits": {"triangles": 220000, "bounds_error_m": 0.00001},
+  "presentation": {"blender_exposure": 0, "blender_view_transform": "Standard", "web_exposure": 0.65},
+  "limits": {"triangles": 237000, "bounds_error_m": 0.00001},
+  "animation_review": {"source": "source/studies/techdown-parkas-liten-rygglengde.blend", "max_file_bytes": 67108864, "max_vertex_error_model_units": 0.00025, "pose_interpolation_error_model_units": 0.00005},
   "units": "provisional meters; no physical measurement or garment pattern supplied",
   "reference_status": "v6 working base; visual approval remains a user decision"
 }
