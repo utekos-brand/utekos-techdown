@@ -1,0 +1,60 @@
+{
+  "view_transform": "Standard",
+  "exposure": 0.0,
+  "samples": 96,
+  "denoising": false,
+  "neutral_lighting": true,
+  "views": {
+    "front": {
+      "artwork_width_px": 24.128341674804688,
+      "artwork_height_px": 72.55125045776367,
+      "in_frame": true,
+      "identity_detail": false,
+      "resolution": [
+        3200,
+        4000
+      ]
+    },
+    "back": {
+      "artwork_width_px": 3.2134532928466797,
+      "artwork_height_px": 33.255696296691895,
+      "in_frame": true,
+      "identity_detail": false,
+      "resolution": [
+        1600,
+        2000
+      ]
+    },
+    "shoulder": {
+      "artwork_width_px": 101.7918348312378,
+      "artwork_height_px": 189.2777033150196,
+      "in_frame": false,
+      "identity_detail": false,
+      "resolution": [
+        1200,
+        1200
+      ]
+    },
+    "pocket": {
+      "artwork_width_px": 8.585498281172477,
+      "artwork_height_px": 88.72518539428711,
+      "in_frame": false,
+      "identity_detail": false,
+      "resolution": [
+        1200,
+        1200
+      ]
+    },
+    "badge": {
+      "artwork_width_px": 598.6685872077942,
+      "artwork_height_px": 661.0204696655273,
+      "in_frame": true,
+      "identity_detail": true,
+      "resolution": [
+        1200,
+        1400
+      ]
+    }
+  },
+  "limit": "Projected size does not establish visibility, physical color calibration or owner approval."
+}

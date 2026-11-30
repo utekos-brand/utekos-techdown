@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "geometries": 28,
+  "exact_components_checked": 15970224,
+  "logical_attribute_bytes_shared": 63880896,
+  "limit": "Actual GLTFLoader values with placeholder textures; browser render/context restoration checked separately."
+}
