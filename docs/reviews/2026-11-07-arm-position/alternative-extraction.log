@@ -1,0 +1,152 @@
+docs/reviews/2026-11-07-arm-position/inspect_reference.swift:9:39: warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+ 7 | try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+ 8 | let asset = AVURLAsset(url: input)
+ 9 | let duration = CMTimeGetSeconds(asset.duration)
+   |                                       `- warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+10 | let track = asset.tracks(withMediaType: .video).first!
+11 | let generator = AVAssetImageGenerator(asset: asset)
+
+docs/reviews/2026-11-07-arm-position/inspect_reference.swift:10:19: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 8 | let asset = AVURLAsset(url: input)
+ 9 | let duration = CMTimeGetSeconds(asset.duration)
+10 | let track = asset.tracks(withMediaType: .video).first!
+   |                   `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+11 | let generator = AVAssetImageGenerator(asset: asset)
+12 | generator.appliesPreferredTrackTransform = true
+
+docs/reviews/2026-11-07-arm-position/inspect_reference.swift:19:31: warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+17 |     let second = min(duration - 0.1, 0.2 + duration * Double(i) / 16.0)
+18 |     var actual = CMTime.zero
+19 |     let image = try generator.copyCGImage(at: CMTime(seconds: second, preferredTimescale: 600), actualTime: &actual)
+   |                               `- warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+20 |     let data = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])!
+21 |     let name = String(format: "frame-%02d.png", i)
+
+docs/reviews/2026-11-07-arm-position/inspect_reference.swift:27:41: warning: 'nominalFrameRate' was deprecated in macOS 13.0: Use load(.nominalFrameRate) instead [#DeprecatedDeclaration]
+25 | }
+26 | let report: [String: Any] = ["source": input.lastPathComponent, "duration_seconds": duration,
+27 |                            "fps": track.nominalFrameRate, "frames": frames]
+   |                                         `- warning: 'nominalFrameRate' was deprecated in macOS 13.0: Use load(.nominalFrameRate) instead [#DeprecatedDeclaration]
+28 | let data = try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
+29 | try data.write(to: output.appendingPathComponent("frames.json"))
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+{
+  "duration_seconds" : 38.966999999999999,
+  "fps" : 30.000001907348633,
+  "frames" : [
+    {
+      "actual_seconds" : 0.20000000000000001,
+      "file" : "frame-00.png",
+      "height" : 3840,
+      "requested_seconds" : 0.20000000000000001,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 2.6333333333333333,
+      "file" : "frame-01.png",
+      "height" : 3840,
+      "requested_seconds" : 2.6354375000000001,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 5.0666666666666664,
+      "file" : "frame-02.png",
+      "height" : 3840,
+      "requested_seconds" : 5.070875,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 7.5,
+      "file" : "frame-03.png",
+      "height" : 3840,
+      "requested_seconds" : 7.5063124999999999,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 9.9333333333333336,
+      "file" : "frame-04.png",
+      "height" : 3840,
+      "requested_seconds" : 9.941749999999999,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 12.366666666666667,
+      "file" : "frame-05.png",
+      "height" : 3840,
+      "requested_seconds" : 12.377187499999998,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 14.800000000000001,
+      "file" : "frame-06.png",
+      "height" : 3840,
+      "requested_seconds" : 14.812624999999999,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 17.233333333333334,
+      "file" : "frame-07.png",
+      "height" : 3840,
+      "requested_seconds" : 17.2480625,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 19.666666666666668,
+      "file" : "frame-08.png",
+      "height" : 3840,
+      "requested_seconds" : 19.683499999999999,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 22.100000000000001,
+      "file" : "frame-09.png",
+      "height" : 3840,
+      "requested_seconds" : 22.118937499999998,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 24.533333333333335,
+      "file" : "frame-10.png",
+      "height" : 3840,
+      "requested_seconds" : 24.554374999999997,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 26.966666666666665,
+      "file" : "frame-11.png",
+      "height" : 3840,
+      "requested_seconds" : 26.989812499999999,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 29.399999999999999,
+      "file" : "frame-12.png",
+      "height" : 3840,
+      "requested_seconds" : 29.425249999999998,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 31.833333333333332,
+      "file" : "frame-13.png",
+      "height" : 3840,
+      "requested_seconds" : 31.860687499999997,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 34.266666666666666,
+      "file" : "frame-14.png",
+      "height" : 3840,
+      "requested_seconds" : 34.296125000000004,
+      "width" : 2160
+    },
+    {
+      "actual_seconds" : 36.700000000000003,
+      "file" : "frame-15.png",
+      "height" : 3840,
+      "requested_seconds" : 36.731562500000003,
+      "width" : 2160
+    }
+  ],
+  "source" : "Full.mp4"
+}

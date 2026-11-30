@@ -1,0 +1,30 @@
+{
+  "view_transform": "Standard",
+  "exposure": 0.0,
+  "samples": 96,
+  "denoising": false,
+  "neutral_lighting": true,
+  "views": {
+    "front": {
+      "artwork_width_px": 57.77015686035156,
+      "artwork_height_px": 64.86296653747559,
+      "in_frame": true,
+      "identity_detail": false,
+      "resolution": [
+        3200,
+        4000
+      ]
+    },
+    "badge": {
+      "artwork_width_px": 577.2656321525574,
+      "artwork_height_px": 643.7671542167664,
+      "in_frame": true,
+      "identity_detail": true,
+      "resolution": [
+        1200,
+        1400
+      ]
+    }
+  },
+  "limit": "Projected size does not establish visibility, physical color calibration or owner approval."
+}

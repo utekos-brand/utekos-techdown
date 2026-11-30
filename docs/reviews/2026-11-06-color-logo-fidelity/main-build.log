@@ -1,0 +1,23 @@
+
+> utekos-techdown@0.1.0 build
+> uv run --locked python scripts/project.py build
+
+Unused tangent attributes removed; geometry, UVs and required tangents retained.
+glTF: 0 errors, 0 warnings
+Encoded material colors: PASS
+
+  .deliveries/.candidate-t0qxu8yw/viewer.bundle.js  580.0kb
+
+⚡ Done in 50ms
+{
+  "blender": "Blender 5.2.3 LTS",
+  "python": "3.13.14",
+  "node": "v24.17.0",
+  "source": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/techdown.blend",
+  "product": "Utekos TechDown",
+  "local_dependencies": true
+}
+export: OK (.deliveries/.candidate-t0qxu8yw/export.log)
+verify: OK (.deliveries/.candidate-t0qxu8yw/verify.log)
+Offline preview: /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/.candidate-t0qxu8yw/preview.html
+Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html

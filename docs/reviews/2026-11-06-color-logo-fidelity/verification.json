@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-06",
+  "actor": "Codex",
+  "status": "Til vurdering",
+  "scope": "Preserve original colors and arm artwork; correct presentation review quality and prevent unnoticed identity degradation. No garment material, artwork or native source changes.",
+  "source_sha256": {
+    "source/techdown.blend": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+    "source/studies/techdown-parkas-p3a.blend": "8c73aaa589e806db33f1d8370ebf93d7b88117224d585b291b16c0eca7fb0456",
+    "source/studies/techdown-parkas-p3b.blend": "37b2c74696b5da7c2f6ff9ff767c5718d0d2200c4d271216a5b5420feac18462"
+  },
+  "checks": {
+    "ruff": "PASS",
+    "python_tests": 22,
+    "javascript_tests": 20,
+    "build": "PASS",
+    "native_reopen": "PASS",
+    "gltf_errors": 0,
+    "gltf_warnings": 0,
+    "triangles": 235695,
+    "degenerate_triangles": 0,
+    "reimport_bounds_error": 0,
+    "exact_original_logo_rgba": "PASS",
+    "native_arm_identity_main_p3a_p3b": "PASS",
+    "p3b_live_product_objects_unchanged": 95,
+    "source_files_unchanged": "PASS",
+    "browser": "NOT_CHECKED - browser access host unavailable"
+  },
+  "visual_inspection": [
+    "native-front.png",
+    "native-back.png",
+    "native-shoulder.png",
+    "native-pocket.png",
+    "native-badge.png",
+    "glb-front.png",
+    "glb-badge.png",
+    "before-badge.png",
+    "neutral-agx-badge.png",
+    "neutral-standard-badge.png",
+    "before-whole.png",
+    "neutral-standard-whole.png",
+    "directional-whole.png"
+  ],
+  "reference_inspection": [
+    "references/techdown-closeup-logo-arm (1).jpg",
+    "references/utekos-logo-orange.png"
+  ],
+  "presentation": {
+    "view_transform": "Standard",
+    "exposure": 0.0,
+    "samples": 96,
+    "denoising": false,
+    "neutral_lighting": true,
+    "views": {
+      "front": {
+        "artwork_width_px": 57.77015686035156,
+        "artwork_height_px": 64.86296653747559,
+        "in_frame": true,
+        "identity_detail": false,
+        "resolution": [
+          3200,
+          4000
+        ]
+      },
+      "back": {
+        "artwork_width_px": 25.318193435668945,
+        "artwork_height_px": 32.22811222076416,
+        "in_frame": true,
+        "identity_detail": false,
+        "resolution": [
+          1600,
+          2000
+        ]
+      },
+      "shoulder": {
+        "artwork_width_px": 140.9153938293457,
+        "artwork_height_px": 142.48227775096893,
+        "in_frame": false,
+        "identity_detail": false,
+        "resolution": [
+          1200,
+          1200
+        ]
+      },
+      "pocket": {
+        "artwork_width_px": 67.64254868030548,
+        "artwork_height_px": 86.03811264038086,
+        "in_frame": false,
+        "identity_detail": false,
+        "resolution": [
+          1200,
+          1200
+        ]
+      },
+      "badge": {
+        "artwork_width_px": 577.2656321525574,
+        "artwork_height_px": 643.7671542167664,
+        "in_frame": true,
+        "identity_detail": true,
+        "resolution": [
+          1200,
+          1400
+        ]
+      }
+    },
+    "limit": "Projected size does not establish visibility, physical color calibration or owner approval."
+  },
+  "limits": [
+    "Neutral control profile is not physically calibrated photography; remaining lit color match requires owner review.",
+    "Native studio and web ACES/exposure remain their own presentation paths; browser appearance unverified.",
+    "640x800 existing videos are motion trials only; final compressed film appearance not approved.",
+    "Legacy native badge shape and artwork are protected, not newly declared visually approved.",
+    "P3c not started."
+  ],
+  "next_action": "Owner reviews sharp original-arm-artwork detail and neutral whole view against actual Havdyp product; resolve remaining visible color objection before continuing animations.",
+  "artifacts_sha256": {
+    "before-whole.png": "1575a18006467e983a1fea37af90e94a71aa05f4558154ec06ebeccc985864d3",
+    "before-badge.png": "b95569485ec21a5674d49a1c55e7d4a746c2717b34d3670a5b5b13e9148ffb25",
+    "directional-whole.png": "fcd0e58026e59f5344d34163656475e360ca8507ff48a061b63d6ea4518d9a99",
+    "historical-artwork-audit.json": "7d65ed4f5a4bafb29abbf0787735a321818653d32a34f968f5b0d5b816eab8b0",
+    "render_glb.py": "900058aeb726e90ca616a3c7d4bbf60531f25b95010f580295deee771e1c87e8",
+    "native-pocket.png": "4e0c0075fbfa6623e81d8aa839622eefe3ca1eeefd385c2799629658054cec5d",
+    "delivery-reimport-validation.json": "73b13181b2e8e5b5a2188108b059e03ad8403e6a843a00a90691d1ba48b74a44",
+    "native-back.png": "63cc636e4559e5acac50e25080e441660da82198208e18eb2ce2909ad44d5376",
+    "delivery-gltf-validation.json": "d14cd9bf2e59523b26f9556225bebee030d605c016c79b0c324e1d0411af2f83",
+    "probe_studio.py": "fd0d7b7f3da185c7fb8207667d7f678e37e146e91eaa871dd3d82760f8340b00",
+    "delivery-export-validation.json": "7a517431e4c0af0c62e8700b9c2b1089fd0fa11ff098cc883a25f507830050c8",
+    "glb-front.png": "bc4014d47bd36112e5d8f047b7642fbc44f0e43153077d68d6759eeda1b87994",
+    "native-presentation.json": "66e0e6d9ceeb6f9349aed33ab55117461f3b353e217e5ee2fdefbf3437c89567",
+    "probe_render.py": "3437924a40f3f67d6a931821df065f43fac249f4c30d434809af1c0762946d18",
+    "glb-badge.png": "75e79d9392bf8c1bffae316ffdc388230bf0605405e74f6d05a64603bc11a0d8",
+    "neutral-standard-badge.png": "d6bc08ed261cd6227cd3cc5e4e6241f5a7003f0a739398cbcfc543b1aa7112bf",
+    "neutral-standard-whole.png": "46953ce79d2de3234b19e282028026f6a4cab1463e0ca1ce6415ec0c1d30a558",
+    "delivery-color-validation.json": "c98ec4fe0934b9976bd2069ec547bea30413828651301de4b81c114218c6e113",
+    "delivery-native-inspection.json": "b2bf93ae434699bb8c791bced2749735be3559dfbfd5aa1b40296d6d2b94da56",
+    "glb-presentation.json": "04cdd2b696836e471a636cea2895bbe57913f8e335a6b5bc0b252a12772f41c7",
+    "delivery-checksums.json": "019b61a35a66e57c9a9df31992604d701c176709fcac3849f52e40dbd319b0b1",
+    "p3b-after.json": "5b78c1e2b9df5f1b154688881778b2ced9873ab28c698c80b52af02fa8235f21",
+    "native-shoulder.png": "006bb8949938475a70d7c1a868deae5ff0633aea33a132297d8bc35cabf8b469",
+    "current-material-image-audit.json": "41d7994d4732837ea6451a66768ae47a4b2ab6e3a3b81edf6ef2b69559e3bf56",
+    "native-protection.json": "0bf36dd49f865c7c8f797e5252959070b35f8a986653736cd071fec95a327050",
+    "neutral-agx-whole.png": "a50bd52dde2089ed47189ce1e39dacb6189e0a7eea335643c8ff785fda920c14",
+    "neutral-agx-badge.png": "f53ee3d47b50e6e48c12be6862a3d2b5bae584d9f43eb5927dfd77be828a7a8f",
+    "native-badge.png": "b4587fa1a3d21801190b6c2d500a337ddce1ae7659b05f7cd311c0e3753b1ae2",
+    "native-front.png": "ef260a63fd439ca6404558e3800a6d49053a9d8515006ff06b061d05cd8a99fe",
+    "p3b-before.json": "5b78c1e2b9df5f1b154688881778b2ced9873ab28c698c80b52af02fa8235f21"
+  }
+}
