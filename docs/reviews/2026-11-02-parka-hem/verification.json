@@ -1,0 +1,185 @@
+{
+  "date": "2026-11-02",
+  "phase": "P3a hem refinement",
+  "status": "Til vurdering",
+  "owner_scope": "Helt nederst p\u00e5 modellen, der du har kuttet",
+  "source_path": "source/studies/techdown-parkas-p3a.blend",
+  "source_sha256": "160528fd69f24683147baa60c28e3a8c53263d37075609a9756776178aa0a2ba",
+  "main_source_unchanged": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f",
+  "construction": {
+    "Parkas | standard": {
+      "ellipse_axes_model_units": [
+        0.21479347829333892,
+        0.12017988721327146
+      ],
+      "changed_key_points": 3198,
+      "max_displacement_model_units": 0.02501107505845158,
+      "lowest_ring_source_z": 0.503817,
+      "hem_z": 0.5150013566017151,
+      "hem_ring_height_spread": 0.0,
+      "all_original_key_points_z_gte_0_70_unchanged": true
+    },
+    "Parkas | kortere": {
+      "ellipse_axes_model_units": [
+        0.21185151506157526,
+        0.11025454711143896
+      ],
+      "changed_key_points": 3192,
+      "max_displacement_model_units": 0.027574834311944883,
+      "lowest_ring_source_z": 0.5790402,
+      "hem_z": 0.5900052189826965,
+      "hem_ring_height_spread": 0.0,
+      "all_original_key_points_z_gte_0_70_unchanged": true
+    },
+    "changed_evaluated_objects": [
+      "01 | continuous quilted body",
+      "Body seam 0.500"
+    ],
+    "protected_objects": 75,
+    "long_basis_uv_materials": "unchanged"
+  },
+  "native": {
+    "native_reopen": "PASS",
+    "states": {
+      "0": {
+        "changed_objects": [],
+        "protected_objects": 77,
+        "metrics": {
+          "objects": 76,
+          "triangles": 219199,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            -0.0009106788784265518
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12946948409080505,
+            2.0644383430480957
+          ]
+        },
+        "source_uv_material_transform_protection": "PASS"
+      },
+      "1": {
+        "changed_objects": [
+          "01 | continuous quilted body",
+          "Body seam 0.500"
+        ],
+        "protected_objects": 75,
+        "metrics": {
+          "objects": 76,
+          "triangles": 219199,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.5150013566017151
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12834537029266357,
+            2.0644383430480957
+          ]
+        },
+        "source_uv_material_transform_protection": "PASS"
+      },
+      "2": {
+        "changed_objects": [
+          "01 | continuous quilted body",
+          "Body seam 0.500"
+        ],
+        "protected_objects": 75,
+        "metrics": {
+          "objects": 76,
+          "triangles": 219199,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.5900052189826965
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12834537029266357,
+            2.0644383430480957
+          ]
+        },
+        "source_uv_material_transform_protection": "PASS"
+      }
+    },
+    "key_data_protection": "PASS",
+    "Parkas | standard": {
+      "ring_points": 128,
+      "before_ring_height_spread": 0.013782143592834473,
+      "after_ring_height_spread": 0.0
+    },
+    "Parkas | kortere": {
+      "ring_points": 128,
+      "before_ring_height_spread": 0.01362830400466919,
+      "after_ring_height_spread": 0.0
+    },
+    "repeated_state_switching": "PASS",
+    "source_file": "source/studies/techdown-parkas-p3a.blend",
+    "source_sha256": "160528fd69f24683147baa60c28e3a8c53263d37075609a9756776178aa0a2ba",
+    "main_source_sha256_unchanged": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f"
+  },
+  "validation": {
+    "ruff_scripts_addon_tests_and_review_scripts": "PASS",
+    "npm_test": "PASS: 19 Python + 20 JavaScript",
+    "npm_run_build_main": "PASS",
+    "P3_static_export_sanitize_validator_colors_native_reopen_reimport": "PASS",
+    "gltf_errors": 0,
+    "gltf_warnings": 0,
+    "geometry": "219199 triangles; 0 degenerate triangles; reimport counts/bounds identical"
+  },
+  "visual_review": {
+    "native": [
+      "before-hem-front",
+      "hem-front",
+      "hem-side",
+      "hem-below",
+      "shorter-hem-front"
+    ],
+    "actual_glb": [
+      "hem-front",
+      "hem-back",
+      "hem-below"
+    ],
+    "browser": "PASS: latest standard endpoint loaded and whole model visible in Safari at http://127.0.0.1:8767/hem/preview.html; loading indicator cleared.",
+    "manual_mobile_navigation_and_all_view_buttons": "NOT_CHECKED in this scoped hem iteration",
+    "owner_approval": "PENDING"
+  },
+  "live_readback": {
+    "filepath": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-p3a.blend",
+    "dirty_before_snapshot": false,
+    "state": 1,
+    "product_snapshot_changed_objects": [],
+    "study_sha256": "160528fd69f24683147baa60c28e3a8c53263d37075609a9756776178aa0a2ba",
+    "main_source_sha256": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f"
+  },
+  "limits": [
+    "Reference depicts a different model and is used only for bottom hem form.",
+    "Model units are provisional; no physical measurement or cloth simulation claim.",
+    "Static GLB contains endpoint 1 only. Both native parka endpoints checked.",
+    "P3a drawcord/toggle connection and animation remain separate work."
+  ],
+  "image_sha256": {
+    "before-front.png": "bb788ae81513b0ccfda4d9bac6b3ccf299c85e90119841d702e7eb6b251270a3",
+    "before-hem-back.png": "5f2c6a69d41450cd03c3288235392db965aec369d0876801e48fd6220cc54859",
+    "before-hem-below.png": "90bf4dd4ac2840ea8f58b2648a2d8b614d2c72c62987ac782061e3122d432780",
+    "before-hem-front.png": "b98e178287bccbdf513f0eaede31e5b58ed0f40c38d820b0490c64710e5c60f5",
+    "before-hem-side.png": "df038e4c4ef6d3a11aec6edbd01f821f863abd69b52bfb3e0b6e5395be613c5d",
+    "glb-front.png": "4dc26fc787de426e94f3ac63884bb9d99438f09490123efdd8cf7145e648a13f",
+    "glb-hem-back.png": "afa518ad1cca0c17262972f275498e0a070403a1eec50d97070e62b24f47ac1b",
+    "glb-hem-below.png": "99624c24e62c808e4ea816c25c9a8cd5f41517048dbb66dd3c120fc9938c0951",
+    "glb-hem-front.png": "de557def9032a6a125cd36436a3de947096de91dfbe334f43e6f1c256f993690",
+    "glb-hem-side.png": "be7357485ef63a62991360d4268b226e69862d66a19bca1645392a1e5313989f",
+    "native-front.png": "970f3ca013a15d8aeaccca10b7b6df270f6d7837f4a222b18bbc25db429bf41a",
+    "native-hem-back.png": "4608e93ff1ffcc0f7cdf3ae8f5f8a1c461f46eb870eaa9d2bc96ba5de28bbddb",
+    "native-hem-below.png": "b648f2ed87ff61ca19205f9fab45953895cd44babdc8b0586a999a09f84033dc",
+    "native-hem-front.png": "f5afe80f39001a5f50717299ab4f146979558e7eee4e2681605b9f735f02ad8b",
+    "native-hem-side.png": "b2782b40e965ea489397f1c73bebedfc2ad1fcfe28f8cc2b02607a50825e32fd",
+    "shorter-hem-front.png": "14fea83ad44610b9a9d465af031603687da26a90a507061a20382346bdf2ff8b"
+  }
+}

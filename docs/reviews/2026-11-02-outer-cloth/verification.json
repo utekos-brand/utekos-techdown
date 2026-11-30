@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-02",
+  "phase": "P1",
+  "status": "Til vurdering",
+  "source": "source/techdown.blend",
+  "source_sha256": "b8f593db100cd70e3581c1d309d026a5ae38976ef04e2c34f5948646606299a2",
+  "protected": {
+    "changed_objects_material_only": [
+      "01 | continuous quilted body",
+      "02 | Left | badge arm quilted sleeve",
+      "02 | Right quilted sleeve",
+      "04 | hood outer shell",
+      "05 | insulated hand muff",
+      "10 | rear pocket | folded mouth binding",
+      "10 | rear pocket | unquilted outer panel",
+      "Hood opening | bound fabric edge"
+    ],
+    "all_77_geometry_uv_transform_properties": "PASS",
+    "original_albedo_and_normal_pixels": "PASS",
+    "protected_whole_objects": 69,
+    "protected_other_materials": "PASS",
+    "source_sha256": "b8f593db100cd70e3581c1d309d026a5ae38976ef04e2c34f5948646606299a2",
+    "dirty": false
+  },
+  "validation": {
+    "ruff_scripts_addon_tests": "PASS",
+    "npm_test": "PASS: 19 Python + 20 JavaScript",
+    "build": "PASS: native reopen, encoded colors, source protection, GLB validator and reimport",
+    "gltf_errors": 0,
+    "gltf_warnings": 0,
+    "triangles": 211975,
+    "degenerate_triangles": 0,
+    "reimport_bounds_error_m": 0,
+    "sheen_export_regression": "PASS: unwanted KHR_materials_sheen absent from all four outer cloth materials",
+    "project_render": "PASS: four standard review views rendered; back additionally inspected"
+  },
+  "visual_review": {
+    "reference_photographs": [
+      "references/techdown-forside-full (1).jpg",
+      "references/techdown-closeup-logo-arm (1).jpg"
+    ],
+    "native": [
+      "front",
+      "cloth",
+      "grazing",
+      "shoulder",
+      "pocket",
+      "standard back"
+    ],
+    "actual_reimported_glb": [
+      "front",
+      "cloth",
+      "grazing",
+      "shoulder",
+      "pocket"
+    ],
+    "white_light_comparison": [
+      "cloth",
+      "grazing"
+    ],
+    "browser": "PASS: latest whole product and shoulder visibly rendered in Safari desktop",
+    "browser_narrow_and_manual_free_navigation": "NOT_CHECKED: responsive-mode ScreenCaptureKit error; earlier Blender native input noWindowsAvailable",
+    "physical_device": "NOT_CHECKED",
+    "owner_visual_approval": "PENDING"
+  },
+  "limits": [
+    "Photograph-based material calibration, not measured optical constants or fabric thread density.",
+    "Existing geometry, silhouette and UV/image resolution retained; macro weave and quilt shape remain limitations.",
+    "P2-P5 not started."
+  ],
+  "image_sha256": {
+    "before-cloth.png": "009e99ed2688dfc266934af4f81fd53cef7ea325f2d4cbd0a23f731afc6e6973",
+    "before-front.png": "d4f48cb486a33a602ea7c965982de795e14505ef12e2af52bca1f6e98e7cd0d7",
+    "before-grazing.png": "4c258d5bb883a7b5637c4bb4aae9461b075df2f5b581843a6076962520cac1d0",
+    "before-neutral-cloth.png": "8520ff5e951d904f9f087d6f6102a91c9d751607498adc3bcf1a1d380c5aa637",
+    "before-neutral-grazing.png": "5a0e40cd024fe2c7ae15ee319c2c85c00582da9afbc66ce7353bf1549adab49c",
+    "before-pocket.png": "56c5030332cba8927d7de331e0b99107132c09d3bbc01bac1c1777dfab9e47b2",
+    "before-shoulder.png": "f7cc6ef1678e4c3e421e1784a2da6da989610ffa77c0fd470f88ebf44824fc40",
+    "glb-cloth.png": "d34b731b66e04cf35d01ccfeacb8a542c4bb4efbd10526ef1aad500a09b33223",
+    "glb-front.png": "fce2e491d1fc3b0c13f0704f6cd4c1a525aea717ee9557999f5e4ec428ac06d8",
+    "glb-grazing.png": "5f7b29c400591cb3a6e61a065b4ee875896fe3170f273d325115aab04feedbff",
+    "glb-pocket.png": "222f071d2bee81dbdb7f822e2321970e5b931ae9db312cbb597cabe11c0eb881",
+    "glb-shoulder.png": "0555e31d403db69928c0735e9f061f974e8860a79c4404592506c8afa287f251",
+    "native-cloth.png": "3f40739cb1015105ad961c2477c7bf3b825213b5b2811230081a24b0e3b5daff",
+    "native-front.png": "140e3c17d42697fe5fdf192d5c401b4e1e2b1db5d8dc933066842328a6e797e2",
+    "native-grazing.png": "d99a65d002f9b1d0eb3889d170f40896875d1bd3ee1f55a6a3a04deefa5d08b7",
+    "native-neutral-cloth.png": "8f972c1630ff7f025993401b1cd108960e2cb5ddfd03706e644127b9656e647b",
+    "native-neutral-grazing.png": "d230eb171bdd8907301f4685b261a444615e89489752f7c43c36908efbb6810d",
+    "native-pocket.png": "cebc75f9915c08049dec0c8a115e190645dc43378d34e629768c9869652e11ca",
+    "native-shoulder.png": "3205732585b676ac82329d663c22b0f5c529c5756c9daad1e2d9416ed10ae476"
+  }
+}

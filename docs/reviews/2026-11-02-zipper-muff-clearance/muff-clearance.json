@@ -1,0 +1,14 @@
+{
+  "06 | V zipper tape -1": {
+    "front_samples": 1440,
+    "min_visible_surface_y_clearance": 0.0001499950885772705,
+    "min_lateral_muff_clearance": 0.0014884888819231834,
+    "hidden_front_samples": 0
+  },
+  "06 | V zipper tape 1": {
+    "front_samples": 1440,
+    "min_visible_surface_y_clearance": 0.0001499950885772705,
+    "min_lateral_muff_clearance": 0.001488051470268953,
+    "hidden_front_samples": 0
+  }
+}
