@@ -1,0 +1,119 @@
+{
+  "native_reopen": "PASS",
+  "new_components": [
+    "Chest pocket -1 | woven zipper tapes",
+    "Chest pocket -1 | narrow sewn fabric welts",
+    "Chest pocket -1 | closed staggered polymer teeth",
+    "Chest pocket -1 | Zipper slider 1",
+    "Chest pocket -1 | Orange zipper pull cord 1",
+    "Chest pocket -1 | Rubber zipper pull 1",
+    "Chest pocket -1 | Zipper pull 1 | original Utekos symbol",
+    "Chest pocket 1 | woven zipper tapes",
+    "Chest pocket 1 | narrow sewn fabric welts",
+    "Chest pocket 1 | closed staggered polymer teeth",
+    "Chest pocket 1 | Zipper slider 1",
+    "Chest pocket 1 | Orange zipper pull cord 1",
+    "Chest pocket 1 | Rubber zipper pull 1",
+    "Chest pocket 1 | Zipper pull 1 | original Utekos symbol"
+  ],
+  "sources": {
+    "main": {
+      "file": "source/techdown.blend",
+      "sha256": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+      "protected_existing_objects": 77,
+      "protected_comparison": "PASS",
+      "all_previous_shape_keys": "byte identical",
+      "assembly_data_and_materials_shared_exactly": "PASS",
+      "no_mirrored_artwork": "PASS",
+      "states": {
+        "long": {
+          "objects": 90,
+          "triangles": 235695,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            -0.0009106788784265518
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12946948409080505,
+            2.0644383430480957
+          ]
+        }
+      },
+      "free_grip_front_projection_min_gaps_model_units": {
+        "Chest pocket -1 | Orange zipper pull cord 1": 0.0063271671533584595,
+        "Chest pocket -1 | Rubber zipper pull 1": 0.00811084359884262,
+        "Chest pocket -1 | Zipper pull 1 | original Utekos symbol": 0.012387387454509735,
+        "Chest pocket 1 | Orange zipper pull cord 1": 0.006468191742897034,
+        "Chest pocket 1 | Rubber zipper pull 1": 0.006606049835681915,
+        "Chest pocket 1 | Zipper pull 1 | original Utekos symbol": 0.011683985590934753
+      }
+    },
+    "p3a": {
+      "file": "source/studies/techdown-parkas-p3a.blend",
+      "sha256": "8c73aaa589e806db33f1d8370ebf93d7b88117224d585b291b16c0eca7fb0456",
+      "protected_existing_objects": 79,
+      "protected_comparison": "PASS",
+      "all_previous_shape_keys": "byte identical",
+      "assembly_data_and_materials_shared_exactly": "PASS",
+      "no_mirrored_artwork": "PASS",
+      "states": {
+        "0": {
+          "objects": 92,
+          "triangles": 236455,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.0021057389676570892
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12946948409080505,
+            2.0644383430480957
+          ]
+        },
+        "1": {
+          "objects": 92,
+          "triangles": 236455,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.5150013566017151
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12834537029266357,
+            2.0644383430480957
+          ]
+        },
+        "2": {
+          "objects": 92,
+          "triangles": 236455,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.5900052189826965
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12834537029266357,
+            2.0644383430480957
+          ]
+        }
+      },
+      "free_grip_front_projection_min_gaps_model_units": {
+        "Chest pocket -1 | Orange zipper pull cord 1": 0.0063271671533584595,
+        "Chest pocket -1 | Rubber zipper pull 1": 0.00811084359884262,
+        "Chest pocket -1 | Zipper pull 1 | original Utekos symbol": 0.012387387454509735,
+        "Chest pocket 1 | Orange zipper pull cord 1": 0.006468191742897034,
+        "Chest pocket 1 | Rubber zipper pull 1": 0.006606049835681915,
+        "Chest pocket 1 | Zipper pull 1 | original Utekos symbol": 0.011683985590934753
+      }
+    }
+  }
+}

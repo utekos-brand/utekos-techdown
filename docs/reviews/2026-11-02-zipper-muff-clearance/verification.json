@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-02",
+  "phase": "P2 muff correction",
+  "status": "Til vurdering",
+  "source_sha256": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f",
+  "protection": {
+    "changed": [
+      "06 | V zipper tape -1",
+      "06 | V zipper tape 1",
+      "06 | zipper teeth"
+    ],
+    "protected_objects": 74,
+    "protected_comparison": "PASS",
+    "muff_and_P1_materials": "unchanged",
+    "source_sha256": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f"
+  },
+  "sampling": {
+    "06 | V zipper tape -1": {
+      "front_samples": 1440,
+      "min_visible_surface_y_clearance": 0.0001499950885772705,
+      "min_lateral_muff_clearance": 0.0014884888819231834,
+      "hidden_front_samples": 0
+    },
+    "06 | V zipper tape 1": {
+      "front_samples": 1440,
+      "min_visible_surface_y_clearance": 0.0001499950885772705,
+      "min_lateral_muff_clearance": 0.001488051470268953,
+      "hidden_front_samples": 0
+    }
+  },
+  "validation": {
+    "ruff_scripts_addon_tests": "PASS",
+    "npm_test": "PASS: 19 Python + 20 JavaScript",
+    "npm_run_build": "PASS",
+    "native_reopen": "PASS",
+    "gltf_validator": "PASS: 0 errors, 0 warnings",
+    "encoded_colors": "PASS",
+    "reimport": "PASS: 76 evaluated objects, 219199 triangles, 0 degenerates, bounds error 0",
+    "source_objects_unchanged_by_build": true,
+    "standard_project_render": "PASS"
+  },
+  "visual_review": {
+    "native": [
+      "front",
+      "right",
+      "left",
+      "below"
+    ],
+    "actual_glb": [
+      "right",
+      "left",
+      "below"
+    ],
+    "reference": "User screenshot plus prior original product references",
+    "browser": "Safari reload completed at 390x844; whole garment visible. Back, shoulder and rear-pocket buttons visibly changed view. Front-button outcome and center/orbit/pan/zoom NOT_CHECKED: ScreenCaptureKit -3812 prevented subsequent observations. Screenshots were low resolution; detail approval uses native/GLB renders.",
+    "orbit_pan_zoom": "NOT_CHECKED",
+    "owner_approval": "PENDING"
+  },
+  "live_readback": {
+    "filepath": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/techdown.blend",
+    "dirty_before_snapshot": false,
+    "final_snapshot_changed_objects": [],
+    "source_sha256": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f",
+    "P3_references_in_main": false
+  },
+  "limits": [
+    "Discrete sampling does not certify continuous collision freedom.",
+    "Dimensions and clearances are provisional model units.",
+    "Static zipper; no opening/closing mechanism.",
+    "801 triangles remain under current geometry budget."
+  ],
+  "image_sha256": {
+    "before-below.png": "e47cc56b0faf9bb9c88725ce466cc5665ce24fc2489c774013669f743c4e6d74",
+    "before-front.png": "0fe6a67c141fe32fbc2fc4c09273bdc8d37eb1efebbe8ab10f789a7b0b56746a",
+    "before-left.png": "0e54bfad56c222b484262cb46371cf21019c557763e31625164510a662200125",
+    "before-right.png": "05392b23823813a115137346be42317719e9a53c2fcfb0e1ea207e3554571808",
+    "glb-below.png": "758cd8fdb12b68ef8e3c813379a6b9d81d892a3ecf527065b16b0eccf7a7adad",
+    "glb-front.png": "e6cbfabb1916f11ecde0f1ddfdf71f8de3f7f710a3fa965677fbb4a7d6e584f6",
+    "glb-left.png": "72272372ec6fc7fd83d4ff37cd9e4fb2b00f756d51141b2115685940ffa48bb0",
+    "glb-right.png": "bdd097fcc1eafabde8435cafd54091e2966bfa82ee6b554caad3bc3fd7de5d50",
+    "native-below.png": "19f9ab3c61a05cae9e85bc2721165a0041ac0676388578e37e14e72595178219",
+    "native-front.png": "83ca170faaad5ba2473cbadfe8697edda1fb033487f31a44f4d248982fb1f73d",
+    "native-left.png": "2d0da666d7c30bfe4c9e2086623b8936ce72e39ff9edb52800249978d14815ad",
+    "native-right.png": "1574d8d0a576b4d36b07da27c93c14563a58d3b71abad34cd70838f6499331d0",
+    "project-review-back.png": "ddd9dadaa56aa15d09c433e5c959c00342efa4511a6b7cc6f9afb7222fc14d72",
+    "project-review-front.png": "1cc5c1c44a96554ac98230a531e25800405e6566f2bb7083a841af814726ab7f",
+    "project-review-pocket.png": "476fb9011ed3af3a79fe296ce4168ab3cb80646efc93ef1368fa83bf912cce5b",
+    "project-review-shoulder.png": "97227c7c1b3b0a4c871e3c22377aed9dabe16f250c1c70c44efde055278c8e7f"
+  }
+}

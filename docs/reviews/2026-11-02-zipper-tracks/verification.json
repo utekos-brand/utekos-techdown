@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-02",
+  "phase": "P2",
+  "status": "Til vurdering",
+  "source_sha256": "3e909b9b7cff7765b4c447d4459c290d4c4d98d1707b69756410146a8c6e3217",
+  "P1_saved_state_restored": "PASS: explicit user authority to discard unsaved edits; P1 snapshot matched before P2",
+  "protection": {
+    "changed": [
+      "06 | V zipper tape -1",
+      "06 | V zipper tape 1",
+      "06 | zipper teeth"
+    ],
+    "protected_objects": 74,
+    "protected_comparison": "PASS",
+    "P1_and_original_artwork": "PASS: protected snapshots identical",
+    "triangles": 219199,
+    "degenerate_triangles": 0,
+    "source_sha256": "3e909b9b7cff7765b4c447d4459c290d4c4d98d1707b69756410146a8c6e3217"
+  },
+  "validation": {
+    "ruff_scripts_addon_tests": "PASS",
+    "npm_test": "PASS: 19 Python + 20 JavaScript",
+    "native_reopen": "PASS",
+    "gltf_validator": "PASS: 0 errors and 0 warnings",
+    "encoded_colors": "PASS",
+    "reimport": "PASS: counts and bounds equal, 0 bounds error",
+    "explicit_tape_tangents_and_weave_scale": "PASS",
+    "project_render": "PASS: four standard views"
+  },
+  "surface_samples": {
+    "06 | V zipper tape -1": {
+      "samples": 1440,
+      "min_y_clearance": 0.0001499950885772705,
+      "max_y_clearance": 0.0031157806515693665,
+      "max_nearest_surface_distance": 0.0017003827961161733,
+      "behind_more_than_0.0001": 0
+    },
+    "06 | V zipper tape 1": {
+      "samples": 1440,
+      "min_y_clearance": 0.0001499950885772705,
+      "max_y_clearance": 0.00573376938700676,
+      "max_nearest_surface_distance": 0.0013376270653679967,
+      "behind_more_than_0.0001": 0
+    }
+  },
+  "visual_review": {
+    "reference": "references/techdown-closeup-glidelas-hals-transparent-bg.png",
+    "native": [
+      "front",
+      "right-top",
+      "left-top",
+      "middle",
+      "lower"
+    ],
+    "actual_glb": [
+      "front",
+      "right-top",
+      "left-top",
+      "middle",
+      "lower"
+    ],
+    "browser": "Latest generation loaded and whole garment visible in Safari responsive 390x844; screenshot was low resolution",
+    "manual_orbit_pan_zoom_and_all_buttons": "NOT_CHECKED in this iteration",
+    "owner_approval": "PENDING"
+  },
+  "limits": [
+    "Photo-derived tooth form and weave density; no verified production dimensions or zipper brand.",
+    "Static chain, not an opening/closing mechanism.",
+    "Tape underside is intentionally open against the garment.",
+    "Sampling does not certify continuous collision freedom.",
+    "Geometry budget has 801 triangles remaining."
+  ],
+  "live_product_readback": "PASS: matches final snapshot",
+  "image_sha256": {
+    "before-front.png": "8cf5aebd9b1c4ddbf378d57b20cb17d0897ade39d0d8c512ccd874cbfddc8220",
+    "before-left-top.png": "38d572e8dee74d3054b96ac08ebdcff07986ee238ae4f65565c141be809ad5f8",
+    "before-lower.png": "8f79e900443e94f3f336505bc7b8128ae8c6a612ed7653a352426c06d4aef269",
+    "before-middle.png": "92dd4d0e0bb7f0ee5d1fb3e55ec198ca3cd162affe4054e7ceadb081830e64a3",
+    "before-right-top.png": "595dcc05077ba1e2348711a3d26fdf1ee83be00c8b0648cd968e01cd3e59e301",
+    "glb-front.png": "b615d9d704b873f89cbb58cc8cc658c66d7c0ef5163c7654a0aaf99c9ba2a7d7",
+    "glb-left-top.png": "f62fa63cfe9b8794192484213cd47d686b8e14163241a1acde6115c200b2f440",
+    "glb-lower.png": "dc077f70e3d966575aa65ff4d8027450f1ff8219beebff466d99ed5c52b47948",
+    "glb-middle.png": "cb459ec639adea0fd5e307937bf10f92a3190346e7fb08f2dbebd7f3d965572c",
+    "glb-right-top.png": "e707505980000ba486ce70bc1c7fcfe3bd37711192172524712ce1461e121a7c",
+    "native-front.png": "fbf761d532b92e735b07f65f3abf521ffd8a8c95bf51cc92b4b485f877b54a01",
+    "native-left-top.png": "4f806a71d8bd7e7c454974eef39925f24a7826759207b16ab64975de039a4814",
+    "native-lower.png": "12e94587caeeb53dc5416bebae8dc4e0dc760caa20cc83b0cafb55c2ed81fdfc",
+    "native-middle.png": "495525665b419164fcf3a16375e32281ec6aa74d8188fb597e47de9e83d5f654",
+    "native-right-top.png": "ca737301db220900e86132973d9d9244d3d88a1641a6caee94184f97f36db0ef"
+  }
+}

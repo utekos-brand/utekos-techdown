@@ -1,0 +1,38 @@
+{
+  "doubleSided": true,
+  "extensions": {
+    "KHR_materials_specular": {
+      "specularFactor": 0.4000000059604645
+    },
+    "KHR_materials_ior": {
+      "ior": 1.4600000381469727
+    }
+  },
+  "name": "Neck zipper | woven textile tape.001",
+  "normalTexture": {
+    "extensions": {
+      "KHR_texture_transform": {
+        "offset": [
+          0,
+          -699
+        ],
+        "scale": [
+          10,
+          700
+        ]
+      }
+    },
+    "index": 7,
+    "scale": 0.3499999940395355
+  },
+  "pbrMetallicRoughness": {
+    "baseColorFactor": [
+      0.0033465358428657055,
+      0.006512090563774109,
+      0.008568125776946545,
+      1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.7799999713897705
+  }
+}
