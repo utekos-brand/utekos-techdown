@@ -1,0 +1,44 @@
+{
+  "changed_objects": [
+    "Bottom drawcord loop",
+    "Bottom drawcord | bored barrel and push-button",
+    "Bottom drawcord | textile outlet surrounds"
+  ],
+  "protected_existing_objects": 76,
+  "body_all_keys_and_straight_folded_hem": "unchanged",
+  "existing_side_waist_adjuster": "unchanged",
+  "anchor_source_z_model_units": 0.064,
+  "anchors": [
+    [
+      -6.93228535285275e-15,
+      -0.10829734802246094,
+      0.06400001049041748
+    ],
+    [
+      -4.2705275147864215e-15,
+      -0.06674835085868835,
+      0.9213122129440308
+    ],
+    [
+      -4.279474300291795e-15,
+      -0.06688888370990753,
+      0.9224832653999329
+    ]
+  ],
+  "cord_radius_model_units": 0.0009,
+  "bore_radius_model_units": 0.00325,
+  "cord_strands_in_bore_x": [
+    -0.00165,
+    0.00165
+  ],
+  "spline_points": 35,
+  "facts": [
+    "Owner describes original hem lifted inside to hip and held with drawcord.",
+    "Original front/diagonal photographs show a bottom cord loop and rounded black lock."
+  ],
+  "interpretation": [
+    "Exact bore, button and sewn outlet construction are provisional.",
+    "Free loop settles downward inside in both parka states.",
+    "No physical spring, friction, garment fit or cinch simulation is claimed."
+  ]
+}

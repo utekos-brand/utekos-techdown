@@ -1,0 +1,18 @@
+[
+  {
+    "side": -1,
+    "arc_length_model_units": 0.7785390038647532,
+    "teeth_per_row": 249,
+    "row_pitch_model_units": 0.003102566280581338,
+    "tape_width_model_units": 0.0106,
+    "sections": 181
+  },
+  {
+    "side": 1,
+    "arc_length_model_units": 0.77761583258451,
+    "teeth_per_row": 248,
+    "row_pitch_model_units": 0.0031113541636472175,
+    "tape_width_model_units": 0.0106,
+    "sections": 181
+  }
+]

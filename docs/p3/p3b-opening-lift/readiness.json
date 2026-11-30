@@ -1,0 +1,258 @@
+{
+  "inspection": "READ_ONLY",
+  "saved_state": 1,
+  "product_objects": 93,
+  "body": {
+    "vertices": 30080,
+    "polygons": 29952,
+    "boundary_edges": 256,
+    "boundary_z_range": [
+      0.05999999865889549,
+      1.7450000047683716
+    ],
+    "horizontal_rings": 235,
+    "shape_keys": [
+      "Basis | original langform",
+      "Parkas | standard",
+      "Parkas | kortere"
+    ],
+    "upper_vertices_at_or_above_0_995": 13440
+  },
+  "tracks": {
+    "-1": {
+      "object": "06 | V zipper tape -1",
+      "vertices": 1448,
+      "independent_tape_halves": 2,
+      "profiles_per_half": 181,
+      "centerline_samples": [
+        {
+          "section": 0,
+          "position": [
+            -0.07500000298023224,
+            -0.06405343115329742,
+            1.735159993171692
+          ],
+          "body_face_under_chain": 29806,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 30,
+          "position": [
+            -0.09664776921272278,
+            -0.09393362700939178,
+            1.611463189125061
+          ],
+          "body_face_under_chain": 27764,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 60,
+          "position": [
+            -0.11252476274967194,
+            -0.10406595468521118,
+            1.4893741607666016
+          ],
+          "body_face_under_chain": 25588,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 90,
+          "position": [
+            -0.1273137629032135,
+            -0.10439019650220871,
+            1.362982988357544
+          ],
+          "body_face_under_chain": 23282,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 120,
+          "position": [
+            -0.15172913670539856,
+            -0.09131219983100891,
+            1.2388619184494019
+          ],
+          "body_face_under_chain": 20975,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 150,
+          "position": [
+            -0.15394601225852966,
+            -0.08447462320327759,
+            1.1129599809646606
+          ],
+          "body_face_under_chain": 18670,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 180,
+          "position": [
+            -0.16599999368190765,
+            -0.0529404953122139,
+            0.9917356967926025
+          ],
+          "body_face_under_chain": 16488,
+          "body_face_vertex_count": 4
+        }
+      ]
+    },
+    "1": {
+      "object": "06 | V zipper tape 1",
+      "vertices": 1448,
+      "independent_tape_halves": 2,
+      "profiles_per_half": 181,
+      "centerline_samples": [
+        {
+          "section": 0,
+          "position": [
+            0.07500000298023224,
+            -0.06826923042535782,
+            1.7350997924804688
+          ],
+          "body_face_under_chain": 29712,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 30,
+          "position": [
+            0.09667719900608063,
+            -0.09354424476623535,
+            1.6112709045410156
+          ],
+          "body_face_under_chain": 27660,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 60,
+          "position": [
+            0.11280115693807602,
+            -0.10144703835248947,
+            1.4870558977127075
+          ],
+          "body_face_under_chain": 25355,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 90,
+          "position": [
+            0.12746399641036987,
+            -0.1060388907790184,
+            1.361654281616211
+          ],
+          "body_face_under_chain": 23180,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 120,
+          "position": [
+            0.15173447132110596,
+            -0.09285040199756622,
+            1.2392807006835938
+          ],
+          "body_face_under_chain": 20880,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 150,
+          "position": [
+            0.15394321084022522,
+            -0.08309941738843918,
+            1.1129754781723022
+          ],
+          "body_face_under_chain": 18577,
+          "body_face_vertex_count": 4
+        },
+        {
+          "section": 180,
+          "position": [
+            0.16599999368190765,
+            -0.052331529557704926,
+            0.9917428493499756
+          ],
+          "body_face_under_chain": 16407,
+          "body_face_vertex_count": 4
+        }
+      ]
+    }
+  },
+  "shape_key_coordinates": {
+    "01 | continuous quilted body": {
+      "Basis | original langform": "ee583e784970fef3dd4f98dac240239bde46d453cec1d3842b5423cb0116a687",
+      "Parkas | standard": "a4b2328562cc7b5c46d69cbe6a95549713933c620f3f34c83415adc5aaae03ce",
+      "Parkas | kortere": "f5012cc6c8c948e51ee2b264d1133c180e7b2271138c979d70c5d6c94a105952"
+    },
+    "Body seam 0.060": {
+      "Basis | original langform": "128a6211b2e55137e2a40cb6b57c13805ec120eca26dffaf42df0780be2245a3",
+      "Parkas | standard": "113aee34cd1125bfba54d5791dcf020d05f3ebdf90c22f4f1bd17fcba34a96c5",
+      "Parkas | kortere": "8021edc654ee2c26dc0dec5a384429a7c0ff14ca2d3c3c8e418ec357e154224a"
+    },
+    "Body seam 0.200": {
+      "Basis | original langform": "7c7afad139b521aac37846a269f19dd0031834b4ebb7eb1e134926ed13d94873",
+      "Parkas | standard": "af249ac62fd0c2f7ed2cd78e8b722a3e062124a4b013c2330fc0dbd4d68fd3c0",
+      "Parkas | kortere": "6ed772c093d7559a7558041c29f1b92bef3f4c2978a10313c6330eb78b45faf3"
+    },
+    "Body seam 0.350": {
+      "Basis | original langform": "46731f71528659212c6383b3d90d9cb153c8d2246bd07b9c2b3fba365f8de304",
+      "Parkas | standard": "7bf5cb0ce9bb8af15d7d84b1917612993034353e7dba3bd1b10a460005474f50",
+      "Parkas | kortere": "6998aa71a5a973f086da8038e8d8db5f97f6249099f67ec741e97354a7721dc0"
+    },
+    "Body seam 0.500": {
+      "Basis | original langform": "db04040897ee30b409a069f62b0152314f366c307cb9ada9468ba55ce0c9221d",
+      "Parkas | standard": "bafd94207b36ffcaa62f3a1c7c1dc8ca54e81f2e44ba97af7581ad8afb7aa23d",
+      "Parkas | kortere": "f2a371d7b2d75cf3c4e1e40e626d147821c17bb51ffca3a0de1f2f8a5537ff6e"
+    },
+    "Hem lining | open underside": {
+      "Basis | original langform": "8c2b385ddfadc8ddddca20d92c34a4daef087b72d926214518bf68de67006a12",
+      "Parkas | standard": "c3371f46f63174a57267175e50199e2149607fff6b8d2696e2cd7af37465a4b0",
+      "Parkas | kortere": "071b15cc69611222ad87f41a1084d4d233308d4be58d56467e6a8e21965379ec"
+    },
+    "Bottom drawcord loop": {
+      "Basis | original langform": "c161f0ca36479e5241eaaf8a05c43bc90135212dab8cc5ac818516da35387dbf",
+      "Parkas | standard": "cad131ce5388b34739d0687eeda07d9073cbe046de4e19611ac7962f52d73ace",
+      "Parkas | kortere": "dda0d4b5af9b87e0f20655ec8588a335d67d6fb17132cbc8a11b6e33c3d19abb"
+    },
+    "10 | rear pocket | unquilted outer panel": {
+      "Basis | original langform": "eb1ad8d1e1759062188f6e8c453807daebe18a9bfeb709a4d2cd34ee6f606c75",
+      "Parkas | standard": "7bf604dfabca079e078c971c6deaa8b6be6cf4c32cec16c2c06f9ff97d997283",
+      "Parkas | kortere": "3eebe3e3ad30e84ea01068c18488e379df9bf18fc58ee57c462d430c2fda102d"
+    },
+    "10 | rear pocket | folded mouth binding": {
+      "Basis | original langform": "5f096bd0ea3f4f66fab9968d7bd0b23c6a6647ef0be2f87b364d2e495eed0185",
+      "Parkas | standard": "69e78a4b2aed1fc8b2f588b8661f8e05ff9b37f06ff7caafdc29e86431fda88a",
+      "Parkas | kortere": "9f43ec28c61998e03b2446556e2c85a53018592a54f59ed4860650f90a292240"
+    },
+    "10 | rear pocket | inner mouth facing": {
+      "Basis | original langform": "8cace62799774289c02f0e5a6a2b32dcfe0adf101ae0a270ff9317e589c39eb2",
+      "Parkas | standard": "3985c7bdb9cf5eda52e2d07065b67b45b11c3fce51f2910f0a3df2fa3f34990a",
+      "Parkas | kortere": "ea0e2ebef87241cc0ed30e01e1cde725fe0a5aaf5407b42edcdfa6ed09a1e457"
+    },
+    "10 | rear pocket | double mouth topstitch": {
+      "Basis | original langform": "330e3716364057a89d40bb633abfbe5e81b7169a31a8da5b95bf2b24170dc2d1",
+      "Parkas | standard": "f140b465053b18f8a144348b7cafb82de9de9eac1ece6bdfb50b966629e1a1d4",
+      "Parkas | kortere": "fec8cdda174d08fbcc854a2c79a6ec6aef1378710ed083719302d1b882586471"
+    },
+    "10 | rear pocket | side and lower attachment stitches": {
+      "Basis | original langform": "6bafb6fda8496ca1b8f129adea27c8e01fc5060b4f379f763ca31fcef1413bb7",
+      "Parkas | standard": "06502ad0a19f84c8c9e622105d4fc67561d6d564ae054c44f638f4aff44471eb",
+      "Parkas | kortere": "edd39b6e188834e316693c5e8e5449bf049ac42b62ddce784386ed21388f727e"
+    },
+    "Bottom drawcord | bored barrel and push-button": {
+      "Basis | original langform": "de7221c0cfb96b9c3efe50355de67905219cf487a04776cef61614a85abf37ad",
+      "Parkas | standard": "14b2a45fb06f86af90a63a77de35961730d7a66fa6c93535099e26ccff9628af",
+      "Parkas | kortere": "deb195afdfa192b6357b76d0db68cca270e99c8471d49d28c5f140578a833826"
+    },
+    "Bottom drawcord | textile outlet surrounds": {
+      "Basis | original langform": "c9075ce44d94c2353fa7b82db5448bd35447aec5d7b8a4df9dbc1c001de580e5",
+      "Parkas | standard": "c02dc2c3891fdca8b64f69ec21853d004bf95bf223c404d3808c7d65d13f8551",
+      "Parkas | kortere": "7b9f9d5e3869962ad7015fa9fa5e908a50a8d3a56eeef32e018e4bd7a72220e7"
+    }
+  },
+  "source_sha256": "8c73aaa589e806db33f1d8370ebf93d7b88117224d585b291b16c0eca7fb0456",
+  "main_sha256": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+  "constraints": [
+    "Original main and P3a files remain protected.",
+    "An opening must cut the cloth, separate both chains and move the existing slider assembly.",
+    "A sampled geometric check does not certify cloth dynamics or continuous collisions."
+  ]
+}

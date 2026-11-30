@@ -1,0 +1,14 @@
+{
+  "preview.html": {
+    "sha256": "31a8a8a552b0856c1938ecc1dcf30289f13c6849bd5a7dca933e2351e2554826",
+    "bytes": 15665754,
+    "gzip_sha256": "cf5a6582a8279049acf1285ddc7469bf2fffc962667d2dacb4d718a206a32d22",
+    "gzip_bytes": 9464002
+  },
+  "techdown.glb": {
+    "sha256": "b8a693e63d3da0c8a4a91abc7e3b64805e95ff103d37678d06db8646f23d6922",
+    "bytes": 11224624,
+    "gzip_sha256": "7483b8feb7a3a6687e311d7040ea79f71eac35c71236659ee4ce70088530e2cb",
+    "gzip_bytes": 8721075
+  }
+}

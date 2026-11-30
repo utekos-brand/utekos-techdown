@@ -1,0 +1,174 @@
+{
+  "Havdyp | reference-derived body cloth PBR": {
+    "Image Texture": {
+      "image": "nylon-normal.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "fb7ddde39a945fd56b1d1a9ef58cd3c59f902946dff69be4e3f14ce2e1558a64",
+      "space": "Non-Color"
+    },
+    "Image Texture.001": {
+      "image": "nylon-roughness.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "7d9fafb30ef2bc63aa324d325073b97f9496d9d8aa404ea3f372acb4e6032fbf",
+      "space": "Non-Color"
+    },
+    "Image Texture.002": {
+      "image": "body | Maritime Blue 27293D | cloth albedo",
+      "size": [
+        2048,
+        3072
+      ],
+      "sha256": "517da1e64c4cc53f0bf3c3aec167ea91a7621467c4fabd6a67c05be39cd65476",
+      "space": "sRGB"
+    },
+    "Image Texture.003": {
+      "image": "body-reference-roughness | P1 satin roughness",
+      "size": [
+        2048,
+        3072
+      ],
+      "sha256": "40df5962f38a301a7ecf15e9ab3983fe58bdc0e0ecf89064d691a1b51e12afd0",
+      "space": "Non-Color"
+    },
+    "Image Texture.004": {
+      "image": "body-reference-normal.png",
+      "size": [
+        2048,
+        3072
+      ],
+      "sha256": "60ba0430001ed80e10642ff74e404c7c7ea3edd0639ac73d60a21053ed8dc849",
+      "space": "Non-Color"
+    }
+  },
+  "Havdyp | reference-derived sleeve cloth PBR": {
+    "Image Texture": {
+      "image": "nylon-normal.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "fb7ddde39a945fd56b1d1a9ef58cd3c59f902946dff69be4e3f14ce2e1558a64",
+      "space": "Non-Color"
+    },
+    "Image Texture.001": {
+      "image": "nylon-roughness.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "7d9fafb30ef2bc63aa324d325073b97f9496d9d8aa404ea3f372acb4e6032fbf",
+      "space": "Non-Color"
+    },
+    "Image Texture.002": {
+      "image": "sleeve | Maritime Blue 27293D | cloth albedo",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "892ec509a45806ac34a5487b4620d178851978a88826ccfb59cd25d561187733",
+      "space": "sRGB"
+    },
+    "Image Texture.003": {
+      "image": "sleeve-reference-roughness | P1 satin roughness",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "48dc0701f06383234782743ef821a40ae87ee6b66a278bda3d29ae6e94f02485",
+      "space": "Non-Color"
+    },
+    "Image Texture.004": {
+      "image": "sleeve-reference-normal.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "9ac6cab6ba340f04c8181d22867f2eded8c0030302a22d67ca0d419cc5c9a873",
+      "space": "Non-Color"
+    }
+  },
+  "Havdyp | rear pocket cloth | reference panel": {
+    "Image Texture": {
+      "image": "nylon-normal.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "fb7ddde39a945fd56b1d1a9ef58cd3c59f902946dff69be4e3f14ce2e1558a64",
+      "space": "Non-Color"
+    },
+    "Image Texture.001": {
+      "image": "nylon-roughness.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "7d9fafb30ef2bc63aa324d325073b97f9496d9d8aa404ea3f372acb4e6032fbf",
+      "space": "Non-Color"
+    },
+    "Image Texture.002": {
+      "image": "body | Maritime Blue 27293D | cloth albedo",
+      "size": [
+        2048,
+        3072
+      ],
+      "sha256": "517da1e64c4cc53f0bf3c3aec167ea91a7621467c4fabd6a67c05be39cd65476",
+      "space": "sRGB"
+    },
+    "Image Texture.003": {
+      "image": "body-reference-roughness | P1 satin roughness",
+      "size": [
+        2048,
+        3072
+      ],
+      "sha256": "40df5962f38a301a7ecf15e9ab3983fe58bdc0e0ecf89064d691a1b51e12afd0",
+      "space": "Non-Color"
+    },
+    "Image Texture.004": {
+      "image": "body-reference-normal.png",
+      "size": [
+        2048,
+        3072
+      ],
+      "sha256": "60ba0430001ed80e10642ff74e404c7c7ea3edd0639ac73d60a21053ed8dc849",
+      "space": "Non-Color"
+    }
+  },
+  "Havdyp | blue nylon PBR": {
+    "Image Texture": {
+      "image": "nylon-normal.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "fb7ddde39a945fd56b1d1a9ef58cd3c59f902946dff69be4e3f14ce2e1558a64",
+      "space": "Non-Color"
+    },
+    "Image Texture.001": {
+      "image": "nylon-roughness.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "7d9fafb30ef2bc63aa324d325073b97f9496d9d8aa404ea3f372acb4e6032fbf",
+      "space": "Non-Color"
+    }
+  },
+  "Logo v2 | original orange SVG artwork": {
+    "Image Texture": {
+      "image": "utekos-logo-orange.png.001",
+      "size": [
+        1800,
+        2000
+      ],
+      "sha256": "1c01eba4582f5273a3f1e8ece0a7f70dee0654148c9f370f7c90b898fb60d67d",
+      "space": "sRGB"
+    }
+  }
+}

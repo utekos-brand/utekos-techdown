@@ -1,0 +1,31 @@
+{
+  "source": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/techdown.blend",
+  "product_objects": 77,
+  "armatures": [],
+  "shape_keys": [],
+  "body_vertices": 30080,
+  "body_lower_zone_z_lte_0_855": 14080,
+  "body_upper_protected_z_gte_0_995": 13440,
+  "lower_dependent_objects": [
+    "Body seam 0.060",
+    "Body seam 0.200",
+    "Body seam 0.350",
+    "Body seam 0.500",
+    "Body seam 0.665",
+    "Body seam 0.855",
+    "Body seam 0.995",
+    "Hem lining | open underside",
+    "Lower section joining seam 0.851",
+    "Lower section joining seam 0.858",
+    "Side hem drawcord",
+    "Side drawcord toggle",
+    "Bottom drawcord loop",
+    "10 | rear pocket | unquilted outer panel",
+    "10 | rear pocket | folded mouth binding",
+    "10 | rear pocket | inner mouth facing",
+    "10 | rear pocket | double mouth topstitch",
+    "10 | rear pocket | side and lower attachment stitches"
+  ],
+  "static_triangle_budget": 219199,
+  "note": "Region counts are authoring preparation, not a verified fold line or physical fastening map. No deformation or rig has been added."
+}

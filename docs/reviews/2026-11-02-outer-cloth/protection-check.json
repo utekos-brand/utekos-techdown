@@ -1,0 +1,18 @@
+{
+  "changed_objects_material_only": [
+    "01 | continuous quilted body",
+    "02 | Left | badge arm quilted sleeve",
+    "02 | Right quilted sleeve",
+    "04 | hood outer shell",
+    "05 | insulated hand muff",
+    "10 | rear pocket | folded mouth binding",
+    "10 | rear pocket | unquilted outer panel",
+    "Hood opening | bound fabric edge"
+  ],
+  "all_77_geometry_uv_transform_properties": "PASS",
+  "original_albedo_and_normal_pixels": "PASS",
+  "protected_whole_objects": 69,
+  "protected_other_materials": "PASS",
+  "source_sha256": "b8f593db100cd70e3581c1d309d026a5ae38976ef04e2c34f5948646606299a2",
+  "dirty": false
+}

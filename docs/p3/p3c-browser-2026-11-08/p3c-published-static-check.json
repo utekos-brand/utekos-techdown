@@ -1,0 +1,14 @@
+{
+  "final_animated_html_sha256": "93e04bcef08a2e71157fbb5ba580285d5e3c91939f837dbadc8cc651a251932e",
+  "staticResult": {
+    "asset": {
+      "loaded": true,
+      "triangles": 235695
+    },
+    "animation": null,
+    "motionHidden": true,
+    "modelUrl": "",
+    "embeddedModel": true,
+    "overflow": false
+  }
+}

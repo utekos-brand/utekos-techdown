@@ -1,0 +1,30 @@
+{
+  "resources": [
+    {
+      "name": "http://127.0.0.1:8771/techdown.glb",
+      "encoded": 37569042,
+      "decoded": 63389916,
+      "transfer": 37569342
+    }
+  ],
+  "forward_ms": 11422,
+  "reverse": "PASS",
+  "context_restoration": "PASS",
+  "beforeRestore": {
+    "usedSize": 6939824,
+    "totalSize": 8552448,
+    "embedderHeapUsedSize": 894936,
+    "backingStorageSize": 98578221
+  },
+  "afterRestore": {
+    "usedSize": 7616352,
+    "totalSize": 8028160,
+    "embedderHeapUsedSize": 703320,
+    "backingStorageSize": 98578240
+  },
+  "asset": {
+    "loaded": true,
+    "triangles": 236909
+  },
+  "errors": []
+}

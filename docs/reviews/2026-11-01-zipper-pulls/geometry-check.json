@@ -1,0 +1,29 @@
+{
+  "changed_existing": [
+    "Orange zipper pull cord -1",
+    "Orange zipper pull cord 1",
+    "Rubber zipper pull -1",
+    "Rubber zipper pull 1",
+    "Zipper slider -1",
+    "Zipper slider 1"
+  ],
+  "added": [
+    "Zipper pull -1 | original Utekos symbol",
+    "Zipper pull 1 | original Utekos symbol"
+  ],
+  "protected_objects": 69,
+  "protected_comparison": "PASS",
+  "original_artwork_sha256": "6bdf2764ccf67bd82d2bb30db3f52d84f8e93ae2dfed600379faa67f25d3650d",
+  "logo_color_srgb": "#b94700",
+  "logo_numeric_cleanup_model_units": 1e-07,
+  "artwork": "Original symbol SVG group, uniform scale, no mirror, no wordmark as photographed",
+  "limits": [
+    "Hidden reverse sides and dimensions are photograph-based interpretations.",
+    "Long zipper tracks, sleeve pull, arm badge, cloth, seams, hood and rear pocket unchanged."
+  ],
+  "source_sha256": "6e2bba2c00530a469f7a3bc2092ef2d97d7b0b0e62ffae86c834605235864542",
+  "logo_relief": 0.00015,
+  "cord_normal": "assets/textures/zipper-cord-braid-normal.png: packed, Non-Color, tangent space, procedural visual interpretation",
+  "local_snapshot_authority": "scripts/garment_state.py explicitly loaded and verified",
+  "packed_normal_relative_path": "//../assets/textures/zipper-cord-braid-normal.png"
+}

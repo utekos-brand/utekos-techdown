@@ -1,0 +1,11 @@
+{
+  "native_reopen": "PASS",
+  "references": 2,
+  "reference_images_packed": true,
+  "product_objects": 77,
+  "no_armature": true,
+  "study_path": "source/studies/techdown-parkas-p3a.blend",
+  "study_sha256": "9a901ba2cea07170110cc6a42f68548bc96191593f586f8008f6702a9e39ebce",
+  "main_source_sha256_preserved": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f",
+  "geometry_state": "Original long-form product. No parka deformation or animation."
+}

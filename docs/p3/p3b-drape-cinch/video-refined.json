@@ -1,0 +1,62 @@
+{
+  "duration_seconds" : 11.375,
+  "frames" : [
+    {
+      "file" : "video-frames-refined\/frame-00.png",
+      "height" : 800,
+      "seconds" : 0.5,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-refined\/frame-01.png",
+      "height" : 800,
+      "seconds" : 1.5,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-refined\/frame-02.png",
+      "height" : 800,
+      "seconds" : 2.3999999999999999,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-refined\/frame-03.png",
+      "height" : 800,
+      "seconds" : 4,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-refined\/frame-04.png",
+      "height" : 800,
+      "seconds" : 6.4000000000000004,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-refined\/frame-05.png",
+      "height" : 800,
+      "seconds" : 7.7999999999999998,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-refined\/frame-06.png",
+      "height" : 800,
+      "seconds" : 8.5,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-refined\/frame-07.png",
+      "height" : 800,
+      "seconds" : 10.5,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-refined\/frame-08.png",
+      "height" : 800,
+      "seconds" : 11.1,
+      "width" : 640
+    }
+  ],
+  "height" : 800,
+  "nominal_fps" : 24,
+  "width" : 640
+}

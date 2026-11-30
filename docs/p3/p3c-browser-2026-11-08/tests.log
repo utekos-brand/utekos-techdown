@@ -1,0 +1,73 @@
+
+> utekos-techdown@0.1.0 test
+> uv run --locked python -m unittest discover -s tests -v && node --test tests/*.mjs
+
+test_changed_alpha_mode_fails (test_colors.ColorGateTests.test_changed_alpha_mode_fails) ... ok
+test_correct_color_with_changed_silhouette_fails (test_colors.ColorGateTests.test_correct_color_with_changed_silhouette_fails) ... ok
+test_correct_embedded_colors_pass (test_colors.ColorGateTests.test_correct_embedded_colors_pass) ... ok
+test_erased_wordmark_pixel_fails (test_colors.ColorGateTests.test_erased_wordmark_pixel_fails) ... ok
+test_low_resolution_logo_replacement_fails (test_colors.ColorGateTests.test_low_resolution_logo_replacement_fails) ... ok
+test_nonwhite_multiplier_fails (test_colors.ColorGateTests.test_nonwhite_multiplier_fails) ... ok
+test_one_wrong_opaque_logo_pixel_fails (test_colors.ColorGateTests.test_one_wrong_opaque_logo_pixel_fails) ... ok
+test_wrong_cloth_median_fails (test_colors.ColorGateTests.test_wrong_cloth_median_fails) ... ok
+test_cancellation_after_switch_keeps_complete_published_generation (test_project.DeliveryTests.test_cancellation_after_switch_keeps_complete_published_generation) ... ok
+test_doctor_failure_does_not_start_or_migrate_delivery (test_project.DeliveryTests.test_doctor_failure_does_not_start_or_migrate_delivery) ... ok
+test_existing_directory_migrates_with_every_previous_file_retained (test_project.DeliveryTests.test_existing_directory_migrates_with_every_previous_file_retained) ... ok
+test_failed_migration_restores_original_directory (test_project.DeliveryTests.test_failed_migration_restores_original_directory) ... ok
+test_failed_switch_after_migration_keeps_complete_previous_delivery (test_project.DeliveryTests.test_failed_switch_after_migration_keeps_complete_previous_delivery) ... ok
+test_failed_switch_preserves_previous_delivery_and_cleans_candidate (test_project.DeliveryTests.test_failed_switch_preserves_previous_delivery_and_cleans_candidate) ... ok
+test_first_build_failure_leaves_no_public_or_partial_delivery (test_project.DeliveryTests.test_first_build_failure_leaves_no_public_or_partial_delivery) ... ok
+test_prepublication_failures_preserve_original_directory (test_project.DeliveryTests.test_prepublication_failures_preserve_original_directory) ... ok
+test_success_switches_all_files_and_checksums_together (test_project.DeliveryTests.test_success_switches_all_files_and_checksums_together) ... ok
+test_animation_command_forwards_explicit_source (test_project.SourceTests.test_animation_command_forwards_explicit_source) ... ok
+test_default_source_is_real (test_project.SourceTests.test_default_source_is_real) ... ok
+test_doctor_command_forwards_source (test_project.SourceTests.test_doctor_command_forwards_source) ... ok
+test_doctor_validates_explicit_source_with_missing_default (test_project.SourceTests.test_doctor_validates_explicit_source_with_missing_default) ... ok
+test_missing_source_fails (test_project.SourceTests.test_missing_source_fails) ... ok
+test_non_blend_source_fails (test_project.SourceTests.test_non_blend_source_fails) ... ok
+test_explicit_animation_profile_preserves_targets_and_sampler_bytes (test_sanitize.SanitizeTests.test_explicit_animation_profile_preserves_targets_and_sampler_bytes) ... ok
+test_sparse_morph_encoding_preserves_exact_nonzero_values (test_sanitize.SanitizeTests.test_sparse_morph_encoding_preserves_exact_nonzero_values) ... ok
+test_static_profile_rejects_animation_without_mutation (test_sanitize.SanitizeTests.test_static_profile_rejects_animation_without_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.254s
+
+OK
+Encoded material colors: PASS
+Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html
+Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html
+✔ scrubbing drives actual Three.js morphs after reaching either endpoint (1.498292ms)
+✔ forward, reverse, stop and repeated playback remain deterministic (0.270208ms)
+✔ invalid animation and times fail explicitly (0.24175ms)
+✔ reset remains fixed after rotation inertia (2.909792ms)
+✔ reset remains fixed after pan inertia (1.110958ms)
+✔ reset remains fixed after rotation and pan inertia (0.704375ms)
+✔ reset preserves disabled damping (0.750625ms)
+✔ front remains fixed after rotation inertia (0.384708ms)
+✔ front remains fixed after pan inertia (0.24225ms)
+✔ front remains fixed after rotation and pan inertia (0.223208ms)
+✔ front preserves disabled damping (0.201625ms)
+✔ back remains fixed after rotation inertia (0.220208ms)
+✔ back remains fixed after pan inertia (0.385792ms)
+✔ back remains fixed after rotation and pan inertia (0.188708ms)
+✔ back preserves disabled damping (0.151334ms)
+✔ pocket remains fixed after rotation inertia (0.122583ms)
+✔ pocket remains fixed after pan inertia (0.119417ms)
+✔ pocket remains fixed after rotation and pan inertia (0.107417ms)
+✔ pocket preserves disabled damping (0.101792ms)
+✔ shoulder remains fixed after rotation inertia (0.184417ms)
+✔ shoulder remains fixed after pan inertia (0.103291ms)
+✔ shoulder remains fixed after rotation and pan inertia (0.112ms)
+✔ shoulder preserves disabled damping (0.368959ms)
+✔ badge remains fixed after rotation inertia (0.122917ms)
+✔ badge remains fixed after pan inertia (0.109584ms)
+✔ badge remains fixed after rotation and pan inertia (0.112208ms)
+✔ badge preserves disabled damping (0.111791ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.056417

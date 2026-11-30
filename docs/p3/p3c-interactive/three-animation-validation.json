@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "loader": "Actual installed Three.js GLTFLoader and ProductTimeline",
+  "clips": 1,
+  "frames": [
+    {
+      "frame": 1,
+      "maximum_native_sample_error": 1.3346273269553495e-7
+    },
+    {
+      "frame": 49,
+      "maximum_native_sample_error": 0.000012229617996893708
+    },
+    {
+      "frame": 97,
+      "maximum_native_sample_error": 0.0000330411900739309
+    },
+    {
+      "frame": 187,
+      "maximum_native_sample_error": 0.000012554197911611025
+    },
+    {
+      "frame": 265,
+      "maximum_native_sample_error": 0.00003197675271526554
+    },
+    {
+      "frame": 273,
+      "maximum_native_sample_error": 1.3346273269553495e-7
+    },
+    {
+      "frame": 157,
+      "maximum_native_sample_error": 1.3346273269553495e-7
+    },
+    {
+      "frame": 1,
+      "maximum_native_sample_error": 1.3346273269553495e-7
+    },
+    {
+      "frame": 265,
+      "maximum_native_sample_error": 0.00003197675271526554
+    },
+    {
+      "frame": 1,
+      "maximum_native_sample_error": 1.3346273269553495e-7
+    }
+  ],
+  "framing": [
+    {
+      "frame": 1,
+      "width": 1440,
+      "height": 900,
+      "maximum_projected_extent": 0.8443128581225702
+    },
+    {
+      "frame": 1,
+      "width": 390,
+      "height": 426,
+      "maximum_projected_extent": 0.8443128581225702
+    },
+    {
+      "frame": 273,
+      "width": 1440,
+      "height": 900,
+      "maximum_projected_extent": 0.8621854754294029
+    },
+    {
+      "frame": 273,
+      "width": 390,
+      "height": 426,
+      "maximum_projected_extent": 0.8621854754294029
+    },
+    {
+      "frame": 157,
+      "width": 1440,
+      "height": 900,
+      "maximum_projected_extent": 0.9443983218459039
+    },
+    {
+      "frame": 157,
+      "width": 390,
+      "height": 426,
+      "maximum_projected_extent": 0.9443983218459039
+    },
+    {
+      "frame": 1,
+      "width": 1440,
+      "height": 900,
+      "maximum_projected_extent": 0.8443128581225702
+    },
+    {
+      "frame": 1,
+      "width": 390,
+      "height": 426,
+      "maximum_projected_extent": 0.8443128581225702
+    },
+    {
+      "frame": 1,
+      "width": 1440,
+      "height": 900,
+      "maximum_projected_extent": 0.8443128581225702
+    },
+    {
+      "frame": 1,
+      "width": 390,
+      "height": 426,
+      "maximum_projected_extent": 0.8443128581225702
+    }
+  ],
+  "limits": "Geometry transport test with placeholder textures; not WebGL or visual approval."
+}

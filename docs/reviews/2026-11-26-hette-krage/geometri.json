@@ -1,0 +1,30 @@
+{
+  "source_sha256": "7e635e08f120994e9689ea12dd611917d96214ec514385cf0751bab17f3b55f2",
+  "candidate_sha256": "12755819ad5dcd4265f3e1ceec96bf7bb5d08f21e1fd4a1fbd3de93e66674d79",
+  "edited": [
+    "01 | continuous quilted body",
+    "02 | Left | badge arm quilted sleeve",
+    "02 | Right quilted sleeve",
+    "04 | hood dark inner lining",
+    "04 | hood outer shell",
+    "Body seam 1.595",
+    "Hood adjustment cord -1",
+    "Hood adjustment cord 1",
+    "Hood cord lock -1",
+    "Hood cord lock 1",
+    "Hood opening | bound fabric edge",
+    "Hood panel stitch -0.038",
+    "Hood panel stitch 0.038",
+    "Hood rear adjustment tab"
+  ],
+  "protected_original_objects": 77,
+  "return_triangles": 309,
+  "return_boundary_vertices": [
+    78,
+    79
+  ],
+  "preserved_lower_fold_key_value": 1.0,
+  "lower_fold_deltas_preserved": true,
+  "hood_root_vertices": 95,
+  "hood_root_to_collar_max": 7.551542246744423e-17
+}

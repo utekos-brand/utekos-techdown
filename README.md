@@ -4,7 +4,7 @@ Et eget prosjekt for den redigerbare Blender-modellen, produktreferansene, GLB-e
 
 ## Nettvisning
 
-[TechDown Liten i 3D](https://blender.utekos.no) publiseres fra `site/` på `main` i det private [GitHub-repoet](https://github.com/utekos-brand/utekos-techdown). Oppdater sidens HTML og modellfil samlet etter en ny validert eksport.
+[TechDown Liten i 3D](https://blender.utekos.no) bruker det statiske viserbygget i `site/` på `main` i det private [GitHub-repoet](https://github.com/utekos-brand/utekos-techdown). Første Vercel-deploy ble publisert direkte. Oppdater sidens HTML og modellfil samlet etter en ny validert eksport.
 
 ```sh
 npm ci

@@ -1,0 +1,217 @@
+{
+  "date": "2026-11-05",
+  "recorded_at_utc": "2026-11-05T13:18:00.336295+00:00",
+  "actor": "Codex",
+  "phase": "P2 chest pockets",
+  "status": "Til vurdering",
+  "sources": {
+    "main": {
+      "file": "source/techdown.blend",
+      "sha256": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+      "protected_existing_objects": 77,
+      "protected_comparison": "PASS",
+      "all_previous_shape_keys": "byte identical",
+      "assembly_data_and_materials_shared_exactly": "PASS",
+      "no_mirrored_artwork": "PASS",
+      "states": {
+        "long": {
+          "objects": 90,
+          "triangles": 235695,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            -0.0009106788784265518
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12946948409080505,
+            2.0644383430480957
+          ]
+        }
+      },
+      "free_grip_front_projection_min_gaps_model_units": {
+        "Chest pocket -1 | Orange zipper pull cord 1": 0.0063271671533584595,
+        "Chest pocket -1 | Rubber zipper pull 1": 0.00811084359884262,
+        "Chest pocket -1 | Zipper pull 1 | original Utekos symbol": 0.012387387454509735,
+        "Chest pocket 1 | Orange zipper pull cord 1": 0.006468191742897034,
+        "Chest pocket 1 | Rubber zipper pull 1": 0.006606049835681915,
+        "Chest pocket 1 | Zipper pull 1 | original Utekos symbol": 0.011683985590934753
+      }
+    },
+    "p3a": {
+      "file": "source/studies/techdown-parkas-p3a.blend",
+      "sha256": "8c73aaa589e806db33f1d8370ebf93d7b88117224d585b291b16c0eca7fb0456",
+      "protected_existing_objects": 79,
+      "protected_comparison": "PASS",
+      "all_previous_shape_keys": "byte identical",
+      "assembly_data_and_materials_shared_exactly": "PASS",
+      "no_mirrored_artwork": "PASS",
+      "states": {
+        "0": {
+          "objects": 92,
+          "triangles": 236455,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.0021057389676570892
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12946948409080505,
+            2.0644383430480957
+          ]
+        },
+        "1": {
+          "objects": 92,
+          "triangles": 236455,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.5150013566017151
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12834537029266357,
+            2.0644383430480957
+          ]
+        },
+        "2": {
+          "objects": 92,
+          "triangles": 236455,
+          "degenerate_triangles": 0,
+          "min": [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.5900052189826965
+          ],
+          "max": [
+            0.2958357036113739,
+            0.12834537029266357,
+            2.0644383430480957
+          ]
+        }
+      },
+      "free_grip_front_projection_min_gaps_model_units": {
+        "Chest pocket -1 | Orange zipper pull cord 1": 0.0063271671533584595,
+        "Chest pocket -1 | Rubber zipper pull 1": 0.00811084359884262,
+        "Chest pocket -1 | Zipper pull 1 | original Utekos symbol": 0.012387387454509735,
+        "Chest pocket 1 | Orange zipper pull cord 1": 0.006468191742897034,
+        "Chest pocket 1 | Rubber zipper pull 1": 0.006606049835681915,
+        "Chest pocket 1 | Zipper pull 1 | original Utekos symbol": 0.011683985590934753
+      }
+    }
+  },
+  "delivery": {
+    "main": {
+      "path": "build",
+      "gltf_errors": 0,
+      "gltf_warnings": 0,
+      "native_reopen": "PASS",
+      "reimport_bounds_error": 0,
+      "colors": "PASS",
+      "source_matches": "PASS"
+    },
+    "p3a": {
+      "path": ".deliveries/p3a-chest-review",
+      "gltf_errors": 0,
+      "gltf_warnings": 0,
+      "native_reopen": "PASS",
+      "reimport_bounds_error": 0,
+      "colors": "PASS",
+      "source_matches": "PASS"
+    }
+  },
+  "added_components": 14,
+  "new_triangles": 16496,
+  "triangle_budget": 237000,
+  "budget_decision": "Explicit bounded technical decision for the requested exact template duplicates, documented in plan and product contract",
+  "exact_original_grip_cord_slider_and_symbol_data": "PASS",
+  "protected_main_objects": 77,
+  "protected_study_objects": 79,
+  "all_previous_native_shape_keys": "byte identical",
+  "ruff": "PASS",
+  "npm_test": "PASS: 19 Python and 20 JavaScript tests",
+  "npm_run_build": "PASS",
+  "native_project_render": "PASS",
+  "git_diff_check": "PASS",
+  "images": {
+    "glb-front.png": {
+      "sha256": "4d749c615483eab08afd11a6dd7c7578ca93e92cfacafb8e4d8129fe2f3f37fe",
+      "visually_inspected": "PASS"
+    },
+    "glb-left.png": {
+      "sha256": "68f0fc8e79e7ffb0f0ed368fc3920406e193dce5ea294fa67fb808744e3a6533",
+      "visually_inspected": "PASS"
+    },
+    "glb-pocket-rear-pocket.png": {
+      "sha256": "39ee0062ef93fa0aff843e600412423edfe7b85efdf21d598ca5bd39486fa1c0",
+      "visually_inspected": "PASS"
+    },
+    "glb-right.png": {
+      "sha256": "185a86f90789c64f9521397df75e52a7e7295b95bae6e03cedbddf3c970899f4",
+      "visually_inspected": "PASS"
+    },
+    "glb-whole.png": {
+      "sha256": "3c74d570f9f909be18efeb4ece74dc6b4a7667192534021d93e7448b939ebd3d",
+      "visually_inspected": "PASS"
+    },
+    "native-front.png": {
+      "sha256": "0ea4bd50891195008c21630074251dfa06e04710ee979bc05e2bf7bab0af211f",
+      "visually_inspected": "PASS"
+    },
+    "native-left.png": {
+      "sha256": "c7f370077ff193227fa5b2e6754d147a8ba0e2ad5afa13e0848c2f0e28e67865",
+      "visually_inspected": "PASS"
+    },
+    "native-right.png": {
+      "sha256": "652767d1de69be2f6d8922eb0d00d9989c0b0a6f4e87c7b826284890effd8f20",
+      "visually_inspected": "PASS"
+    },
+    "native-whole.png": {
+      "sha256": "72eb1821dd7e38df55133249e4f98742f36ff957e21199b91961d075f2ff2658",
+      "visually_inspected": "PASS"
+    },
+    "study-front.png": {
+      "sha256": "83e016c13728460b17b6a35d77cf56852c4aeb9f233ed8fc392bdbb1afdc6454",
+      "visually_inspected": "PASS"
+    },
+    "study-whole.png": {
+      "sha256": "763c35ee4786a54d645675afb6d5d3f79e9c184e573fe55c64bcab539dee4908",
+      "visually_inspected": "PASS"
+    }
+  },
+  "additional_inspected_images": [
+    "main-delivery/review-shoulder.png",
+    "main-delivery/review-pocket.png"
+  ],
+  "live_readback": "P3a and main match respective after snapshots; both clean before final inspection; main left loaded and centered",
+  "browser": {
+    "status": "NOT_CHECKED",
+    "reason": "Fresh IAB attempt returned browser access host unavailable",
+    "preview_url": "http://127.0.0.1:8766/preview.html",
+    "http": {
+      "status": 200,
+      "content_length": "15624428"
+    },
+    "http_not_visual_proof": true
+  },
+  "confirmed": "Owner requested two chest pockets with the existing central zipper grip and original symbol; exact existing artwork reused; owner confirms one pocket on each side outside the long zippers, as asked above the muff",
+  "provisional": [
+    "Exact chest pocket coordinates, length and width remain inferred; broad location and arrangement confirmed by owner",
+    "No physical measurements or hidden pocket construction supplied",
+    "Closed pocket representation, no cut into body mesh, no pocket bag or opening animation"
+  ],
+  "owner_visual_approval": "General placement principle CONFIRMED; final rendered appearance/dimensions NOT_OBTAINED",
+  "next_action": "Owner review of exact chest pocket dimensions and fine placement; preserve confirmed arrangement and original artwork",
+  "placement_confirmation": {
+    "date": "2026-11-05",
+    "actor": "Project owner",
+    "question": "Jeg tolker brystlommene som de to loddrette lommene på hver side av fronten, utenfor de lange glidelåsene og over muffen. Er det riktig plassering?",
+    "answer": "Ja, én på hver side utenfor de lange glidelåsene",
+    "scope": "General location and arrangement confirmed; exact geometry/dimensions and final visual approval remain separate",
+    "model_change_required": false
+  }
+}

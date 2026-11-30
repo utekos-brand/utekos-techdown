@@ -1,0 +1,238 @@
+{
+  "native_reopen": "PASS",
+  "profile": "morph and rigid-transform animation",
+  "frames": [
+    {
+      "frame": 1,
+      "max_vertex_distance": 1.2338530552824523e-07,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 23,
+      "max_vertex_distance": 6.1044543144817e-06,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 25,
+      "max_vertex_distance": 6.6729267018672545e-06,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 46,
+      "max_vertex_distance": 1.2493144822656177e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 0.200": 1.1603106941038277e-05,
+        "Body seam 0.500": 1.2493144822656177e-05
+      }
+    },
+    {
+      "frame": 49,
+      "max_vertex_distance": 1.3330928595678415e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 0.200": 1.2366413102427032e-05,
+        "Body seam 0.500": 1.3330928595678415e-05
+      }
+    },
+    {
+      "frame": 73,
+      "max_vertex_distance": 1.9824341507046483e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 0.200": 1.8488686691853218e-05,
+        "Body seam 0.500": 1.9824341507046483e-05
+      }
+    },
+    {
+      "frame": 74,
+      "max_vertex_distance": 2.0063887859578244e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 0.200": 1.8738286598818377e-05,
+        "Body seam 0.500": 2.0063887859578244e-05
+      }
+    },
+    {
+      "frame": 97,
+      "max_vertex_distance": 3.318665403639898e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "10 | rear pocket | double mouth topstitch": 3.2969586754916236e-05,
+        "10 | rear pocket | folded mouth binding": 3.318665403639898e-05
+      }
+    },
+    {
+      "frame": 98,
+      "max_vertex_distance": 2.224657146143727e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "10 | rear pocket | double mouth topstitch": 2.2167605493450537e-05,
+        "10 | rear pocket | folded mouth binding": 2.224657146143727e-05
+      }
+    },
+    {
+      "frame": 121,
+      "max_vertex_distance": 1.2338530552824523e-07,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 122,
+      "max_vertex_distance": 1.5305073247873224e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 0.500": 1.5305073247873224e-05
+      }
+    },
+    {
+      "frame": 145,
+      "max_vertex_distance": 1.2338530552824523e-07,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 154,
+      "max_vertex_distance": 1.2338530552824523e-07,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 157,
+      "max_vertex_distance": 1.2338530552824523e-07,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 169,
+      "max_vertex_distance": 1.6802829122752883e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 0.060": 1.6802829122752883e-05
+      }
+    },
+    {
+      "frame": 174,
+      "max_vertex_distance": 4.05285281885881e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Bottom drawcord loop": 4.05285281885881e-05
+      }
+    },
+    {
+      "frame": 187,
+      "max_vertex_distance": 1.2663907909882255e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Bottom drawcord loop": 1.2663907909882255e-05
+      }
+    },
+    {
+      "frame": 188,
+      "max_vertex_distance": 2.5159895812976174e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 0.060": 1.3739161659032106e-05,
+        "Bottom drawcord loop": 2.5159895812976174e-05
+      }
+    },
+    {
+      "frame": 202,
+      "max_vertex_distance": 4.668214387493208e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 0.060": 3.020404801645782e-05,
+        "Bottom drawcord loop": 4.668214387493208e-05
+      }
+    },
+    {
+      "frame": 205,
+      "max_vertex_distance": 1.2338530552824523e-07,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 217,
+      "max_vertex_distance": 1.2338530552824523e-07,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 218,
+      "max_vertex_distance": 4.5093467633705586e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Muff horizontal seam 1.015": 4.5093467633705586e-05
+      }
+    },
+    {
+      "frame": 241,
+      "max_vertex_distance": 1.2338530552824523e-07,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    },
+    {
+      "frame": 242,
+      "max_vertex_distance": 4.2685573134804145e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 1.595": 4.2685573134804145e-05
+      }
+    },
+    {
+      "frame": 263,
+      "max_vertex_distance": 3.468431896180846e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 1.745": 3.468431896180846e-05
+      }
+    },
+    {
+      "frame": 265,
+      "max_vertex_distance": 3.1971754651749507e-05,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {
+        "Body seam 1.745": 3.1971754651749507e-05
+      }
+    },
+    {
+      "frame": 273,
+      "max_vertex_distance": 1.2338530552824523e-07,
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "objects_above_static_tolerance": {}
+    }
+  ],
+  "maximum_vertex_error": 4.668214387493208e-05,
+  "maximum_triangles": 236909,
+  "file_bytes": 76837616
+}

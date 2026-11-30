@@ -1,0 +1,86 @@
+{
+  "native_reopen": "PASS",
+  "states": {
+    "0": {
+      "changed_objects": [],
+      "protected_objects": 77,
+      "metrics": {
+        "objects": 76,
+        "triangles": 219199,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          -0.0009106788784265518
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "source_uv_material_transform_protection": "PASS"
+    },
+    "1": {
+      "changed_objects": [
+        "01 | continuous quilted body",
+        "Body seam 0.500"
+      ],
+      "protected_objects": 75,
+      "metrics": {
+        "objects": 76,
+        "triangles": 219199,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          0.5150013566017151
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12834537029266357,
+          2.0644383430480957
+        ]
+      },
+      "source_uv_material_transform_protection": "PASS"
+    },
+    "2": {
+      "changed_objects": [
+        "01 | continuous quilted body",
+        "Body seam 0.500"
+      ],
+      "protected_objects": 75,
+      "metrics": {
+        "objects": 76,
+        "triangles": 219199,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          0.5900052189826965
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12834537029266357,
+          2.0644383430480957
+        ]
+      },
+      "source_uv_material_transform_protection": "PASS"
+    }
+  },
+  "key_data_protection": "PASS",
+  "Parkas | standard": {
+    "ring_points": 128,
+    "before_ring_height_spread": 0.013782143592834473,
+    "after_ring_height_spread": 0.0
+  },
+  "Parkas | kortere": {
+    "ring_points": 128,
+    "before_ring_height_spread": 0.01362830400466919,
+    "after_ring_height_spread": 0.0
+  },
+  "repeated_state_switching": "PASS",
+  "source_file": "source/studies/techdown-parkas-p3a.blend",
+  "source_sha256": "160528fd69f24683147baa60c28e3a8c53263d37075609a9756776178aa0a2ba",
+  "main_source_sha256_unchanged": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f"
+}

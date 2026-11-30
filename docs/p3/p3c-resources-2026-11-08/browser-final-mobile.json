@@ -1,0 +1,33 @@
+{
+  "asset": {
+    "loaded": true,
+    "triangles": 236909
+  },
+  "scrub": {
+    "time": 4.493125,
+    "duration": 11.375,
+    "playing": false,
+    "step": "Løfter nederdelen på innsiden"
+  },
+  "reverse": "PASS",
+  "encoding": "gzip",
+  "vary": "Accept-Encoding",
+  "resource": [
+    {
+      "url": "http://127.0.0.1:8769/techdown.glb",
+      "encoded": 37569042,
+      "decoded": 63389916
+    }
+  ],
+  "htmlSha": "9b3297a55f83445b01c99c5bacf245ff2082a3f14e083482ce40d2187978e0b4",
+  "errors": [],
+  "static": {
+    "asset": {
+      "loaded": true,
+      "triangles": 235695
+    },
+    "animation": null,
+    "hidden": true,
+    "embedded": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "pockets": [
+    {
+      "side": -1,
+      "top_z": 1.555,
+      "bottom_z": 1.345,
+      "teeth_per_row": 78,
+      "tape_width": 0.0074,
+      "welt_total_width": 0.014,
+      "assembly_rotation_z_radians": -0.6132227342605369,
+      "assembly_anchor": [
+        -0.14830338954925537,
+        -0.08323006331920624,
+        1.5470000505447388
+      ],
+      "original_assembly_data_shared": true
+    },
+    {
+      "side": 1,
+      "top_z": 1.555,
+      "bottom_z": 1.345,
+      "teeth_per_row": 78,
+      "tape_width": 0.0074,
+      "welt_total_width": 0.014,
+      "assembly_rotation_z_radians": 0.7501480483731525,
+      "assembly_anchor": [
+        0.14851588010787964,
+        -0.08162134885787964,
+        1.5470000505447388
+      ],
+      "original_assembly_data_shared": true
+    }
+  ],
+  "added": [
+    "Chest pocket -1 | woven zipper tapes",
+    "Chest pocket -1 | narrow sewn fabric welts",
+    "Chest pocket -1 | closed staggered polymer teeth",
+    "Chest pocket -1 | Zipper slider 1",
+    "Chest pocket -1 | Orange zipper pull cord 1",
+    "Chest pocket -1 | Rubber zipper pull 1",
+    "Chest pocket -1 | Zipper pull 1 | original Utekos symbol",
+    "Chest pocket 1 | woven zipper tapes",
+    "Chest pocket 1 | narrow sewn fabric welts",
+    "Chest pocket 1 | closed staggered polymer teeth",
+    "Chest pocket 1 | Zipper slider 1",
+    "Chest pocket 1 | Orange zipper pull cord 1",
+    "Chest pocket 1 | Rubber zipper pull 1",
+    "Chest pocket 1 | Zipper pull 1 | original Utekos symbol"
+  ],
+  "protected_existing": 77,
+  "main_triangles": 235695,
+  "added_triangles": 16496,
+  "provisional": [
+    "Pocket placement and dimensions estimated from photographs and owner clarification.",
+    "Closed pocket appearance; cloth is not cut and opening animation/internal pocket bag not delivered."
+  ]
+}

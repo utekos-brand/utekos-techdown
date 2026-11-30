@@ -1,0 +1,32 @@
+{
+  "Parkas | standard": {
+    "ellipse_axes_model_units": [
+      0.21479347829333892,
+      0.12017988721327146
+    ],
+    "changed_key_points": 3198,
+    "max_displacement_model_units": 0.02501107505845158,
+    "lowest_ring_source_z": 0.503817,
+    "hem_z": 0.5150013566017151,
+    "hem_ring_height_spread": 0.0,
+    "all_original_key_points_z_gte_0_70_unchanged": true
+  },
+  "Parkas | kortere": {
+    "ellipse_axes_model_units": [
+      0.21927347721673052,
+      0.11990866542968381
+    ],
+    "changed_key_points": 3200,
+    "max_displacement_model_units": 0.02492503547649417,
+    "lowest_ring_source_z": 0.5790402,
+    "hem_z": 0.5900052189826965,
+    "hem_ring_height_spread": 0.0,
+    "all_original_key_points_z_gte_0_70_unchanged": true
+  },
+  "changed_evaluated_objects": [
+    "01 | continuous quilted body",
+    "Body seam 0.500"
+  ],
+  "protected_objects": 75,
+  "long_basis_uv_materials": "unchanged"
+}

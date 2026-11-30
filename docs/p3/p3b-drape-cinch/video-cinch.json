@@ -1,0 +1,38 @@
+{
+  "duration_seconds" : 2.5419999999999998,
+  "frames" : [
+    {
+      "file" : "video-frames-cinch\/frame-00.png",
+      "height" : 800,
+      "seconds" : 0.25,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-cinch\/frame-01.png",
+      "height" : 800,
+      "seconds" : 0.75,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-cinch\/frame-02.png",
+      "height" : 800,
+      "seconds" : 1.25,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-cinch\/frame-03.png",
+      "height" : 800,
+      "seconds" : 1.75,
+      "width" : 640
+    },
+    {
+      "file" : "video-frames-cinch\/frame-04.png",
+      "height" : 800,
+      "seconds" : 2.25,
+      "width" : 640
+    }
+  ],
+  "height" : 800,
+  "nominal_fps" : 24,
+  "width" : 640
+}

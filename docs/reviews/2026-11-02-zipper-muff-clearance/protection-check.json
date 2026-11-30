@@ -1,0 +1,11 @@
+{
+  "changed": [
+    "06 | V zipper tape -1",
+    "06 | V zipper tape 1",
+    "06 | zipper teeth"
+  ],
+  "protected_objects": 74,
+  "protected_comparison": "PASS",
+  "muff_and_P1_materials": "unchanged",
+  "source_sha256": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f"
+}

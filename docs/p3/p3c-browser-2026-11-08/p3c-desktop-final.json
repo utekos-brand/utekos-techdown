@@ -1,0 +1,73 @@
+{
+  "results": [
+    {
+      "cycle": 1,
+      "end": "parka",
+      "state": {
+        "time": 11.375,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Parkasmodus"
+      }
+    },
+    {
+      "cycle": 1,
+      "end": "long",
+      "state": {
+        "time": 0,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Langform"
+      }
+    },
+    {
+      "cycle": 2,
+      "end": "parka",
+      "state": {
+        "time": 11.375,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Parkasmodus"
+      }
+    },
+    {
+      "cycle": 2,
+      "end": "long",
+      "state": {
+        "time": 0,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Langform"
+      }
+    },
+    {
+      "step": "keyboard-seek-after-repeated-endpoints",
+      "state": {
+        "time": 11.363625,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Parkasmodus"
+      }
+    },
+    {
+      "step": "pointer-seek",
+      "state": {
+        "time": 6.8705,
+        "duration": 11.375,
+        "playing": false,
+        "step": "Gjør klar snorstrammeren"
+      }
+    },
+    {
+      "step": "pause",
+      "paused": 7.037200000000006
+    }
+  ],
+  "errors": [],
+  "latestTapStyle": "rgba(0, 0, 0, 0)",
+  "asset": {
+    "loaded": true,
+    "triangles": 236909
+  },
+  "browser": "157.0.8103.38"
+}

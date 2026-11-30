@@ -1,0 +1,81 @@
+
+> utekos-techdown@0.1.0 test
+> uv run --locked python -m unittest discover -s tests -v && node --test tests/*.mjs
+
+test_changed_alpha_mode_fails (test_colors.ColorGateTests.test_changed_alpha_mode_fails) ... ok
+test_correct_color_with_changed_silhouette_fails (test_colors.ColorGateTests.test_correct_color_with_changed_silhouette_fails) ... ok
+test_correct_embedded_colors_pass (test_colors.ColorGateTests.test_correct_embedded_colors_pass) ... ok
+test_erased_wordmark_pixel_fails (test_colors.ColorGateTests.test_erased_wordmark_pixel_fails) ... ok
+test_low_resolution_logo_replacement_fails (test_colors.ColorGateTests.test_low_resolution_logo_replacement_fails) ... ok
+test_nonwhite_multiplier_fails (test_colors.ColorGateTests.test_nonwhite_multiplier_fails) ... ok
+test_one_wrong_opaque_logo_pixel_fails (test_colors.ColorGateTests.test_one_wrong_opaque_logo_pixel_fails) ... ok
+test_wrong_cloth_median_fails (test_colors.ColorGateTests.test_wrong_cloth_median_fails) ... ok
+test_cancellation_after_switch_keeps_complete_published_generation (test_project.DeliveryTests.test_cancellation_after_switch_keeps_complete_published_generation) ... ok
+test_doctor_failure_does_not_start_or_migrate_delivery (test_project.DeliveryTests.test_doctor_failure_does_not_start_or_migrate_delivery) ... ok
+test_existing_directory_migrates_with_every_previous_file_retained (test_project.DeliveryTests.test_existing_directory_migrates_with_every_previous_file_retained) ... ok
+test_failed_migration_restores_original_directory (test_project.DeliveryTests.test_failed_migration_restores_original_directory) ... ok
+test_failed_switch_after_migration_keeps_complete_previous_delivery (test_project.DeliveryTests.test_failed_switch_after_migration_keeps_complete_previous_delivery) ... ok
+test_failed_switch_preserves_previous_delivery_and_cleans_candidate (test_project.DeliveryTests.test_failed_switch_preserves_previous_delivery_and_cleans_candidate) ... ok
+test_first_build_failure_leaves_no_public_or_partial_delivery (test_project.DeliveryTests.test_first_build_failure_leaves_no_public_or_partial_delivery) ... ok
+test_prepublication_failures_preserve_original_directory (test_project.DeliveryTests.test_prepublication_failures_preserve_original_directory) ... ok
+test_success_switches_all_files_and_checksums_together (test_project.DeliveryTests.test_success_switches_all_files_and_checksums_together) ... ok
+test_animation_command_forwards_explicit_source (test_project.SourceTests.test_animation_command_forwards_explicit_source) ... ok
+test_default_source_is_real (test_project.SourceTests.test_default_source_is_real) ... ok
+test_doctor_command_forwards_source (test_project.SourceTests.test_doctor_command_forwards_source) ... ok
+test_doctor_validates_explicit_source_with_missing_default (test_project.SourceTests.test_doctor_validates_explicit_source_with_missing_default) ... ok
+test_missing_source_fails (test_project.SourceTests.test_missing_source_fails) ... ok
+test_non_blend_source_fails (test_project.SourceTests.test_non_blend_source_fails) ... ok
+test_explicit_animation_profile_preserves_targets_and_sampler_bytes (test_sanitize.SanitizeTests.test_explicit_animation_profile_preserves_targets_and_sampler_bytes) ... ok
+test_sparse_morph_encoding_preserves_exact_nonzero_values (test_sanitize.SanitizeTests.test_sparse_morph_encoding_preserves_exact_nonzero_values) ... ok
+test_static_profile_rejects_animation_without_mutation (test_sanitize.SanitizeTests.test_static_profile_rejects_animation_without_mutation) ... ok
+test_explicit_gzip_refusal_overrides_wildcard (test_transport.TransportTests.test_explicit_gzip_refusal_overrides_wildcard) ... ok
+test_gzip_get_roundtrips_to_original_bytes (test_transport.TransportTests.test_gzip_get_roundtrips_to_original_bytes) ... ok
+test_head_has_same_encoded_length_without_body (test_transport.TransportTests.test_head_has_same_encoded_length_without_body) ... ok
+test_invalid_quality_does_not_enable_gzip (test_transport.TransportTests.test_invalid_quality_does_not_enable_gzip) ... ok
+test_stale_sidecar_is_reported_instead_of_served (test_transport.TransportTests.test_stale_sidecar_is_reported_instead_of_served) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 4.492s
+
+OK
+Encoded material colors: PASS
+Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html
+Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html
+✔ shared morph views retain exact float32 values, signed zero and CPU bounds (1.378625ms)
+✔ context restoration can repack already interleaved morphs without changing values (0.128167ms)
+✔ unsupported normalized attributes fail before replacing source storage (0.197959ms)
+✔ scrubbing drives actual Three.js morphs after reaching either endpoint (1.454417ms)
+✔ forward, reverse, stop and repeated playback remain deterministic (0.246459ms)
+✔ invalid animation and times fail explicitly (0.239834ms)
+✔ reset remains fixed after rotation inertia (3.122042ms)
+✔ reset remains fixed after pan inertia (1.009792ms)
+✔ reset remains fixed after rotation and pan inertia (0.720791ms)
+✔ reset preserves disabled damping (0.400041ms)
+✔ front remains fixed after rotation inertia (0.293375ms)
+✔ front remains fixed after pan inertia (0.230125ms)
+✔ front remains fixed after rotation and pan inertia (0.225375ms)
+✔ front preserves disabled damping (0.2065ms)
+✔ back remains fixed after rotation inertia (0.225916ms)
+✔ back remains fixed after pan inertia (0.322542ms)
+✔ back remains fixed after rotation and pan inertia (0.174958ms)
+✔ back preserves disabled damping (0.143709ms)
+✔ pocket remains fixed after rotation inertia (0.120458ms)
+✔ pocket remains fixed after pan inertia (0.116459ms)
+✔ pocket remains fixed after rotation and pan inertia (0.107084ms)
+✔ pocket preserves disabled damping (0.0995ms)
+✔ shoulder remains fixed after rotation inertia (0.164334ms)
+✔ shoulder remains fixed after pan inertia (0.101ms)
+✔ shoulder remains fixed after rotation and pan inertia (0.096542ms)
+✔ shoulder preserves disabled damping (0.173ms)
+✔ badge remains fixed after rotation inertia (0.130083ms)
+✔ badge remains fixed after pan inertia (0.108208ms)
+✔ badge remains fixed after rotation and pan inertia (0.113166ms)
+✔ badge preserves disabled damping (0.108541ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.346708

@@ -1,0 +1,287 @@
+00:01.409  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-p3c.blend"
+01 | continuous quilted body {'morph_targets': 33, 'transform_animation': False, 'vertices': 30598}
+Body seam 0.060 {'morph_targets': 99, 'transform_animation': False, 'vertices': 512}
+Body seam 0.200 {'morph_targets': 55, 'transform_animation': False, 'vertices': 512}
+Body seam 0.350 {'morph_targets': 45, 'transform_animation': False, 'vertices': 512}
+Body seam 0.500 {'morph_targets': 28, 'transform_animation': False, 'vertices': 512}
+Body seam 0.665 {'morph_targets': 0, 'transform_animation': False, 'vertices': 512}
+Body seam 0.855 {'morph_targets': 0, 'transform_animation': False, 'vertices': 512}
+Body seam 0.995 {'morph_targets': 0, 'transform_animation': False, 'vertices': 512}
+Body seam 1.155 {'morph_targets': 23, 'transform_animation': False, 'vertices': 516}
+Body seam 1.315 {'morph_targets': 30, 'transform_animation': False, 'vertices': 520}
+Body seam 1.465 {'morph_targets': 40, 'transform_animation': False, 'vertices': 516}
+Body seam 1.595 {'morph_targets': 50, 'transform_animation': False, 'vertices': 512}
+Body seam 1.745 {'morph_targets': 64, 'transform_animation': False, 'vertices': 492}
+Hem lining | open underside {'morph_targets': 17, 'transform_animation': False, 'vertices': 192}
+02 | Left | badge arm quilted sleeve {'morph_targets': 0, 'transform_animation': False, 'vertices': 7553}
+Sleeve stitch Left | badge arm 0.15 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Left | badge arm 0.31 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Left | badge arm 0.48 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Left | badge arm 0.65 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Left | badge arm 0.82 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Left | badge arm 1.00 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+03 | Left | badge arm cuff with thumb opening {'morph_targets': 0, 'transform_animation': False, 'vertices': 2176}
+Cuff edge Left | badge arm {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Cuff edge Left | badge arm.001 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+02 | Right quilted sleeve {'morph_targets': 0, 'transform_animation': False, 'vertices': 7553}
+Sleeve stitch Right 0.15 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Right 0.31 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Right 0.48 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Right 0.65 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Right 0.82 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Sleeve stitch Right 1.00 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+03 | Right cuff with thumb opening {'morph_targets': 0, 'transform_animation': False, 'vertices': 2176}
+Cuff edge Right {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+Cuff edge Right.001 {'morph_targets': 0, 'transform_animation': False, 'vertices': 256}
+04 | hood outer shell {'morph_targets': 0, 'transform_animation': False, 'vertices': 5530}
+04 | hood dark inner lining {'morph_targets': 0, 'transform_animation': False, 'vertices': 5560}
+Hood opening | bound fabric edge {'morph_targets': 0, 'transform_animation': False, 'vertices': 1280}
+Hood panel stitch -0.038 {'morph_targets': 0, 'transform_animation': False, 'vertices': 404}
+Hood panel stitch 0.038 {'morph_targets': 0, 'transform_animation': False, 'vertices': 404}
+Hood rear adjustment tab {'morph_targets': 0, 'transform_animation': False, 'vertices': 56}
+05 | insulated hand muff {'morph_targets': 16, 'transform_animation': False, 'vertices': 2009}
+Muff horizontal seam 1.015 {'morph_targets': 5, 'transform_animation': False, 'vertices': 196}
+Muff horizontal seam 1.250 {'morph_targets': 28, 'transform_animation': False, 'vertices': 196}
+Muff side opening -1 {'morph_targets': 24, 'transform_animation': False, 'vertices': 204}
+Muff side opening 1 {'morph_targets': 24, 'transform_animation': False, 'vertices': 204}
+06 | V zipper tape -1 {'morph_targets': 16, 'transform_animation': False, 'vertices': 1448}
+Zipper slider -1 {'morph_targets': 0, 'transform_animation': True, 'vertices': 792}
+Orange zipper pull cord -1 {'morph_targets': 0, 'transform_animation': True, 'vertices': 528}
+Rubber zipper pull -1 {'morph_targets': 0, 'transform_animation': True, 'vertices': 770}
+Hood adjustment cord -1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 16}
+Hood cord lock -1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 56}
+06 | V zipper tape 1 {'morph_targets': 16, 'transform_animation': False, 'vertices': 1448}
+Zipper slider 1 {'morph_targets': 0, 'transform_animation': True, 'vertices': 792}
+Orange zipper pull cord 1 {'morph_targets': 0, 'transform_animation': True, 'vertices': 528}
+Rubber zipper pull 1 {'morph_targets': 0, 'transform_animation': True, 'vertices': 770}
+Hood adjustment cord 1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 16}
+Hood cord lock 1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 56}
+06 | zipper teeth {'morph_targets': 16, 'transform_animation': False, 'vertices': 5964}
+Upper-arm pocket zipper {'morph_targets': 0, 'transform_animation': False, 'vertices': 24}
+Upper-arm orange pull {'morph_targets': 0, 'transform_animation': False, 'vertices': 12}
+07 | oval sleeve badge | ORIGINAL logo and wordmark {'morph_targets': 0, 'transform_animation': False, 'vertices': 7170}
+Badge sewn edge {'morph_targets': 0, 'transform_animation': False, 'vertices': 1536}
+Lower section joining seam 0.851 {'morph_targets': 0, 'transform_animation': False, 'vertices': 1024}
+Lower section joining seam 0.858 {'morph_targets': 0, 'transform_animation': False, 'vertices': 1024}
+Side hem drawcord {'morph_targets': 0, 'transform_animation': False, 'vertices': 24}
+Side drawcord toggle {'morph_targets': 0, 'transform_animation': False, 'vertices': 56}
+Bottom drawcord loop {'morph_targets': 105, 'transform_animation': False, 'vertices': 222}
+Neck inner facing {'morph_targets': 16, 'transform_animation': False, 'vertices': 668}
+07 | original SVG logo decal {'morph_targets': 0, 'transform_animation': False, 'vertices': 2205}
+10 | rear pocket | unquilted outer panel {'morph_targets': 94, 'transform_animation': False, 'vertices': 4698}
+10 | rear pocket | folded mouth binding {'morph_targets': 56, 'transform_animation': False, 'vertices': 648}
+10 | rear pocket | inner mouth facing {'morph_targets': 54, 'transform_animation': False, 'vertices': 648}
+10 | rear pocket | double mouth topstitch {'morph_targets': 50, 'transform_animation': False, 'vertices': 2880}
+10 | rear pocket | side and lower attachment stitches {'morph_targets': 96, 'transform_animation': False, 'vertices': 2480}
+Zipper pull -1 | original Utekos symbol {'morph_targets': 0, 'transform_animation': True, 'vertices': 776}
+Zipper pull 1 | original Utekos symbol {'morph_targets': 0, 'transform_animation': True, 'vertices': 776}
+Bottom drawcord | bored barrel and push-button {'morph_targets': 18, 'transform_animation': False, 'vertices': 144}
+Bottom drawcord | textile outlet surrounds {'morph_targets': 17, 'transform_animation': False, 'vertices': 48}
+Chest pocket -1 | woven zipper tapes {'morph_targets': 0, 'transform_animation': False, 'vertices': 520}
+Chest pocket -1 | narrow sewn fabric welts {'morph_targets': 0, 'transform_animation': False, 'vertices': 390}
+Chest pocket -1 | closed staggered polymer teeth {'morph_targets': 0, 'transform_animation': False, 'vertices': 936}
+Chest pocket -1 | Zipper slider 1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 792}
+Chest pocket -1 | Orange zipper pull cord 1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 528}
+Chest pocket -1 | Rubber zipper pull 1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 770}
+Chest pocket -1 | Zipper pull 1 | original Utekos symbol {'morph_targets': 0, 'transform_animation': False, 'vertices': 776}
+Chest pocket 1 | woven zipper tapes {'morph_targets': 0, 'transform_animation': False, 'vertices': 520}
+Chest pocket 1 | narrow sewn fabric welts {'morph_targets': 0, 'transform_animation': False, 'vertices': 390}
+Chest pocket 1 | closed staggered polymer teeth {'morph_targets': 0, 'transform_animation': False, 'vertices': 936}
+Chest pocket 1 | Zipper slider 1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 792}
+Chest pocket 1 | Orange zipper pull cord 1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 528}
+Chest pocket 1 | Rubber zipper pull 1 {'morph_targets': 0, 'transform_animation': False, 'vertices': 770}
+Chest pocket 1 | Zipper pull 1 | original Utekos symbol {'morph_targets': 0, 'transform_animation': False, 'vertices': 776}
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+17:24:00 | INFO: Starting glTF 2.0 export
+17:24:00 | INFO: Extracting primitive: 01 | continuous quilted body | P3b split on chain.001
+17:24:05 | INFO: Primitives created: 1
+17:24:05 | INFO: Extracting primitive: 02 | Left | badge arm quilted sleeve.001
+17:24:06 | INFO: Primitives created: 1
+17:24:06 | INFO: Extracting primitive: 02 | Right quilted sleeve.001
+17:24:06 | INFO: Primitives created: 1
+17:24:06 | INFO: Extracting primitive: 03 | Left | badge arm cuff with thumb opening.001
+17:24:06 | INFO: Primitives created: 1
+17:24:06 | INFO: Extracting primitive: 03 | Right cuff with thumb opening.001
+17:24:06 | INFO: Primitives created: 1
+17:24:06 | INFO: Extracting primitive: 04 | hood dark inner lining.001
+17:24:06 | INFO: Primitives created: 1
+17:24:06 | INFO: Extracting primitive: 04 | hood outer shell.001
+17:24:06 | INFO: Primitives created: 1
+17:24:06 | INFO: Extracting primitive: 05 | insulated hand muff.001
+17:24:06 | INFO: Primitives created: 1
+17:24:06 | INFO: Extracting primitive: 06 | V zipper tape 1 | fitted P2.001
+17:24:06 | INFO: Primitives created: 1
+17:24:06 | INFO: Extracting primitive: 06 | V zipper tape -1 | fitted P2.001
+17:24:07 | INFO: Primitives created: 1
+17:24:07 | INFO: Extracting primitive: 06 | zipper teeth | fitted P2.001
+17:24:07 | INFO: Primitives created: 1
+17:24:07 | INFO: Extracting primitive: Logo v2 | original 9 by 10 artwork UV.001
+17:24:07 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+17:24:07 | INFO: Primitives created: 1
+17:24:07 | INFO: Extracting primitive: Logo v2 | smooth oval rubber control surface.001
+17:24:07 | INFO: Primitives created: 1
+17:24:07 | INFO: Extracting primitive: 10 | rear pocket | double mouth topstitch
+17:24:07 | INFO: Primitives created: 1
+17:24:07 | INFO: Extracting primitive: 10 | rear pocket | folded mouth binding.001
+17:24:08 | INFO: Primitives created: 1
+17:24:08 | INFO: Extracting primitive: 10 | rear pocket | inner mouth facing.001
+17:24:08 | INFO: Primitives created: 1
+17:24:08 | INFO: Extracting primitive: 10 | rear pocket | side and lower attachment stitches
+17:24:08 | INFO: Primitives created: 1
+17:24:08 | INFO: Extracting primitive: 10 | rear pocket | unquilted outer panel.001
+17:24:10 | INFO: Primitives created: 1
+17:24:10 | INFO: Extracting primitive: Badge sewn edge.001
+17:24:10 | INFO: Primitives created: 1
+17:24:10 | INFO: Extracting primitive: Body seam 0.060
+17:24:10 | INFO: Primitives created: 1
+17:24:10 | INFO: Extracting primitive: Body seam 0.200
+17:24:10 | INFO: Primitives created: 1
+17:24:10 | INFO: Extracting primitive: Body seam 0.350
+17:24:10 | INFO: Primitives created: 1
+17:24:10 | INFO: Extracting primitive: Body seam 0.500
+17:24:10 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Body seam 0.665
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Body seam 0.855
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Body seam 0.995
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Body seam 1.155 | stops beneath tapes
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Body seam 1.315 | stops beneath tapes
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Body seam 1.465 | stops beneath tapes
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Body seam 1.595 | stops beneath tapes
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Body seam 1.745 | stops beneath tapes
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Bottom drawcord | smooth routed loop
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Bottom drawcord | bored barrel and push-button.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Bottom drawcord | textile outlet surrounds.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Chest pocket 1 | closed staggered polymer teeth.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Chest pocket 1 | narrow sewn fabric welts.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Orange zipper pull cord 1.003
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Rubber zipper pull 1 | reference geometry.003
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Chest pocket 1 | woven zipper tapes.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Curve.006
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Zipper slider 1 | reference geometry.003
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Chest pocket -1 | closed staggered polymer teeth.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Chest pocket -1 | narrow sewn fabric welts.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Orange zipper pull cord 1.002
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Rubber zipper pull 1 | reference geometry.002
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Chest pocket -1 | woven zipper tapes.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Curve.005
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Zipper slider 1 | reference geometry.002
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Cuff edge Left | badge arm
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Cuff edge Left | badge arm.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Cuff edge Right
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Cuff edge Right.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Hem lining | open underside.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Hood adjustment cord 1
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Hood adjustment cord -1
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Cube.005
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Cube.003
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Hood opening | bound fabric edge
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Hood panel stitch 0.038
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Hood panel stitch -0.038
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Cube.002
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Lower section joining seam 0.851
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Lower section joining seam 0.858
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Muff horizontal seam 1.015
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Muff horizontal seam 1.250
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Muff side opening 1
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Muff side opening -1
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Neck facing | fitted folded return | P3b split on chain.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Orange zipper pull cord 1.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Orange zipper pull cord -1.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Rubber zipper pull 1 | reference geometry.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Rubber zipper pull -1 | reference geometry.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Cube.006
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Side hem drawcord
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.15
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.31
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.48
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.65
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.82
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 1.00
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Right 0.15
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Right 0.31
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Right 0.48
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Right 0.65
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Right 0.82
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Sleeve stitch Right 1.00
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Upper-arm orange pull
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Upper-arm pocket zipper
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Curve.004
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Curve.003
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Zipper slider 1 | reference geometry.001
+17:24:11 | INFO: Primitives created: 1
+17:24:11 | INFO: Extracting primitive: Zipper slider -1 | reference geometry.001
+17:24:11 | INFO: Primitives created: 1
+17:24:17 | INFO: Finished glTF 2.0 export in 17.16983199119568 s
+
+Info: Saved as "techdown.blend"
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

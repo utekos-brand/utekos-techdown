@@ -1,0 +1,21 @@
+{
+  "rendered_static_glb_sha256": "752862512014655c07499d61daa605960230197ee61a84bc49af8c0809321405",
+  "final_static_glb_sha256": "29c03f00f99f07c15e80f29676ad0a59de5c952223b08699b3414cd373232a4b",
+  "json_identical": true,
+  "differing_buffer_views": [
+    {
+      "bufferView": 3,
+      "geometry_or_accessor": true,
+      "byte_differences": 2
+    }
+  ],
+  "accessor_difference": {
+    "accessor": 3,
+    "role": "TANGENT of continuous quilted body",
+    "changed_float_components": 1,
+    "rendered_value": 0.9611999988555908,
+    "final_value": 0.9610999822616577,
+    "absolute_difference": 0.00010001659393310547
+  },
+  "conclusion": "Same unchanged native source. GLB JSON, positions, normals, UVs, indices, all texture bytes and all other buffer views are identical. One float32 tangent component differs by approximately 0.0001 between exports. Matched native/actual GLB renders remain applicable; final export independently passed all delivery gates."
+}

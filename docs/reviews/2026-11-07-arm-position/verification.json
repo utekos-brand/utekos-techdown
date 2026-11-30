@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-07",
+  "actor": "Codex",
+  "status": "Til vurdering",
+  "scope": "Rigid arm badge positioning only, synchronized to three sources; P3c copy from P3b",
+  "sources_sha256": {
+    "source/techdown.blend": "de61364f577094382ef4e0f080923ada5c6f7f6d03135f57aa0994e2336e2a8a",
+    "source/studies/techdown-parkas-p3a.blend": "726ce5655bc33961061cdec4b300e5fb8b3603714eeded8172507273cd9127fb",
+    "source/studies/techdown-parkas-p3b.blend": "209bd5d30f3fe2af02d22f53d03db6ff8d6f24da400c1246c72b8baa85ba1ad5",
+    "source/studies/techdown-parkas-p3c.blend": "b68a40c28ccf2105d996a1fcbeda84a26ab4a7696de5434dc501603c7f4aca59"
+  },
+  "protected": {
+    "main": {
+      "only_three_world_matrices_changed": true,
+      "other_product_objects_unchanged": 88,
+      "geometry_uv_material_image_unchanged": true
+    },
+    "p3a": {
+      "only_three_world_matrices_changed": true,
+      "other_product_objects_unchanged": 90,
+      "geometry_uv_material_image_unchanged": true
+    },
+    "p3b": {
+      "only_three_world_matrices_changed": true,
+      "other_product_objects_unchanged": 92,
+      "geometry_uv_material_image_unchanged": true
+    }
+  },
+  "identity_lock": "Explicit owner ordered placement migration; previous_objects and before/after files retained",
+  "native_and_glb_original_rgba": "PASS",
+  "source_albedo": {
+    "outer_srgb": "#27293D",
+    "original_logo_srgb": "#b94700"
+  },
+  "main_delivery": {
+    "generation": ".deliveries/delivery-36db340a298143af979f87810ee12fc1",
+    "checksums": {
+      "preview.html": "f4b02eca9965b5f4ab0c90a87ede9410f94b013c7ad24c5473846a90e8bca87e",
+      "techdown.blend": "066d4eb2b9e9509c56bd67cd92a0697f863b63ddf1719a42cf1acd9caf14cfe4",
+      "techdown.glb": "29c03f00f99f07c15e80f29676ad0a59de5c952223b08699b3414cd373232a4b"
+    },
+    "native_reopen": "PASS",
+    "triangles": 235695,
+    "degenerates": 0,
+    "reimport_bounds_error": 0,
+    "gltf_errors": 0,
+    "gltf_warnings": 0
+  },
+  "visually_inspected": {
+    "native-front.png": "12f5b5b44f2bad9bfd68ba0c8d782891b8e5ad709f1cf6dbf6e7e0b423939507",
+    "native-badge.png": "f3508cd106b69b788bb51107f71e86d43d0ecf80fc2fde860b047922c734cb8e",
+    "glb-badge.png": "e37b33702bc5ce3509b10705477fc21fbe01cc8122eac3346bf4f2050eca4599",
+    "glb-side.png": "f06dff432419cde4b7d26e49359d5732556a97bee9adbcbac7bbcef2e087c18a",
+    "glb-front.png": "01d40bab64386da5ab7a4e97feebc66df2d2deae7ed00c0106a7f319768e9ede"
+  },
+  "artwork_projection_native": {
+    "artwork_width_px": 598.6685872077942,
+    "artwork_height_px": 661.0204696655273,
+    "in_frame": true,
+    "identity_detail": true,
+    "resolution": [
+      1200,
+      1400
+    ]
+  },
+  "artwork_projection_glb": {
+    "artwork_width_px": 598.6685872077942,
+    "artwork_height_px": 661.020427942276,
+    "in_frame": true,
+    "identity_detail": true,
+    "resolution": [
+      1200,
+      1400
+    ]
+  },
+  "reference_video_review": {
+    "primary_indices": [
+      0,
+      5,
+      7,
+      9,
+      10,
+      12,
+      14,
+      15
+    ],
+    "alternative_indices": [
+      9,
+      14
+    ],
+    "unmodified_frames": true,
+    "full_playback": "NOT_CHECKED"
+  },
+  "validation": {
+    "ruff": "PASS",
+    "python_tests": 26,
+    "javascript_tests": 27,
+    "npm_run_build": "PASS",
+    "diff_check": "PASS"
+  },
+  "limits": [
+    "Position fitted to current model without measured production coordinates",
+    "Neutral lighting is not physical color calibration",
+    "Owner placement and overall visible color approval pending"
+  ],
+  "next_action": "Owner review of side placement and preserved original graphic; complete final P3c browser/mobile control review",
+  "rendered_generation_vs_final_static_export": {
+    "rendered_static_glb_sha256": "752862512014655c07499d61daa605960230197ee61a84bc49af8c0809321405",
+    "final_static_glb_sha256": "29c03f00f99f07c15e80f29676ad0a59de5c952223b08699b3414cd373232a4b",
+    "json_identical": true,
+    "differing_buffer_views": [
+      {
+        "bufferView": 3,
+        "geometry_or_accessor": true,
+        "byte_differences": 2
+      }
+    ],
+    "accessor_difference": {
+      "accessor": 3,
+      "role": "TANGENT of continuous quilted body",
+      "changed_float_components": 1,
+      "rendered_value": 0.9611999988555908,
+      "final_value": 0.9610999822616577,
+      "absolute_difference": 0.00010001659393310547
+    },
+    "conclusion": "Same unchanged native source. GLB JSON, positions, normals, UVs, indices, all texture bytes and all other buffer views are identical. One float32 tangent component differs by approximately 0.0001 between exports. Matched native/actual GLB renders remain applicable; final export independently passed all delivery gates."
+  }
+}

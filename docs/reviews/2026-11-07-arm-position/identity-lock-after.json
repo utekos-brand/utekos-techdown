@@ -1,0 +1,13 @@
+{
+  "basis": "Owner 2026-11-07 explicitly requests complete badge placement at outer upper-arm center. Three rigid world transforms only; source/evaluated local geometry, UVs, materials, original RGBA and size unchanged. Evidence docs/reviews/2026-11-07-arm-position; visual approval remains owner decision.",
+  "objects": {
+    "07 | original SVG logo decal": "0e7dafb8af1ace0f779d839586c71c471dfd0402e40b62e5fe64c98fcc2fc85c",
+    "07 | oval sleeve badge | ORIGINAL logo and wordmark": "407fe164f83dc0a7117cd13cc691ad22da64139c4fdefe2e133ece6896ba4ab5",
+    "Badge sewn edge": "22f3ae5f8ed7a10c1bc9d467d0d9778ef6771aff8da93220931bfcb985ba9078"
+  },
+  "previous_objects": {
+    "07 | original SVG logo decal": "cd096b1af729dc69165b24a2079564f6e555d2a739c670f59a45c96b2912e8e9",
+    "07 | oval sleeve badge | ORIGINAL logo and wordmark": "cc0663a61dc0880c84e1a18fa3c9fd2ca02dfd88fa77dd88e160d99b336ba754",
+    "Badge sewn edge": "017725f7ea78bf0fa69f3f93c1a4402b45ee628429c16e599ccdd0e90a0ce38d"
+  }
+}

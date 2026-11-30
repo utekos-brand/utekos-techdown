@@ -1,0 +1,64 @@
+{
+  "file_bytes": 63389916,
+  "json_bytes": 641672,
+  "buffer_views": 2914,
+  "accessors": 2573,
+  "morph_targets": 1135,
+  "exact_duplicate_buffer_views": 305,
+  "duplicate_bytes": 826524,
+  "duplicate_largest": [
+    {
+      "view": 51,
+      "same_as": 43,
+      "bytes": 62392
+    },
+    {
+      "view": 73,
+      "same_as": 72,
+      "bytes": 24108
+    },
+    {
+      "view": 74,
+      "same_as": 72,
+      "bytes": 24108
+    },
+    {
+      "view": 75,
+      "same_as": 72,
+      "bytes": 24108
+    },
+    {
+      "view": 76,
+      "same_as": 72,
+      "bytes": 24108
+    },
+    {
+      "view": 77,
+      "same_as": 72,
+      "bytes": 24108
+    },
+    {
+      "view": 78,
+      "same_as": 72,
+      "bytes": 24108
+    },
+    {
+      "view": 79,
+      "same_as": 72,
+      "bytes": 24108
+    },
+    {
+      "view": 80,
+      "same_as": 72,
+      "bytes": 24108
+    },
+    {
+      "view": 81,
+      "same_as": 72,
+      "bytes": 24108
+    }
+  ],
+  "gzip_bytes": 37569042,
+  "gzip_seconds": 6.8152843749994645,
+  "gzip_roundtrip_identical": true
+}

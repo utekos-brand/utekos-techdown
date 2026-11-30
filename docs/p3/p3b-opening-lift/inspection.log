@@ -1,0 +1,32 @@
+00:00.365  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-p3a.blend"
+{
+  "inspection": "READ_ONLY",
+  "saved_state": 1,
+  "product_objects": 93,
+  "body": {
+    "vertices": 30080,
+    "polygons": 29952,
+    "boundary_edges": 256,
+    "boundary_z_range": [
+      0.05999999865889549,
+      1.7450000047683716
+    ],
+    "horizontal_rings": 235,
+    "shape_keys": [
+      "Basis | original langform",
+      "Parkas | standard",
+      "Parkas | kortere"
+    ],
+    "upper_vertices_at_or_above_0_995": 13440
+  },
+  "source_sha256": "8c73aaa589e806db33f1d8370ebf93d7b88117224d585b291b16c0eca7fb0456",
+  "main_sha256": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+  "constraints": [
+    "Original main and P3a files remain protected.",
+    "An opening must cut the cloth, separate both chains and move the existing slider assembly.",
+    "A sampled geometric check does not certify cloth dynamics or continuous collisions."
+  ]
+}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

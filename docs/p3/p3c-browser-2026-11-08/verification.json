@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-08",
+  "actor": "Codex",
+  "status": "Til vurdering",
+  "scope": "P3c browser interaction, responsive layout and resource review",
+  "sources_sha256": {
+    "source/techdown.blend": "de61364f577094382ef4e0f080923ada5c6f7f6d03135f57aa0994e2336e2a8a",
+    "source/studies/techdown-parkas-p3a.blend": "726ce5655bc33961061cdec4b300e5fb8b3603714eeded8172507273cd9127fb",
+    "source/studies/techdown-parkas-p3b.blend": "209bd5d30f3fe2af02d22f53d03db6ff8d6f24da400c1246c72b8baa85ba1ad5",
+    "source/studies/techdown-parkas-p3c.blend": "b68a40c28ccf2105d996a1fcbeda84a26ab4a7696de5434dc501603c7f4aca59"
+  },
+  "native_sources_unchanged": true,
+  "native_and_animated_glb_byte_identical": true,
+  "delivery": {
+    "date": "2026-11-08",
+    "previous_generation": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/delivery-703acaf7d6da402ebe05481d50c1190c",
+    "generation": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/delivery-a32e8eedc4c74255aea1feebaa31f85a",
+    "checksums": {
+      "preview.html": "93e04bcef08a2e71157fbb5ba580285d5e3c91939f837dbadc8cc651a251932e",
+      "techdown.blend": "d4496bcb00c703529b0d3a4edf43e7583d97a252d6802ba2389bc09bbeec7a24",
+      "techdown.glb": "8b0d1aeb81ababf548cce4506ce5d8e822917879b64b038c15b247aa512a8d00"
+    },
+    "source_hashes_unchanged": true,
+    "native_and_glb_byte_identical": true,
+    "preview_bytes": 698529,
+    "scope": "Responsive viewport and touch guidance only; no product/material/export data change"
+  },
+  "http_readback": {
+    "preview.html": {
+      "status": 200,
+      "bytes": 698529,
+      "sha256": "93e04bcef08a2e71157fbb5ba580285d5e3c91939f837dbadc8cc651a251932e"
+    },
+    "techdown.glb": {
+      "status": 200,
+      "bytes": 63389916,
+      "sha256": "8b0d1aeb81ababf548cce4506ce5d8e822917879b64b038c15b247aa512a8d00"
+    }
+  },
+  "live_native_readback": {
+    "filepath": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/techdown.blend",
+    "is_dirty": false,
+    "frame": 0,
+    "product_objects": 91,
+    "protected_comparison": []
+  },
+  "browser": {
+    "engine": "Chromium",
+    "version": "157.0.8103.38",
+    "desktop": "PASS, two full forward/reverse cycles plus pause, keyboard and pointer seeking",
+    "emulated_touch": "PASS, playback/pause/seek, navigation, rotate/pinch/pan, reduced motion",
+    "physical_mobile": "NOT_CHECKED",
+    "safari_current_version": "NOT_CHECKED",
+    "responsive_sizes": [
+      [
+        320,
+        568
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "errors": "No application runtime or final resource errors observed"
+  },
+  "identity": {
+    "original_artwork_and_colors": "Preserved; native/GLB hashes unchanged; new static build exact RGBA/color PASS",
+    "web_macro_visually_inspected": true,
+    "font": "Original Google Sans Flex 120pt file; ExtraBold/Medium; loaded in browser",
+    "owner_visual_approval": "Pending"
+  },
+  "resource_observations": {
+    "glb_bytes": 63389916,
+    "whole_view_draw_calls": 92,
+    "js_heap_observed_bytes": [
+      170454204,
+      175626322
+    ],
+    "limits": "Local Chromium snapshots; excludes total process/GPU/peak memory and physical mobile/network performance"
+  },
+  "checks": {
+    "ruff": "PASS",
+    "python_tests": 26,
+    "javascript_tests": 27,
+    "static_build": "PASS",
+    "static_actual_browser": "PASS",
+    "diff_check": "PASS"
+  },
+  "screenshots_visually_inspected": {
+    "mobile-published-parka.png": "c4ea52b85fba1f0ab3a7b6b22315f499fd5985d4d4cccb5e613a2e88978d029b",
+    "static-narrow-final.png": "eb82dc7427940438bf0e5dda7ab46c02663f19697a63c3136270a14db9a2deff",
+    "mobile-parka-final.png": "8bf0c88f074dc1cda639ea22a9d58df1d9c8461711dfd6ee47a145dd15de0385",
+    "layout-390x844-after.png": "dd19eddd2bfdc5497620fe3e2daf000afa57eb7b7bac85814c2f73cdfc6bcfaf",
+    "mobile-parka-before.png": "f6ddfd378652547c3e945ac77a0c0b516707ab32ab1f462fec3af5582c06e4e9",
+    "layout-1440x900-after.png": "b04d299a5ffa90f6f5795e4f389b11f246d32ae7cabe56d553c58a45acfc9086",
+    "mobile-badge-final.png": "d02d8d68df989327ea42df7f04947d458ed3117a52423b0524e28e428ddf99bd",
+    "mobile-320x568-before.png": "6e2c4d24bbc31600c46ffcd873a192ab68e51a792b14f25698b0fe46753d31a9",
+    "layout-320x568-after.png": "d531afd5333adffe53cb881dd4bc5f274800171d911f601994b06c6e670e1c9b",
+    "desktop-parka-before.png": "e7c0e55e980c00455ea4946afa679c375ef0f33277fbba1750944ead3dda2c24",
+    "desktop-badge-final.png": "94d28a11a4fde74d857922bda031d7f5d4c453b5e409538f9fa3df737d9e8372",
+    "narrow-long-before.png": "da3baf1989e7039e807b9d34d9f1b759fd4a05fa47a0968e06bff7dcc0933f3e",
+    "mobile-844x390-before.png": "e6014c4edfb8da92058563cb0ee2b290f7801f7b5ae2385a5d24f5d3edc75053",
+    "layout-844x390-after.png": "8af8f2750c21aa39b542409e50d43be00bc00c770471c380434820f290dd0d3b"
+  },
+  "next_action": "Scoped lossless transfer/runtime optimization, then Safari and physical mobile acceptance before production integration",
+  "outside_scope": [
+    "Native garment changes",
+    "New oppfestet mode",
+    "Donning animation",
+    "Environment",
+    "Remote publishing",
+    "Agent runtime scaffolding or delegation"
+  ]
+}

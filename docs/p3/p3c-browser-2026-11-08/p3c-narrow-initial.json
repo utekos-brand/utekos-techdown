@@ -1,0 +1,114 @@
+{
+  "diagnostics": {
+    "frames": 1452,
+    "drawCalls": 92,
+    "triangles": 236909,
+    "loaded": {
+      "loaded": true,
+      "triangles": 236909
+    },
+    "camera": [
+      1.628903740774911,
+      1.5219271102193956,
+      3.8600914822549903
+    ],
+    "target": [
+      0.00005351006984710693,
+      1.0332720410078764,
+      0.0022883042693138123
+    ],
+    "bounds": {
+      "isBox3": true,
+      "min": {
+        "x": -0.2957286834716797,
+        "y": -0.9842299856245518,
+        "z": -0.6152039766311646
+      },
+      "max": {
+        "x": 0.2958357036113739,
+        "y": 2.789315342903137,
+        "z": 0.6158191561698914
+      }
+    },
+    "size": [
+      390,
+      444.5
+    ],
+    "visibility": "visible",
+    "animation": {
+      "time": 0,
+      "duration": 11.375,
+      "playing": false,
+      "step": "Langform"
+    }
+  },
+  "layout": {
+    "header": {
+      "x": 8,
+      "y": 8,
+      "width": 182.65625,
+      "height": 66,
+      "right": 190.65625,
+      "bottom": 74
+    },
+    "status": {
+      "x": 16,
+      "y": 82,
+      "width": 358,
+      "height": 15,
+      "right": 374,
+      "bottom": 97
+    },
+    "canvas": {
+      "x": 0,
+      "y": 100,
+      "width": 390,
+      "height": 444.5,
+      "right": 390,
+      "bottom": 544.5
+    },
+    "motion": {
+      "x": 12,
+      "y": 556.5,
+      "width": 366,
+      "height": 161.5,
+      "right": 378,
+      "bottom": 718
+    },
+    "nav": {
+      "x": 16,
+      "y": 734,
+      "width": 358,
+      "height": 94,
+      "right": 374,
+      "bottom": 828
+    },
+    "body": [
+      390,
+      844
+    ]
+  },
+  "resources": [
+    {
+      "name": "http://127.0.0.1:8769/techdown.glb",
+      "encodedBodySize": 63389916,
+      "decodedBodySize": 63389916,
+      "transferSize": 63390216,
+      "duration": 224
+    },
+    {
+      "name": "http://127.0.0.1:8769/favicon.ico",
+      "encodedBodySize": 335,
+      "decodedBodySize": 335,
+      "transferSize": 635,
+      "duration": 3.399999998509884
+    }
+  ],
+  "memory": {
+    "usedJSHeapSize": 170454204,
+    "totalJSHeapSize": 174942508
+  },
+  "renderer": "WebKit WebGL",
+  "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "font": true
+}

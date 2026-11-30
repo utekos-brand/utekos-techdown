@@ -1,0 +1,34 @@
+[
+  {
+    "material": "Havdyp | reference-derived body cloth PBR",
+    "normal_strength": 0.2199999988079071,
+    "roughness": "preserved variation centered near .445",
+    "ior": 1.46,
+    "specular_level": 0.3,
+    "sheen": 0
+  },
+  {
+    "material": "Havdyp | reference-derived sleeve cloth PBR",
+    "normal_strength": 0.2199999988079071,
+    "roughness": "preserved variation centered near .445",
+    "ior": 1.46,
+    "specular_level": 0.3,
+    "sheen": 0
+  },
+  {
+    "material": "Havdyp | rear pocket cloth | reference panel",
+    "normal_strength": 0.2199999988079071,
+    "roughness": "preserved variation centered near .445",
+    "ior": 1.46,
+    "specular_level": 0.3,
+    "sheen": 0
+  },
+  {
+    "material": "Havdyp | blue nylon PBR",
+    "normal_strength": 0.18000000715255737,
+    "roughness": 0.46,
+    "ior": 1.46,
+    "specular_level": 0.3,
+    "sheen": 0
+  }
+]

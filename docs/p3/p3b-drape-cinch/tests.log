@@ -1,0 +1,59 @@
+
+> utekos-techdown@0.1.0 test
+> uv run --locked python -m unittest discover -s tests -v && node --test tests/test_views.mjs
+
+test_changed_alpha_mode_fails (test_colors.ColorGateTests.test_changed_alpha_mode_fails) ... ok
+test_correct_embedded_colors_pass (test_colors.ColorGateTests.test_correct_embedded_colors_pass) ... ok
+test_nonwhite_multiplier_fails (test_colors.ColorGateTests.test_nonwhite_multiplier_fails) ... ok
+test_one_wrong_opaque_logo_pixel_fails (test_colors.ColorGateTests.test_one_wrong_opaque_logo_pixel_fails) ... ok
+test_wrong_cloth_median_fails (test_colors.ColorGateTests.test_wrong_cloth_median_fails) ... ok
+test_cancellation_after_switch_keeps_complete_published_generation (test_project.DeliveryTests.test_cancellation_after_switch_keeps_complete_published_generation) ... ok
+test_doctor_failure_does_not_start_or_migrate_delivery (test_project.DeliveryTests.test_doctor_failure_does_not_start_or_migrate_delivery) ... ok
+test_existing_directory_migrates_with_every_previous_file_retained (test_project.DeliveryTests.test_existing_directory_migrates_with_every_previous_file_retained) ... ok
+test_failed_migration_restores_original_directory (test_project.DeliveryTests.test_failed_migration_restores_original_directory) ... ok
+test_failed_switch_after_migration_keeps_complete_previous_delivery (test_project.DeliveryTests.test_failed_switch_after_migration_keeps_complete_previous_delivery) ... ok
+test_failed_switch_preserves_previous_delivery_and_cleans_candidate (test_project.DeliveryTests.test_failed_switch_preserves_previous_delivery_and_cleans_candidate) ... ok
+test_first_build_failure_leaves_no_public_or_partial_delivery (test_project.DeliveryTests.test_first_build_failure_leaves_no_public_or_partial_delivery) ... ok
+test_prepublication_failures_preserve_original_directory (test_project.DeliveryTests.test_prepublication_failures_preserve_original_directory) ... ok
+test_success_switches_all_files_and_checksums_together (test_project.DeliveryTests.test_success_switches_all_files_and_checksums_together) ... ok
+test_default_source_is_real (test_project.SourceTests.test_default_source_is_real) ... ok
+test_doctor_command_forwards_source (test_project.SourceTests.test_doctor_command_forwards_source) ... ok
+test_doctor_validates_explicit_source_with_missing_default (test_project.SourceTests.test_doctor_validates_explicit_source_with_missing_default) ... ok
+test_missing_source_fails (test_project.SourceTests.test_missing_source_fails) ... ok
+test_non_blend_source_fails (test_project.SourceTests.test_non_blend_source_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.165s
+
+OK
+Encoded material colors: PASS
+Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html
+Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html
+✔ reset remains fixed after rotation inertia (6.201583ms)
+✔ reset remains fixed after pan inertia (2.392875ms)
+✔ reset remains fixed after rotation and pan inertia (1.81275ms)
+✔ reset preserves disabled damping (1.093875ms)
+✔ front remains fixed after rotation inertia (0.59675ms)
+✔ front remains fixed after pan inertia (0.517833ms)
+✔ front remains fixed after rotation and pan inertia (0.486583ms)
+✔ front preserves disabled damping (0.430459ms)
+✔ back remains fixed after rotation inertia (0.567ms)
+✔ back remains fixed after pan inertia (0.605083ms)
+✔ back remains fixed after rotation and pan inertia (0.428708ms)
+✔ back preserves disabled damping (0.3645ms)
+✔ pocket remains fixed after rotation inertia (0.270375ms)
+✔ pocket remains fixed after pan inertia (0.483834ms)
+✔ pocket remains fixed after rotation and pan inertia (0.270583ms)
+✔ pocket preserves disabled damping (0.249833ms)
+✔ shoulder remains fixed after rotation inertia (0.66ms)
+✔ shoulder remains fixed after pan inertia (0.40225ms)
+✔ shoulder remains fixed after rotation and pan inertia (0.310375ms)
+✔ shoulder preserves disabled damping (0.242792ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.605

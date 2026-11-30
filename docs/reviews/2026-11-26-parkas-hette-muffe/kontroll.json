@@ -1,0 +1,4381 @@
+{
+  "summary": {
+    "seam_gap": 2.425733214295178e-07,
+    "zip_gap_change": 0.0013458095490932465,
+    "lip_travel": 0.14176608622074127,
+    "frames": 273,
+    "edges_per_side": 29,
+    "intersections": 0,
+    "last_frame_displacement": 0.0
+  },
+  "samples": [
+    {
+      "frame": 1,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 1,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 2,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 2,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 3,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 3,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 4,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 4,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 5,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 5,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 6,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 6,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 7,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 7,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 8,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 8,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 9,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 9,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 10,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 10,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 11,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 11,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 12,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 12,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 13,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 13,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 14,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 14,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 15,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 15,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 16,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 16,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 17,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 17,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 18,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 18,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 19,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 19,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 20,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 20,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 21,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 21,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 22,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 22,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 23,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 23,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 24,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 24,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 25,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 25,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 26,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 26,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 27,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 27,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 28,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 28,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 29,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 29,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 30,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 30,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 31,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 31,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 32,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 1.0120682418346405e-05,
+      "lip_travel": 0.00031944873626343906
+    },
+    {
+      "frame": 32,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 1.5323981642723083e-05,
+      "lip_travel": 0.00031944873626343906
+    },
+    {
+      "frame": 33,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 2.096220850944519e-05,
+      "lip_travel": 0.0006790166953578591
+    },
+    {
+      "frame": 33,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 3.2250769436359406e-05,
+      "lip_travel": 0.0006790166953578591
+    },
+    {
+      "frame": 34,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 9.399093687534332e-05,
+      "lip_travel": 0.0032054311595857143
+    },
+    {
+      "frame": 34,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.4901161193847656e-08,
+      "zip_gap_change": 0.00010527949780225754,
+      "lip_travel": 0.0032054248731583357
+    },
+    {
+      "frame": 35,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.4901161193847656e-08,
+      "zip_gap_change": 0.00011467188596725464,
+      "lip_travel": 0.006774444133043289
+    },
+    {
+      "frame": 35,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 0.00013605505228042603,
+      "lip_travel": 0.006774424575269222
+    },
+    {
+      "frame": 36,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 2.2351741790771484e-08,
+      "zip_gap_change": 0.00027221255004405975,
+      "lip_travel": 0.012118669226765633
+    },
+    {
+      "frame": 36,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.4901161193847656e-08,
+      "zip_gap_change": 0.00023754127323627472,
+      "lip_travel": 0.012118684127926826
+    },
+    {
+      "frame": 37,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 2.2351741790771484e-08,
+      "zip_gap_change": 0.000494491308927536,
+      "lip_travel": 0.021814126521348953
+    },
+    {
+      "frame": 37,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 2.2351741790771484e-08,
+      "zip_gap_change": 0.0004302170127630234,
+      "lip_travel": 0.021814212203025818
+    },
+    {
+      "frame": 38,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 2.2351741790771484e-08,
+      "zip_gap_change": 0.0004640575498342514,
+      "lip_travel": 0.030985919758677483
+    },
+    {
+      "frame": 38,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.1944189282075968e-07,
+      "zip_gap_change": 0.00032485276460647583,
+      "lip_travel": 0.03098595328629017
+    },
+    {
+      "frame": 39,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2287812012345967e-07,
+      "zip_gap_change": 0.0008472912013530731,
+      "lip_travel": 0.043739959597587585
+    },
+    {
+      "frame": 39,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0006693676114082336,
+      "lip_travel": 0.043739937245845795
+    },
+    {
+      "frame": 40,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.1920928955078125e-07,
+      "zip_gap_change": 0.0011141803115606308,
+      "lip_travel": 0.05818110331892967
+    },
+    {
+      "frame": 40,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.1920928955078125e-07,
+      "zip_gap_change": 0.0009134262800216675,
+      "lip_travel": 0.058181095868349075
+    },
+    {
+      "frame": 41,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0008858591318130493,
+      "lip_travel": 0.07146570086479187
+    },
+    {
+      "frame": 41,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.000684073194861412,
+      "lip_travel": 0.07146570086479187
+    },
+    {
+      "frame": 42,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0007519163191318512,
+      "lip_travel": 0.08470313251018524
+    },
+    {
+      "frame": 42,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2287812012345967e-07,
+      "zip_gap_change": 0.0005655959248542786,
+      "lip_travel": 0.08470308780670166
+    },
+    {
+      "frame": 43,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.1920928955078125e-07,
+      "zip_gap_change": 0.001232905313372612,
+      "lip_travel": 0.0990837961435318
+    },
+    {
+      "frame": 43,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 2.425733214295178e-07,
+      "zip_gap_change": 0.0010596290230751038,
+      "lip_travel": 0.09908363968133926
+    },
+    {
+      "frame": 44,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0013458095490932465,
+      "lip_travel": 0.11162394285202026
+    },
+    {
+      "frame": 44,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 2.3888378564151935e-07,
+      "zip_gap_change": 0.0011748168617486954,
+      "lip_travel": 0.11162377893924713
+    },
+    {
+      "frame": 45,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0012198109179735184,
+      "lip_travel": 0.12216413021087646
+    },
+    {
+      "frame": 45,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 2.4027400513659813e-07,
+      "zip_gap_change": 0.0010440554469823837,
+      "lip_travel": 0.12216392904520035
+    },
+    {
+      "frame": 46,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000977933406829834,
+      "lip_travel": 0.1305687427520752
+    },
+    {
+      "frame": 46,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.0007941573858261108,
+      "lip_travel": 0.13056859374046326
+    },
+    {
+      "frame": 47,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2287812012345967e-07,
+      "zip_gap_change": 0.0007238853722810745,
+      "lip_travel": 0.13671475648880005
+    },
+    {
+      "frame": 47,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2287812012345967e-07,
+      "zip_gap_change": 0.0005320925265550613,
+      "lip_travel": 0.13671451807022095
+    },
+    {
+      "frame": 48,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.0005368292331695557,
+      "lip_travel": 0.14048486948013306
+    },
+    {
+      "frame": 48,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 2.384185791015625e-07,
+      "zip_gap_change": 0.0003392193466424942,
+      "lip_travel": 0.14048463106155396
+    },
+    {
+      "frame": 49,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 49,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 50,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 50,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 51,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 51,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 52,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 52,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 53,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 53,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 54,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 54,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 55,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 55,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 56,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 56,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 57,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 57,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 58,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 58,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 59,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 59,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 60,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 60,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 61,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 61,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 62,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 62,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 63,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 63,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 64,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 64,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 65,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 65,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 66,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 66,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 67,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 67,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 68,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 68,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 69,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 69,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 70,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 70,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 71,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 71,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 72,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 72,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 73,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 73,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 74,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 74,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 75,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 75,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 76,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 76,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 77,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 77,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 78,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 78,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 79,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 79,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 80,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 80,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 81,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 81,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 82,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 82,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 83,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 83,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 84,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 84,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 85,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 85,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 86,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 86,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 87,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 87,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 88,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 88,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 89,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 89,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 90,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 90,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 91,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 91,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 92,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 92,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 93,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 93,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 94,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 94,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 95,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 95,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 96,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 96,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 97,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 97,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 98,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 98,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 99,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 99,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 100,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 100,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 101,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 101,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 102,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 102,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 103,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 103,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 104,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 104,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 105,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 105,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 106,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 106,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 107,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 107,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 108,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 108,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 109,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 109,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 110,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 110,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 111,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 111,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 112,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 112,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 113,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 113,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 114,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 114,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 115,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 115,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 116,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 116,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 117,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 117,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 118,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 118,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 119,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 119,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 120,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 120,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 121,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 121,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 122,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 122,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 123,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 123,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 124,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 124,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 125,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 125,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 126,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 126,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 127,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 127,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 128,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 128,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 129,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 129,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 130,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 130,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 131,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 131,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 132,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 132,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 133,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 133,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 134,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 134,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 135,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 135,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 136,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 136,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 137,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 137,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 138,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 138,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 139,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 139,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 140,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 140,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 141,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 141,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 142,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 142,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 143,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 143,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 144,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 144,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 145,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 145,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 146,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 146,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 147,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 147,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 148,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 148,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 149,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 149,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 150,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 150,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 151,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 151,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 152,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 152,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 153,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 153,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 154,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 154,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 155,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 155,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 156,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 156,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 157,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 157,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 158,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 158,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 159,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 159,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 160,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 160,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 161,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 161,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 162,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 162,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 163,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 163,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 164,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 164,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 165,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 165,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 166,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 166,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 167,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 167,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 168,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 168,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 169,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 169,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 170,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 170,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 171,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 171,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 172,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 172,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 173,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 173,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 174,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 174,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 175,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 175,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 176,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 176,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 177,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 177,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 178,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 178,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 179,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 179,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 180,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 180,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 181,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 181,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 182,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 182,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 183,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 183,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 184,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 184,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 185,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 185,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 186,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 186,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 187,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 187,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 188,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 188,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 189,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 189,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 190,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 190,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 191,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 191,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 192,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 192,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 193,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 193,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 194,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 194,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 195,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 195,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 196,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 196,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 197,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 197,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 198,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 198,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 199,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 199,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 200,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 200,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 201,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 201,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 202,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 202,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 203,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 203,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 204,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 204,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 205,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 205,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 206,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 206,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 207,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 207,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 208,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 208,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 209,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 209,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 210,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 210,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 211,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 211,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 212,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 212,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 213,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 213,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 214,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 214,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 215,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 215,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 216,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 216,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 217,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.00046812742948532104,
+      "lip_travel": 0.14176608622074127
+    },
+    {
+      "frame": 217,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000340217724442482,
+      "lip_travel": 0.14176592230796814
+    },
+    {
+      "frame": 218,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.0005368292331695557,
+      "lip_travel": 0.14048486948013306
+    },
+    {
+      "frame": 218,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 2.384185791015625e-07,
+      "zip_gap_change": 0.0003392193466424942,
+      "lip_travel": 0.14048463106155396
+    },
+    {
+      "frame": 219,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2287812012345967e-07,
+      "zip_gap_change": 0.0007238853722810745,
+      "lip_travel": 0.13671475648880005
+    },
+    {
+      "frame": 219,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2287812012345967e-07,
+      "zip_gap_change": 0.0005320925265550613,
+      "lip_travel": 0.13671451807022095
+    },
+    {
+      "frame": 220,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.000977933406829834,
+      "lip_travel": 0.1305687427520752
+    },
+    {
+      "frame": 220,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.212866607147589e-07,
+      "zip_gap_change": 0.0007941573858261108,
+      "lip_travel": 0.13056859374046326
+    },
+    {
+      "frame": 221,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0012196917086839676,
+      "lip_travel": 0.12216402590274811
+    },
+    {
+      "frame": 221,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2287812012345967e-07,
+      "zip_gap_change": 0.0010440517216920853,
+      "lip_travel": 0.12216390669345856
+    },
+    {
+      "frame": 222,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 2.384185791015625e-07,
+      "zip_gap_change": 0.0013458095490932465,
+      "lip_travel": 0.11162390559911728
+    },
+    {
+      "frame": 222,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 2.3888378564151935e-07,
+      "zip_gap_change": 0.0011747069656848907,
+      "lip_travel": 0.11162388324737549
+    },
+    {
+      "frame": 223,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.1920928955078125e-07,
+      "zip_gap_change": 0.001232905313372612,
+      "lip_travel": 0.0990837961435318
+    },
+    {
+      "frame": 223,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 2.425733214295178e-07,
+      "zip_gap_change": 0.0010596290230751038,
+      "lip_travel": 0.09908363968133926
+    },
+    {
+      "frame": 224,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0007519163191318512,
+      "lip_travel": 0.08470313251018524
+    },
+    {
+      "frame": 224,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2287812012345967e-07,
+      "zip_gap_change": 0.0005655959248542786,
+      "lip_travel": 0.08470308780670166
+    },
+    {
+      "frame": 225,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0008858572691679001,
+      "lip_travel": 0.07146573066711426
+    },
+    {
+      "frame": 225,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.000684080645442009,
+      "lip_travel": 0.07146567106246948
+    },
+    {
+      "frame": 226,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.1920928955078125e-07,
+      "zip_gap_change": 0.0011141803115606308,
+      "lip_travel": 0.05818110331892967
+    },
+    {
+      "frame": 226,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.1920928955078125e-07,
+      "zip_gap_change": 0.0009134262800216675,
+      "lip_travel": 0.058181095868349075
+    },
+    {
+      "frame": 227,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0008472800254821777,
+      "lip_travel": 0.04373987391591072
+    },
+    {
+      "frame": 227,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.000669362023472786,
+      "lip_travel": 0.043739911168813705
+    },
+    {
+      "frame": 228,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 2.9802322387695312e-08,
+      "zip_gap_change": 0.0004640519618988037,
+      "lip_travel": 0.030985906720161438
+    },
+    {
+      "frame": 228,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.2013700256829907e-07,
+      "zip_gap_change": 0.0003249291330575943,
+      "lip_travel": 0.03098588064312935
+    },
+    {
+      "frame": 229,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 2.2351741790771484e-08,
+      "zip_gap_change": 0.000494491308927536,
+      "lip_travel": 0.021814126521348953
+    },
+    {
+      "frame": 229,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 2.2351741790771484e-08,
+      "zip_gap_change": 0.0004302170127630234,
+      "lip_travel": 0.021814212203025818
+    },
+    {
+      "frame": 230,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 2.2351741790771484e-08,
+      "zip_gap_change": 0.00027220696210861206,
+      "lip_travel": 0.012118649668991566
+    },
+    {
+      "frame": 230,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.4901161193847656e-08,
+      "zip_gap_change": 0.00023754127323627472,
+      "lip_travel": 0.01211866457015276
+    },
+    {
+      "frame": 231,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 1.4901161193847656e-08,
+      "zip_gap_change": 0.00011467188596725464,
+      "lip_travel": 0.006774450186640024
+    },
+    {
+      "frame": 231,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 0.00013604853302240372,
+      "lip_travel": 0.006774431094527245
+    },
+    {
+      "frame": 232,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 9.399093687534332e-05,
+      "lip_travel": 0.0032054311595857143
+    },
+    {
+      "frame": 232,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 1.4901161193847656e-08,
+      "zip_gap_change": 0.00010527949780225754,
+      "lip_travel": 0.0032054248731583357
+    },
+    {
+      "frame": 233,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 2.096220850944519e-05,
+      "lip_travel": 0.0006790166953578591
+    },
+    {
+      "frame": 233,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 3.2250769436359406e-05,
+      "lip_travel": 0.0006790166953578591
+    },
+    {
+      "frame": 234,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 1.0120682418346405e-05,
+      "lip_travel": 0.00031945345108397305
+    },
+    {
+      "frame": 234,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 7.450580596923828e-09,
+      "zip_gap_change": 1.5323981642723083e-05,
+      "lip_travel": 0.00031945345108397305
+    },
+    {
+      "frame": 235,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 235,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 236,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 236,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 237,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 237,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 238,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 238,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 239,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 239,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 240,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 240,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 241,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 241,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 242,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 242,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 243,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 243,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 244,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 244,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 245,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 245,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 246,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 246,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 247,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 247,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 248,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 248,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 249,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 249,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 250,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 250,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 251,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 251,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 252,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 252,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 253,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 253,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 254,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 254,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 255,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 255,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 256,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 256,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 257,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 257,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 258,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 258,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 259,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 259,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 260,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 260,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 261,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 261,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 262,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 262,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 263,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 263,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 264,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 264,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 265,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 265,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 266,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 266,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 267,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 267,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 268,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 268,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 269,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 269,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 270,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 270,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 271,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 271,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 272,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 272,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 273,
+      "side": -1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    },
+    {
+      "frame": 273,
+      "side": 1,
+      "intersections": 0,
+      "seam_gap": 0.0,
+      "zip_gap_change": 0.0,
+      "lip_travel": 0.0
+    }
+  ]
+}

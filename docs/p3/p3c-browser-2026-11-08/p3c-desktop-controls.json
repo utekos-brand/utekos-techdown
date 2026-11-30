@@ -1,0 +1,68 @@
+[
+  {
+    "step": "reverse-complete",
+    "state": {
+      "time": 0,
+      "duration": 11.375,
+      "playing": false,
+      "step": "Langform"
+    }
+  },
+  {
+    "step": "pointer-scrub",
+    "state": {
+      "time": 5.6875,
+      "duration": 11.375,
+      "playing": false,
+      "step": "Løfter nederdelen på innsiden"
+    }
+  },
+  {
+    "step": "Forfra",
+    "camera": [
+      0,
+      1.0300000000000002,
+      4.8
+    ]
+  },
+  {
+    "step": "Bakfra",
+    "camera": [
+      5.878304635907295e-16,
+      1.0300000000000002,
+      -4.8
+    ]
+  },
+  {
+    "step": "Skulder",
+    "camera": [
+      0.62,
+      1.9799999999999998,
+      0.45000000000000007
+    ]
+  },
+  {
+    "step": "Armlogo",
+    "camera": [
+      0.75,
+      1.414,
+      0.00800000000000003
+    ]
+  },
+  {
+    "step": "Baklomme",
+    "camera": [
+      1.2368932671388267e-16,
+      0.25000000000000006,
+      -1.1
+    ]
+  },
+  {
+    "step": "Sentrer modellen",
+    "camera": [
+      1.2688270334193916,
+      1.6418556676385663,
+      3.2126552442084355
+    ]
+  }
+]

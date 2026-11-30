@@ -1,0 +1,968 @@
+{
+  "main": {
+    "gltf-validation.json": {
+      "uri": "techdown.glb",
+      "mimeType": "model/gltf-binary",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "validatedAt": "2026-11-05T20:54:24.586Z",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 7,
+        "numHints": 0,
+        "messages": [
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/0"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/1"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/2"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/3"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/4"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/5"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1800x2000.",
+            "severity": 2,
+            "pointer": "/images/8"
+          }
+        ],
+        "truncated": false
+      },
+      "info": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.2.41",
+        "extensionsUsed": [
+          "KHR_materials_specular",
+          "KHR_materials_ior",
+          "KHR_texture_transform"
+        ],
+        "extensionsRequired": [
+          "KHR_texture_transform"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 11130548
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/1",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/2",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/3",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/4",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/5",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/6",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 512,
+              "height": 512,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/7",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 512,
+              "height": 512,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/8",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1800,
+              "height": 2000,
+              "format": "rgba",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/9",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 512,
+              "height": 128,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 19,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 90,
+        "totalVertexCount": 142587,
+        "totalTriangleCount": 235695,
+        "maxUVs": 1,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    "color-validation.json": {
+      "status": "PASS",
+      "target_srgb": {
+        "outer_srgb": "#27293D",
+        "logo_srgb": "#b94700"
+      },
+      "materials": {
+        "Havdyp | reference-derived body cloth PBR": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        },
+        "Havdyp | reference-derived sleeve cloth PBR": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        },
+        "Havdyp | rear pocket cloth | reference panel": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        },
+        "Havdyp | blue nylon PBR": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        }
+      },
+      "logo_opaque_rgb": [
+        185,
+        71,
+        0
+      ],
+      "logo_alpha": "BLEND"
+    },
+    "reimport-validation.json": {
+      "native_reopen": "PASS",
+      "before": {
+        "objects": 90,
+        "triangles": 235695,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          -0.0009106788784265518
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "reimport": {
+        "objects": 90,
+        "triangles": 235695,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          -0.0009106788784265518
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "max_bounds_error_m": 0.0
+    },
+    "export-validation.json": {
+      "source_sha256": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+      "metrics": {
+        "objects": 90,
+        "triangles": 235695,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          -0.0009106788784265518
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "source_objects_unchanged": true
+    },
+    "checksums.json": {
+      "preview.html": "9aa4cb7b502985846de82a329953062c4d2b995447eaf3e6588733e609710ee7",
+      "techdown.blend": "1897a85bb247f34ef26ab73895a729a126eb2d3bb8b478e5b8fd5cd2cb6a57e4",
+      "techdown.glb": "2c331e3235583cb5426f9c356ccf151a13058b10504687a621c12621b7142b7b"
+    }
+  },
+  "open": {
+    "gltf-validation.json": {
+      "uri": "techdown.glb",
+      "mimeType": "model/gltf-binary",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "validatedAt": "2026-11-05T20:54:07.713Z",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 7,
+        "numHints": 0,
+        "messages": [
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/0"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/1"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/2"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/3"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/4"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/5"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1800x2000.",
+            "severity": 2,
+            "pointer": "/images/8"
+          }
+        ],
+        "truncated": false
+      },
+      "info": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.2.41",
+        "extensionsUsed": [
+          "KHR_materials_specular",
+          "KHR_materials_ior",
+          "KHR_texture_transform"
+        ],
+        "extensionsRequired": [
+          "KHR_texture_transform"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 11203664
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/1",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/2",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/3",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/4",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/5",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/6",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 512,
+              "height": 512,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/7",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 512,
+              "height": 512,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/8",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1800,
+              "height": 2000,
+              "format": "rgba",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/9",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 512,
+              "height": 128,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 19,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 92,
+        "totalVertexCount": 143522,
+        "totalTriangleCount": 236909,
+        "maxUVs": 1,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    "color-validation.json": {
+      "status": "PASS",
+      "target_srgb": {
+        "outer_srgb": "#27293D",
+        "logo_srgb": "#b94700"
+      },
+      "materials": {
+        "Havdyp | reference-derived body cloth PBR": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        },
+        "Havdyp | reference-derived sleeve cloth PBR": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        },
+        "Havdyp | rear pocket cloth | reference panel": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        },
+        "Havdyp | blue nylon PBR": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        }
+      },
+      "logo_opaque_rgb": [
+        185,
+        71,
+        0
+      ],
+      "logo_alpha": "BLEND"
+    },
+    "reimport-validation.json": {
+      "native_reopen": "PASS",
+      "before": {
+        "objects": 92,
+        "triangles": 236909,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.5436760187149048,
+          0.0021057389676570892
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "reimport": {
+        "objects": 92,
+        "triangles": 236909,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.5436760187149048,
+          0.0021057389676570892
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "max_bounds_error_m": 0.0
+    },
+    "export-validation.json": {
+      "source_sha256": "bef851a603af6fd505b42b155e8cc0334572de38a26eab6117162b615a4c8eed",
+      "metrics": {
+        "objects": 92,
+        "triangles": 236909,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.5436760187149048,
+          0.0021057389676570892
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "source_objects_unchanged": true
+    },
+    "checksums.json": {
+      "preview.html": "4e162aa537f320a508a7595d1e522b6ebb740e76ec92e2367cbc214208816dd3",
+      "techdown.blend": "323d58a7137190234b3054b5c0773dc94a54293dc74249ef094c2730f7c236ec",
+      "techdown.glb": "04b3d15c93b8416e5e24c24386ec5386cb74193c4a7ed1950ca83c11d76e5ea5"
+    }
+  },
+  "parka": {
+    "gltf-validation.json": {
+      "uri": "techdown.glb",
+      "mimeType": "model/gltf-binary",
+      "validatorVersion": "2.0.0-dev.3.10",
+      "validatedAt": "2026-11-05T20:54:30.710Z",
+      "issues": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 7,
+        "numHints": 0,
+        "messages": [
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/0"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/1"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/2"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/3"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/4"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1024x1536.",
+            "severity": 2,
+            "pointer": "/images/5"
+          },
+          {
+            "code": "IMAGE_NPOT_DIMENSIONS",
+            "message": "Image has non-power-of-two dimensions: 1800x2000.",
+            "severity": 2,
+            "pointer": "/images/8"
+          }
+        ],
+        "truncated": false
+      },
+      "info": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.2.41",
+        "extensionsUsed": [
+          "KHR_materials_specular",
+          "KHR_materials_ior",
+          "KHR_texture_transform"
+        ],
+        "extensionsRequired": [
+          "KHR_texture_transform"
+        ],
+        "resources": [
+          {
+            "pointer": "/buffers/0",
+            "mimeType": "application/gltf-buffer",
+            "storage": "glb",
+            "byteLength": 11195912
+          },
+          {
+            "pointer": "/images/0",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/1",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/2",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/3",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/4",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/5",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1024,
+              "height": 1536,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/6",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 512,
+              "height": 512,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/7",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 512,
+              "height": 512,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/8",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 1800,
+              "height": 2000,
+              "format": "rgba",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          },
+          {
+            "pointer": "/images/9",
+            "mimeType": "image/png",
+            "storage": "buffer-view",
+            "image": {
+              "width": 512,
+              "height": 128,
+              "format": "rgb",
+              "primaries": "srgb",
+              "transfer": "srgb",
+              "bits": 8
+            }
+          }
+        ],
+        "animationCount": 0,
+        "materialCount": 19,
+        "hasMorphTargets": false,
+        "hasSkins": false,
+        "hasTextures": true,
+        "hasDefaultScene": true,
+        "drawCallCount": 92,
+        "totalVertexCount": 143522,
+        "totalTriangleCount": 236909,
+        "maxUVs": 1,
+        "maxInfluences": 0,
+        "maxAttributes": 4
+      }
+    },
+    "color-validation.json": {
+      "status": "PASS",
+      "target_srgb": {
+        "outer_srgb": "#27293D",
+        "logo_srgb": "#b94700"
+      },
+      "materials": {
+        "Havdyp | reference-derived body cloth PBR": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        },
+        "Havdyp | reference-derived sleeve cloth PBR": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        },
+        "Havdyp | rear pocket cloth | reference panel": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        },
+        "Havdyp | blue nylon PBR": {
+          "encoded_rgb_or_texture_median": [
+            39,
+            41,
+            61
+          ]
+        }
+      },
+      "logo_opaque_rgb": [
+        185,
+        71,
+        0
+      ],
+      "logo_alpha": "BLEND"
+    },
+    "reimport-validation.json": {
+      "native_reopen": "PASS",
+      "before": {
+        "objects": 92,
+        "triangles": 236909,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          0.5150013566017151
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12834537029266357,
+          2.0644383430480957
+        ]
+      },
+      "reimport": {
+        "objects": 92,
+        "triangles": 236909,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          0.5150013566017151
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12834537029266357,
+          2.0644383430480957
+        ]
+      },
+      "max_bounds_error_m": 0.0
+    },
+    "export-validation.json": {
+      "source_sha256": "d67f512329da3a75ea5543091542a4e96af13123f0d238f3e3f04f89bafd904a",
+      "metrics": {
+        "objects": 92,
+        "triangles": 236909,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          0.5150013566017151
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12834537029266357,
+          2.0644383430480957
+        ]
+      },
+      "source_objects_unchanged": true
+    },
+    "checksums.json": {
+      "preview.html": "2aebaf99b809df155e10375bdbba95b997b8b89eb31431da7ae29f347ab6a6c5",
+      "techdown.blend": "4129a26405b0527046b80a5e43034c9cfaba75311ff422e6e65230015a395ba1",
+      "techdown.glb": "3492a9f2eb3b6333ead5f2f539e3fb12f1ddfc83a87ced63964f2609b11207ee"
+    }
+  }
+}

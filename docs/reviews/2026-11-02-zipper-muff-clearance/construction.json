@@ -1,0 +1,22 @@
+[
+  {
+    "side": -1,
+    "arc_length_model_units": 0.7785852061518844,
+    "teeth_per_row": 249,
+    "row_pitch_model_units": 0.003102751831935279,
+    "tape_width_model_units": 0.0106,
+    "sections": 181,
+    "max_outward_adjustment": 0.011880850325234393,
+    "muff_edge_margin_after_tape_half_width": 0.0015
+  },
+  {
+    "side": 1,
+    "arc_length_model_units": 0.7775493035728955,
+    "teeth_per_row": 248,
+    "row_pitch_model_units": 0.003111085901503611,
+    "tape_width_model_units": 0.0106,
+    "sections": 181,
+    "max_outward_adjustment": 0.011880850325234393,
+    "muff_edge_margin_after_tape_half_width": 0.0015
+  }
+]

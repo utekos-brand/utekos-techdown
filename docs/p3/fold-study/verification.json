@@ -1,0 +1,210 @@
+{
+  "date": "2026-11-02",
+  "phase": "P3a",
+  "status": "First end-state study for review; phase ongoing",
+  "mechanism_authority": "Owner explanation in current prompt; original attached images are end-state sources.",
+  "main_source_sha256_unchanged": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f",
+  "study_path": "source/studies/techdown-parkas-p3a.blend",
+  "study_sha256": "e6510199708c0e7e2cfce53740810cb895d7e527f0e137ca01dcf73325780672",
+  "geometry": {
+    "native_reopen": "PASS",
+    "all_endpoints_and_repeated_switching": "PASS",
+    "long_basis_restoration": "PASS",
+    "states": {
+      "0": {
+        "triangles": 219199,
+        "degenerate_triangles": 0,
+        "bounds": [
+          [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            -0.0009106788784265518
+          ],
+          [
+            0.2958357036113739,
+            0.12946948409080505,
+            2.0644383430480957
+          ]
+        ],
+        "protected_objects": 64,
+        "upper_body_max_displacement": 0.0,
+        "source_meshes_uvs_materials": "PASS",
+        "drivers_valid": true
+      },
+      "1": {
+        "triangles": 219199,
+        "degenerate_triangles": 0,
+        "bounds": [
+          [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.5080320239067078
+          ],
+          [
+            0.2958357036113739,
+            0.12834537029266357,
+            2.0644383430480957
+          ]
+        ],
+        "protected_objects": 64,
+        "upper_body_max_displacement": 0.0,
+        "source_meshes_uvs_materials": "PASS",
+        "drivers_valid": true,
+        "inner_cloth_samples_against_outer": 3840,
+        "min_inner_cloth_outer_surface_distance": 0.026566121727228165,
+        "raised_original_hem_z": [
+          0.925000011920929,
+          0.925000011920929
+        ]
+      },
+      "2": {
+        "triangles": 219199,
+        "degenerate_triangles": 0,
+        "bounds": [
+          [
+            -0.2957286834716797,
+            -0.13404609262943268,
+            0.5830307006835938
+          ],
+          [
+            0.2958357036113739,
+            0.12834537029266357,
+            2.0644383430480957
+          ]
+        ],
+        "protected_objects": 64,
+        "upper_body_max_displacement": 0.0,
+        "source_meshes_uvs_materials": "PASS",
+        "drivers_valid": true,
+        "inner_cloth_samples_against_outer": 3840,
+        "min_inner_cloth_outer_surface_distance": 0.02599627710878849,
+        "raised_original_hem_z": [
+          0.925000011920929,
+          0.925000011920929
+        ]
+      }
+    },
+    "main_source_sha256": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f",
+    "study_sha256": "e6510199708c0e7e2cfce53740810cb895d7e527f0e137ca01dcf73325780672",
+    "limits": [
+      "Inner/outer clearance is sampled, not continuous self-collision certification.",
+      "Shape geometry is an authored approximation, not measured cloth simulation.",
+      "The discrete native state switch is not a motion sequence."
+    ]
+  },
+  "construction": {
+    "changed": [
+      "01 | continuous quilted body",
+      "10 | rear pocket | double mouth topstitch",
+      "10 | rear pocket | folded mouth binding",
+      "10 | rear pocket | inner mouth facing",
+      "10 | rear pocket | side and lower attachment stitches",
+      "10 | rear pocket | unquilted outer panel",
+      "Body seam 0.060",
+      "Body seam 0.200",
+      "Body seam 0.350",
+      "Body seam 0.500",
+      "Bottom drawcord loop",
+      "Hem lining | open underside",
+      "Utekos TechDown - Havdyp"
+    ],
+    "editable": [
+      "01 | continuous quilted body",
+      "10 | rear pocket | double mouth topstitch",
+      "10 | rear pocket | folded mouth binding",
+      "10 | rear pocket | inner mouth facing",
+      "10 | rear pocket | side and lower attachment stitches",
+      "10 | rear pocket | unquilted outer panel",
+      "Body seam 0.060",
+      "Body seam 0.200",
+      "Body seam 0.350",
+      "Body seam 0.500",
+      "Bottom drawcord loop",
+      "Hem lining | open underside",
+      "Utekos TechDown - Havdyp"
+    ],
+    "protected_objects": 64,
+    "protected_comparison": "PASS",
+    "body_basis_topology_uv": "PASS",
+    "upper_body_vertices_protected": 13440,
+    "upper_body_max_displacement": 0,
+    "shape_key_objects": 12,
+    "controller": "Utekos TechDown - Havdyp [Parkas tilstand]",
+    "states": {
+      "0": "Original long basis",
+      "1": "Standard inward fold",
+      "2": "Shorter inward fold"
+    },
+    "model_units": {
+      "inner_hem_hip_z": 0.925,
+      "turn_radius": 0.02,
+      "standard_turn_start_z": 0.535,
+      "shorter_turn_start_z": 0.61
+    },
+    "limits": [
+      "Reference-led end states; no physical cloth simulation or material-length calibration.",
+      "Endpoint switch only; interpolation is not the lift sequence.",
+      "Existing drawcord and toggle details still need reference verification."
+    ]
+  },
+  "checks": {
+    "ruff_scripts_addon_tests": "PASS",
+    "ruff_p3_study_scripts": "PASS",
+    "npm_test": "PASS: 19 Python + 20 JavaScript",
+    "npm_run_build_main_long_form": "PASS",
+    "isolated_P3a_static_delivery": "PASS: normal export, sanitize, validator, colors, native reopen, reimport, preview gates",
+    "gltf_validator": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "color_validation": "PASS",
+    "reimport": "PASS: identical 76 renderable objects, 219199 triangles, 0 degenerates, bounds error 0"
+  },
+  "visual_review": {
+    "native": [
+      "front",
+      "back",
+      "inside-hem",
+      "shorter-front",
+      "diagnostic section",
+      "MCP front/back/right"
+    ],
+    "actual_glb": [
+      "front",
+      "back",
+      "inside-hem"
+    ],
+    "browser": "PASS: separate static endpoint preview loaded in Safari at 127.0.0.1:8767/preview.html; whole parkas visible and loading indicator cleared. Desktop review only.",
+    "mobile_navigation_and_all_view_buttons": "NOT_CHECKED for this P3 preview. Original rear-pocket target is designed for long mode; pocket is inside in parka mode.",
+    "owner_approval": "PENDING"
+  },
+  "live_readback": {
+    "filepath": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-p3a.blend",
+    "state": 1,
+    "product_snapshot_matches_final": true,
+    "source_sha256": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f",
+    "study_sha256": "e6510199708c0e7e2cfce53740810cb895d7e527f0e137ca01dcf73325780672",
+    "dirty": false
+  },
+  "limits": [
+    "Authored reference-led geometry, not a measured cloth simulation.",
+    "Two discrete parka lengths demonstrate adjustment; no claim these bound real product range.",
+    "Exact inner drawcord/toggle connection remains to be modeled and verified.",
+    "No lift animation, unzipping motion, rig or interactive mode switch exported.",
+    "Inner clearance is sampled, not a proof of continuous collision freedom."
+  ],
+  "images_sha256": {
+    "glb-back.png": "3a0919762611176e6d46b09f3251a71550783009657801ff1641607820f59ffe",
+    "glb-front.png": "13d7729918e922d3285b3c33e6c25c960c81a730f91705ba820c74fa7885a243",
+    "glb-inside-hem.png": "5e835d9ab6bb17157ebf9b98a2bdb2c9ff66d5f822cc318176fc599bc642e260",
+    "glb-side.png": "1cb495def458140f868f7dbd845164aec8c4409f20c414fe3e944d4e83871390",
+    "glb-three-quarter.png": "03cd11ca972746d50df7682e9118b4721ee5f3130aa1ee16d0667d563564f25e",
+    "native-back.png": "93c3cb341410b3c11ac9895da7f1e9275d2538eeeaf2646b685aba52f7c16394",
+    "native-front.png": "bd6d8959264002c58ac437acf6b20a02c52907a1d2fcae415fe7dc79096ade62",
+    "native-inside-hem.png": "9aa4922231cc55e9870035ea4b7f9fbe05fff9457f7062c89d815d3d6d56aae1",
+    "native-side.png": "f095fce2a836374246752bf9fbaac36977051259b9adb75665b81ae188e18255",
+    "native-three-quarter.png": "2de5f1791e179c5e147f3af8774f22b0feb9377721309cb423f4598fa7e640e5",
+    "section-inside.png": "79cb646333ccf07e5669632b06adc4f6036feb3b4cc16e53d3874a74eec51a39",
+    "shorter-front.png": "01575f9fd9bb6000cbbd04b765f59fc9e98aff57dd6573cc1e3383c8d4cad38e"
+  }
+}

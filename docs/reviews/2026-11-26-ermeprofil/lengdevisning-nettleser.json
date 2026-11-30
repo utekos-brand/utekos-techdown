@@ -1,0 +1,27 @@
+{
+  "loaded": {
+    "loaded": true,
+    "triangles": 236909
+  },
+  "playback": {
+    "stopped": {
+      "time": 0.2833000000000011,
+      "duration": 11.375,
+      "playing": false,
+      "step": "Åpner glidelåsene"
+    },
+    "end": {
+      "time": 11.375,
+      "duration": 11.375,
+      "playing": false,
+      "step": "Parkasmodus"
+    },
+    "mid": {
+      "time": 5.6875,
+      "duration": 11.375,
+      "playing": false,
+      "step": "Løfter nederdelen på innsiden"
+    }
+  },
+  "errors": []
+}

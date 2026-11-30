@@ -1,0 +1,87 @@
+00:00.403  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/techdown.blend"
+07:16:42 | INFO: Data are loaded, start creating Blender stuff
+07:16:42 | INFO: Blender create Mesh node 01 | continuous quilted body.001
+07:16:42 | INFO: Blender create Mesh node 02 | Left | badge arm quilted sleeve.001
+07:16:42 | INFO: Blender create Mesh node 02 | Right quilted sleeve.001
+07:16:42 | INFO: Blender create Mesh node 03 | Left | badge arm cuff with thumb opening.001
+07:16:42 | INFO: Blender create Mesh node 03 | Right cuff with thumb opening.001
+07:16:42 | INFO: Blender create Mesh node 04 | hood dark inner lining.001
+07:16:42 | INFO: Blender create Mesh node 04 | hood outer shell.001
+07:16:42 | INFO: Blender create Mesh node 05 | insulated hand muff.001
+07:16:42 | INFO: Blender create Mesh node 06 | V zipper tape 1 | fitted P2.001
+07:16:42 | INFO: Blender create Mesh node 06 | V zipper tape -1 | fitted P2.001
+07:16:42 | INFO: Blender create Mesh node 06 | zipper teeth | fitted P2.001
+07:16:42 | INFO: Blender create Mesh node Logo v2 | original 9 by 10 artwork UV.001
+07:16:42 | INFO: Blender create Mesh node Logo v2 | smooth oval rubber control surface.001
+07:16:42 | INFO: Blender create Mesh node 10 | rear pocket | double mouth topstitch
+07:16:42 | INFO: Blender create Mesh node 10 | rear pocket | folded mouth binding.001
+07:16:42 | INFO: Blender create Mesh node 10 | rear pocket | inner mouth facing.001
+07:16:42 | INFO: Blender create Mesh node 10 | rear pocket | side and lower attachment stitches
+07:16:42 | INFO: Blender create Mesh node 10 | rear pocket | unquilted outer panel.001
+07:16:42 | INFO: Blender create Mesh node Badge sewn edge.001
+07:16:42 | INFO: Blender create Mesh node Body seam 0.060
+07:16:42 | INFO: Blender create Mesh node Body seam 0.200
+07:16:42 | INFO: Blender create Mesh node Body seam 0.350
+07:16:42 | INFO: Blender create Mesh node Body seam 0.500
+07:16:42 | INFO: Blender create Mesh node Body seam 0.665
+07:16:42 | INFO: Blender create Mesh node Body seam 0.855
+07:16:42 | INFO: Blender create Mesh node Body seam 0.995
+07:16:42 | INFO: Blender create Mesh node Body seam 1.155
+07:16:42 | INFO: Blender create Mesh node Body seam 1.315
+07:16:42 | INFO: Blender create Mesh node Body seam 1.465
+07:16:42 | INFO: Blender create Mesh node Body seam 1.595
+07:16:42 | INFO: Blender create Mesh node Body seam 1.745
+07:16:42 | INFO: Blender create Mesh node Bottom drawcord loop
+07:16:42 | INFO: Blender create Mesh node Cuff edge Left | badge arm
+07:16:42 | INFO: Blender create Mesh node Cuff edge Left | badge arm.001
+07:16:42 | INFO: Blender create Mesh node Cuff edge Right
+07:16:42 | INFO: Blender create Mesh node Cuff edge Right.001
+07:16:42 | INFO: Blender create Mesh node Hem lining | open underside.001
+07:16:42 | INFO: Blender create Mesh node Hood adjustment cord 1
+07:16:42 | INFO: Blender create Mesh node Hood adjustment cord -1
+07:16:42 | INFO: Blender create Mesh node Cube.005
+07:16:42 | INFO: Blender create Mesh node Cube.003
+07:16:42 | INFO: Blender create Mesh node Hood opening | bound fabric edge
+07:16:42 | INFO: Blender create Mesh node Hood panel stitch 0.038
+07:16:42 | INFO: Blender create Mesh node Hood panel stitch -0.038
+07:16:42 | INFO: Blender create Mesh node Cube.002
+07:16:42 | INFO: Blender create Mesh node Lower section joining seam 0.851
+07:16:42 | INFO: Blender create Mesh node Lower section joining seam 0.858
+07:16:42 | INFO: Blender create Mesh node Muff horizontal seam 1.015
+07:16:42 | INFO: Blender create Mesh node Muff horizontal seam 1.250
+07:16:42 | INFO: Blender create Mesh node Muff side opening 1
+07:16:42 | INFO: Blender create Mesh node Muff side opening -1
+07:16:42 | INFO: Blender create Mesh node Neck facing | fitted folded return.001
+07:16:42 | INFO: Blender create Mesh node Orange zipper pull cord 1.001
+07:16:42 | INFO: Blender create Mesh node Orange zipper pull cord -1.001
+07:16:42 | INFO: Blender create Mesh node Rubber zipper pull 1 | reference geometry.001
+07:16:42 | INFO: Blender create Mesh node Rubber zipper pull -1 | reference geometry.001
+07:16:42 | INFO: Blender create Mesh node Cube.006
+07:16:42 | INFO: Blender create Mesh node Side hem drawcord
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.15
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.31
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.48
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.65
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.82
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 1.00
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Right 0.15
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Right 0.31
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Right 0.48
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Right 0.65
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Right 0.82
+07:16:42 | INFO: Blender create Mesh node Sleeve stitch Right 1.00
+07:16:42 | INFO: Blender create Mesh node Upper-arm orange pull
+07:16:42 | INFO: Blender create Mesh node Upper-arm pocket zipper
+07:16:42 | INFO: Blender create Mesh node Curve.004
+07:16:42 | INFO: Blender create Mesh node Curve.003
+07:16:42 | INFO: Blender create Mesh node Zipper slider 1 | reference geometry.001
+07:16:42 | INFO: Blender create Mesh node Zipper slider -1 | reference geometry.001
+07:16:42 | INFO: glTF import finished in 0.50s
+00:09.963  render           | Saved: '/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/docs/reviews/2026-11-02-zipper-tracks/glb-front.png'
+00:44.986  render           | Saved: '/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/docs/reviews/2026-11-02-zipper-tracks/glb-right-top.png'
+01:15.062  render           | Saved: '/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/docs/reviews/2026-11-02-zipper-tracks/glb-left-top.png'
+02:05.242  render           | Saved: '/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/docs/reviews/2026-11-02-zipper-tracks/glb-middle.png'
+02:35.895  render           | Saved: '/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/docs/reviews/2026-11-02-zipper-tracks/glb-lower.png'
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

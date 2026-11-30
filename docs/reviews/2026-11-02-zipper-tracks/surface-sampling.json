@@ -1,0 +1,16 @@
+{
+  "06 | V zipper tape -1": {
+    "samples": 1440,
+    "min_y_clearance": 0.0001499950885772705,
+    "max_y_clearance": 0.0031157806515693665,
+    "max_nearest_surface_distance": 0.0017003827961161733,
+    "behind_more_than_0.0001": 0
+  },
+  "06 | V zipper tape 1": {
+    "samples": 1440,
+    "min_y_clearance": 0.0001499950885772705,
+    "max_y_clearance": 0.00573376938700676,
+    "max_nearest_surface_distance": 0.0013376270653679967,
+    "behind_more_than_0.0001": 0
+  }
+}

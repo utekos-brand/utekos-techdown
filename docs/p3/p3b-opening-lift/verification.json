@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-05",
+  "actor": "Codex",
+  "scope": "Bounded P3b opening/inward-lift/closing native trial; main and P3a preserved",
+  "sources": {
+    "source/techdown.blend": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+    "source/studies/techdown-parkas-p3a.blend": "8c73aaa589e806db33f1d8370ebf93d7b88117224d585b291b16c0eca7fb0456",
+    "source/studies/techdown-parkas-p3b.blend": "7dfe66f2bf4b847b3f363ef8803253945287eb1c8f58a3e459b60d8ff906b323"
+  },
+  "native_verification": "native-verification.json",
+  "delivery_verification": "delivery-verification.json",
+  "inspected_native_and_actual_glb_images": [
+    "native-opening-half.png",
+    "native-open-front.png",
+    "native-lift-half.png",
+    "native-inside.png",
+    "native-parka.png",
+    "native-final-back.png",
+    "native-final-hem-below.png",
+    "glb-open-open-front.png",
+    "glb-final-parka.png",
+    "glb-final-back.png",
+    "glb-final-hem-below.png"
+  ],
+  "checks": {
+    "ruff": "PASS",
+    "npm_test": {
+      "status": "PASS",
+      "python": 19,
+      "javascript": 20
+    },
+    "npm_run_build": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "browser": {
+    "status": "NOT_CHECKED",
+    "reason": "CUA IAB browser access host is unavailable",
+    "http_status_only": 200,
+    "open_preview": "http://127.0.0.1:8768/p3b-open-review/preview.html",
+    "parka_preview": "http://127.0.0.1:8768/p3b-trial-review/preview.html"
+  },
+  "owner_visual_approval": "NOT_OBTAINED",
+  "remaining": [
+    "Natural front-panel draping and cloth distribution",
+    "Explicit drawcord cinching action",
+    "Physical calibration, padded open-edge construction and hand contact",
+    "P3c animated GLB/runtime is not started"
+  ],
+  "video": {
+    "file": "p3b-mechanism-trial.mp4",
+    "sha256": "c2d4a701f879fbd2727268b5b710231c7b729946424bbca28f392349ff6a067c",
+    "metadata": "video-verification.json",
+    "duration_seconds": 9.375,
+    "fps": 24,
+    "size": [
+      640,
+      800
+    ],
+    "inspected_frames": [
+      "video-frames/frame-00.png",
+      "video-frames/frame-01.png",
+      "video-frames/frame-02.png",
+      "video-frames/frame-03.png",
+      "video-frames/frame-04.png",
+      "video-frames/frame-05.png",
+      "video-frames/frame-06.png",
+      "video-frames/frame-07.png"
+    ],
+    "render_source_sha256": "cd9a90c555494fd6b7ec2683852873da7e81cceaa68ba04b1ad6b9af7cd6362a",
+    "retained_render_source": "video-source.blend",
+    "source_difference": "Final authoring file additionally gates the slider path when P3b is disabled. The active trial motion is unchanged.",
+    "full_ui_playback": "NOT_CHECKED"
+  },
+  "live_final": {
+    "filepath": "source/studies/techdown-parkas-p3b.blend",
+    "dirty": false,
+    "frame": 1,
+    "snapshot_comparison": "PASS",
+    "view": "Centered through installed Utekos sidebar operator; no garment transform edits"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "changed_or_added": [
+    "01 | continuous quilted body",
+    "02 | Left | badge arm quilted sleeve",
+    "02 | Right quilted sleeve",
+    "04 | hood dark inner lining",
+    "04 | hood opening | folded nylon return",
+    "04 | hood outer shell",
+    "05 | insulated hand muff",
+    "Body seam 1.595",
+    "Hood adjustment cord -1",
+    "Hood adjustment cord 1",
+    "Hood cord lock -1",
+    "Hood cord lock 1",
+    "Hood opening | bound fabric edge",
+    "Hood panel stitch -0.038",
+    "Hood panel stitch 0.038",
+    "Hood rear adjustment tab",
+    "Muff side opening -1",
+    "Muff side opening 1"
+  ],
+  "protected": 78,
+  "source": "techdown-parkas-ermeprofil.blend",
+  "donor": "techdown-langform-ermeprofil.blend"
+}

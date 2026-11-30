@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-31",
+  "source_sha256": "407827289803285965c7a05422a42d1389ff05f9d58ab7484cf7382958ec83eb",
+  "checks": {
+    "ruff": "PASS",
+    "python_tests": "PASS: 19",
+    "orbit_controls_tests": "PASS: 20",
+    "build": "PASS",
+    "glTF": "PASS: 0 errors, 0 warnings",
+    "native_reopen": "PASS",
+    "reimport": "PASS: 74 objects, 209111 triangles, 0 degenerate, bounds error 0",
+    "encoded_colors": "PASS",
+    "protected_objects": "PASS: 69 unchanged",
+    "native_detail_render": "PASS: front/back inspected",
+    "glb_detail_render": "PASS: front/back inspected",
+    "browser": "PASS: Safari HTTP, loaded whole garment, center/front/back/shoulder/pocket controls",
+    "narrow_view": "PASS: 390x844, controls wrap and are visible",
+    "free_rotation_pan_zoom": "NOT_CHECKED: final native UI drag returned noWindowsAvailable; no completion claim",
+    "visual_approval": "UNKNOWN: awaits user review"
+  },
+  "limits": [
+    "Hidden hood construction is a modeling interpretation, not a verified sewing pattern.",
+    "The new neck band and existing light seams remain visible; material realism is a separate task.",
+    "No material, logo placement, zipper hardware, rigging or animation changes.",
+    "390px status text crosses the lower product silhouette; preview UI was outside this geometry edit."
+  ],
+  "delivery_checksums": {
+    "preview.html": "b973541d9bcdc835f75c27affe4ae881f09802162c9a3dccc5ebbd7473bc70b3",
+    "techdown.blend": "43fb1558447b7952e639503a302f9cb8796e4b2b460367bb5b55bb7fcb3666f5",
+    "techdown.glb": "0b9afe3d6deb3d76011b015123dcb35927cb3c7ec3186906033c78bcb3e6db34"
+  }
+}

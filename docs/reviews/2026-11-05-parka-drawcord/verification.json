@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-05",
+  "recorded_at_utc": "2026-11-05T10:44:35.674035+00:00",
+  "actor": "Codex",
+  "phase": "P3a",
+  "task_status": "Til vurdering",
+  "scope": "Bottom drawcord connection to raised original hem in both parka endpoints; main protected",
+  "source": "source/studies/techdown-parkas-p3a.blend",
+  "source_sha256": "46eaf7f425db74f2ae323a1e118c2cddcf0d00483b1b06b04a714f2749b97414",
+  "main_source_sha256": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f",
+  "main_source_unchanged": "PASS",
+  "native_reopen": "PASS",
+  "live_filepath_and_clean_before_snapshot": "PASS; state 1",
+  "live_matches_saved_result_snapshot": "PASS",
+  "repeated_state_switch": "PASS",
+  "protected_existing_objects": 76,
+  "all_existing_cloth_and_seam_keys": "byte identical",
+  "triangles": 219959,
+  "triangle_limit": 220000,
+  "triangle_budget_remaining": 41,
+  "degenerate_triangles": 0,
+  "new_hardware_and_outlet_mesh_manifold": "PASS",
+  "ruff": "PASS: scripts addon tests and this review",
+  "npm_test": "PASS: 19 Python and 20 JavaScript tests",
+  "npm_run_build": "PASS: main long model; review reports retained in main-delivery/",
+  "isolated_p3a_build": "PASS; native delivery reopen, exact reimport counts/bounds, source protected",
+  "gltf_validation": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 7
+  },
+  "encoded_colors": "PASS",
+  "p3a_delivery": ".deliveries/p3a-drawcord-review",
+  "p3a_delivery_checksums": {
+    "preview.html": "b39a90786d2a6b924bede6d5a480772fc37405930ad8a23c51613cd4513d45db",
+    "techdown.blend": "e32a54ee846b095f31a50505f776a0a93c3f50517adf659a5244cf5c67344432",
+    "techdown.glb": "fd1bb9ed77a0bfbc76fd6df0d784b54235898edd2e553bcb5c97f5328276a340"
+  },
+  "review_images": {
+    "native-inside-connection.png": {
+      "sha256": "760f08d52731fa0213c0e0d29a157518a3328c47d51dab35affc309c4402487e",
+      "visually_inspected": "PASS"
+    },
+    "native-inside-side.png": {
+      "sha256": "e61a1d78a5b7eeeaf0bf8e4f0c76e81dea06d51cb52ecac57779c6b42bba4c1b",
+      "visually_inspected": "PASS"
+    },
+    "native-front.png": {
+      "sha256": "f0f80ddcf4540d3cb560901696682c7b2d48152bc252a2bfb95ab72c515b9469",
+      "visually_inspected": "PASS"
+    },
+    "shorter-inside-connection.png": {
+      "sha256": "fccd62043c75a5a6a6e40a0e77853f4f08b8874c75f775432f173622ab524317",
+      "visually_inspected": "PASS"
+    },
+    "long-connection.png": {
+      "sha256": "5be305bc271dad4bec20d0ec30cceb00b342a706b445f39c2976ce8b23b547fc",
+      "visually_inspected": "PASS"
+    },
+    "glb-inside-connection.png": {
+      "sha256": "2944fc917926d7156896569807a9c5da05ef0dea8a573eaa125edf643c6911fc",
+      "visually_inspected": "PASS"
+    },
+    "glb-inside-side.png": {
+      "sha256": "799f1726fc428a60582510c95743804e60988d83c70741840e8de81cade43666",
+      "visually_inspected": "PASS"
+    },
+    "glb-front.png": {
+      "sha256": "838a712709d6fb0b6cfa2ee2f4cee16c7c34cbd796a4c3741545183db640306b",
+      "visually_inspected": "PASS"
+    }
+  },
+  "visual_coverage": "Native inner front/side, shorter inner front, long hem, whole standard front; actual GLB inner front/side and whole front",
+  "lighting": "Additional inspection fill for interior and long hem; no geometry cut or hidden for review",
+  "browser": {
+    "status": "NOT_CHECKED",
+    "reason": "CUA browser access host unavailable; Chrome state acquisition timed out",
+    "preview_url": "http://127.0.0.1:8767/preview.html",
+    "http_response": 200,
+    "http_is_not_browser_rendering_proof": true,
+    "layout_mobile_navigation": "NOT_CHECKED",
+    "known_scope_limit": "Existing rear-pocket view preset still targets the original long-form pocket zone"
+  },
+  "source_fidelity": {
+    "confirmed": "Owner mechanism; original front/diagonal bottom cord loop and rounded black lock",
+    "provisional": "Exact bore/button/sewn outlet and hidden construction; no physical measurements"
+  },
+  "not_delivered": [
+    "P3b lift/cinch animation",
+    "P3c web controls",
+    "Physical friction/cloth/body simulation"
+  ],
+  "user_visual_approval": "NOT_OBTAINED for this connection",
+  "next_action": "Owner review of P3a connection; a bounded P3b technical trial is the next development step on new order",
+  "git_diff_check": "PASS"
+}

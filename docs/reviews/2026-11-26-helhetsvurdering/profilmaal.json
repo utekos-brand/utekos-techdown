@@ -1,0 +1,22 @@
+{
+  "Frontfoto": {
+    "height_px": 1381,
+    "y0_y1": [
+      127,
+      1508
+    ],
+    "width_pct_height_at_48_to_54_percent": 27.37,
+    "width_pct_height_at_66_to_95_percent": 20.85,
+    "hem_center_drop_pct_local_width": 7.34
+  },
+  "Blender": {
+    "height_px": 882,
+    "y0_y1": [
+      49,
+      931
+    ],
+    "width_pct_height_at_48_to_54_percent": 29.93,
+    "width_pct_height_at_66_to_95_percent": 20.75,
+    "hem_center_drop_pct_local_width": 0.0
+  }
+}

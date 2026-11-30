@@ -1,0 +1,11 @@
+00:02.924  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-p3c.blend"
+CONTROL {'display_height_m': 2.06, 'scale_evidence': 'Provisional display scale only; no measured garment dimensions supplied.', 'configuration': 'Full-length, hood raised, front closed, static unrigged asset', 'Parkas tilstand': 0, 'P3b | glidelås åpning': 0.0, 'P3b | innvendig løft': 0.0, 'P3b | aktiv': True, 'P3b | snorstramming': 0.0}
+POSE 1 {"01 | continuous quilted body": {"z": [0.05999999865889549, 1.7450000047683716], "keys": {"Basis | original langform": 1.0}}}
+POSE 49 {"01 | continuous quilted body": {"z": [0.05999999865889549, 1.7450000047683716], "keys": {"Basis | original langform": 1.0, "P3b | glidel\u00e5s \u00e5pning 16/16": 1.0}}}
+POSE 97 {"01 | continuous quilted body": {"z": [0.1914490908384323, 1.7450000047683716], "keys": {"Basis | original langform": 1.0, "P3b | glidel\u00e5s \u00e5pning 16/16": 1.0, "P3b | innvendig l\u00f8ft 05/16": 0.9375, "P3b | innvendig l\u00f8ft 06/16": 0.0625}}}
+POSE 157 {"01 | continuous quilted body": {"z": [0.5150013566017151, 1.7450000047683716], "keys": {"Basis | original langform": 1.0, "P3b | glidel\u00e5s \u00e5pning 16/16": 1.0, "P3b | innvendig l\u00f8ft 16/16": 1.0}}}
+POSE 205 {"01 | continuous quilted body": {"z": [0.5150013566017151, 1.7450000047683716], "keys": {"Basis | original langform": 1.0, "P3b | glidel\u00e5s \u00e5pning 16/16": 1.0, "P3b | innvendig l\u00f8ft 16/16": 1.0, "P3b | snorstramming": 1.0}}}
+POSE 273 {"01 | continuous quilted body": {"z": [0.5150013566017151, 1.7450000047683716], "keys": {"Basis | original langform": 1.0, "P3b | innvendig l\u00f8ft 16/16": 1.0, "P3b | snorstramming": 1.0}}}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

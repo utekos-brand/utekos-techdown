@@ -1,0 +1,15 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 01 | continuous quilted body frame 49: Three.js differs from native: Infinity
+    at file:///Users/kristofferohnstadhjelmeland/blender/utekos-techdown/scripts/verify_animation.mjs:54:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.17.0

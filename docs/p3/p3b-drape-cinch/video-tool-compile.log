@@ -1,0 +1,49 @@
+docs/p3/p3b-drape-cinch/inspect_video.swift:8:39: warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+ 6 | let mode = CommandLine.arguments[2]
+ 7 | let asset = AVURLAsset(url: folder.appendingPathComponent("p3b-" + mode + ".mp4"))
+ 8 | let duration = CMTimeGetSeconds(asset.duration)
+   |                                       `- warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+ 9 | let track = asset.tracks(withMediaType: .video).first!
+10 | let generator = AVAssetImageGenerator(asset: asset)
+
+docs/p3/p3b-drape-cinch/inspect_video.swift:9:19: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 7 | let asset = AVURLAsset(url: folder.appendingPathComponent("p3b-" + mode + ".mp4"))
+ 8 | let duration = CMTimeGetSeconds(asset.duration)
+ 9 | let track = asset.tracks(withMediaType: .video).first!
+   |                   `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+10 | let generator = AVAssetImageGenerator(asset: asset)
+11 | generator.appliesPreferredTrackTransform = true
+
+docs/p3/p3b-drape-cinch/inspect_video.swift:19:31: warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+17 | let times = mode == "cinch" ? [0.25, 0.75, 1.25, 1.75, 2.25] : [0.5, 1.5, 2.4, 4.0, 6.4, 7.8, 8.5, 10.5, 11.1]
+18 | for (index, second) in times.enumerated() {
+19 |     let image = try generator.copyCGImage(at: CMTime(seconds: second, preferredTimescale: 600), actualTime: nil)
+   |                               `- warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+20 |     let bitmap = NSBitmapImageRep(cgImage: image)
+21 |     let data = bitmap.representation(using: .png, properties: [:])!
+
+docs/p3/p3b-drape-cinch/inspect_video.swift:28:49: warning: 'nominalFrameRate' was deprecated in macOS 13.0: Use load(.nominalFrameRate) instead [#DeprecatedDeclaration]
+26 | }
+27 | let report: [String: Any] = ["duration_seconds": duration,
+28 |                            "nominal_fps": track.nominalFrameRate,
+   |                                                 `- warning: 'nominalFrameRate' was deprecated in macOS 13.0: Use load(.nominalFrameRate) instead [#DeprecatedDeclaration]
+29 |                            "width": track.naturalSize.width,
+30 |                            "height": track.naturalSize.height,
+
+docs/p3/p3b-drape-cinch/inspect_video.swift:29:43: warning: 'naturalSize' was deprecated in macOS 13.0: Use load(.naturalSize) instead [#DeprecatedDeclaration]
+27 | let report: [String: Any] = ["duration_seconds": duration,
+28 |                            "nominal_fps": track.nominalFrameRate,
+29 |                            "width": track.naturalSize.width,
+   |                                           `- warning: 'naturalSize' was deprecated in macOS 13.0: Use load(.naturalSize) instead [#DeprecatedDeclaration]
+30 |                            "height": track.naturalSize.height,
+31 |                            "frames": frames]
+
+docs/p3/p3b-drape-cinch/inspect_video.swift:30:44: warning: 'naturalSize' was deprecated in macOS 13.0: Use load(.naturalSize) instead [#DeprecatedDeclaration]
+28 |                            "nominal_fps": track.nominalFrameRate,
+29 |                            "width": track.naturalSize.width,
+30 |                            "height": track.naturalSize.height,
+   |                                            `- warning: 'naturalSize' was deprecated in macOS 13.0: Use load(.naturalSize) instead [#DeprecatedDeclaration]
+31 |                            "frames": frames]
+32 | let data = try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>

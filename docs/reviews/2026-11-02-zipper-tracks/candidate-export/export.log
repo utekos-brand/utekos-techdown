@@ -1,0 +1,167 @@
+00:01.090  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/techdown.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+07:05:04 | INFO: Starting glTF 2.0 export
+07:05:04 | INFO: Extracting primitive: 01 | continuous quilted body.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 02 | Left | badge arm quilted sleeve.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 02 | Right quilted sleeve.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 03 | Left | badge arm cuff with thumb opening.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 03 | Right cuff with thumb opening.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 04 | hood dark inner lining.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 04 | hood outer shell.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 05 | insulated hand muff.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 06 | V zipper tape 1 | fitted P2.001
+07:05:04 | WARNING: 06 | V zipper tape 1 | fitted P2.001: Could not calculate tangents. Please try to triangulate the mesh first.
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 06 | V zipper tape -1 | fitted P2.001
+07:05:04 | WARNING: 06 | V zipper tape -1 | fitted P2.001: Could not calculate tangents. Please try to triangulate the mesh first.
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 06 | zipper teeth | fitted P2.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Logo v2 | original 9 by 10 artwork UV.001
+07:05:04 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Logo v2 | smooth oval rubber control surface.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 10 | rear pocket | double mouth topstitch
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 10 | rear pocket | folded mouth binding.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 10 | rear pocket | inner mouth facing.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 10 | rear pocket | side and lower attachment stitches
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: 10 | rear pocket | unquilted outer panel.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Badge sewn edge.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 0.060
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 0.200
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 0.350
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 0.500
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 0.665
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 0.855
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 0.995
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 1.155
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 1.315
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 1.465
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 1.595
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Body seam 1.745
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Bottom drawcord loop
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Cuff edge Left | badge arm
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Cuff edge Left | badge arm.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Cuff edge Right
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Cuff edge Right.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Hem lining | open underside.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Hood adjustment cord 1
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Hood adjustment cord -1
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Cube.005
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Cube.003
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Hood opening | bound fabric edge
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Hood panel stitch 0.038
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Hood panel stitch -0.038
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Cube.002
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Lower section joining seam 0.851
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Lower section joining seam 0.858
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Muff horizontal seam 1.015
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Muff horizontal seam 1.250
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Muff side opening 1
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Muff side opening -1
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Neck facing | fitted folded return.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Orange zipper pull cord 1.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Orange zipper pull cord -1.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Rubber zipper pull 1 | reference geometry.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Rubber zipper pull -1 | reference geometry.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Cube.006
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Side hem drawcord
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.15
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.31
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.48
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.65
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 0.82
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Left | badge arm 1.00
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Right 0.15
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Right 0.31
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Right 0.48
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Right 0.65
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Right 0.82
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Sleeve stitch Right 1.00
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Upper-arm orange pull
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Upper-arm pocket zipper
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Curve.004
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Curve.003
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Zipper slider 1 | reference geometry.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Extracting primitive: Zipper slider -1 | reference geometry.001
+07:05:04 | INFO: Primitives created: 1
+07:05:04 | INFO: Finished glTF 2.0 export in 0.5111720561981201 s
+
+Warning: 06 | V zipper tape 1 | fitted P2.001: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: 06 | V zipper tape -1 | fitted P2.001: Could not calculate tangents. Please try to triangulate the mesh first.
+Info: Saved as "techdown.blend"
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

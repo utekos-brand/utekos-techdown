@@ -1,0 +1,32 @@
+{
+  "source": "source/studies/techdown-parkas-p3a.blend",
+  "changed_objects": [
+    "07 | original SVG logo decal",
+    "07 | oval sleeve badge | ORIGINAL logo and wordmark",
+    "Badge sewn edge"
+  ],
+  "only_world_matrices_changed": true,
+  "graphic_uv_material_geometry_unchanged": true,
+  "old_artwork_center": [
+    0.23401376605033875,
+    -0.06954000145196915,
+    1.4140000343322754
+  ],
+  "new_artwork_center": [
+    0.267682820558548,
+    -0.007859505712985992,
+    1.4139834642410278
+  ],
+  "sleeve_front_back_midpoint_y": -0.007896143943071365,
+  "outward_normal": [
+    0.999676525592804,
+    0.023159213364124298,
+    -0.01050823088735342
+  ],
+  "rotation_degrees": 57.42374993737168,
+  "badge_cloth_normal_gap_min": 0.00025,
+  "badge_cloth_normal_gap_max": 0.005195024847984314,
+  "protected_product_objects": 90,
+  "limit": "Position fitted to current sleeve geometry; dimensions remain provisional.",
+  "source_sha256": "726ce5655bc33961061cdec4b300e5fb8b3603714eeded8172507273cd9127fb"
+}

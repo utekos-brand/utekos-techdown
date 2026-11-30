@@ -1,0 +1,19 @@
+{
+  "source_sha256": "12755819ad5dcd4265f3e1ceec96bf7bb5d08f21e1fd4a1fbd3de93e66674d79",
+  "metrics": {
+    "objects": 91,
+    "triangles": 236004,
+    "degenerate_triangles": 0,
+    "min": [
+      -0.2957286834716797,
+      -0.13404609262943268,
+      -0.0009106788784265518
+    ],
+    "max": [
+      0.2958357036113739,
+      0.12946948409080505,
+      2.0278894901275635
+    ]
+  },
+  "source_objects_unchanged": true
+}

@@ -1,0 +1,40 @@
+{
+  "view_transform": "Standard",
+  "exposure": 0.0,
+  "samples": 96,
+  "denoising": false,
+  "neutral_lighting": true,
+  "views": {
+    "side": {
+      "artwork_width_px": 214.99533653259277,
+      "artwork_height_px": 237.5050187110901,
+      "in_frame": true,
+      "identity_detail": false,
+      "resolution": [
+        1600,
+        2000
+      ]
+    },
+    "front": {
+      "artwork_width_px": 35.530853271484375,
+      "artwork_height_px": 238.48307132720947,
+      "in_frame": true,
+      "identity_detail": false,
+      "resolution": [
+        1600,
+        2000
+      ]
+    },
+    "badge": {
+      "artwork_width_px": 598.6685872077942,
+      "artwork_height_px": 661.020427942276,
+      "in_frame": true,
+      "identity_detail": true,
+      "resolution": [
+        1200,
+        1400
+      ]
+    }
+  },
+  "limit": "Projected size does not establish visibility, physical color calibration or owner approval."
+}

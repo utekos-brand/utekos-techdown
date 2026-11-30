@@ -1,0 +1,76 @@
+{
+  "source_sha256": "6e2bba2c00530a469f7a3bc2092ef2d97d7b0b0e62ffae86c834605235864542",
+  "source": "source/techdown.blend",
+  "protected_objects": 69,
+  "geometry_comparison": "PASS: six existing objects changed and two original-symbol meshes added",
+  "ruff": "PASS: scripts addon tests",
+  "npm_test": "PASS: 19 Python and 20 JavaScript tests",
+  "build": "PASS: native reopen, GLB validator, color checks and reimport",
+  "gltf_errors": 0,
+  "gltf_warnings": 0,
+  "degenerate_triangles": 0,
+  "render_review": {
+    "inspected": [
+      "native-right-front.png",
+      "native-left-front.png",
+      "native-both.png",
+      "glb-right-quarter.png"
+    ],
+    "standard_render": "PASS; retained delivery-review-*.png and delivery-render.log",
+    "provenance": "Final source differs from rendered revision only in packed image relative filepath metadata; packed pixels and geometry unchanged."
+  },
+  "browser_review": {
+    "url": "http://127.0.0.1:8766/preview.html",
+    "surface": "Safari responsive 390x844",
+    "model_loaded_and_centered": "PASS: visually inspected latest build",
+    "manual_free_orbit_pan_zoom": "NOT_CHECKED: native input noWindowsAvailable"
+  },
+  "exported_detail_materials": [
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.6000000238418579
+        }
+      },
+      "name": "Zipper grip cords | orange braid.001",
+      "normalTexture": {
+        "index": 11,
+        "scale": 0.6499999761581421
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9130986332893372,
+          0.14126329123973846,
+          0.015208514407277107,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.6600000262260437
+      }
+    },
+    {
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.36000001430511475
+        }
+      },
+      "name": "Zipper grips | original orange symbol.001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.48514994978904724,
+          0.06301001459360123,
+          0,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.6200000047683716
+      }
+    }
+  ],
+  "visual_approval": "pending user review",
+  "limits": [
+    "Photo-derived dimensions and hidden reverse construction are interpretations.",
+    "Long zipper tracks remain unchanged."
+  ]
+}

@@ -1,0 +1,11 @@
+Unused tangent attributes removed; geometry, UVs and required tangents retained.
+glTF: 0 errors, 0 warnings
+Encoded material colors: PASS
+
+  .deliveries/p3a-standard-review/viewer.bundle.js  580.0kb
+
+⚡ Done in 55ms
+export: OK (.deliveries/p3a-standard-review/export.log)
+verify: OK (.deliveries/p3a-standard-review/verify.log)
+Offline preview: /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/p3a-standard-review/preview.html
+P3a static review ready; default build link unchanged: /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/p3a-standard-review

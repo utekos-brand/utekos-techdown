@@ -1,0 +1,20 @@
+Unused tangent attributes removed; geometry, UVs and required tangents retained.
+glTF: 0 errors, 0 warnings
+Encoded material colors: PASS
+
+  .deliveries/p3b-drape-open/viewer.bundle.js  580.0kb
+
+⚡ Done in 104ms
+Unused tangent attributes removed; geometry, UVs and required tangents retained.
+glTF: 0 errors, 0 warnings
+Encoded material colors: PASS
+
+  .deliveries/p3b-drape-final/viewer.bundle.js  580.0kb
+
+⚡ Done in 77ms
+export: OK (.deliveries/p3b-drape-open/export.log)
+verify: OK (.deliveries/p3b-drape-open/verify.log)
+Offline preview: /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/p3b-drape-open/preview.html
+export: OK (.deliveries/p3b-drape-final/export.log)
+verify: OK (.deliveries/p3b-drape-final/verify.log)
+Offline preview: /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/.deliveries/p3b-drape-final/preview.html

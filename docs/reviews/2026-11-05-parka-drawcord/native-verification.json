@@ -1,0 +1,90 @@
+{
+  "native_reopen": "PASS",
+  "unchanged_existing_object_count": 76,
+  "all_existing_cloth_keys_including_straight_hem": "byte identical",
+  "states": {
+    "0": {
+      "changed_objects": [
+        "Bottom drawcord loop",
+        "Bottom drawcord | bored barrel and push-button",
+        "Bottom drawcord | textile outlet surrounds"
+      ],
+      "metrics": {
+        "objects": 78,
+        "triangles": 219959,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          0.0021057389676570892
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12946948409080505,
+          2.0644383430480957
+        ]
+      },
+      "visible_cord_to_body_sample_count": 510,
+      "minimum_sampled_surface_gap_model_units": 0.00999552512075752,
+      "conservative_strand_bore_clearance_model_units": 0.0005892589508994265,
+      "roots_follow_hem_anchor": "PASS"
+    },
+    "1": {
+      "changed_objects": [
+        "Bottom drawcord loop",
+        "Bottom drawcord | bored barrel and push-button",
+        "Bottom drawcord | textile outlet surrounds"
+      ],
+      "metrics": {
+        "objects": 78,
+        "triangles": 219959,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          0.5150013566017151
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12834537029266357,
+          2.0644383430480957
+        ]
+      },
+      "visible_cord_to_body_sample_count": 510,
+      "minimum_sampled_surface_gap_model_units": 0.006660785875283182,
+      "conservative_strand_bore_clearance_model_units": 0.0005892589508994265,
+      "roots_follow_hem_anchor": "PASS"
+    },
+    "2": {
+      "changed_objects": [
+        "Bottom drawcord loop",
+        "Bottom drawcord | bored barrel and push-button",
+        "Bottom drawcord | textile outlet surrounds"
+      ],
+      "metrics": {
+        "objects": 78,
+        "triangles": 219959,
+        "degenerate_triangles": 0,
+        "min": [
+          -0.2957286834716797,
+          -0.13404609262943268,
+          0.5900052189826965
+        ],
+        "max": [
+          0.2958357036113739,
+          0.12834537029266357,
+          2.0644383430480957
+        ]
+      },
+      "visible_cord_to_body_sample_count": 510,
+      "minimum_sampled_surface_gap_model_units": 0.00766254065092653,
+      "conservative_strand_bore_clearance_model_units": 0.0005892589508994265,
+      "roots_follow_hem_anchor": "PASS"
+    }
+  },
+  "new_hardware_and_outlet_mesh_manifold": "PASS",
+  "repeated_switch_0_1_2_1_0_1": "PASS",
+  "main_source_sha256": "64f15551c7cee56a30ff23c6552136aa727212772530b5bd379969cef6bd010f",
+  "source_file": "source/studies/techdown-parkas-p3a.blend",
+  "source_sha256": "46eaf7f425db74f2ae323a1e118c2cddcf0d00483b1b06b04a714f2749b97414"
+}

@@ -1,0 +1,55 @@
+{
+  "changed": [
+    "02 | Left | badge arm quilted sleeve",
+    "02 | Right quilted sleeve",
+    "03 | Left | badge arm cuff with thumb opening",
+    "03 | Right cuff with thumb opening",
+    "Cuff edge Left | badge arm",
+    "Cuff edge Left | badge arm.001",
+    "Cuff edge Right",
+    "Cuff edge Right.001",
+    "Sleeve stitch Left | badge arm 0.48",
+    "Sleeve stitch Left | badge arm 0.65",
+    "Sleeve stitch Left | badge arm 0.82",
+    "Sleeve stitch Left | badge arm 1.00",
+    "Sleeve stitch Right 0.48",
+    "Sleeve stitch Right 0.65",
+    "Sleeve stitch Right 0.82",
+    "Sleeve stitch Right 1.00"
+  ],
+  "protected": 76,
+  "width_model_units": {
+    "02 | Left | badge arm quilted sleeve": {
+      "before": {
+        "1.29": 0.141081,
+        "1.21": 0.143073,
+        "1.105": 0.136634,
+        "1.007": 0.123674,
+        "0.95": 0.107797
+      },
+      "after": {
+        "1.29": 0.141081,
+        "1.21": 0.138558,
+        "1.105": 0.121507,
+        "1.007": 0.091759,
+        "0.95": 0.094179
+      }
+    },
+    "02 | Right quilted sleeve": {
+      "before": {
+        "1.29": 0.141107,
+        "1.21": 0.143071,
+        "1.105": 0.136629,
+        "1.007": 0.123652,
+        "0.95": 0.107457
+      },
+      "after": {
+        "1.29": 0.141107,
+        "1.21": 0.138567,
+        "1.105": 0.121513,
+        "1.007": 0.091762,
+        "0.95": 0.093892
+      }
+    }
+  }
+}

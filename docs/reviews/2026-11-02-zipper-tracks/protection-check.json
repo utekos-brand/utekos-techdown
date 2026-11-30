@@ -1,0 +1,13 @@
+{
+  "changed": [
+    "06 | V zipper tape -1",
+    "06 | V zipper tape 1",
+    "06 | zipper teeth"
+  ],
+  "protected_objects": 74,
+  "protected_comparison": "PASS",
+  "P1_and_original_artwork": "PASS: protected snapshots identical",
+  "triangles": 219199,
+  "degenerate_triangles": 0,
+  "source_sha256": "3e909b9b7cff7765b4c447d4459c290d4c4d98d1707b69756410146a8c6e3217"
+}
