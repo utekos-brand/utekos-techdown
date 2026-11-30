@@ -1,0 +1,586 @@
+[
+  {
+    "cm": 80,
+    "measured": 79.99980449676514,
+    "frame": 345,
+    "native_at_export_frame_cm": 79.99980163574219,
+    "native_frame": 345,
+    "native_cm": 79.99980163574219
+  },
+  {
+    "cm": 81,
+    "measured": 81.0005707659411,
+    "frame": 336.263671875,
+    "native_at_export_frame_cm": 81.00057220458984,
+    "native_frame": 336.263671875,
+    "native_cm": 81.00057220458984
+  },
+  {
+    "cm": 82,
+    "measured": 82.00059749101715,
+    "frame": 334.1015625,
+    "native_at_export_frame_cm": 82.00059509277344,
+    "native_frame": 334.1015625,
+    "native_cm": 82.00059509277344
+  },
+  {
+    "cm": 83,
+    "measured": 82.99621939027688,
+    "frame": 332.1328125,
+    "native_at_export_frame_cm": 82.99622344970703,
+    "native_frame": 332.1328125,
+    "native_cm": 82.99622344970703
+  },
+  {
+    "cm": 84,
+    "measured": 83.9959545870686,
+    "frame": 330.234375,
+    "native_at_export_frame_cm": 83.99595642089844,
+    "native_frame": 330.234375,
+    "native_cm": 83.99595642089844
+  },
+  {
+    "cm": 85,
+    "measured": 85.00041677056306,
+    "frame": 328.37109375,
+    "native_at_export_frame_cm": 85.00041961669922,
+    "native_frame": 328.37109375,
+    "native_cm": 85.00041961669922
+  },
+  {
+    "cm": 86,
+    "measured": 86.00484627466663,
+    "frame": 323.34375,
+    "native_at_export_frame_cm": 86.00484466552734,
+    "native_frame": 323.34375,
+    "native_cm": 86.00484466552734
+  },
+  {
+    "cm": 87,
+    "measured": 87.00351235633163,
+    "frame": 317.68359375,
+    "native_at_export_frame_cm": 87.00350952148438,
+    "native_frame": 317.68359375,
+    "native_cm": 87.00350952148438
+  },
+  {
+    "cm": 88,
+    "measured": 88.0003074623408,
+    "frame": 315.591796875,
+    "native_at_export_frame_cm": 88.00030517578125,
+    "native_frame": 315.591796875,
+    "native_cm": 88.00030517578125
+  },
+  {
+    "cm": 89,
+    "measured": 89.00169889528087,
+    "frame": 313.640625,
+    "native_at_export_frame_cm": 89.00170135498047,
+    "native_frame": 313.640625,
+    "native_cm": 89.00170135498047
+  },
+  {
+    "cm": 90,
+    "measured": 89.99917223005465,
+    "frame": 311.759765625,
+    "native_at_export_frame_cm": 89.99917602539062,
+    "native_frame": 311.759765625,
+    "native_cm": 89.99917602539062
+  },
+  {
+    "cm": 91,
+    "measured": 90.9978949959802,
+    "frame": 309.9140625,
+    "native_at_export_frame_cm": 90.99788665771484,
+    "native_frame": 309.9140625,
+    "native_cm": 90.99788665771484
+  },
+  {
+    "cm": 92,
+    "measured": 91.99818088523277,
+    "frame": 302.953125,
+    "native_at_export_frame_cm": 91.99818420410156,
+    "native_frame": 302.953125,
+    "native_cm": 91.99818420410156
+  },
+  {
+    "cm": 93,
+    "measured": 93.00290807375605,
+    "frame": 299.138671875,
+    "native_at_export_frame_cm": 93.00291442871094,
+    "native_frame": 299.138671875,
+    "native_cm": 93.00291442871094
+  },
+  {
+    "cm": 94,
+    "measured": 94.0005944877465,
+    "frame": 297.099609375,
+    "native_at_export_frame_cm": 94.00059509277344,
+    "native_frame": 297.099609375,
+    "native_cm": 94.00059509277344
+  },
+  {
+    "cm": 95,
+    "measured": 95.00158185658395,
+    "frame": 295.166015625,
+    "native_at_export_frame_cm": 95.00157928466797,
+    "native_frame": 295.166015625,
+    "native_cm": 95.00157928466797
+  },
+  {
+    "cm": 96,
+    "measured": 96.0037209628909,
+    "frame": 293.28515625,
+    "native_at_export_frame_cm": 96.00372314453125,
+    "native_frame": 293.28515625,
+    "native_cm": 96.00372314453125
+  },
+  {
+    "cm": 97,
+    "measured": 96.99849973753068,
+    "frame": 291.45703125,
+    "native_at_export_frame_cm": 96.99849700927734,
+    "native_frame": 291.45703125,
+    "native_cm": 96.99849700927734
+  },
+  {
+    "cm": 98,
+    "measured": 97.9990755572269,
+    "frame": 283.265625,
+    "native_at_export_frame_cm": 97.99906921386719,
+    "native_frame": 283.265625,
+    "native_cm": 97.99906921386719
+  },
+  {
+    "cm": 99,
+    "measured": 98.9981556927313,
+    "frame": 280.9453125,
+    "native_at_export_frame_cm": 98.99816131591797,
+    "native_frame": 280.9453125,
+    "native_cm": 98.99816131591797
+  },
+  {
+    "cm": 100,
+    "measured": 99.99861839598968,
+    "frame": 278.958984375,
+    "native_at_export_frame_cm": 99.99861907958984,
+    "native_frame": 278.958984375,
+    "native_cm": 99.99861907958984
+  },
+  {
+    "cm": 101,
+    "measured": 100.99908186470647,
+    "frame": 276.97265625,
+    "native_at_export_frame_cm": 100.99908447265625,
+    "native_frame": 276.97265625,
+    "native_cm": 100.99908447265625
+  },
+  {
+    "cm": 102,
+    "measured": 101.99953389579429,
+    "frame": 274.986328125,
+    "native_at_export_frame_cm": 101.99954223632812,
+    "native_frame": 274.986328125,
+    "native_cm": 101.99954223632812
+  },
+  {
+    "cm": 103,
+    "measured": 102.99999713897705,
+    "frame": 273,
+    "native_at_export_frame_cm": 103.0,
+    "native_frame": 273,
+    "native_cm": 103.0
+  },
+  {
+    "cm": 104,
+    "measured": 104.00330844385053,
+    "frame": 147.4375,
+    "native_at_export_frame_cm": 104.00029754638672,
+    "native_frame": 147.4375,
+    "native_cm": 104.00029754638672
+  },
+  {
+    "cm": 105,
+    "measured": 105.00416680690712,
+    "frame": 144.7421875,
+    "native_at_export_frame_cm": 105.00142669677734,
+    "native_frame": 144.7421875,
+    "native_cm": 105.00142669677734
+  },
+  {
+    "cm": 106,
+    "measured": 105.99906240440275,
+    "frame": 142.65625,
+    "native_at_export_frame_cm": 106.04722595214844,
+    "native_frame": 142.75,
+    "native_cm": 105.99653625488281
+  },
+  {
+    "cm": 107,
+    "measured": 106.99563721408971,
+    "frame": 139.4453125,
+    "native_at_export_frame_cm": 106.99299621582031,
+    "native_frame": 139.421875,
+    "native_cm": 107.00433349609375
+  },
+  {
+    "cm": 108,
+    "measured": 107.99857211090374,
+    "frame": 137.76953125,
+    "native_at_export_frame_cm": 107.99622344970703,
+    "native_frame": 137.76953125,
+    "native_cm": 107.99622344970703
+  },
+  {
+    "cm": 109,
+    "measured": 108.99635874686544,
+    "frame": 136.55078125,
+    "native_at_export_frame_cm": 108.99256134033203,
+    "native_frame": 136.5390625,
+    "native_cm": 109.0026626586914
+  },
+  {
+    "cm": 110,
+    "measured": 109.99735444172171,
+    "frame": 134.78125,
+    "native_at_export_frame_cm": 109.99634552001953,
+    "native_frame": 134.78125,
+    "native_cm": 109.99634552001953
+  },
+  {
+    "cm": 111,
+    "measured": 110.9991837839671,
+    "frame": 132.77734375,
+    "native_at_export_frame_cm": 110.99777221679688,
+    "native_frame": 132.77734375,
+    "native_cm": 110.99777221679688
+  },
+  {
+    "cm": 112,
+    "measured": 111.99960837273541,
+    "frame": 131.48828125,
+    "native_at_export_frame_cm": 111.99703216552734,
+    "native_frame": 131.48828125,
+    "native_cm": 111.99703216552734
+  },
+  {
+    "cm": 113,
+    "measured": 113.00041218230994,
+    "frame": 130.15234375,
+    "native_at_export_frame_cm": 113.06832885742188,
+    "native_frame": 130.421875,
+    "native_cm": 113.00203704833984
+  },
+  {
+    "cm": 114,
+    "measured": 113.99931333199267,
+    "frame": 127.9375,
+    "native_at_export_frame_cm": 113.9989242553711,
+    "native_frame": 127.9375,
+    "native_cm": 113.9989242553711
+  },
+  {
+    "cm": 115,
+    "measured": 115.00003852087033,
+    "frame": 126.701171875,
+    "native_at_export_frame_cm": 114.9983139038086,
+    "native_frame": 126.701171875,
+    "native_cm": 114.9983139038086
+  },
+  {
+    "cm": 116,
+    "measured": 115.99944341452444,
+    "frame": 125.44140625,
+    "native_at_export_frame_cm": 116.12345123291016,
+    "native_frame": 125.72265625,
+    "native_cm": 115.99795532226562
+  },
+  {
+    "cm": 117,
+    "measured": 117.00277646342143,
+    "frame": 123.484375,
+    "native_at_export_frame_cm": 117.00146484375,
+    "native_frame": 123.484375,
+    "native_cm": 117.00146484375
+  },
+  {
+    "cm": 118,
+    "measured": 117.99853003971097,
+    "frame": 122.32421875,
+    "native_at_export_frame_cm": 117.99712371826172,
+    "native_frame": 122.32421875,
+    "native_cm": 117.99712371826172
+  },
+  {
+    "cm": 119,
+    "measured": 118.99618665907764,
+    "frame": 121.24609375,
+    "native_at_export_frame_cm": 119.15962982177734,
+    "native_frame": 121.392578125,
+    "native_cm": 118.99833679199219
+  },
+  {
+    "cm": 120,
+    "measured": 120.00000427505822,
+    "frame": 119.3359375,
+    "native_at_export_frame_cm": 119.9991226196289,
+    "native_frame": 119.3359375,
+    "native_cm": 119.9991226196289
+  },
+  {
+    "cm": 121,
+    "measured": 121.00162917540361,
+    "frame": 118.19921875,
+    "native_at_export_frame_cm": 121.00090789794922,
+    "native_frame": 118.19921875,
+    "native_cm": 121.00090789794922
+  },
+  {
+    "cm": 122,
+    "measured": 121.9994681952222,
+    "frame": 117.25,
+    "native_at_export_frame_cm": 122.05268096923828,
+    "native_frame": 117.291015625,
+    "native_cm": 121.9996109008789
+  },
+  {
+    "cm": 123,
+    "measured": 123.0036654820918,
+    "frame": 115.4453125,
+    "native_at_export_frame_cm": 123.00324249267578,
+    "native_frame": 115.4453125,
+    "native_cm": 123.00324249267578
+  },
+  {
+    "cm": 124,
+    "measured": 123.9957176237442,
+    "frame": 114.23828125,
+    "native_at_export_frame_cm": 123.99523162841797,
+    "native_frame": 114.23828125,
+    "native_cm": 123.99523162841797
+  },
+  {
+    "cm": 125,
+    "measured": 124.99870715540304,
+    "frame": 113.341796875,
+    "native_at_export_frame_cm": 125.00402069091797,
+    "native_frame": 113.341796875,
+    "native_cm": 125.00402069091797
+  },
+  {
+    "cm": 126,
+    "measured": 126.00028064594781,
+    "frame": 111.671875,
+    "native_at_export_frame_cm": 126.00012969970703,
+    "native_frame": 111.671875,
+    "native_cm": 126.00012969970703
+  },
+  {
+    "cm": 127,
+    "measured": 126.99683150331063,
+    "frame": 110.3828125,
+    "native_at_export_frame_cm": 126.99669647216797,
+    "native_frame": 110.3828125,
+    "native_cm": 126.99669647216797
+  },
+  {
+    "cm": 128,
+    "measured": 128.00330255711688,
+    "frame": 109.48046875,
+    "native_at_export_frame_cm": 128.00323486328125,
+    "native_frame": 109.48046875,
+    "native_cm": 128.00323486328125
+  },
+  {
+    "cm": 129,
+    "measured": 128.99721867991954,
+    "frame": 107.9453125,
+    "native_at_export_frame_cm": 128.99722290039062,
+    "native_frame": 107.9453125,
+    "native_cm": 128.99722290039062
+  },
+  {
+    "cm": 130,
+    "measured": 129.99990896531392,
+    "frame": 106.57421875,
+    "native_at_export_frame_cm": 130.00015258789062,
+    "native_frame": 106.57421875,
+    "native_cm": 130.00015258789062
+  },
+  {
+    "cm": 131,
+    "measured": 130.9957181234449,
+    "frame": 105.63671875,
+    "native_at_export_frame_cm": 130.99612426757812,
+    "native_frame": 105.63671875,
+    "native_cm": 130.99612426757812
+  },
+  {
+    "cm": 132,
+    "measured": 131.99951536885567,
+    "frame": 104.3828125,
+    "native_at_export_frame_cm": 132.0031280517578,
+    "native_frame": 104.3828125,
+    "native_cm": 132.0031280517578
+  },
+  {
+    "cm": 133,
+    "measured": 132.99837052590345,
+    "frame": 102.7421875,
+    "native_at_export_frame_cm": 132.99887084960938,
+    "native_frame": 102.7421875,
+    "native_cm": 132.99887084960938
+  },
+  {
+    "cm": 134,
+    "measured": 134.0010871079175,
+    "frame": 101.740234375,
+    "native_at_export_frame_cm": 134.00181579589844,
+    "native_frame": 101.740234375,
+    "native_cm": 134.00181579589844
+  },
+  {
+    "cm": 135,
+    "measured": 135.00121344508347,
+    "frame": 100.65625,
+    "native_at_export_frame_cm": 135.04837036132812,
+    "native_frame": 100.7734375,
+    "native_cm": 135.00106811523438
+  },
+  {
+    "cm": 136,
+    "measured": 135.99655668263688,
+    "frame": 98.828125,
+    "native_at_export_frame_cm": 135.99697875976562,
+    "native_frame": 98.828125,
+    "native_cm": 135.99697875976562
+  },
+  {
+    "cm": 137,
+    "measured": 136.99840516299585,
+    "frame": 97.75,
+    "native_at_export_frame_cm": 136.99951171875,
+    "native_frame": 97.75,
+    "native_cm": 136.99951171875
+  },
+  {
+    "cm": 138,
+    "measured": 138.00208862352977,
+    "frame": 96.6484375,
+    "native_at_export_frame_cm": 138.1592254638672,
+    "native_frame": 96.859375,
+    "native_cm": 138.00022888183594
+  },
+  {
+    "cm": 139,
+    "measured": 139.00077835585785,
+    "frame": 94.85546875,
+    "native_at_export_frame_cm": 139.00131225585938,
+    "native_frame": 94.85546875,
+    "native_cm": 139.00131225585938
+  },
+  {
+    "cm": 140,
+    "measured": 139.9956183877639,
+    "frame": 93.6015625,
+    "native_at_export_frame_cm": 139.99716186523438,
+    "native_frame": 93.6015625,
+    "native_cm": 139.99716186523438
+  },
+  {
+    "cm": 141,
+    "measured": 141.00101080738904,
+    "frame": 92.5234375,
+    "native_at_export_frame_cm": 141.13729858398438,
+    "native_frame": 92.65234375,
+    "native_cm": 140.9998779296875
+  },
+  {
+    "cm": 142,
+    "measured": 142.00212184379234,
+    "frame": 90.6484375,
+    "native_at_export_frame_cm": 142.00338745117188,
+    "native_frame": 90.6484375,
+    "native_cm": 142.00338745117188
+  },
+  {
+    "cm": 143,
+    "measured": 143.0035100784167,
+    "frame": 89.20703125,
+    "native_at_export_frame_cm": 143.00486755371094,
+    "native_frame": 89.20703125,
+    "native_cm": 143.00486755371094
+  },
+  {
+    "cm": 144,
+    "measured": 144.0025318745738,
+    "frame": 88.12890625,
+    "native_at_export_frame_cm": 144.00375366210938,
+    "native_frame": 88.12890625,
+    "native_cm": 144.00375366210938
+  },
+  {
+    "cm": 145,
+    "measured": 144.99856498419084,
+    "frame": 86.171875,
+    "native_at_export_frame_cm": 144.99920654296875,
+    "native_frame": 86.171875,
+    "native_cm": 144.99920654296875
+  },
+  {
+    "cm": 146,
+    "measured": 145.99812842744166,
+    "frame": 84.33203125,
+    "native_at_export_frame_cm": 146.00042724609375,
+    "native_frame": 84.33203125,
+    "native_cm": 146.00042724609375
+  },
+  {
+    "cm": 147,
+    "measured": 146.9976103430812,
+    "frame": 82.984375,
+    "native_at_export_frame_cm": 147.00003051757812,
+    "native_frame": 82.984375,
+    "native_cm": 147.00003051757812
+  },
+  {
+    "cm": 148,
+    "measured": 147.99661145713537,
+    "frame": 80.734375,
+    "native_at_export_frame_cm": 147.997802734375,
+    "native_frame": 80.734375,
+    "native_cm": 147.997802734375
+  },
+  {
+    "cm": 149,
+    "measured": 149.0022991580898,
+    "frame": 77.78125,
+    "native_at_export_frame_cm": 149.00390625,
+    "native_frame": 77.78125,
+    "native_cm": 149.00390625
+  },
+  {
+    "cm": 150,
+    "measured": 149.99592581637515,
+    "frame": 73.28125,
+    "native_at_export_frame_cm": 149.99722290039062,
+    "native_frame": 73.28125,
+    "native_cm": 149.99722290039062
+  },
+  {
+    "cm": 151,
+    "measured": 151.00069618958466,
+    "frame": 68.96875,
+    "native_at_export_frame_cm": 151.00111389160156,
+    "native_frame": 68.96875,
+    "native_cm": 151.00111389160156
+  },
+  {
+    "cm": 152,
+    "measured": 151.99999809265137,
+    "frame": 0,
+    "native_at_export_frame_cm": 152.0,
+    "native_frame": 1,
+    "native_cm": 152.0
+  }
+]
