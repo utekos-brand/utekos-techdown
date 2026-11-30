@@ -1,0 +1,25 @@
+{
+  "source_sha256": "3ed76b3916d96a7c1fd6022f2b05de053cccc42ddeeb45089acb347d602357db",
+  "candidate_sha256": "57628a69d822ecb59e0107d792214987ee45252c05febf60df6bcd799bc2f6b5",
+  "changed_objects": [
+    "05 | insulated hand muff",
+    "Muff side opening -1",
+    "Muff side opening 1"
+  ],
+  "protected_objects": 89,
+  "central_front_samples": 2156,
+  "min_body_clearance_model_units": 0.0017114877700805664,
+  "center_recess_to_two_flanking_samples_model_units": -0.006899535655975342,
+  "zipper_tape_intersections": 0,
+  "section_samples": {
+    "1.095": -0.13553965091705322,
+    "1.155": -0.13968825340270996,
+    "1.19": -0.1387012004852295,
+    "1.205": -0.13438570499420166,
+    "1.21": -0.1314302682876587,
+    "1.215": -0.13003778457641602,
+    "1.22": -0.13193392753601074,
+    "1.225": -0.1336609125137329,
+    "1.235": -0.13376188278198242
+  }
+}

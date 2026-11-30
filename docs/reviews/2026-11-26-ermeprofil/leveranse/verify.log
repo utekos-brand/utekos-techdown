@@ -1,0 +1,98 @@
+00:07.544  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-langform-ermeprofil.blend"
+00:21.666  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/docs/reviews/2026-11-26-ermeprofil/leveranse/techdown.blend"
+12:12:04 | INFO: Data are loaded, start creating Blender stuff
+12:12:04 | INFO: Blender create Mesh node 01 | continuous quilted body.001
+12:12:05 | INFO: Blender create Mesh node 02 | Left | badge arm quilted sleeve.001
+12:12:05 | INFO: Blender create Mesh node 02 | Right quilted sleeve.001
+12:12:06 | INFO: Blender create Mesh node 03 | Left | badge arm cuff with thumb opening.001
+12:12:06 | INFO: Blender create Mesh node 03 | Right cuff with thumb opening.001
+12:12:06 | INFO: Blender create Mesh node 04 | hood dark inner lining.001
+12:12:06 | INFO: Blender create Mesh node 04 | hood opening | folded nylon return.001
+12:12:06 | INFO: Blender create Mesh node 04 | hood outer shell.001
+12:12:06 | INFO: Blender create Mesh node 05 | insulated hand muff.001
+12:12:06 | INFO: Blender create Mesh node 06 | V zipper tape 1 | fitted P2.001
+12:12:06 | INFO: Blender create Mesh node 06 | V zipper tape -1 | fitted P2.001
+12:12:06 | INFO: Blender create Mesh node 06 | zipper teeth | fitted P2.001
+12:12:06 | INFO: Blender create Mesh node Logo v2 | original 9 by 10 artwork UV.001
+12:12:06 | INFO: Blender create Mesh node Logo v2 | smooth oval rubber control surface.001
+12:12:07 | INFO: Blender create Mesh node 10 | rear pocket | double mouth topstitch
+12:12:07 | INFO: Blender create Mesh node 10 | rear pocket | folded mouth binding.001
+12:12:07 | INFO: Blender create Mesh node 10 | rear pocket | inner mouth facing.001
+12:12:07 | INFO: Blender create Mesh node 10 | rear pocket | side and lower attachment stitches
+12:12:07 | INFO: Blender create Mesh node 10 | rear pocket | unquilted outer panel.001
+12:12:07 | INFO: Blender create Mesh node Badge sewn edge.001
+12:12:07 | INFO: Blender create Mesh node Body seam 0.060
+12:12:07 | INFO: Blender create Mesh node Body seam 0.200
+12:12:07 | INFO: Blender create Mesh node Body seam 0.350
+12:12:07 | INFO: Blender create Mesh node Body seam 0.500
+12:12:07 | INFO: Blender create Mesh node Body seam 0.665
+12:12:07 | INFO: Blender create Mesh node Body seam 0.855
+12:12:07 | INFO: Blender create Mesh node Body seam 0.995
+12:12:07 | INFO: Blender create Mesh node Body seam 1.155
+12:12:07 | INFO: Blender create Mesh node Body seam 1.315
+12:12:07 | INFO: Blender create Mesh node Body seam 1.465
+12:12:07 | INFO: Blender create Mesh node Body seam 1.595
+12:12:07 | INFO: Blender create Mesh node Body seam 1.745
+12:12:07 | INFO: Blender create Mesh node Bottom drawcord loop
+12:12:07 | INFO: Blender create Mesh node Chest pocket 1 | closed staggered polymer teeth.001
+12:12:07 | INFO: Blender create Mesh node Chest pocket 1 | narrow sewn fabric welts.001
+12:12:07 | INFO: Blender create Mesh node Orange zipper pull cord 1.003
+12:12:07 | INFO: Blender create Mesh node Rubber zipper pull 1 | reference geometry.003
+12:12:07 | INFO: Blender create Mesh node Chest pocket 1 | woven zipper tapes.001
+12:12:07 | INFO: Blender create Mesh node Curve.006
+12:12:07 | INFO: Blender create Mesh node Zipper slider 1 | reference geometry.003
+12:12:07 | INFO: Blender create Mesh node Chest pocket -1 | closed staggered polymer teeth.001
+12:12:07 | INFO: Blender create Mesh node Chest pocket -1 | narrow sewn fabric welts.001
+12:12:07 | INFO: Blender create Mesh node Orange zipper pull cord 1.002
+12:12:07 | INFO: Blender create Mesh node Rubber zipper pull 1 | reference geometry.002
+12:12:07 | INFO: Blender create Mesh node Chest pocket -1 | woven zipper tapes.001
+12:12:07 | INFO: Blender create Mesh node Curve.005
+12:12:07 | INFO: Blender create Mesh node Zipper slider 1 | reference geometry.002
+12:12:07 | INFO: Blender create Mesh node Cuff edge Left | badge arm
+12:12:07 | INFO: Blender create Mesh node Cuff edge Left | badge arm.001
+12:12:07 | INFO: Blender create Mesh node Cuff edge Right
+12:12:07 | INFO: Blender create Mesh node Cuff edge Right.001
+12:12:07 | INFO: Blender create Mesh node Hem lining | open underside.001
+12:12:07 | INFO: Blender create Mesh node Hood adjustment cord 1
+12:12:07 | INFO: Blender create Mesh node Hood adjustment cord -1
+12:12:07 | INFO: Blender create Mesh node Cube.005
+12:12:07 | INFO: Blender create Mesh node Cube.003
+12:12:07 | INFO: Blender create Mesh node Hood opening | bound fabric edge
+12:12:07 | INFO: Blender create Mesh node Hood panel stitch 0.038
+12:12:07 | INFO: Blender create Mesh node Hood panel stitch -0.038
+12:12:07 | INFO: Blender create Mesh node Cube.002
+12:12:07 | INFO: Blender create Mesh node Lower section joining seam 0.851
+12:12:07 | INFO: Blender create Mesh node Lower section joining seam 0.858
+12:12:07 | INFO: Blender create Mesh node Muff horizontal seam 1.015
+12:12:07 | INFO: Blender create Mesh node Muff horizontal seam 1.250
+12:12:07 | INFO: Blender create Mesh node Muff side opening 1 | turned edge and inner facing.001
+12:12:07 | INFO: Blender create Mesh node Muff side opening -1 | turned edge and inner facing.001
+12:12:07 | INFO: Blender create Mesh node Neck facing | fitted folded return.001
+12:12:07 | INFO: Blender create Mesh node Orange zipper pull cord 1.001
+12:12:07 | INFO: Blender create Mesh node Orange zipper pull cord -1.001
+12:12:08 | INFO: Blender create Mesh node Rubber zipper pull 1 | reference geometry.001
+12:12:08 | INFO: Blender create Mesh node Rubber zipper pull -1 | reference geometry.001
+12:12:08 | INFO: Blender create Mesh node Cube.006
+12:12:08 | INFO: Blender create Mesh node Side hem drawcord
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.15
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.31
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.48
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.65
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 0.82
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Left | badge arm 1.00
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Right 0.15
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Right 0.31
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Right 0.48
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Right 0.65
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Right 0.82
+12:12:08 | INFO: Blender create Mesh node Sleeve stitch Right 1.00
+12:12:08 | INFO: Blender create Mesh node Upper-arm orange pull
+12:12:08 | INFO: Blender create Mesh node Upper-arm pocket zipper
+12:12:08 | INFO: Blender create Mesh node Curve.004
+12:12:08 | INFO: Blender create Mesh node Curve.003
+12:12:08 | INFO: Blender create Mesh node Zipper slider 1 | reference geometry.001
+12:12:08 | INFO: Blender create Mesh node Zipper slider -1 | reference geometry.001
+12:12:08 | INFO: glTF import finished in 3.56s
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit
