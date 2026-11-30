@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-05",
+  "actor": "Codex",
+  "scope": "Softer front-panel drape, inside hem gathering and explicit drawcord cinching",
+  "owner_input": "Ja, sv\u00e6rt godt utgangspunkt! Bare \u00e5 fortsette slik du beskriver",
+  "approval_boundary": "First trial accepted as good starting point; current visual approval pending",
+  "sources": {
+    "source/techdown.blend": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+    "source/studies/techdown-parkas-p3a.blend": "8c73aaa589e806db33f1d8370ebf93d7b88117224d585b291b16c0eca7fb0456",
+    "source/studies/techdown-parkas-p3b.blend": "37b2c74696b5da7c2f6ff9ff767c5718d0d2200c4d271216a5b5420feac18462"
+  },
+  "native": "native-verification.json",
+  "cinch": "cinch-verification.json",
+  "deliveries": "delivery-verification.json",
+  "checks": {
+    "ruff": "PASS",
+    "npm_test": {
+      "status": "PASS",
+      "python": 19,
+      "javascript": 20
+    },
+    "npm_run_build": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "inspected_images": [
+    "native-soft-hang.png",
+    "native-lift.png",
+    "cord-cord-loose.png",
+    "cord-cord-pulling.png",
+    "cord-cord-tight.png",
+    "native-parka.png",
+    "glb-open-soft-hang.png",
+    "glb-final-parka.png",
+    "glb-cinch-cord-tight.png"
+  ],
+  "browser": {
+    "status": "NOT_CHECKED",
+    "reason": "CUA browser access host is unavailable"
+  },
+  "videos": {
+    "status": "PASS_METADATA_AND_SAMPLED_FRAMES",
+    "cinch": {
+      "file": "p3b-cinch.mp4",
+      "sha256": "b8e3d00e54af87d0304ca69539c640a2d0ebdc0cd5898ef15e3f402285d4e7be",
+      "metadata": "video-cinch.json",
+      "duration_seconds": 2.542,
+      "fps": 24,
+      "size": [
+        640,
+        800
+      ],
+      "inspected_frames": [
+        "video-frames-cinch/frame-00.png",
+        "video-frames-cinch/frame-01.png",
+        "video-frames-cinch/frame-02.png",
+        "video-frames-cinch/frame-03.png",
+        "video-frames-cinch/frame-04.png"
+      ],
+      "full_ui_playback": "NOT_CHECKED"
+    },
+    "refined": {
+      "file": "p3b-refined.mp4",
+      "sha256": "c7f68bfd44d2a1973d3f8828bc6208d1cb017ad04a2c1643a9fe0ff161ae2dab",
+      "metadata": "video-refined.json",
+      "duration_seconds": 11.375,
+      "fps": 24,
+      "size": [
+        640,
+        800
+      ],
+      "inspected_frames": [
+        "video-frames-refined/frame-00.png",
+        "video-frames-refined/frame-01.png",
+        "video-frames-refined/frame-02.png",
+        "video-frames-refined/frame-03.png",
+        "video-frames-refined/frame-04.png",
+        "video-frames-refined/frame-05.png",
+        "video-frames-refined/frame-06.png",
+        "video-frames-refined/frame-07.png",
+        "video-frames-refined/frame-08.png"
+      ],
+      "full_ui_playback": "NOT_CHECKED"
+    }
+  },
+  "limits": [
+    "Authored drape and provisional internal cinch construction; no physical fabric calibration",
+    "Self-overlap tested on body at fifteen frames; no continuous all-part collision guarantee",
+    "No hands/body/environment/P3c animated web export"
+  ],
+  "live_final": {
+    "filepath": "source/studies/techdown-parkas-p3b.blend",
+    "dirty": false,
+    "frame": 1,
+    "snapshot": "live-final.json",
+    "matches_after_snapshot": true
+  },
+  "native_p3b_status": "Til vurdering"
+}

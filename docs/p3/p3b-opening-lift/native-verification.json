@@ -1,0 +1,252 @@
+{
+  "native_reopen_without_autoexec": "PASS",
+  "all_225_frames_geometry": "PASS",
+  "max_triangles": 236909,
+  "limit": 237000,
+  "degenerate_frames": [],
+  "protected_objects": 56,
+  "protected_materials": "PASS",
+  "unchanged_body_polygons_with_exact_uvs": 29692,
+  "other_original_mesh_sources": "PASS",
+  "all_original_endpoint_key_arrays": {
+    "01 | continuous quilted body": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "Body seam 0.060": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "Body seam 0.200": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "Body seam 0.350": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "Body seam 0.500": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "Hem lining | open underside": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "Bottom drawcord loop": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "10 | rear pocket | unquilted outer panel": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "10 | rear pocket | folded mouth binding": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "10 | rear pocket | inner mouth facing": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "10 | rear pocket | double mouth topstitch": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "10 | rear pocket | side and lower attachment stitches": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "Bottom drawcord | bored barrel and push-button": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    },
+    "Bottom drawcord | textile outlet surrounds": {
+      "Basis | original langform": "PASS",
+      "Parkas | standard": "PASS",
+      "Parkas | kortere": "PASS"
+    }
+  },
+  "reverse_and_repeated_scrubbing": "PASS",
+  "sampled_frames": {
+    "1": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 0.0,
+      "lift": 0.0,
+      "original_hem_z": [
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "25": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 0.5,
+      "lift": 0.0,
+      "original_hem_z": [
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "49": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 1.0,
+      "lift": 0.0,
+      "original_hem_z": [
+        0.05999999865889549,
+        0.05999999865889549
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "73": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 1.0,
+      "lift": 0.04296875,
+      "original_hem_z": [
+        0.08041015267372131,
+        0.08041015267372131
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "97": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 1.0,
+      "lift": 0.31640625,
+      "original_hem_z": [
+        0.2930487394332886,
+        0.2930487394332886
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "121": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 1.0,
+      "lift": 0.68359375,
+      "original_hem_z": [
+        0.6324947476387024,
+        0.6324947476387024
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "133": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 1.0,
+      "lift": 0.84375,
+      "original_hem_z": [
+        0.7805522680282593,
+        0.7805522680282593
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "157": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 1.0,
+      "lift": 1.0,
+      "original_hem_z": [
+        0.925000011920929,
+        0.925000011920929
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "193": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 0.5,
+      "lift": 1.0,
+      "original_hem_z": [
+        0.925000011920929,
+        0.925000011920929
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "217": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 0.0,
+      "lift": 1.0,
+      "original_hem_z": [
+        0.925000011920929,
+        0.925000011920929
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    },
+    "225": {
+      "triangles": 236909,
+      "degenerate_triangles": 0,
+      "protected_objects": 56,
+      "materials": "PASS",
+      "opening": 0.0,
+      "lift": 1.0,
+      "original_hem_z": [
+        0.925000011920929,
+        0.925000011920929
+      ],
+      "body_nonlocal_overlap_pairs": 0,
+      "body_nonlocal_overlap_first_pairs": []
+    }
+  },
+  "original_endpoint_mode_max_errors": {
+    "0": 0.0,
+    "1": 5.960464477539063e-08,
+    "2": 5.960464477539063e-08
+  },
+  "source_sha256": "7dfe66f2bf4b847b3f363ef8803253945287eb1c8f58a3e459b60d8ff906b323",
+  "main_sha256": "07b1949a7759dfff0b0920bb64df07a3cb0f4a10d0cbd917dbaf217097e5ee7d",
+  "p3a_sha256": "8c73aaa589e806db33f1d8370ebf93d7b88117224d585b291b16c0eca7fb0456",
+  "limits": [
+    "Body self-overlap checked at eleven frames, not continuous physical collision certification.",
+    "No human body, hands, measured cloth tension or explicit cinching animation."
+  ]
+}

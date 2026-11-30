@@ -1,0 +1,1442 @@
+{
+  "opening_objects": [
+    "01 | continuous quilted body",
+    "05 | insulated hand muff",
+    "06 | V zipper tape -1",
+    "06 | V zipper tape 1",
+    "06 | zipper teeth",
+    "Body seam 1.155",
+    "Body seam 1.315",
+    "Body seam 1.465",
+    "Body seam 1.595",
+    "Body seam 1.745",
+    "Muff horizontal seam 1.015",
+    "Muff horizontal seam 1.250",
+    "Muff side opening -1",
+    "Muff side opening 1",
+    "Neck inner facing"
+  ],
+  "cinch_objects": [
+    "01 | continuous quilted body",
+    "Body seam 0.060",
+    "Hem lining | open underside",
+    "Bottom drawcord loop",
+    "Bottom drawcord | bored barrel and push-button",
+    "Bottom drawcord | textile outlet surrounds"
+  ],
+  "modified_existing_keys": [
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 01/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 02/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 03/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 04/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 05/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 06/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 07/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 08/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 09/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 10/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 11/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 12/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 13/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 14/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 15/16"
+    ],
+    [
+      "01 | continuous quilted body",
+      "P3b | innvendig l\u00f8ft 16/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "05 | insulated hand muff",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "06 | V zipper tape -1",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "06 | V zipper tape 1",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "06 | zipper teeth",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 01/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 02/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 03/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 04/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 05/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 06/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 07/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 08/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 09/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 10/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 11/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 12/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 13/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 14/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 15/16"
+    ],
+    [
+      "Body seam 0.060",
+      "P3b | innvendig l\u00f8ft 16/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Body seam 1.155",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Body seam 1.315",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Body seam 1.465",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Body seam 1.595",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Body seam 1.745",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 01/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 02/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 03/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 04/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 05/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 06/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 07/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 08/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 09/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 10/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 11/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 12/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 13/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 14/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 15/16"
+    ],
+    [
+      "Bottom drawcord loop",
+      "P3b | innvendig l\u00f8ft 16/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 01/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 02/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 03/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 04/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 05/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 06/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 07/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 08/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 09/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 10/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 11/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 12/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 13/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 14/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 15/16"
+    ],
+    [
+      "Bottom drawcord | bored barrel and push-button",
+      "P3b | innvendig l\u00f8ft 16/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 01/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 02/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 03/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 04/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 05/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 06/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 07/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 08/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 09/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 10/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 11/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 12/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 13/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 14/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 15/16"
+    ],
+    [
+      "Bottom drawcord | textile outlet surrounds",
+      "P3b | innvendig l\u00f8ft 16/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 01/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 02/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 03/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 04/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 05/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 06/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 07/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 08/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 09/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 10/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 11/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 12/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 13/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 14/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 15/16"
+    ],
+    [
+      "Hem lining | open underside",
+      "P3b | innvendig l\u00f8ft 16/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Muff horizontal seam 1.015",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Muff horizontal seam 1.250",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Muff side opening -1",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Muff side opening 1",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 01/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 02/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 03/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 04/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 05/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 06/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 07/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 08/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 09/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 10/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 11/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 12/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 13/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 14/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 15/16"
+    ],
+    [
+      "Neck inner facing",
+      "P3b | glidel\u00e5s \u00e5pning 16/16"
+    ]
+  ],
+  "all_other_key_coordinates": "PASS",
+  "source_meshes_uvs_materials_and_start_geometry": "PASS",
+  "hem_radial_release_model_units": 0.008,
+  "hem_circumference_taken_up": 0.044687867164611816,
+  "loop_downward_feed": 0.022823590008942275,
+  "cord_paid_out": 0.044687867164611816,
+  "button_travel": 0.002,
+  "timeline_frames": 273,
+  "fps": 24,
+  "limits": [
+    "Authored soft-curve drape, not a measured cloth simulation.",
+    "Bore/button and internal cinch are provisional construction interpretations.",
+    "Cord/hem length balance is in provisional model units, not production dimensions."
+  ],
+  "body_cut": {
+    "original_vertices": 30080,
+    "new_vertices": 30598,
+    "split_faces": 258,
+    "original_polygons": 29952,
+    "new_polygons": 30210
+  },
+  "allowed": [
+    "01 | continuous quilted body",
+    "05 | insulated hand muff",
+    "06 | V zipper tape -1",
+    "06 | V zipper tape 1",
+    "06 | zipper teeth",
+    "10 | rear pocket | double mouth topstitch",
+    "10 | rear pocket | folded mouth binding",
+    "10 | rear pocket | inner mouth facing",
+    "10 | rear pocket | side and lower attachment stitches",
+    "10 | rear pocket | unquilted outer panel",
+    "Body seam 0.060",
+    "Body seam 0.200",
+    "Body seam 0.350",
+    "Body seam 0.500",
+    "Body seam 1.155",
+    "Body seam 1.315",
+    "Body seam 1.465",
+    "Body seam 1.595",
+    "Body seam 1.745",
+    "Bottom drawcord loop",
+    "Bottom drawcord | bored barrel and push-button",
+    "Bottom drawcord | textile outlet surrounds",
+    "Hem lining | open underside",
+    "Muff horizontal seam 1.015",
+    "Muff horizontal seam 1.250",
+    "Muff side opening -1",
+    "Muff side opening 1",
+    "Neck inner facing",
+    "Orange zipper pull cord -1",
+    "Orange zipper pull cord 1",
+    "P3b | original slider carriage -1",
+    "P3b | original slider carriage 1",
+    "Rubber zipper pull -1",
+    "Rubber zipper pull 1",
+    "Utekos TechDown - Havdyp",
+    "Zipper pull -1 | original Utekos symbol",
+    "Zipper pull 1 | original Utekos symbol",
+    "Zipper slider -1",
+    "Zipper slider 1"
+  ],
+  "protected_objects": 56,
+  "opening_curve": {
+    "max_tangent_turn_degrees": 150,
+    "bend_length_model_units": 0.2,
+    "centre_sag_model_units": 0.008,
+    "sample_targets": 16
+  }
+}

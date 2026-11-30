@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "target_srgb": {
+    "outer_srgb": "#27293D",
+    "logo_srgb": "#b94700"
+  },
+  "materials": {
+    "Havdyp | reference-derived body cloth PBR": {
+      "encoded_rgb_or_texture_median": [
+        39,
+        41,
+        61
+      ]
+    },
+    "Havdyp | reference-derived sleeve cloth PBR": {
+      "encoded_rgb_or_texture_median": [
+        39,
+        41,
+        61
+      ]
+    },
+    "Havdyp | rear pocket cloth | reference panel": {
+      "encoded_rgb_or_texture_median": [
+        39,
+        41,
+        61
+      ]
+    },
+    "Havdyp | blue nylon PBR": {
+      "encoded_rgb_or_texture_median": [
+        39,
+        41,
+        61
+      ]
+    }
+  },
+  "logo_opaque_rgb": [
+    185,
+    71,
+    0
+  ],
+  "logo_alpha": "BLEND"
+}

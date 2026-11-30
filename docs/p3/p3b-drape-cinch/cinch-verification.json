@@ -1,0 +1,20 @@
+{
+  "169": {
+    "cinch": 0.0,
+    "hem_circumference": 0.7839274781316877,
+    "evaluated_cord_min_z": 0.8594179749488831,
+    "button_weight": 0.0
+  },
+  "187": {
+    "cinch": 0.5,
+    "hem_circumference": 0.7615012389517286,
+    "evaluated_cord_min_z": 0.8480045795440674,
+    "button_weight": 1.0
+  },
+  "205": {
+    "cinch": 1.0,
+    "hem_circumference": 0.7392396008586556,
+    "evaluated_cord_min_z": 0.8365920186042786,
+    "button_weight": 0.0
+  }
+}

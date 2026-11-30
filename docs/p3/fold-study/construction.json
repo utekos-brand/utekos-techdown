@@ -1,0 +1,55 @@
+{
+  "changed": [
+    "01 | continuous quilted body",
+    "10 | rear pocket | double mouth topstitch",
+    "10 | rear pocket | folded mouth binding",
+    "10 | rear pocket | inner mouth facing",
+    "10 | rear pocket | side and lower attachment stitches",
+    "10 | rear pocket | unquilted outer panel",
+    "Body seam 0.060",
+    "Body seam 0.200",
+    "Body seam 0.350",
+    "Body seam 0.500",
+    "Bottom drawcord loop",
+    "Hem lining | open underside",
+    "Utekos TechDown - Havdyp"
+  ],
+  "editable": [
+    "01 | continuous quilted body",
+    "10 | rear pocket | double mouth topstitch",
+    "10 | rear pocket | folded mouth binding",
+    "10 | rear pocket | inner mouth facing",
+    "10 | rear pocket | side and lower attachment stitches",
+    "10 | rear pocket | unquilted outer panel",
+    "Body seam 0.060",
+    "Body seam 0.200",
+    "Body seam 0.350",
+    "Body seam 0.500",
+    "Bottom drawcord loop",
+    "Hem lining | open underside",
+    "Utekos TechDown - Havdyp"
+  ],
+  "protected_objects": 64,
+  "protected_comparison": "PASS",
+  "body_basis_topology_uv": "PASS",
+  "upper_body_vertices_protected": 13440,
+  "upper_body_max_displacement": 0,
+  "shape_key_objects": 12,
+  "controller": "Utekos TechDown - Havdyp [Parkas tilstand]",
+  "states": {
+    "0": "Original long basis",
+    "1": "Standard inward fold",
+    "2": "Shorter inward fold"
+  },
+  "model_units": {
+    "inner_hem_hip_z": 0.925,
+    "turn_radius": 0.02,
+    "standard_turn_start_z": 0.535,
+    "shorter_turn_start_z": 0.61
+  },
+  "limits": [
+    "Reference-led end states; no physical cloth simulation or material-length calibration.",
+    "Endpoint switch only; interpolation is not the lift sequence.",
+    "Existing drawcord and toggle details still need reference verification."
+  ]
+}
