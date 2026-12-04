@@ -304,5 +304,15 @@ class IdentityLockTests(unittest.TestCase):
                 for digest in variant["objects"].values():
                     self.assertRegex(digest, r"^[0-9a-f]{64}$")
 
+    def test_variants_have_unique_scene_properties(self):
+        props = [v["scene_property"] for v in self.lock.get("variants", {}).values()]
+        self.assertEqual(len(props), len(set(props)))
+
+    def test_r7_variant_does_not_replace_earlier_lock(self):
+        variants = self.lock.get("variants", {})
+        self.assertIn("liten_konstruksjon", variants)
+        self.assertIn("liten_konstruksjon_r7", variants)
+        self.assertNotEqual(variants["liten_konstruksjon"]["objects"], variants["liten_konstruksjon_r7"]["objects"])
+
 
 if __name__ == "__main__": unittest.main()

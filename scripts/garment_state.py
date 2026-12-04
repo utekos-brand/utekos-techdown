@@ -78,7 +78,7 @@ def identity_objects(path, scene=None):
     med scene-egenskapen de er merket med; alle andre filer bruker hovedmodellens lås (objects)."""
     lock = json.loads(open(path, encoding='utf-8').read())
     scene = scene or bpy.context.scene
-    for variant in lock.get('variants', {}).values():
-        if scene.get(variant['scene_property']):
-            return variant['objects']
-    return lock['objects']
+    matches = [v for v in lock.get('variants', {}).values() if scene.get(v['scene_property'])]
+    if len(matches) > 1:
+        raise RuntimeError('Filen passer flere merkelåser: ' + ', '.join(v['scene_property'] for v in matches))
+    return matches[0]['objects'] if matches else lock['objects']

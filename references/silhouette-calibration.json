@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "status": "Foreslått 2026-12-04 av Claude. Toleransene er ikke godkjent av prosjekteier.",
+  "purpose": "Sammenligner modellens ytre omriss med omrisset i ekte produktbilder, slik at form og proporsjoner kontrolleres sammen med flatmålene. Bildene gir form, ikke fysiske mål: skalaen settes etter hettas bredde og topp.",
+  "limits": "Produktbildene er tatt med perspektiv på utstillingsfigur, og størrelsen på plagget i bildet er ikke dokumentert. Modellen gjengis ortografisk. Perspektiv og bildets figur gir anslagsvis ±1 cm usikkerhet per side i båndene under.",
+  "comparisons": [
+    {
+      "id": "front-full",
+      "photo": "references/techdown-forside-full (1).jpg",
+      "photo_sha256": "a62a3f93d1e483aa29dca84fe92a88dab4608f317e248f9b832408dd6afa8128",
+      "view": "front",
+      "frame": 1,
+      "background_distance": 0.235
+    },
+    {
+      "id": "back-parkas",
+      "photo": "references/parkas/techdown-short-back.webp",
+      "photo_sha256": "04b7acfce902a979542b56bffc45a16a52385698d3a9f6a0a6bcd2769c991e79",
+      "view": "back",
+      "frame": 273,
+      "background_distance": 0.235
+    },
+    {
+      "id": "front-parkas",
+      "photo": "references/parkas/techdown-parkas-front.webp",
+      "photo_sha256": "45e411e6576c6451896da8bc2017ca21f212e97dd2ae7723ae8b91398ca9e223",
+      "view": "front",
+      "frame": 273,
+      "background_distance": 0.235
+    }
+  ],
+  "bands_cm_below_hood_top": {
+    "hood": [
+      3,
+      21
+    ],
+    "neck": [
+      24,
+      31
+    ],
+    "shoulder": [
+      33,
+      45
+    ],
+    "upper_arm": [
+      45,
+      60
+    ],
+    "forearm": [
+      60,
+      78
+    ]
+  },
+  "proposed_tolerance_cm_per_side": {
+    "neck": {
+      "out": 1.5,
+      "in": 2.5
+    },
+    "shoulder": {
+      "out": 1.5,
+      "in": 3.5
+    },
+    "upper_arm": {
+      "out": 1.5,
+      "in": 2.5
+    }
+  },
+  "render": {
+    "px_per_m": 600,
+    "hide_name_contains": [
+      "Mannekeng"
+    ],
+    "photo_working_height_px": 1800
+  },
+  "tolerance_note": "p95 per side and band. \"out\" = model outside the photo outline (too wide), \"in\" = model inside it (narrower). The photo is taken with perspective on a filled display figure and looks fuller, most at the shoulder, so \"in\" is allowed more. The thresholds are set so the old photo-built study techdown-parkas-liten-rygglengde.blend passes (it nearly coincides with the photo); they are proposals, not owner-approved tolerances."
+}

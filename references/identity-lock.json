@@ -20,6 +20,16 @@
         "07 | oval sleeve badge | ORIGINAL logo and wordmark": "ad2bdce439eff8b70791f5b3a8899864c1b2ec9ce97ba9d14d7ea03dc08b9149",
         "Badge sewn edge": "f7cdb123b81ce2669ecc1e362b18732c92e2e88cf6dd637d82ce5d7333af696b"
       }
+    },
+    "liten_konstruksjon_r7": {
+      "scene_property": "liten_konstruksjon_r7",
+      "basis": "Owner 2026-12-04 asked that a real product photograph be used together with the measurements to remove the shoulder, neck and back-hole deviations, and approved the plan in docs/reviews/2026-12-04-erme-langs-armen (session 'Utekos Fit Studio chat'). The sleeve now follows the arm line, so badge, logo decal and sewn edge are moved rigidly with ermekammer 2 to the new sleeve frame. Source/evaluated local vertices and UVs are identical to the 'liten_konstruksjon' variant (badge_local_geometry in docs/reviews/2026-12-04-erme-langs-armen/kontroll/konstruksjonsmaal-r7.json and -r5.json); world scale 1 ± 1e-7. Applies only to files carrying the scene property 'liten_konstruksjon_r7'; the 'liten_konstruksjon' variant and the main lock are unchanged. Visual approval remains owner decision.",
+      "source_sha256": "7c0cb853cd53217929db2aeab2c6d0a71b696b9a441a448292885a66227e8c75",
+      "objects": {
+        "07 | original SVG logo decal": "1f81be29e2b517e1fa1afabe84b1f3407905f7083e7eb87c4b2e5c3cf95055b0",
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": "4f27457c8fdd5e9b704fae98c5518bb7300b5257c8dbbd7823c470594915f462",
+        "Badge sewn edge": "f2b032d695dec20620f064904eae34de40d4d6a08112a4bb49c6940360b8246a"
+      }
     }
   }
 }

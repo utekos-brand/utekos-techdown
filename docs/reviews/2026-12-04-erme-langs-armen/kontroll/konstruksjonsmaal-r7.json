@@ -1,0 +1,581 @@
+{
+ "file": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-konstruksjon-r7.blend",
+ "sha256": "7c0cb853cd53217929db2aeab2c6d0a71b696b9a441a448292885a66227e8c75",
+ "back_length_hood_seam_to_hem": 152.0,
+ "front_top_above_hem": 156.7,
+ "hood_height_above_cb_seam": 32.63,
+ "seam_z_front_centre": {
+  "Body seam 0.060": 0.225,
+  "Body seam 0.200": 0.305,
+  "Body seam 0.350": 0.46,
+  "Body seam 0.500": 0.62,
+  "Body seam 0.665": 0.7799,
+  "Lower section joining seam 0.851": 0.935,
+  "Body seam 0.855": 0.9478,
+  "Lower section joining seam 0.858": 0.96,
+  "Body seam 0.995": 1.12,
+  "Body seam 1.155": 1.2688,
+  "Body seam 1.315": 1.4176,
+  "Body seam 1.465": 1.5571,
+  "Body seam 1.595": 1.678,
+  "Body seam 1.745": 1.792
+ },
+ "chamber_heights_hem_up": [
+  8.0,
+  15.5,
+  16.0,
+  15.99,
+  15.51,
+  1.28,
+  1.22,
+  16.0,
+  14.88,
+  14.88,
+  13.95,
+  12.09,
+  11.4
+ ],
+ "drawcord_channel": {
+  "z": [
+   0.935,
+   0.96
+  ],
+  "height": 2.5,
+  "flat_width_at_lower_seam": 57.69,
+  "flat_width_at_upper_seam": 57.47,
+  "flat_width_mid_channel": 57.13
+ },
+ "hem_plus_5cm": {
+  "z": 0.275,
+  "flat_width": 60.6,
+  "x_width": 42.64,
+  "y_depth": 31.66
+ },
+ "girth_profile": [
+  {
+   "z": 0.25,
+   "flat_width": 58.74,
+   "x_width": 41.15,
+   "y_depth": 30.98
+  },
+  {
+   "z": 0.3,
+   "flat_width": 59.24,
+   "x_width": 41.59,
+   "y_depth": 31.03
+  },
+  {
+   "z": 0.35,
+   "flat_width": 60.88,
+   "x_width": 42.67,
+   "y_depth": 32.15
+  },
+  {
+   "z": 0.4,
+   "flat_width": 61.58,
+   "x_width": 43.1,
+   "y_depth": 32.55
+  },
+  {
+   "z": 0.45,
+   "flat_width": 59.2,
+   "x_width": 41.7,
+   "y_depth": 31.08
+  },
+  {
+   "z": 0.5,
+   "flat_width": 60.96,
+   "x_width": 42.75,
+   "y_depth": 32.2
+  },
+  {
+   "z": 0.55,
+   "flat_width": 61.73,
+   "x_width": 43.28,
+   "y_depth": 32.51
+  },
+  {
+   "z": 0.6,
+   "flat_width": 59.69,
+   "x_width": 42.13,
+   "y_depth": 31.19
+  },
+  {
+   "z": 0.65,
+   "flat_width": 59.61,
+   "x_width": 42.29,
+   "y_depth": 31.19
+  },
+  {
+   "z": 0.7,
+   "flat_width": 62.03,
+   "x_width": 44.21,
+   "y_depth": 32.28
+  },
+  {
+   "z": 0.75,
+   "flat_width": 61.16,
+   "x_width": 43.19,
+   "y_depth": 32.03
+  },
+  {
+   "z": 0.8,
+   "flat_width": 60.69,
+   "x_width": 42.51,
+   "y_depth": 32.19
+  },
+  {
+   "z": 0.85,
+   "flat_width": 61.92,
+   "x_width": 42.57,
+   "y_depth": 34.15
+  },
+  {
+   "z": 0.9,
+   "flat_width": 60.1,
+   "x_width": 40.15,
+   "y_depth": 34.27
+  },
+  {
+   "z": 0.95,
+   "flat_width": 57.13,
+   "x_width": 37.41,
+   "y_depth": 33.62
+  },
+  {
+   "z": 1.0,
+   "flat_width": 60.0,
+   "x_width": 39.65,
+   "y_depth": 34.89
+  },
+  {
+   "z": 1.05,
+   "flat_width": 60.35,
+   "x_width": 39.76,
+   "y_depth": 35.06
+  },
+  {
+   "z": 1.1,
+   "flat_width": 57.79,
+   "x_width": 37.79,
+   "y_depth": 33.61
+  },
+  {
+   "z": 1.15,
+   "flat_width": 58.14,
+   "x_width": 37.83,
+   "y_depth": 33.83
+  },
+  {
+   "z": 1.2,
+   "flat_width": 58.59,
+   "x_width": 36.54,
+   "y_depth": 33.8
+  },
+  {
+   "z": 1.25,
+   "flat_width": 56.09,
+   "x_width": 35.22,
+   "y_depth": 31.89
+  },
+  {
+   "z": 1.3,
+   "flat_width": 56.52,
+   "x_width": 35.06,
+   "y_depth": 32.04
+  },
+  {
+   "z": 1.35,
+   "flat_width": 57.56,
+   "x_width": 34.95,
+   "y_depth": 32.6
+  },
+  {
+   "z": 1.4,
+   "flat_width": 54.82,
+   "x_width": 32.85,
+   "y_depth": 31.09
+  },
+  {
+   "z": 1.45,
+   "flat_width": 54.24,
+   "x_width": 33.07,
+   "y_depth": 30.23
+  },
+  {
+   "z": 1.5,
+   "flat_width": 53.99,
+   "x_width": 33.13,
+   "y_depth": 30.01
+  },
+  {
+   "z": 1.55,
+   "flat_width": 52.31,
+   "x_width": 34.18,
+   "y_depth": 28.38
+  },
+  {
+   "z": 1.6,
+   "flat_width": 62.9,
+   "x_width": 51.09,
+   "y_depth": 27.79
+  },
+  {
+   "z": 1.65,
+   "flat_width": 56.95,
+   "x_width": 47.45,
+   "y_depth": 24.34
+  }
+ ],
+ "sleeve": {
+  "armpit": [
+   -0.1634,
+   -0.0189,
+   1.3538
+  ],
+  "cuff_outer_edge_z": 0.9244,
+  "armpit_to_cuff_edge_vertical": 42.94,
+  "armpit_to_cuff_edge_straight_underside": 43.33,
+  "min_gap_to_body_below_armpit": 0.4,
+  "top_vertex": [
+   -0.1804,
+   -0.013,
+   1.6711
+  ],
+  "overall_width_sleeve_to_sleeve": 59.33,
+  "rings_cuff_up": [
+   {
+    "name": "Cuff edge Right.001",
+    "z": 0.9301,
+    "flat_width": 10.09
+   },
+   {
+    "name": "Sleeve stitch Right 1.00",
+    "z": 1.0262,
+    "flat_width": 13.45
+   },
+   {
+    "name": "Cuff edge Right",
+    "z": 1.0299,
+    "flat_width": 9.89
+   },
+   {
+    "name": "Sleeve stitch Right 0.82",
+    "z": 1.1386,
+    "flat_width": 14.13
+   },
+   {
+    "name": "Sleeve stitch Right 0.65",
+    "z": 1.2771,
+    "flat_width": 15.24
+   },
+   {
+    "name": "Sleeve stitch Right 0.48",
+    "z": 1.4215,
+    "flat_width": 15.81
+   },
+   {
+    "name": "Sleeve stitch Right 0.31",
+    "z": 1.5647,
+    "flat_width": 16.95
+   }
+  ],
+  "chamber_lengths_cuff_up_straight": [
+   11.24,
+   13.85,
+   14.44,
+   14.32
+  ],
+  "armpit_to_lower_end_of_chamber_2": -6.77,
+  "armpit_to_sleeve_end": 32.76,
+  "chamber_lengths_cuff_up_arc_over_puff": [
+   11.65,
+   13.64,
+   13.68,
+   13.89
+  ],
+  "chamber_mid_flat_widths_cuff_up": [
+   14.64,
+   17.61,
+   18.09,
+   18.22
+  ],
+  "flat_width_2_5cm_below_armpit": 17.67
+ },
+ "cuff": {
+  "height_between_edge_rings": 9.98,
+  "object_height": 10.86,
+  "opening_flat_width_outer_ring": 10.09
+ },
+ "thumb_opening": {
+  "boundary_verts": 16,
+  "length": 2.9,
+  "width": 0.86,
+  "boundary_loops_in_cuff": 3
+ },
+ "muff": {
+  "bottom_seam_along_curve_and_chord": [
+   29.05,
+   27.2
+  ],
+  "top_seam_along_curve_and_chord": [
+   23.5,
+   22.91
+  ],
+  "z_range": [
+   1.14,
+   1.375
+  ],
+  "height": 23.5
+ },
+ "rear_pocket": {
+  "height_hem_to_top": 27.01,
+  "panel_height": 26.8,
+  "width_along_back_by_height": [
+   55.61,
+   55.41,
+   56.37,
+   57.22,
+   56.9,
+   55.99
+  ],
+  "x_extent_chord": 43.09
+ },
+ "front_zip": {
+  "top_to_top": 15.43,
+  "lowest_tooth_above_hem": 89.48,
+  "vertical_span": 66.27,
+  "tooth_path_one_side": 69.62,
+  "sideways_run_derived": 21.33,
+  "separation": [
+   {
+    "z": 1.13,
+    "above_hem": 90.48,
+    "chord": 32.93,
+    "arc_over_front": 38.4
+   },
+   {
+    "z": 1.18,
+    "above_hem": 95.48,
+    "chord": 31.87,
+    "arc_over_front": 35.49
+   },
+   {
+    "z": 1.23,
+    "above_hem": 100.48,
+    "chord": 30.79,
+    "arc_over_front": 33.66
+   },
+   {
+    "z": 1.28,
+    "above_hem": 105.48,
+    "chord": 29.76,
+    "arc_over_front": 32.9
+   },
+   {
+    "z": 1.33,
+    "above_hem": 110.48,
+    "chord": 30.26,
+    "arc_over_front": 32.6
+   },
+   {
+    "z": 1.38,
+    "above_hem": 115.48,
+    "chord": 28.78,
+    "arc_over_front": 30.47
+   },
+   {
+    "z": 1.43,
+    "above_hem": 120.48,
+    "chord": 26.22,
+    "arc_over_front": 27.62
+   },
+   {
+    "z": 1.48,
+    "above_hem": 125.48,
+    "chord": 25.05,
+    "arc_over_front": 25.85
+   },
+   {
+    "z": 1.53,
+    "above_hem": 130.48,
+    "chord": 23.82,
+    "arc_over_front": 24.61
+   },
+   {
+    "z": 1.58,
+    "above_hem": 135.48,
+    "chord": 22.49,
+    "arc_over_front": 23.12
+   },
+   {
+    "z": 1.63,
+    "above_hem": 140.48,
+    "chord": 21.17,
+    "arc_over_front": 21.67
+   },
+   {
+    "z": 1.68,
+    "above_hem": 145.48,
+    "chord": 19.87,
+    "arc_over_front": 22.03
+   },
+   {
+    "z": 1.73,
+    "above_hem": 150.48,
+    "chord": 17.74,
+    "arc_over_front": 19.13
+   },
+   {
+    "z": 1.78,
+    "above_hem": 155.48,
+    "chord": 15.42,
+    "arc_over_front": 17.13
+   }
+  ]
+ },
+ "hood": {
+  "neck_top_mid": [
+   -0.0012,
+   -0.0666,
+   1.7825
+  ],
+  "inner_crown_highest": [
+   -0.0,
+   -0.1165,
+   2.0619
+  ],
+  "neck_top_to_inner_crown_straight": 28.39
+ },
+ "shoulder": {
+  "neck_seam_to_shoulder_seam_ring": 21.34,
+  "neck_seam_to_sleeve_top_vertex": 13.13,
+  "shoulder_part_above_seam_height": 10.64,
+  "sleeve_chambers": 4
+ },
+ "chest_pocket_zips": {
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "top_to_bottom_tooth": 12.38,
+   "z_range": [
+    1.5118,
+    1.6359
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "top_to_bottom_tooth": 12.41,
+   "z_range": [
+    1.5126,
+    1.6355
+   ]
+  }
+ },
+ "quality": {
+  "objects": 92,
+  "upper_arm_pocket_objects": [],
+  "tris": 192486,
+  "zero_area_faces": {
+   "Hood rear adjustment tab": 16
+  },
+  "invalid_drivers": 0,
+  "shape_key_counts": {
+   "01 | continuous quilted body": 40,
+   "Body seam 0.060": 21,
+   "Body seam 0.200": 21,
+   "Body seam 0.350": 23,
+   "Body seam 0.500": 23,
+   "Body seam 0.665": 4,
+   "Body seam 0.855": 2,
+   "Body seam 1.155": 17,
+   "Body seam 1.315": 17,
+   "Body seam 1.465": 17,
+   "Body seam 1.595": 17,
+   "Body seam 1.745": 17,
+   "Hem lining | open underside": 21,
+   "04 | hood dark inner lining": 2,
+   "05 | insulated hand muff": 17,
+   "Muff horizontal seam 1.015": 17,
+   "Muff horizontal seam 1.250": 17,
+   "06 | V zipper tape -1": 17,
+   "06 | V zipper tape 1": 17,
+   "06 | zipper teeth": 17,
+   "Lower section joining seam 0.851": 2,
+   "Lower section joining seam 0.858": 2,
+   "Side hem drawcord": 3,
+   "Side drawcord toggle": 3,
+   "Bottom drawcord loop": 22,
+   "Neck inner facing": 17,
+   "10 | rear pocket | unquilted outer panel": 22,
+   "10 | rear pocket | folded mouth binding": 22,
+   "10 | rear pocket | inner mouth facing": 22,
+   "10 | rear pocket | double mouth topstitch": 22,
+   "10 | rear pocket | side and lower attachment stitches": 22,
+   "Bottom drawcord | bored barrel and push-button": 22,
+   "Bottom drawcord | textile outlet surrounds": 21,
+   "Muff side opening -1": 17,
+   "Muff side opening 1": 17
+  },
+  "frame_range": [
+   1,
+   345
+  ]
+ },
+ "identity_lock_candidates": {
+  "07 | original SVG logo decal": "1f81be29e2b517e1fa1afabe84b1f3407905f7083e7eb87c4b2e5c3cf95055b0",
+  "07 | oval sleeve badge | ORIGINAL logo and wordmark": "4f27457c8fdd5e9b704fae98c5518bb7300b5257c8dbbd7823c470594915f462",
+  "Badge sewn edge": "f2b032d695dec20620f064904eae34de40d4d6a08112a4bb49c6940360b8246a"
+ },
+ "badge_local_geometry": {
+  "07 | original SVG logo decal": {
+   "source_vertices": "37cd7cda9831ec26a295120e64de9de920efe664c23e775324bdc8fd4c7c5e8a",
+   "evaluated_vertices": "37cd7cda9831ec26a295120e64de9de920efe664c23e775324bdc8fd4c7c5e8a",
+   "uvs": {
+    "UVMap": "b6f934eb80b4f08759b20ffb4ea4af101bba41a3ea7080a820a742ab60720bed"
+   }
+  },
+  "07 | oval sleeve badge | ORIGINAL logo and wordmark": {
+   "source_vertices": "c062f19d7bee10c4ec84e1191bc01829a1458b7cd66575645a14a5ddd7dc9bc6",
+   "evaluated_vertices": "a6e29ae703ff5039603e6576a7b9f005b3d64270b69f7b95df74ab0b6f480155",
+   "uvs": {}
+  },
+  "Badge sewn edge": {
+   "source_vertices": null,
+   "evaluated_vertices": "d3903fb99baec289d1cd53147200346940fadcfd10d699d294223b19a94fdeeb",
+   "uvs": null
+  }
+ },
+ "r7": {
+  "axis_ring_count": 5,
+  "axis_length_cuff_to_top_ring": 64.29,
+  "armpit": [
+   -0.1463,
+   -0.0134,
+   1.5307
+  ],
+  "armpit_old": [
+   -0.1634,
+   -0.0189,
+   1.3538
+  ],
+  "armpit_gap_to_body_cm": 0.66,
+  "chamber_lengths_cuff_up_along_axis": [
+   11.25,
+   13.94,
+   14.51,
+   14.4
+  ],
+  "sleeve_chambers_visible_below_top_seam": 4,
+  "sleeve_chambers_total_incl_chamber_1_under_shoulder": 5,
+  "armpit_to_cuff_outer_edge_along_axis": 62.0,
+  "armpit_to_cuff_outer_edge_straight": 61.07,
+  "flat_width_2_5cm_below_armpit_perpendicular": 18.2,
+  "flat_width_2_5cm_below_armpit_old": 17.67,
+  "chest_flat_width_at_armpit": {
+   "z": 1.5207,
+   "flat_width": 53.83,
+   "x_width": 32.87,
+   "y_depth": 30.26
+  },
+  "gm4_20_neck_seam_to_sleeve_top": 13.13,
+  "gm4_20_old_neck_seam_to_top_ring": 21.34
+ }
+}

@@ -4,6 +4,52 @@ Vedtatt av prosjekteier 2. november 2026. Sist oppdatert 4. desember 2026.
 
 Dette er prosjektets felles plan og statuskilde for videre utvikling. Alle som arbeider med modellen, materialene, animasjonene, miljøene eller leveransen skal lese denne før arbeid og vedlikeholde den underveis. Brukerens nyeste konkrete bestilling har forrang. Planen er ikke en bestilling om å gjennomføre alle fasene automatisk, publisere eller kjøpe ressurser.
 
+4. desember, P3c/P5, Claude (økten «Utekos Fit Studio chat», fortsettelse etter avbrudd). **Pågår.** Prosjekteier ba om at et ekte bilde brukes sammen med målene, så de store avvikene ved skulder, hals og rygg forsvinner. Prosjekteier ba også om en versjon uten åpenbare visuelle feil fra noen vinkel, og om fem bevegelsesdemonstrasjoner med menneskelige bevegelser: fullkropp → parkas, oppjustert med gange, stå og sitte avslappet, hette av og på, og hendene i muffen og raskt ut og inn. Plan godkjent av prosjekteier: `docs/reviews/2026-12-04-erme-langs-armen/README.md` (opprettes). Revisjon 6 (`docs/reviews/2026-12-04-skulder-og-taer/`, trinn 1–2 av 4) ble avbrutt og erstattes av revisjon 7.
+
+Funn, målt mot omrisset i butikkbildene `references/techdown-forside-full (1).jpg` og `references/parkas/techdown-short-back.webp`, skalert etter hetta:
+- Revisjon 5 og 6 har ermene 3,4–5 cm for langt ute per side.
+- Ermet er bygget som et loddrett rør ved |x| 0,257. Figurens arm går skrått og ligger derfor i glipen mellom kroppen og ermet. Der klemmes den flat og synes forfra og bakfra. Dette gjelder også publisert revisjon 5.
+- Revisjon 6 har en kuppel med knekk øverst på ermet og et smalt halsrør.
+- Den gamle fotobaserte studien `techdown-parkas-liten-rygglengde.blend` faller nesten sammen med bildet.
+
+Prosjekteiers beslutninger 4. desember:
+1. Rettingene publiseres først. Bevegelsene kommer deretter én og én, med prosjekteiers vurdering av hver.
+2. Hver bevegelse får sin egen modellfil, som lastes ved behov, med full presisjon.
+3. «Inn og ut» betyr raskt ut og inn gjennom frontglidelåsene, ikke full påkledning.
+4. Figuren sitter i en nøytral campingstol.
+
+Rettelse til notatet under: kildene ble sjekket inn i `a511bc8`.
+
+5. desember, P3c, Claude (samme økt). **Publisert, til vurdering.** Revisjon 7 er bygget og publisert på blender.utekos.no etter prosjekteiers beslutning 1: «publiseres så snart den er kontrollert». Dokumentasjon: `docs/reviews/2026-12-04-erme-langs-armen/README.md`.
+
+- **Nye kontroller:**
+  - `scripts/photo_silhouette.py` måler modellens omriss mot produktbildene. Toleransene er foreslått, ikke godkjent.
+  - `scripts/figure_visibility.py` teller synlige figurpiksler i 16 bilder × 36 vinkler.
+  - Begge er kontrollert: den fotobaserte studien består fotokontrollen, og r5 feiler. r5 gir 1148 røde piksler i synlighetskontrollen.
+- **Endringer i plagget:**
+  - Ermets senterlinje følger armen.
+  - Kroppens skulderkammer dekker ermets kammer 1.
+  - Kroppens side er presset inn under armen.
+  - Hals og hette er bredere på sidene.
+  - Stoffet legger seg over tærne.
+  - Ermets nederkant er samlet inn mot mansjetten.
+  - Figuren er tilpasset ermet, med albuen på ermets midtlinje.
+- **Resultat:**
+  - Omrisset ligger innenfor på begge parkasbildene. Langformbildet viser 2,7–3,0 cm ved skulderen; bildeseriene er uenige om skulderhøyden.
+  - Figuren synes ikke i 13 av 16 bilder, og høyst 11 piksler i resten. Det gjelder bilde 358 og 378, under sidelenet.
+  - Mål: GM3-01 53,8, GM4-14 18,2 målt vinkelrett, GM4-20 13,1, rygglengde 152,0. Armhule → mansjettkant 62,0 er fortsatt et åpent spørsmål.
+  - Identitetslåsen har ny variant `liten_konstruksjon_r7`: merket er flyttet stivt, lokal geometri og UV er identiske.
+- **Teknisk kontroll:**
+  - glTF 0 feil og 0 advarsler, avvik ved gjenimport høyst 0,10 mm, 232 406 trekanter, 58,7 MiB.
+  - Avspilling i GLTFLoader og farger består.
+  - 35 Python- og 45 JavaScript-tester består, og ruff er uten funn.
+  - Lokal nettleser på skrivebord og emulert mobil uten konsollfeil.
+- **Ikke gjort:**
+  - Safari og fysisk telefon.
+  - Prosjekteiers visuelle godkjenning.
+  - Hånden når sidesnoren først på 6,4 cm i bilde 358.
+- **Neste handling:** prosjekteier vurderer siden. Deretter fase B (bevegelsene), som starter med storyboard for oppjustert med gange.
+
 4. desember, P3c, Claude (økten «Utekos Fit Studio technical discovery»). **Publisert, til vurdering.** Prosjekteier bestilte «Send nåværende modell til produksjon» på blender.utekos.no. Revisjon 5 er publisert: `site/` er bygget med `scripts/build_visitor.py site --standalone` fra leveransen `.deliveries/delivery-1d24a29e2f9c4b3097e3ce69d68f7dc8` (GLB SHA-256 `b127d925…`, kilde `techdown-parkas-liten-r5-bevegelser.blend`). Innsjekk `424ef24` på `main`, bare `site/index.html`, `site/liten-bb9294f0a5f1.bin` og `scripts/pack-visitor-model.mjs`. Pakkeskriptet krevde to snormaterialer; konstruksjonsformen har ett, fordi overarmslommen er fjernet, så kontrollen godtar nå ett eller to. Kontroller: glTF 0 feil og 0 advarsler etter pakking, modellfil 29,8 MB (før 19,5 MB), 33 Python- og 45 JavaScript-tester, lokal nettleserkontroll på skrivebord og emulert mobil uten konsollfeil, åpning av fronten med dra prøvd. Etter utrulling er HTML og modellfil på domenet byte for byte like `site/`, og siden åpner modellen uten konsollfeil. Ikke gjort: Safari, fysisk telefon og prosjekteiers visuelle godkjenning. Kjente feil i revisjon 5 følger med ut (se notatet under). Kildene som bygget er laget fra (`web/`, `scripts/`, `references/identity-lock.json`, studiene) er fortsatt ikke sjekket inn, og `product.json` peker fortsatt på den gamle Liten-studien. Neste handling: prosjekteier vurderer siden på telefon og i Safari.
 
 3. desember, P3, Claude (samme økt). **Til vurdering.** Prosjekteier bekreftet figurhøyden i revisjon 4 («Ja, riktig høyde»), fikk nærbilder av mansjetten over hånden og svarte «Ja, bygg inn». Revisjon 5 er nå i den lokale viseren (http://127.0.0.1:8769/preview.html): mansjetten er trukket over hånden til knokene med tommelen ut gjennom tommelåpningen, og ermet under merket er skjøvet sammen til 74 % lengde (revisjon 4: 59 %). Kilden er `source/studies/techdown-parkas-liten-r5-bevegelser.blend`. Kontroller: glTF 0 feil og 0 advarsler, 61,3 MB, Blender-gjenimport 0,052 mm over 84 bilder, Three.js består, 73 lengder innen 0,005 cm, merkelåsen (variant) stemmer, 33 Python- og 45 JavaScript-tester, fire guideruter på skrivebord og én på emulert mobil uten konsollfeil. Gjenstår: tommelen er kuttet rett av åpningens kant (stoffet har ingen tykkelse der), høyre åpning er litt smalere enn venstre, og begrensningene fra revisjon 4 ellers. Safari og fysisk telefon er ikke testet. Ingenting er publisert eller sjekket inn. [Review med bilder](reviews/2026-12-03-mansjett-over-haanden/README.md), [overlevering](overlevering/2026-12-03-revisjon-4.md). Neste handling: prosjekteier vurderer revisjon 5 i viseren.
