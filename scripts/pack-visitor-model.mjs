@@ -27,7 +27,8 @@ for (const mesh of doc.meshes) for (const primitive of mesh.primitives) {
   }
 }
 const cordMaterials = doc.materials.filter(m => /^(Zipper grip cords \| orange braid|Physical zipper cords \| orange from reference)\./.test(m.name));
-assert.equal(cordMaterials.length, 2);
+// The construction-based Liten has one cord material: the upper-arm pocket and its cord were removed (2026-12-03).
+assert(cordMaterials.length === 1 || cordMaterials.length === 2, `Expected 1 or 2 cord materials, found ${cordMaterials.length}`);
 const linear = s => s <= .04045 ? s/12.92 : ((s+.055)/1.055)**2.4;
 for (const m of cordMaterials) m.pbrMetallicRoughness.baseColorFactor = [...[227,82,5].map(v=>linear(v/255)),1];
 
