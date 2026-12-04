@@ -16,18 +16,35 @@ export const transitions = [
     clip(open,345,345,{front:[0,1]}),clip({part:'fold',direction:'down',text:'Trekk nederkanten ned til parkaslengde.'},345,273,{front:[1,1]}),
     clip({part:'bottom',direction:'up',text:'Snoren vises gjennom stoffet. Før løkken tilbake mot låsen for å gi slakk.'},205,169),
     clip({part:'hem',direction:'down',text:'Trekk den innvendige nederkanten ned til full lengde.'},157,61),clip(close,49,0)]},
-  {name:'Oppjustert',result:'Oppjustert · illustrert håndgrep',steps:[
-    clip({part:'back',direction:'up',text:'Ta tak i ryggstoffet og løft det mot livet. Sluttlengden for Liten er uavklart.'},0,0),
-    clip({...side,text:'Trekk sidesnoren ut for å samle stoffet ved livet.'},0,0)]},
+  // Oppjustert (prosjekteiers beskrivelse 2. desember 2026): løft nederdelen i sidene, stram sidesnoren.
+  {name:'Oppjustert',result:'Oppjustert · sidesnoren holder nederdelen oppe',steps:[
+    clip({part:'raise',direction:'up',text:'Ta tak i begge sidene og løft nederdelen, så den ikke subber i bakken.'},400,455),
+    clip({part:'cord',direction:'left',text:'Hold med den ene hånden og trekk sidesnoren ut, så stillingen holder.'},455,520)]},
   {name:'Stram livet i langform',result:'Livssnoren er stram',steps:[clip(side,0,0)]},
   {name:'Parkas → langform',result:'Langform · 152 cm',steps:[]},
   {name:'Oppjustert → langform',result:'Langform · 152 cm',steps:[
-    clip({part:'waist',direction:'right',text:'Før sidesnoren tilbake mot låsen.'},0,0),
-    clip({part:'back',direction:'down',text:'Senk det samlede ryggstoffet.'},0,0)]}
+    clip({part:'cord',direction:'right',text:'Ta tak i sidene og slakk sidesnoren.'},520,455),
+    clip({part:'raise',direction:'down',text:'Senk nederdelen til full lengde.'},455,400)]}
 ];
 transitions[5].steps=[clip(open,265,217),...transitions[2].steps.slice(2)];
 const arrows={up:'↑',down:'↓',left:'←',right:'→'};
-const names={zip:'Glidelåshempe',hem:'Nederkant',bottom:'Snorløkke',fold:'Nederkant',back:'Ryggstoff',waist:'Livssnor'};
+const names={zip:'Glidelåshempe',hem:'Nederkant',bottom:'Snorløkke',fold:'Nederkant',back:'Ryggstoff',waist:'Livssnor',
+  raise:'Sidene',cord:'Sidesnor'};
+// Ruter i oppjustert modus krever bilde 400–520 (modellen med mannekeng). Den modellen har også
+// livsstrammingen som ekte animasjon med hånd i bilde 346–392; ellers illustreres den i hvilestilling.
+const nativeWaist=[clip({...side,text:'Ta sidesnoren med høyre hånd og dra den ut. Livet strammes inn mot kroppen.'},346,392)];
+// Samme modell har parkas → jakke med hender i bilde 273–345: glidelåsene åpnes (281–297), kanten dras
+// høyere opp på innsiden (303–323) og glidelåsene lukkes (327–339); hendene slippes ned til 345. Uten mannekeng folder klippet med
+// lukket front, og fronten åpnes ved siden av tidslinjen (front).
+const nativeSteps={
+  'Parkas → jakke':[clip(open,281,297),
+    clip({...lift,part:'fold',text:'Grip kanten på innsiden og dra den høyere opp mot brystet.'},303,323),clip(close,327,345)],
+  'Jakke → langform':[clip(open,345,327),clip({part:'fold',direction:'down',text:'Trekk nederkanten ned til parkaslengde.'},323,303),
+    ...transitions[2].steps.slice(2)],
+  'Stram livet i langform':nativeWaist};
+export const available = duration => transitions.map((route,index)=>({index,
+    route:nativeSteps[route.name] && duration>=520/24-1e-6 ? {...route,steps:nativeSteps[route.name]} : route}))
+  .filter(({route})=>route.steps.every(s=>Math.max(s.from,s.to)/24<=duration+1e-6));
 const clamp=x=>Math.min(1,Math.max(0,x));
 export function installModeGuide({timeline,model,camera,stage,waist,controls,redraw,saveView,frame}) {
   const el=id=>document.getElementById(id);
@@ -39,14 +56,14 @@ export function installModeGuide({timeline,model,camera,stage,waist,controls,red
   timeline.seek(time);
   const point=new Vector3();
   let index=0, fraction=0, originalTime=0, restore, drag=null, done=false;
-  const route=()=>transitions[select.selectedIndex], step=()=>route().steps[index];
-  transitions.forEach((r,i)=>select.add(new Option(r.name,String(i))));
+  const routes=available(timeline.duration);
+  const route=()=>routes[select.selectedIndex].route, step=()=>route().steps[index];
+  routes.forEach(({route:r,index:i})=>select.add(new Option(r.name,String(i))));
   function apply() {
     const s=step();
     pose.set(s.from+(s.to-s.from)*fraction,s.front && s.front[0]+(s.front[1]-s.front[0])*fraction);
-    const lowering=select.selectedIndex===6;
-    const lift=lowering?(index===0?1:1-fraction):select.selectedIndex===3?(index===0?fraction:1):0;
-    waist.set(s.part==='waist'?(lowering?1-fraction:fraction):0,lift);
+    // Den illustrerte livssnoren gjelder bare «Stram livet i langform»; oppjustert er ekte animasjon.
+    waist?.set(s.part==='waist'?fraction:0,0);
     redraw();
   }
   function position() {
@@ -123,11 +140,11 @@ export function installModeGuide({timeline,model,camera,stage,waist,controls,red
       originalTime=timeline.time;timeline.pause();restore=saveView();
       panel.hidden=false;document.body.classList.add('guide-active');
     }
-    select.selectedIndex=Number.isInteger(i) && transitions[i]?i:0;
+    select.selectedIndex=Math.max(0,routes.findIndex(r=>r.index===i));
     restart();
   }
   el('guide-close').onclick=()=>{
-    release();pose.clear();waist.set(0,0);timeline.seek(originalTime);
+    release();pose.clear();waist?.set(0,0);timeline.seek(originalTime);
     panel.hidden=true;document.body.classList.remove('guide-active');
     grips.forEach(g=>{g.hidden=true;});restore();redraw();el('guide-start').focus();
   };

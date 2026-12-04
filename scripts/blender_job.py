@@ -7,7 +7,7 @@ import sys
 import bpy
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from garment_state import snapshot, compare  # noqa: E402
+from garment_state import snapshot, compare, identity_objects  # noqa: E402
 from fidelity_render import configure, badge_view, render_views  # noqa: E402
 from export_materials import ExportMaterials  # noqa: E402
 
@@ -80,9 +80,8 @@ def assert_metrics(data):
 
 def inspect():
     image_check()
-    identity = json.loads((ROOT / 'references/identity-lock.json').read_text())
     state = snapshot()
-    for name, expected in identity['objects'].items():
+    for name, expected in identity_objects(ROOT / 'references/identity-lock.json').items():
         actual = hashlib.sha256(json.dumps(state.get(name), sort_keys=True).encode()).hexdigest()
         if actual != expected:
             raise RuntimeError('Protected original arm identity changed: ' + name)

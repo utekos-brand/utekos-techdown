@@ -1,0 +1,1171 @@
+"""Bygg oppjustert modus med mannekeng etter prosjekteiers beskrivelse 2. desember 2026.
+
+  Blender --background --factory-startup source/studies/techdown-parkas-liten-figur.blend \
+    --python docs/reviews/2026-12-02-figur-oppjustert/bygg_oppjustert.py -- DEST.blend RAPPORT.json
+
+Bevegelsen (bilde 401–520):
+1. Hendene griper i stoffet på begge sider, rett under livkanalen.
+2. Nederdelen løftes inntil DELTA_MAX; overdelen over kanalen faller ut over snoren som en pose.
+3. Høyre hånd trekker sidesnoren så stillingen holder.
+4. Hendene slipper og går tilbake.
+
+Plagget får nye formnøkler «Oppjustert | løft 01–08/08» og «Oppjustert | snor» med drivere fra
+rotobjektets egenskaper. Hele plagget festes til mannekengens skjelett: nederdelen henger fra
+bekkenet, overkroppen følger ryggen trinnvis, hetta hodet og ermene armene. Sømmer og snorer følger
+som stive deler med samme vekter. Kroppen bøyer seg lett når hendene strekker seg ned, retter seg
+opp under løftet og vrir seg mot snoren. Eksisterende nøkler, grunnform, UV-er og materialer
+endres ikke.
+"""
+import json
+import math
+from pathlib import Path
+import sys
+
+import bpy
+import numpy as np
+from mathutils import Euler, Matrix, Quaternion, Vector
+from mathutils.kdtree import KDTree
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from garment_state import snapshot, compare  # noqa: E402
+
+ARGS = sys.argv[sys.argv.index('--') + 1:]
+DEST, REPORT = Path(ARGS[0]).resolve(), Path(ARGS[1]).resolve()
+SOURCE = ROOT / 'source/studies/techdown-parkas-liten-figur.blend'
+if Path(bpy.data.filepath).resolve() != SOURCE.resolve():
+    raise RuntimeError('Åpne techdown-parkas-liten-figur.blend før bygging')
+if DEST.exists():
+    raise RuntimeError(f'DEST finnes allerede: {DEST}')
+
+scene = bpy.context.scene
+scene.frame_set(1)
+root = bpy.data.objects['Utekos TechDown - Havdyp']
+product = list(bpy.data.collections['TechDown | product geometry'].objects)
+body = bpy.data.objects['01 | continuous quilted body']
+rig = bpy.data.objects['Mannekeng | skjelett']
+report = {}
+
+Z_CH = 0.911        # livkanalen (skjøtene 0.851/0.858 og sidesnoren)
+Z_TOP = 1.36        # over dette er overdelen urørt
+DELTA_MAX = 0.25    # kanalen løftes fra låret til livet
+FOLD_SHARE = 0.65   # andel av overskuddet som går i posen over snoren
+RHO = 0.02          # bøyeradius i posens bunn
+NKEYS = 8
+LIFT = [f'Oppjustert | løft {k:02d}/{NKEYS:02d}' for k in range(1, NKEYS + 1)]
+CINCH = 'Oppjustert | snor'
+ARM_PREFIX = ('02 |', '03 |', 'Sleeve stitch', 'Cuff edge', '07 |', 'Badge', 'Upper-arm')
+SKIP_PREFIX = ('04 |', 'Hood', 'Zipper slider', 'Rubber zipper pull', 'Orange zipper pull cord', 'Zipper pull')
+
+
+def keys_of(obj):
+    sk = getattr(obj.data, 'shape_keys', None)
+    return sk.key_blocks if sk else {}
+
+
+def read(obj, key):
+    M = np.array(obj.matrix_world)
+    if obj.type == 'MESH':
+        a = np.empty(len(key.data) * 3, dtype=np.float32)
+        key.data.foreach_get('co', a)
+        P = a.reshape(-1, 3).astype(float)
+    else:
+        pts = []
+        for d in key.data:
+            pts += [d.handle_left[:], d.co[:], d.handle_right[:]] if hasattr(d, 'handle_left') else [d.co[:3]]
+        P = np.array(pts, dtype=float)
+    return P @ M[:3, :3].T + M[:3, 3]
+
+
+def write(obj, key, W):
+    M = np.linalg.inv(np.array(obj.matrix_world))
+    L = W @ M[:3, :3].T + M[:3, 3]
+    if obj.type == 'MESH':
+        key.data.foreach_set('co', L.astype(np.float32).ravel())
+        return
+    i = 0
+    for d in key.data:
+        if hasattr(d, 'handle_left'):
+            d.handle_left, d.co, d.handle_right = L[i], L[i + 1], L[i + 2]
+            i += 3
+        else:
+            d.co = L[i]
+            i += 1
+
+
+def smooth1(a, n):
+    pad = n // 2
+    b = np.pad(a, [(0, 0)] * (a.ndim - 1) + [(pad, pad)], mode='edge')
+    k = np.ones(n) / n
+    return np.apply_along_axis(lambda v: np.convolve(v, k, mode='valid'), -1, b)[..., :a.shape[-1]]
+
+
+def smoothstep(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+before = snapshot()
+B0 = read(body, keys_of(body)[0])
+
+# ------------------------------------------------------------- stoffets kolonner
+NT, DZ = 128, 0.002
+ZG = np.arange(0.20, 1.76 + DZ / 2, DZ)
+TH0, DTH = -math.pi, 2 * math.pi / 128
+
+
+def theta(P):
+    return np.arctan2(P[:, 0], -P[:, 1])
+
+
+def grid_from(P, values):
+    th, z = theta(P), P[:, 2]
+    j = np.floor((th - TH0) / DTH).astype(int) % NT
+    G = np.full((NT, len(ZG)), np.nan)
+    for c in range(NT):
+        s = j == c
+        if s.sum() < 4:
+            continue
+        zz, vv = z[s], values[s]
+        q = np.round(zz / 0.0005).astype(int)
+        uq, inv = np.unique(q, return_inverse=True)
+        G[c] = np.interp(ZG, np.bincount(inv, zz) / np.bincount(inv), np.bincount(inv, vv) / np.bincount(inv))
+    good = np.where(~np.isnan(G[:, 0]))[0]
+    for c in np.where(np.isnan(G[:, 0]))[0]:
+        G[c] = G[good[np.argmin(np.abs(((good - c + NT // 2) % NT) - NT // 2))]]
+    return G
+
+
+def interp(G, th, z):
+    u = (th - TH0) / DTH - 0.5
+    j0 = np.floor(u).astype(int)
+    w = u - j0
+    j0 %= NT
+    j1 = (j0 + 1) % NT
+    v = np.clip((z - ZG[0]) / DZ, 0, len(ZG) - 1.000001)
+    i0 = np.floor(v).astype(int)
+    wv = v - i0
+    g = lambda j: G[j, i0] * (1 - wv) + G[j, i0 + 1] * wv  # noqa: E731
+    return g(j0) * (1 - w) + g(j1) * w
+
+
+r_act = grid_from(B0, np.hypot(B0[:, 0], B0[:, 1]))
+r_s = smooth1(r_act, 51)
+r_s = (np.roll(r_s, 1, 0) + r_s + np.roll(r_s, -1, 0)) / 3
+dr_s = np.gradient(r_s, DZ, axis=1)
+Mg = np.concatenate([np.zeros((NT, 1)), np.cumsum(np.sqrt(1 + dr_s[:, 1:] ** 2) * DZ, axis=1)], 1)
+lower = (B0[:, 2] > 0.3) & (B0[:, 2] < 1.3)
+B_MAX = float(np.percentile(-(np.hypot(B0[lower, 0], B0[lower, 1]) - interp(r_s, theta(B0[lower]), B0[lower, 2])), 99.5))
+GAP = 0.006 + B_MAX
+report['grid'] = {'bulge_max': B_MAX, 'gap': GAP}
+
+
+def oj_points(P, delta):
+    """Oppjustert form for punkter på stoffet ved løft delta. Returnerer posisjoner og rammevinkel."""
+    th, z = theta(P), P[:, 2]
+    r = np.hypot(P[:, 0], P[:, 1])
+    rs = interp(r_s, th, z)
+    dr = r - rs
+    m = interp(Mg, th, z)
+    m_ch = interp(Mg, th, np.full(len(P), Z_CH))
+    m_top = interp(Mg, th, np.full(len(P), Z_TOP))
+    u = m - m_ch
+    L0 = m_top - m_ch
+    Q = P.copy()
+    ang = np.zeros(len(P))
+    low = u < 0
+    Q[low, 2] += delta
+    up = (u >= 0) & (u < L0)
+    if delta <= 0 or not up.any():
+        return Q, ang
+    F = FOLD_SHARE * delta
+    rho = min(RHO, F / math.pi)
+    # posen henger litt dypere foran og bak enn på sidene, der hendene holder
+    b = np.maximum(0.0, (F - math.pi * rho) / 2) * (1 + 0.25 * np.cos(2 * th[up]))
+    zc = Z_CH + delta
+    rc = interp(r_s, th[up], np.full(up.sum(), Z_CH))
+    uu, d_ = u[up], dr[up]
+    R = np.empty(up.sum())
+    Z = np.empty(up.sum())
+    A = np.zeros(up.sum())
+    a_seg = uu <= b
+    R[a_seg] = rc[a_seg] + GAP * smoothstep(0, np.maximum(b[a_seg], 1e-6), uu[a_seg])
+    Z[a_seg] = zc - uu[a_seg]
+    A[a_seg] = math.pi
+    t_seg = (uu > b) & (uu <= b + math.pi * rho)
+    phi = (uu[t_seg] - b[t_seg]) / max(rho, 1e-6)
+    cx = rc[t_seg] + GAP + rho
+    R[t_seg] = cx - rho * np.cos(phi)
+    Z[t_seg] = zc - b[t_seg] - rho * np.sin(phi)
+    A[t_seg] = math.pi - phi
+    rest = uu > b + math.pi * rho
+    br = b[rest]
+    v = uu[rest] - (br + math.pi * rho)
+    ratio = (L0[up][rest] - delta) / np.maximum(L0[up][rest] - (2 * br + math.pi * rho), 1e-6)
+    Z[rest] = zc - br + np.minimum(v, br) + np.maximum(0, v - br) * ratio
+    r_up = interp(r_s, th[up][rest], z[up][rest])
+    # ytre side av posen: myk utbuling som skrår inn mot overkroppen
+    profile = 1 - smoothstep(0.3 * br, br + 0.10, v)
+    R[rest] = r_up + (rc[rest] - r_up + GAP + 2 * rho) * profile
+    # utbulingene følger stoffets retning: segment A peker ned (vendt stoff), ellers opp
+    N_r = np.cos(A)
+    N_z = -np.sin(A)
+    tt = th[up]
+    Rf = R + d_ * N_r
+    Zf = Z + d_ * N_z
+    Q[up, 0] = Rf * np.sin(tt)
+    Q[up, 1] = -Rf * np.cos(tt)
+    Q[up, 2] = Zf
+    ang[up] = A
+    return Q, ang
+
+
+# Andre deler følger nærmeste stoffpunkt; forskyvningen dreies med stoffet.
+_kd = KDTree(len(B0))
+for _i, _v in enumerate(B0):
+    _kd.insert(_v, _i)
+_kd.balance()
+_cache = {}
+
+
+def body_state(delta):
+    if delta not in _cache:
+        _cache.clear()
+        _cache[delta] = oj_points(B0, delta)
+    return _cache[delta]
+
+
+def attach(P, delta):
+    Qb, ab = body_state(delta)
+    idx = np.array([_kd.find(v)[1] for v in P])
+    th, th2 = theta(B0[idx]), theta(Qb[idx])
+    er = np.stack([np.sin(th), -np.cos(th), np.zeros(len(th))], 1)
+    et = np.stack([np.cos(th), np.sin(th), np.zeros(len(th))], 1)
+    er2 = np.stack([np.sin(th2), -np.cos(th2), np.zeros(len(th2))], 1)
+    et2 = np.stack([np.cos(th2), np.sin(th2), np.zeros(len(th2))], 1)
+    d = P - B0[idx]
+    ar, at, az = (d * er).sum(1), (d * et).sum(1), d[:, 2]
+    a = ab[idx]
+    nr = ar * np.cos(a) + az * np.sin(a)
+    nz = -ar * np.sin(a) + az * np.cos(a)
+    return Qb[idx] + nr[:, None] * er2 + at[:, None] * et2 + nz[:, None] * np.array([0, 0, 1.0])
+
+
+def small_rigid(obj, P):
+    span = np.linalg.norm(P.max(0) - P.min(0)) if len(P) else 0
+    return obj.type == 'MESH' and span < 0.08
+
+
+CHANNEL = {'Side hem drawcord', 'Side drawcord toggle', 'Lower section joining seam 0.851',
+           'Lower section joining seam 0.858', 'Body seam 0.855'}
+
+
+def map_object(obj, P, delta):
+    if obj == body:
+        return oj_points(P, delta)[0]
+    if obj.name in CHANNEL:
+        # kanalen med snor og lås følger nederdelen som én stiv del
+        return P + np.array([0, 0, delta])
+    if small_rigid(obj, P):
+        c = P.mean(0)
+        return P + (attach(c[None], delta)[0] - c)
+    if obj.type == 'CURVE' and len(obj.data.splines) and all(
+            s.type != 'BEZIER' and len(s.points) == 2 for s in obj.data.splines):
+        out = []
+        for i in range(0, len(P), 2):
+            c = P[i:i + 2].mean(0)
+            out.append(P[i:i + 2] + (attach(c[None], delta)[0] - c))
+        return np.concatenate(out)
+    return attach(P, delta)
+
+
+# ------------------------------------------------------------- nye nøkler
+def base_points(obj):
+    if keys_of(obj):
+        return read(obj, keys_of(obj)[0])
+    if obj.type == 'MESH':
+        a = np.empty(len(obj.data.vertices) * 3, dtype=np.float32)
+        obj.data.vertices.foreach_get('co', a)
+        P = a.reshape(-1, 3).astype(float)
+    else:
+        pts = []
+        for s in obj.data.splines:
+            if s.type == 'BEZIER':
+                for p in s.bezier_points:
+                    pts += [p.handle_left[:], p.co[:], p.handle_right[:]]
+            else:
+                pts += [p.co[:3] for p in s.points]
+        P = np.array(pts, dtype=float)
+    M = np.array(obj.matrix_world)
+    return P @ M[:3, :3].T + M[:3, 3]
+
+
+def add_driver(key, prop, expr):
+    d = key.driver_add('value').driver
+    d.type = 'SCRIPTED'
+    v = d.variables.new()
+    v.name, v.type = 'q', 'SINGLE_PROP'
+    v.targets[0].id_type, v.targets[0].id, v.targets[0].data_path = 'OBJECT', root, f'["{prop}"]'
+    d.expression = expr
+
+
+root['Oppjustert | løft'] = 0.0
+root['Oppjustert | snor'] = 0.0
+targets = [o for o in product if o.type in {'MESH', 'CURVE'} and not o.name.startswith(ARM_PREFIX + SKIP_PREFIX)]
+written = {}
+deltas = [DELTA_MAX * k / NKEYS for k in range(1, NKEYS + 1)]
+for obj in targets:
+    P0 = base_points(obj)
+    if P0[:, 2].min() > Z_TOP + 0.02:
+        continue
+    states = [map_object(obj, P0, d) for d in deltas]
+    if max(np.max(np.abs(s - P0)) for s in states) < 1e-7:
+        continue
+    if not keys_of(obj):
+        obj.shape_key_add(name='Basis', from_mix=False)
+    for k, (name, Q) in enumerate(zip(LIFT, states), start=1):
+        key = obj.shape_key_add(name=name, from_mix=False)
+        write(obj, key, Q)
+        add_driver(key, 'Oppjustert | løft', f'max(0.0, 1.0-abs(q*{NKEYS}-{k}))')
+    written[obj.name] = len(states)
+report['lift_objects'] = len(written)
+
+# ------------------------------------------------------------- snorstramming i livet
+CINCH_SCALE = 0.88
+Qb_max, _ = body_state(DELTA_MAX)
+m_body = interp(Mg, theta(B0), B0[:, 2]) - interp(Mg, theta(B0), np.full(len(B0), Z_CH))
+F_ = FOLD_SHARE * DELTA_MAX
+b_ = max(0.0, (F_ - math.pi * min(RHO, F_ / math.pi)) / 2)
+
+
+def cinch_weight(u):
+    # kanalen og stoffet like under, og posens indre side (segment A), strammes
+    return np.where(u < 0, smoothstep(-0.08, 0.0, u), 1 - smoothstep(0.0, b_ + 0.01, u))
+
+
+for obj in [o for o in targets if o.name in written]:
+    P0 = base_points(obj)
+    Q = map_object(obj, P0, DELTA_MAX)
+    idx = np.array([_kd.find(v)[1] for v in P0])
+    w = cinch_weight(m_body[idx])
+    if small_rigid(obj, P0):
+        w[:] = w.mean()
+    th = theta(Q)
+    scale = 1 - (1 - CINCH_SCALE) * w - 0.03 * w * (0.5 + 0.5 * np.cos(14 * th))
+    C = Q.copy()
+    C[:, :2] *= scale[:, None]
+    key = obj.shape_key_add(name=CINCH, from_mix=False)
+    write(obj, key, P0 + (C - Q))
+    add_driver(key, 'Oppjustert | snor', 'q')
+
+# ------------------------------------------------------------- tidslinje for plagget
+scene.frame_end = 520
+scene['oppjustert_figur'] = True     # eksporten tar da med bilde 1–520, mannekengen og skjelettet
+act = root.animation_data.action
+# Oppjustert starter fra langform: omvrengingens løft og snor holdes på 1 til bilde 399
+# og nullstilles i 400. Kurvene er flate mellom 273 og 399, så bilde 1–345 er uendret.
+for prop in ('P3b | innvendig løft', 'P3b | snorstramming'):
+    root[prop] = 1.0
+    root.keyframe_insert(data_path=f'["{prop}"]', frame=399)
+    root[prop] = 0.0
+    root.keyframe_insert(data_path=f'["{prop}"]', frame=400)
+for prop, keys in (('Oppjustert | løft', [(400, 0), (415, 0), (455, 1), (505, 1), (520, 1)]),
+                   ('Oppjustert | snor', [(400, 0), (468, 0), (488, 1), (520, 1)])):
+    for f, v in keys:
+        root[prop] = float(v)
+        root.keyframe_insert(data_path=f'["{prop}"]', frame=f)
+root['Oppjustert | løft'] = 0.0
+root['Oppjustert | snor'] = 0.0
+report['action'] = act.name if act else None
+# Nye animasjonskurver i en eksisterende handling evalueres ikke av frame_set før objektet merkes
+# for ny evaluering (Blender 5.2, prøvd i bakgrunnsmodus). Uten dette ville samplingen under mangle løftet.
+root.update_tag(refresh={'OBJECT', 'DATA', 'TIME'})
+bpy.context.view_layer.update()
+scene.frame_set(435)
+assert 0.0 < root['Oppjustert | løft'] < 1.0, 'løftet evalueres ikke'
+scene.frame_set(1)
+
+# snoren følger høyre hånd når den trekkes
+cord = bpy.data.objects['Side hem drawcord']
+cord_top = read(cord, keys_of(cord)[LIFT[-1]])
+loop_end = cord_top[np.argmin(cord_top[:, 2])]
+PULL = np.array([-0.10, -0.03, -0.035])
+report['cord_loop_end_lifted'] = loop_end.round(3).tolist()
+cb = read(cord, keys_of(cord)[0])
+free = smoothstep(0.0, 0.03, (cb[:, 2].max() - 0.01) - cb[:, 2])
+ck = keys_of(cord)[CINCH]
+write(cord, ck, read(cord, ck) + free[:, None] * PULL)
+
+# ------------------------------------------------------------- kurvene blir masker
+# Kurver kan ikke ha vektgrupper, og en bevelet kurve som bøyes med kroppen kan ikke gjengis eksakt
+# med hud i GLB. Kurvene som skal følge kroppen erstattes derfor av masker med samme geometri.
+# Poseformer, samplet med eksportens toleranse, gir bevegelsen i bilde 1–520 i hvilestilling,
+# og vekter gir kroppsbevegelsen. Låste deler og deler på glidelåsvognene er fortsatt kurver.
+POSE_TOL = json.loads((ROOT / 'product.json').read_text())['animation_review']['pose_interpolation_error_model_units']
+LOCKED_ = set(json.loads((ROOT / 'references/identity-lock.json').read_text())['objects'])
+CARRIED_ = set()
+for car in [o for o in bpy.data.objects if o.name.startswith('P3b | original slider carriage')]:
+    stack = list(car.children)
+    while stack:
+        o = stack.pop()
+        CARRIED_.add(o.name)
+        stack += list(o.children)
+prod_coll = bpy.data.collections['TechDown | product geometry']
+conv_names = [o.name for o in prod_coll.objects if o.type == 'CURVE' and o.name not in LOCKED_ and o.name not in CARRIED_]
+for n in conv_names:
+    ad = bpy.data.objects[n].animation_data
+    assert not (ad and ad.action), f'kurven har objektanimasjon: {n}'
+
+
+def local_coords(obj, dg):
+    e = obj.evaluated_get(dg)
+    me_ = e.to_mesh()
+    a = np.empty(len(me_.vertices) * 3, dtype=np.float32)
+    me_.vertices.foreach_get('co', a)
+    e.to_mesh_clear()
+    return a
+
+
+poses = {n: {} for n in conv_names}
+for f in range(1, scene.frame_end + 1):
+    scene.frame_set(f)
+    dg = bpy.context.evaluated_depsgraph_get()
+    for n in conv_names:
+        poses[n][f] = local_coords(bpy.data.objects[n], dg)
+scene.frame_set(1)
+
+
+def adaptive_frames(P, first, last):
+    """Samme utvalg som eksporten: lineær interpolasjon mellom valgte bilder holder toleransen i hvert bilde."""
+    selected, stack, worst_all = {first, last}, [(first, last)], 0.0
+    while stack:
+        a, b = stack.pop()
+        if b - a <= 1:
+            continue
+        worst, at = 0.0, None
+        for f in range(a + 1, b):
+            lin = P[a] + (P[b] - P[a]) * ((f - a) / (b - a))
+            err = float(np.max(np.linalg.norm((P[f] - lin).reshape(-1, 3), axis=1)))
+            if err > worst:
+                worst, at = err, f
+        if worst > POSE_TOL:
+            selected.add(at)
+            stack += [(a, at), (at, b)]
+        else:
+            worst_all = max(worst_all, worst)
+    return sorted(selected), worst_all
+
+
+conv_coll = bpy.data.collections.new('Oppjustert | kildekurver | ikke i GLB')
+scene.collection.children.link(conv_coll)
+conv_coll.hide_render = True
+report['converted_curves'] = {}
+dg = bpy.context.evaluated_depsgraph_get()
+for n in conv_names:
+    cobj = bpy.data.objects[n]
+    me_ = bpy.data.meshes.new_from_object(cobj.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    base = np.empty(len(me_.vertices) * 3, dtype=np.float32)
+    me_.vertices.foreach_get('co', base)
+    assert np.array_equal(base, poses[n][1]), n
+    sel_f, worst = adaptive_frames(poses[n], 1, scene.frame_end)
+    cobj.name = n + ' | kurve'
+    mobj = bpy.data.objects.new(n, me_)
+    assert mobj.name == n
+    for coll in list(cobj.users_collection):
+        coll.objects.link(mobj)
+        coll.objects.unlink(cobj)
+    conv_coll.objects.link(cobj)
+    mobj.parent, mobj.parent_type = cobj.parent, cobj.parent_type
+    mobj.matrix_parent_inverse = cobj.matrix_parent_inverse.copy()
+    mobj.matrix_basis = cobj.matrix_basis.copy()
+    mobj.hide_render, mobj.hide_viewport = cobj.hide_render, cobj.hide_viewport
+    for k_, v_ in cobj.items():
+        mobj[k_] = v_
+    me_.name = n
+    unique, targets = {base.tobytes(): None}, {}
+    if len(sel_f) > 2 or not np.array_equal(poses[n][1], poses[n][scene.frame_end]):
+        mobj.shape_key_add(name='Basis', from_mix=False)
+        keys_ = []
+        for f in sel_f:
+            d_ = poses[n][f].tobytes()
+            if d_ not in unique:
+                k = mobj.shape_key_add(name=f'Pose {f}', from_mix=False)
+                k.data.foreach_set('co', poses[n][f])
+                unique[d_] = len(keys_)
+                keys_.append(k)
+            targets[f] = unique[d_]
+        for i_, k in enumerate(keys_):
+            for f in sel_f:
+                k.value = float(targets[f] == i_)
+                k.keyframe_insert('value', frame=f)
+            k.value = 0.0
+        act_ = me_.shape_keys.animation_data.action
+        for layer in act_.layers:
+            for strip in layer.strips:
+                for bag in strip.channelbags:
+                    for fc in bag.fcurves:
+                        for kp in fc.keyframe_points:
+                            kp.interpolation = 'LINEAR'
+    report['converted_curves'][n] = {'vertices': len(me_.vertices), 'pose_frames': len(sel_f),
+                                     'pose_keys': len(unique) - 1, 'max_interpolation_error_m': worst}
+for o in conv_coll.objects:
+    o.hide_set(True)
+product = list(prod_coll.objects)
+
+# ------------------------------------------------------------- ermene følger armene
+fig = bpy.data.objects['Mannekeng']
+F0 = np.array([fig.matrix_world @ v.co for v in fig.data.vertices])
+fgi = {g.index: g.name for g in fig.vertex_groups}
+# mannekengen får også høyst fire påvirkninger per punkt, som i glTF og three.js
+limited = 0
+for v in fig.data.vertices:
+    bw = sorted(((fgi[g.group], g.weight) for g in v.groups if fgi[g.group] in rig.data.bones and g.weight > 0), key=lambda x: -x[1])
+    if len(bw) > 4:
+        tot = sum(w for _, w in bw[:4])
+        for n_, _ in bw[4:]:
+            fig.vertex_groups[n_].remove([v.index])
+        for n_, w in bw[:4]:
+            fig.vertex_groups[n_].add([v.index], w / tot, 'REPLACE')
+        limited += 1
+report['figure_vertices_limited_to_4'] = limited
+ARM = {s: [f'clavicle_{s}', f'upperarm_{s}', f'lowerarm_{s}', f'hand_{s}'] for s in 'lr'}
+# vekter hentes bare fra mannekengens egne armpunkter, så stoff ved hoften ikke følger låret
+kdA = {}
+for s in 'lr':
+    arm_idx = []
+    for i, v in enumerate(fig.data.vertices):
+        ws = {fgi[g.group]: g.weight for g in v.groups if fgi[g.group] in rig.data.bones}
+        dom = max(ws, key=ws.get) if ws else None
+        if dom and (dom in ARM[s] or dom.endswith('_' + s) and dom.startswith(('thumb', 'index', 'middle', 'ring', 'pinky'))):
+            arm_idx.append(i)
+    kd = KDTree(len(arm_idx))
+    for j, i in enumerate(arm_idx):
+        kd.insert(F0[i], i)
+    kd.balance()
+    kdA[s] = kd
+
+
+FINGER = ('thumb', 'index', 'middle', 'ring', 'pinky')
+
+
+def arm_weights(v, s):
+    _, i, _ = kdA[s].find(v)
+    w = {}
+    for g in fig.data.vertices[i].groups:
+        n = fgi[g.group]
+        if n.startswith(FINGER) and n.endswith('_' + s):
+            n = f'hand_{s}'          # fingrenes vekt går til hånden for ermet og mansjetten
+        if n in ARM[s]:
+            w[n] = w.get(n, 0.0) + g.weight
+    tot = sum(w.values())
+    return {k: x / tot for k, x in w.items()} if tot > 1e-6 else {f'upperarm_{s}': 1.0}
+
+
+SLEEVE_AXIS = {}
+for s, nm in (('l', '02 | Left | badge arm quilted sleeve'), ('r', '02 | Right quilted sleeve')):
+    sl = base_points(bpy.data.objects[nm])
+    c0 = sl.mean(0)
+    ax = np.linalg.svd(sl - c0, full_matrices=False)[2][0]
+    ax = ax if ax[2] < 0 else -ax
+    SLEEVE_AXIS[s] = (c0, ax, float(((sl - c0) @ ax).min()))
+
+
+def side_of(points):
+    return 'l' if float(np.mean(points[:, 0])) > 0 else 'r'
+
+
+def sleeve_weights(v, s):
+    """Ermet følger armen; nærmest halsen glir vekten over til ryggen (spine_03)."""
+    c0, ax, top = SLEEVE_AXIS[s]
+    fade = float(smoothstep(0.02, 0.09, (v - c0) @ ax - top))
+    w = {k: x * fade for k, x in arm_weights(v, s).items()}
+    w['spine_03'] = w.get('spine_03', 0.0) + 1 - fade
+    return w
+
+
+# ------------------------------------------------------------- hele plagget følger kroppen
+FRAMES = range(400, 521)
+bones = rig.data.bones
+ZONES = [(1.00, 'pelvis'), (1.18, 'spine_01'), (1.33, 'spine_02'), (1.50, 'spine_03'), (1.72, 'neck_01')]
+HOOD = ('04 |', 'Hood')
+SLEEVE = ('02 |', '03 |')
+ARM_NAMES = ('Sleeve stitch', 'Cuff edge', '07 |', 'Badge', 'Upper-arm')
+LOCKED = set(json.loads((ROOT / 'references/identity-lock.json').read_text())['objects'])
+CARRIED = set()
+for car in [o for o in bpy.data.objects if o.name.startswith('P3b | original slider carriage')]:
+    stack = list(car.children)
+    while stack:
+        o = stack.pop()
+        CARRIED.add(o.name)
+        stack += list(o.children)
+
+
+def zone_weights(z, x=0.0):
+    """Nederdelen henger fra bekkenet og følger lårene litt mot kneet; overkroppen blandes
+    trinnvis opp til nakken."""
+    if z <= ZONES[0][0]:
+        leg = 0.6 * float(smoothstep(1.0, 0.72, z))
+        side = float(smoothstep(-0.04, 0.04, x))
+        w = {'pelvis': 1 - leg, 'thigh_l': leg * side, 'thigh_r': leg * (1 - side)}
+        return {k: v for k, v in w.items() if v > 1e-4}
+    if z >= ZONES[-1][0]:
+        return {'neck_01': 1.0}
+    for (z0, b0), (z1, b1) in zip(ZONES, ZONES[1:]):
+        if z0 <= z <= z1:
+            tz = float(smoothstep(z0, z1, z))
+            return {k: v for k, v in ((b0, 1 - tz), (b1, tz)) if v > 1e-4}
+
+
+def hood_weights(z):
+    tz = float(smoothstep(1.70, 1.80, z))
+    return {k: v for k, v in (('neck_01', 1 - tz), ('head', tz)) if v > 1e-4}
+
+
+# Skulderpartiet arver vektene til mannekengen rett under, så plagget beveger seg som kroppen
+# det ligger på (skuldre, kragebein og armhule). Bein og hofter er utelatt, så ingenting her følger lårene.
+UPPER = {'spine_02', 'spine_03', 'neck_01'} | set(ARM['l'] + ARM['r'])
+TRANSFER_Z = (1.30, 1.42)
+up_idx = []
+for i, v in enumerate(fig.data.vertices):
+    ws = {fgi[g.group]: g.weight for g in v.groups if fgi[g.group] in rig.data.bones}
+    dom = max(ws, key=ws.get) if ws else None
+    if dom and (dom in UPPER or dom.startswith(FINGER)):
+        up_idx.append(i)
+kdU = KDTree(len(up_idx))
+for i in up_idx:
+    kdU.insert(F0[i], i)
+kdU.balance()
+
+
+def body_weights(v):
+    _, i, _ = kdU.find(v)
+    w = {}
+    for g in fig.data.vertices[i].groups:
+        n = fgi[g.group]
+        if n.startswith(FINGER):
+            n = 'hand_' + n[-1]
+        elif n == 'head':
+            n = 'neck_01'               # kragen følger nakken; bare hetta følger hodet
+        if n in BI:
+            w[n] = w.get(n, 0.0) + g.weight
+    tot = sum(w.values())
+    return {k: x / tot for k, x in w.items()}
+
+
+def base_weights(name, v, s=None):
+    """Vekter før glatting: ermedeler følger armen, hetta hodet, resten ryggsonene. Over
+    TRANSFER_Z overtar kroppens egne vekter (ikke for hetta)."""
+    if name.startswith(HOOD):
+        return hood_weights(float(v[2]))
+    w0 = sleeve_weights(v, s) if name.startswith(SLEEVE + ARM_NAMES) else zone_weights(float(v[2]), float(v[0]))
+    t_ = float(smoothstep(TRANSFER_Z[0], TRANSFER_Z[1], float(v[2])))
+    if t_ <= 0:
+        return w0
+    w = {k: x * (1 - t_) for k, x in w0.items()}
+    for k, x in body_weights(v).items():
+        w[k] = w.get(k, 0.0) + x * t_
+    return w
+
+
+BONESET = sorted(set(ARM['l'] + ARM['r'] + ['pelvis', 'thigh_l', 'thigh_r', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head']))
+BI = {n: i for i, n in enumerate(BONESET)}
+# Små harde deler (avfasede beslag og glidelåshemper) bøyer seg ikke. De følger kroppen stivt med
+# nøkkelbilder, så den lokale geometrien er uendret (avfasingens mikrotrekanter tåler ikke tallstøy).
+HARDWARE = {o.name for o in product if o.type == 'MESH' and o.name not in LOCKED and o.name not in CARRIED
+            and (any(m.type == 'BEVEL' for m in o.modifiers) or 'zipper pull' in o.name.lower())}
+dense = {}
+shared = []
+for obj in product:
+    if obj.type != 'MESH' or obj.name in LOCKED or obj.name in CARRIED or obj.name in HARDWARE:
+        continue
+    if obj.data.users > 1:
+        # Speilede deler deler maskedata; vektene må være egne per side (geometrien er den samme).
+        obj.data = obj.data.copy()
+        shared.append(obj.name)
+    P_ = base_points(obj)
+    s = side_of(P_) if obj.name.startswith(SLEEVE + ARM_NAMES) else None
+    W = np.zeros((len(P_), len(BONESET)))
+    for i, v in enumerate(P_):
+        for n, x in base_weights(obj.name, v, s).items():
+            W[i, BI[n]] += x
+    dense[obj.name] = (P_, W)
+
+# Skulderpartiet: ermene og kroppen er egne masker, så vektene glattes i rommet på tvers av
+# raglansømmen. Ellers får sømmen en kant når armen og ryggen beveger seg ulikt.
+SMOOTH_Z, H_GRID, SIGMA = (1.25, 1.38), 0.01, 2.5
+allP = np.concatenate([P for P, _ in dense.values()])
+allW = np.concatenate([W for _, W in dense.values()])
+sel = allP[:, 2] > SMOOTH_Z[0] - 0.08
+lo = allP[sel].min(0) - 0.08
+dims = np.ceil((allP[sel].max(0) + 0.08 - lo) / H_GRID).astype(int) + 1
+ix = np.floor((allP[sel] - lo) / H_GRID).astype(int)
+G = np.zeros((*dims, len(BONESET)))
+C = np.zeros((*dims, 1))
+np.add.at(G, (ix[:, 0], ix[:, 1], ix[:, 2]), allW[sel])
+np.add.at(C, (ix[:, 0], ix[:, 1], ix[:, 2]), 1.0)
+R_ = int(3 * SIGMA)
+kern = np.exp(-0.5 * (np.arange(-R_, R_ + 1) / SIGMA) ** 2)
+kern /= kern.sum()
+
+
+def blur(A):
+    for axis in range(3):
+        out = np.zeros_like(A)
+        n = A.shape[axis]
+        for k, wk in zip(range(-R_, R_ + 1), kern):
+            src = [slice(None)] * A.ndim
+            dst = [slice(None)] * A.ndim
+            src[axis] = slice(max(0, -k), n - max(0, k))
+            dst[axis] = slice(max(0, k), n - max(0, -k))
+            out[tuple(dst)] += wk * A[tuple(src)]
+        A = out
+    return A
+
+
+G, C = blur(G), blur(C)
+
+
+def field_blend(p, W):
+    """Bland vektene W (rader) for punktene p med det glattede feltet i skulderpartiet."""
+    p = np.atleast_2d(p)
+    W = np.atleast_2d(W).copy()
+    m = smoothstep(SMOOTH_Z[0], SMOOTH_Z[1], p[:, 2])
+    inside = m > 0
+    if inside.any():
+        j = np.clip(np.floor((p[inside] - lo) / H_GRID).astype(int), 0, dims - 1)
+        c_ = C[j[:, 0], j[:, 1], j[:, 2]]
+        g = G[j[:, 0], j[:, 1], j[:, 2]] / np.maximum(c_, 1e-9)
+        mm = m[inside, None] * (c_ > 1e-6)      # punkter langt fra plagget beholder egne vekter
+        W[inside] = W[inside] * (1 - mm) + g * mm
+    W[W < 1e-4] = 0.0
+    return W / W.sum(1, keepdims=True)
+
+
+def weights_at(name, p):
+    """Endelige vekter i ett punkt (for stive følgere), samme felt som maskene."""
+    s = side_of(np.atleast_2d(p)) if name.startswith(SLEEVE + ARM_NAMES) else None
+    w = np.zeros(len(BONESET))
+    for n, x in base_weights(name, np.asarray(p), s).items():
+        w[BI[n]] += x
+    row = field_blend(p, w)[0]
+    return {BONESET[i]: float(x) for i, x in enumerate(row) if x > 0}
+
+
+def limit4(W):
+    """glTF og three.js bruker fire påvirkninger per punkt; de svakeste fjernes og resten normeres."""
+    W = W.copy()
+    if W.shape[1] > 4:
+        np.put_along_axis(W, np.argsort(-W, axis=1)[:, 4:], 0.0, axis=1)
+    return W / W.sum(1, keepdims=True)
+
+
+def assign_groups(obj, W):
+    W = limit4(W)
+    for b in range(len(BONESET)):
+        nz = np.nonzero(W[:, b])[0]
+        if not len(nz):
+            continue
+        g = obj.vertex_groups.get(BONESET[b]) or obj.vertex_groups.new(name=BONESET[b])
+        r = np.round(W[nz, b], 4)
+        for x in np.unique(r):
+            g.add([int(i) for i in nz[r == x]], float(x), 'REPLACE')
+
+
+# Hovedpanelene (kropp, ermer, mansjetter, hette) får vektene over. Alle mindre deler (sømmer, snorer,
+# lommer, glidelåser) arver vektene til nærmeste punkt på panelet de sitter på, så de følger det.
+PANEL = ('01 |', '02 |', '03 |', '04 |')
+final = {n: limit4(field_blend(P_, W)) for n, (P_, W) in dense.items() if n.startswith(PANEL)}
+
+
+def host(name, P_):
+    """Panelet en del sitter på: ermedeler på ermet og mansjetten på samme side, hettedeler på
+    hetta, resten på kroppen. Mansjetten henger inntil hofta, så nærmeste panel er ikke nok."""
+    if name.startswith(ARM_NAMES):
+        s = side_of(P_)
+        return [n for n in final if n.startswith(('02 |', '03 |')) and side_of(dense[n][0]) == s]
+    if name.startswith(HOOD):
+        return [n for n in final if n.startswith('04 |')]
+    return ['01 | continuous quilted body']
+
+
+def rest_normals(name):
+    o = bpy.data.objects[name]
+    N = np.empty(len(o.data.vertices) * 3, dtype=np.float32)
+    o.data.vertices.foreach_get('normal', N)
+    N = N.reshape(-1, 3) @ np.array(o.matrix_world.to_3x3()).T
+    return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
+
+
+hosts = {}
+for n, (P_, W) in dense.items():
+    if n in final:
+        continue
+    key = tuple(host(n, P_))
+    if key not in hosts:
+        hP = np.concatenate([dense[h][0] for h in key])
+        kd = KDTree(len(hP))
+        for i, v in enumerate(hP):
+            kd.insert(v, i)
+        kd.balance()
+        hosts[key] = (kd, hP, np.concatenate([rest_normals(h) for h in key]), np.concatenate([final[h] for h in key]))
+    kd, hP, hN, hW = hosts[key]
+    pick = []
+    for v in P_:
+        # nærmeste punkt på den siden av panelet delen sitter på (ikke kragens eller fôrets innside)
+        cand = [i for _, i, _ in kd.find_n(v, 16)]
+        ok = [i for i in cand if float(hN[i] @ (v - hP[i])) >= -0.002]
+        pick.append(ok[0] if ok else cand[0])
+    final[n] = hW[pick]
+report['panels'] = sorted(n for n in dense if n.startswith(PANEL))
+report['made_single_user'] = shared
+report['detail_hosts'] = {' + '.join(k): None for k in hosts}
+
+skinned = {}
+for name, (P_, W) in dense.items():
+    obj = bpy.data.objects[name]
+    assign_groups(obj, final[name])
+    m = obj.modifiers.new('Mannekeng | arm' if name.startswith(SLEEVE) else 'Mannekeng | kropp', 'ARMATURE')
+    m.object = rig                       # sist i stakken, slik GLB-huden virker på ferdig geometri
+    skinned[name] = 'arm' if name.startswith(SLEEVE) else 'kropp'
+report['skinned'] = [n for n, k in skinned.items() if k == 'arm']
+report['body_skinned'] = [n for n, k in skinned.items() if k == 'kropp']
+report['shoulder_field'] = {'z': SMOOTH_Z, 'cell_m': H_GRID, 'sigma_cells': SIGMA, 'grid': dims.tolist()}
+
+# ------------------------------------------------------------- kroppen bøyer seg naturlig
+# (bilde, {bein: grader om verdensaksene x (framover), y (sidelene), z (vridning)}, bekkenforskyvning i m)
+REACH = {'spine_01': (3, 0, 0), 'spine_02': (3, 0, 0), 'spine_03': (2, 0, 0), 'neck_01': (2, 0, 0), 'head': (5, 0, 0)}
+TURN = {'spine_02': (1, -2, 0), 'spine_03': (1, -2, -3), 'neck_01': (2, 0, -6), 'head': (8, 0, -10)}
+BODY_KEYS = [(400, {}, (0, 0, 0)), (408, REACH, (0, 0.010, -0.012)), (416, REACH, (0, 0.010, -0.012)),
+             (446, {'head': (2, 0, 0)}, (0, 0, 0)), (458, {}, (0, 0, 0)), (472, TURN, (0, 0, -0.004)),
+             (488, TURN, (0, 0, -0.004)), (502, {'head': (2, 0, 0)}, (0, 0, 0)), (516, {}, (0, 0, 0))]
+animated_bones = sorted({b for _, rot, _ in BODY_KEYS for b in rot})
+for f, rot, off in BODY_KEYS:
+    for n in animated_bones:
+        pb = rig.pose.bones[n]
+        pb.rotation_mode = 'QUATERNION'
+        rx, ry, rz = rot.get(n, (0, 0, 0))
+        qw = Euler((math.radians(rx), math.radians(ry), math.radians(rz))).to_quaternion()
+        mq = bones[n].matrix_local.to_quaternion()
+        pb.rotation_quaternion = mq.inverted() @ qw @ mq
+        pb.keyframe_insert('rotation_quaternion', frame=f)
+    pp = rig.pose.bones['pelvis']
+    pp.location = bones['pelvis'].matrix_local.to_3x3().inverted() @ Vector(off)
+    pp.keyframe_insert('location', frame=f)
+for n in animated_bones:
+    rig.pose.bones[n].rotation_quaternion = (1, 0, 0, 0)
+rig.pose.bones['pelvis'].location = (0, 0, 0)
+# føttene står på gulvet: IK på leggene
+for s, sx in (('l', 1), ('r', -1)):
+    ft = bpy.data.objects.new(f'Oppjustert | fot {s}', None)
+    kn = bpy.data.objects.new(f'Oppjustert | kne {s}', None)
+    for o in (ft, kn):
+        bpy.data.collections['Figur | nøytral mannekeng'].objects.link(o)
+        o.empty_display_size = 0.03
+    ft.location = rig.matrix_world @ bones[f'foot_{s}'].head_local
+    kn.location = rig.matrix_world @ bones[f'calf_{s}'].head_local + Vector((0, -0.5, 0))
+    c = rig.pose.bones[f'calf_{s}'].constraints.new('IK')
+    c.name = 'Oppjustert | fot'
+    c.target, c.pole_target, c.chain_count, c.pole_angle = ft, kn, 2, math.radians(-90)
+    for f, val in ((399, 0.0), (400, 1.0)):
+        c.influence = val
+        c.keyframe_insert('influence', frame=f)
+
+
+def bone_deform(name):
+    pb = rig.pose.bones[name]
+    return rig.matrix_world @ pb.matrix @ bones[name].matrix_local.inverted() @ rig.matrix_world.inverted()
+
+
+def rigid_blend(w, c):
+    """Stiv bevegelse rundt punktet c som tilsvarer vektene w: vektet rotasjon og vektet posisjon av c."""
+    tot = sum(w.values())
+    Ds = [(bone_deform(n), x / tot) for n, x in w.items()]
+    if len(Ds) == 1:
+        return Ds[0][0]
+    ref = Ds[0][0].to_quaternion()
+    acc = [0.0, 0.0, 0.0, 0.0]
+    newc = Vector((0, 0, 0))
+    for D, x in Ds:
+        q = D.to_quaternion()
+        if q.dot(ref) < 0:
+            q.negate()
+        acc = [a + x * b for a, b in zip(acc, q)]
+        newc += (D @ c) * x
+    q = Quaternion(acc).normalized()
+    return Matrix.Translation(newc) @ q.to_matrix().to_4x4() @ Matrix.Translation(-c)
+
+
+ROT = {'QUATERNION': 'rotation_quaternion'}
+
+
+def bake_followers(entries):
+    """entries: navn -> (vekter, sentrum). Første nøkkel holder de opprinnelige verdiene eksakt."""
+    store = {}
+    for name in entries:
+        o = bpy.data.objects[name]
+        store[name] = (o.matrix_world.copy(), o.location.copy(), o.rotation_euler.copy(),
+                       o.rotation_quaternion.copy(), o.scale.copy())
+    for f in FRAMES:
+        scene.frame_set(f)
+        for name, (w, c) in entries.items():
+            o = bpy.data.objects[name]
+            M0, loc, eul, quat, scl = store[name]
+            if f == FRAMES[0]:
+                o.location, o.rotation_euler, o.rotation_quaternion, o.scale = loc, eul, quat, scl
+            else:
+                o.matrix_world = rigid_blend(w, c) @ M0
+            o.keyframe_insert('location', frame=f)
+            o.keyframe_insert(ROT.get(o.rotation_mode, 'rotation_euler'), frame=f)
+            o.keyframe_insert('scale', frame=f)
+    scene.frame_set(1)
+
+
+torso_followers = {}
+for o in bpy.data.collections['P3b | motion guides | excluded from GLB'].objects:
+    c = base_points(o).mean(0)
+    torso_followers[o.name] = (weights_at(o.name, c), Vector(c))
+report['torso_followers'] = list(torso_followers)
+
+# ------------------------------------------------------------- hender: IK mot gripepunkter
+def fcurve(obj, path):
+    for layer in obj.animation_data.action.layers:
+        for strip in layer.strips:
+            for cb in strip.channelbags:
+                fc = cb.fcurves.find(path)
+                if fc:
+                    return fc
+    raise KeyError(path)
+
+
+fc_lift, fc_cinch = fcurve(root, '["Oppjustert | løft"]'), fcurve(root, '["Oppjustert | snor"]')
+lift_curve = {f: (fc_lift.evaluate(f), fc_cinch.evaluate(f)) for f in FRAMES}
+
+# gripepunkt: stoffets yttersider like under kanalen, der hendene når uten å bøye knærne
+Z_GRIP = 0.885
+grip = {}
+for s, sx in (('l', 1), ('r', -1)):
+    cand = np.where((np.abs(B0[:, 2] - Z_GRIP) < 0.006) & (np.abs(B0[:, 1]) < 0.03))[0]
+    i = cand[np.argmax(sx * B0[cand, 0])]
+    grip[s] = B0[i]
+report['grip'] = {k: v.round(3).tolist() for k, v in grip.items()}
+
+pelvis_at, chest_at = {}, {}
+for f in FRAMES:
+    scene.frame_set(f)
+    pelvis_at[f], chest_at[f] = bone_deform('pelvis'), bone_deform('spine_03')
+scene.frame_set(1)
+
+
+def on_pelvis(f, p):
+    return np.array(pelvis_at[f] @ Vector(p))
+
+
+def wrist_from_grip(g, sx):
+    return g + np.array([sx * 0.035, 0.0, 0.105])
+
+
+ik = {}
+for s, sx in (('l', 1), ('r', -1)):
+    tgt = bpy.data.objects.new(f'Oppjustert | håndmål {s}', None)
+    pole = bpy.data.objects.new(f'Oppjustert | albue {s}', None)
+    for o in (tgt, pole):
+        bpy.data.collections['Figur | nøytral mannekeng'].objects.link(o)
+        o.empty_display_size = 0.03
+    pole.location = Vector((sx * 0.45, 0.35, 1.25))
+    c = rig.pose.bones[f'lowerarm_{s}'].constraints.new('IK')
+    c.name = 'Oppjustert | IK'
+    c.target, c.pole_target, c.chain_count, c.pole_angle = tgt, pole, 3, math.radians(-90)
+    # kragebeinet hjelper bare litt når hånden må lenger ned enn armlengden
+    cl = rig.pose.bones[f'clavicle_{s}']
+    cl.ik_stiffness_x = cl.ik_stiffness_y = cl.ik_stiffness_z = 0.9
+    cl.use_ik_limit_x = cl.use_ik_limit_z = True
+    cl.ik_min_x, cl.ik_max_x = math.radians(-12), math.radians(12)
+    cl.ik_min_z, cl.ik_max_z = math.radians(-12), math.radians(12)
+    ik[s] = (tgt, c)
+    rest0 = Vector(rig.matrix_world @ bones[f'hand_{s}'].head_local)
+    for f in FRAMES:
+        q, cn = lift_curve[f]
+        rest = np.array(chest_at[f] @ rest0)
+        w_grip = wrist_from_grip(on_pelvis(f, grip[s] + np.array([0, 0, DELTA_MAX * q])), sx)
+        if f <= 412:
+            a = smoothstep(400, 412, f)
+            pos = rest * (1 - a) + w_grip * a
+        elif s == 'r' and f >= 455:
+            hold = wrist_from_grip(on_pelvis(f, grip[s] + np.array([0, 0, DELTA_MAX])), sx)
+            at_cord = on_pelvis(f, loop_end) + np.array([-0.02, -0.01, 0.10])
+            if f <= 468:
+                a = smoothstep(455, 468, f)
+                pos = hold * (1 - a) + at_cord * a
+            elif f <= 488:
+                pos = at_cord + PULL * cn
+            else:
+                a = smoothstep(492, 516, f)
+                pos = (at_cord + PULL) * (1 - a) + rest * a
+        elif s == 'l' and f >= 492:
+            a = smoothstep(492, 516, f)
+            pos = w_grip * (1 - a) + rest * a
+        else:
+            pos = w_grip
+        tgt.location = Vector(pos)
+        tgt.keyframe_insert('location', frame=f)
+    for f, val in ((399, 0.0), (400, 0.0), (408, 1.0), (500, 1.0), (518, 0.0)):
+        c.influence = val
+        c.keyframe_insert('influence', frame=f)
+    c.influence = 0.0
+
+# fingrene lukker seg rundt stoffet og snoren
+CURL = {'01': 35, '02': 45, '03': 30}
+fingers = [b.name for b in bones if b.name.startswith(('index', 'middle', 'ring', 'pinky', 'thumb'))]
+for f in FRAMES:
+    for s in 'lr':
+        if f < 404:
+            k = 0.0
+        elif f <= 412:
+            k = smoothstep(404, 412, f)
+        elif s == 'r' and 455 < f < 470:
+            k = 1 - smoothstep(455, 460, f) + smoothstep(463, 470, f)
+        elif f >= 490:
+            k = 1 - smoothstep(490, 500, f)
+        else:
+            k = 1.0
+        for n in fingers:
+            if not n.endswith('_' + s):
+                continue
+            pb = rig.pose.bones[n]
+            ang = math.radians(CURL[n.split('_')[1]] * (0.6 if n.startswith('thumb') else 1.0) * k)
+            pb.rotation_mode = 'XYZ'
+            pb.rotation_euler = (ang, 0.0, 0.0)
+            pb.keyframe_insert('rotation_euler', frame=f)
+for n in fingers:
+    rig.pose.bones[n].rotation_euler = (0.0, 0.0, 0.0)
+
+# ------------------------------------------------------------- stive deler på ermene følger armen
+arm_followers = {}
+for obj in [o for o in product if o.name in LOCKED or o.name in HARDWARE]:
+    c = base_points(obj).mean(0)
+    arm_followers[obj.name] = (weights_at(obj.name, c), Vector(c))
+followers = {**torso_followers, **arm_followers}
+assert not set(followers) & set(skinned), 'følgere kan ikke også være festet til skjelettet'
+# låste deler (merket, logoen og merkekanten) og harde beslag følger stivt; låste deler er identiske i bilde 1
+rigid = {n: v for n, v in followers.items() if bpy.data.objects[n].type != 'CURVE' or n in LOCKED}
+report['hardware_rigid'] = sorted(HARDWARE)
+bake_followers(rigid)
+report['rigid_followers'] = list(rigid)
+
+# Glidelåsbanene (ikke i GLB) er kurver for Follow Path. De deformeres av et gitter (Lattice) som er
+# festet til skjelettet med samme vektfelt som maskene, så vognene og glidelåsene følger kroppen.
+curve_f = [n for n in followers if n not in rigid]
+
+
+def family(name):
+    if name.startswith(ARM_NAMES):
+        return 'arm_' + side_of(base_points(bpy.data.objects[name]))
+    return 'hette' if name.startswith(HOOD) else 'kropp'
+
+
+fam = {}
+for n in curve_f:
+    fam.setdefault(family(n), []).append(n)
+# gitteret må dekke kurvene i alle stillinger i tidslinjen
+span = {k: [] for k in fam}
+dg = bpy.context.evaluated_depsgraph_get()
+for f in (1, 100, 157, 205, 240, 273, 300, 345, 400, 430, 455, 480, 520):
+    scene.frame_set(f)
+    dg = bpy.context.evaluated_depsgraph_get()
+    for k, names in fam.items():
+        for n in names:
+            e = bpy.data.objects[n].evaluated_get(dg)
+            me_ = e.to_mesh()
+            if len(me_.vertices):
+                A = np.array([e.matrix_world @ v.co for v in me_.vertices])
+                span[k] += [A.min(0), A.max(0)]
+            e.to_mesh_clear()
+scene.frame_set(1)
+LAT_H, LAT_MARGIN = 0.02, 0.03
+lat_coll = bpy.data.collections.new('Oppjustert | gitter for kurver | ikke i GLB')
+scene.collection.children.link(lat_coll)
+lat_coll.hide_render = True
+report['lattices'] = {}
+for k, names in fam.items():
+    lo_ = np.min(span[k], axis=0) - LAT_MARGIN
+    hi_ = np.max(span[k], axis=0) + LAT_MARGIN
+    n_ = np.clip(np.ceil((hi_ - lo_) / LAT_H).astype(int) + 1, 2, 64)
+    lt = bpy.data.lattices.new(f'Oppjustert | gitter {k}')
+    lt.points_u, lt.points_v, lt.points_w = (int(x) for x in n_)
+    lt.interpolation_type_u = lt.interpolation_type_v = lt.interpolation_type_w = 'KEY_LINEAR'
+    lob = bpy.data.objects.new(lt.name, lt)
+    lat_coll.objects.link(lob)
+    # gitterpunktenes lokale koordinater har fast avstand; skalaen gir ønsket størrelse i verden
+    co = np.array([p.co[:] for p in lt.points])
+    c_lo, c_hi = co.min(0), co.max(0)
+    sc_ = (hi_ - lo_) / (c_hi - c_lo)
+    lob.scale = Vector(sc_)
+    lob.location = Vector(lo_ - c_lo * sc_)
+    bpy.context.view_layer.update()
+    M_ = np.array(lob.matrix_world)
+    LP = np.array([p.co[:] for p in lt.points]) @ M_[:3, :3].T + M_[:3, 3]
+    W = np.zeros((len(LP), len(BONESET)))
+    for i, q in enumerate(LP):
+        rep_name = 'Sleeve stitch' if k.startswith('arm_') else 'Hood' if k == 'hette' else 'Body seam'
+        for b_, x in base_weights(rep_name, q, k[-1] if k.startswith('arm_') else None).items():
+            W[i, BI[b_]] += x
+    assign_groups(lob, field_blend(LP, W))
+    am = lob.modifiers.new('Mannekeng | kropp', 'ARMATURE')
+    am.object = rig
+    for n in names:
+        o = bpy.data.objects[n]
+        lm = o.modifiers.new('Mannekeng | gitter', 'LATTICE')
+        lm.object = lob
+    assert np.allclose(LP.min(0), lo_, atol=1e-5) and np.allclose(LP.max(0), hi_, atol=1e-5), 'gitteret dekker ikke kurvene'
+    report['lattices'][k] = {'points': [int(x) for x in n_], 'cell_cm': ((hi_ - lo_) / (n_ - 1) * 100).round(2).tolist(), 'curves': len(names)}
+for lob in lat_coll.objects:
+    lob.hide_set(True)
+lattice_followers = set(curve_f)
+report['lattice_followers'] = sorted(curve_f)
+
+# kontroll: omvrengingens egenskaper er uendret i bilde 1–345
+probe = {}
+for f in (1, 157, 205, 273, 300, 345):
+    scene.frame_set(f)
+    probe[f] = [round(float(root[p]), 6) for p in ('P3b | glidelås åpning', 'P3b | innvendig løft', 'P3b | snorstramming')]
+report['p3b_props_probe'] = probe
+scene.frame_set(1)
+after = snapshot()
+changed = compare(before, after)
+# Konverterte kurver er nå masker (typen endret); geometrien i bilde 1 er kontrollert lik under konverteringen.
+report['protected_changed_frame1'] = [n for n in changed if n not in skinned and n not in lattice_followers
+                                      and n not in report['converted_curves']]
+dev = {}
+for n in list(skinned) + sorted(lattice_followers):
+    o = bpy.data.objects[n]
+    e = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    me_ = e.to_mesh()
+    A1 = np.array([e.matrix_world @ v.co for v in me_.vertices])
+    e.to_mesh_clear()
+    m = next(x for x in o.modifiers if x.type in ('ARMATURE', 'LATTICE'))
+    m.show_viewport = False
+    bpy.context.view_layer.update()
+    e = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    me_ = e.to_mesh()
+    A0 = np.array([e.matrix_world @ v.co for v in me_.vertices])
+    e.to_mesh_clear()
+    m.show_viewport = True
+    dev[n] = float(np.abs(A1 - A0).max())
+report['skinned_rest_deviation_m'] = dev
+bad = {}
+bone_names = {b.name for b in rig.data.bones}
+for n in skinned:
+    o = bpy.data.objects[n]
+    gi = {g.index: g.name for g in o.vertex_groups}
+    for v in o.data.vertices:
+        ws = [g.weight for g in v.groups if gi[g.group] in bone_names and g.weight > 0]
+        if len(ws) > 4 or abs(sum(ws) - 1) > 2e-3:
+            bad[n] = bad.get(n, 0) + 1
+report['skin_weight_violations'] = bad
+assert not bad, f'vekter utenfor fire påvirkninger eller sum 1: {bad}'
+identity = json.loads((ROOT / 'references/identity-lock.json').read_text())['objects']
+import hashlib  # noqa: E402
+report['identity_lock'] = {n: hashlib.sha256(json.dumps(after[n], sort_keys=True).encode()).hexdigest() == h for n, h in identity.items()}
+json.dump(report, open(REPORT, 'w'), indent=1, ensure_ascii=False, default=float)
+bpy.ops.wm.save_as_mainfile(filepath=str(DEST), compress=True, copy=True)
+print('OPPJUSTERT_OK', DEST)

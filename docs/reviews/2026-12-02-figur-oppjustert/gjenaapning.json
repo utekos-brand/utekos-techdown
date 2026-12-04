@@ -1,0 +1,28 @@
+{
+ "file": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-oppjustert.blend",
+ "autoexec": false,
+ "frames": [
+  1,
+  520
+ ],
+ "lengths": {
+  "1": 152.0,
+  "157": 103.0,
+  "273": 103.0,
+  "345": 80.0,
+  "400": 152.003,
+  "455": 127.017,
+  "480": 128.012,
+  "520": 127.003
+ },
+ "invalid_drivers": [],
+ "ik": {
+  "lowerarm_l:Oppjustert | IK": true,
+  "lowerarm_r:Oppjustert | IK": true,
+  "calf_l:Oppjustert | fot": true,
+  "calf_r:Oppjustert | fot": true
+ },
+ "modifiers_invalid": [],
+ "lattice_count": 1,
+ "hand_r_gap_mm_478": 0.03
+}

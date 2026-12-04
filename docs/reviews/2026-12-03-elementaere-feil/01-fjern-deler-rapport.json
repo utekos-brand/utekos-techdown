@@ -1,0 +1,82 @@
+{
+ "removed": {
+  "Hood panel stitch -0.038": {
+   "type": "CURVE",
+   "children": [],
+   "points": 404,
+   "min": [
+    -0.04490000009536743,
+    -0.10199999809265137,
+    1.745300054550171
+   ],
+   "max": [
+    -0.037300001829862595,
+    0.12080000340938568,
+    2.015399932861328
+   ],
+   "distance_to_hood_shell_mm": {
+    "max": 12.2,
+    "max_below_z_1.80": 8.7,
+    "median": 3.6
+   }
+  },
+  "Hood panel stitch 0.038": {
+   "type": "CURVE",
+   "children": [],
+   "points": 404,
+   "min": [
+    0.037300001829862595,
+    -0.10199999809265137,
+    1.745300054550171
+   ],
+   "max": [
+    0.04529999941587448,
+    0.12240000069141388,
+    2.015500068664551
+   ],
+   "distance_to_hood_shell_mm": {
+    "max": 12.5,
+    "max_below_z_1.80": 7.9,
+    "median": 3.44
+   }
+  },
+  "Upper-arm pocket zipper": {
+   "type": "CURVE",
+   "children": [],
+   "points": 24,
+   "min": [
+    0.21240000426769257,
+    -0.06459999829530716,
+    1.4143999814987183
+   ],
+   "max": [
+    0.2305999994277954,
+    -0.049400001764297485,
+    1.4875999689102173
+   ]
+  },
+  "Upper-arm orange pull": {
+   "type": "CURVE",
+   "children": [],
+   "points": 12,
+   "min": [
+    0.21490000188350677,
+    -0.06509999930858612,
+    1.458799958229065
+   ],
+   "max": [
+    0.22200000286102295,
+    -0.05689999833703041,
+    1.4773999452590942
+   ]
+  }
+ },
+ "source": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-rygglengde.blend",
+ "changed": [
+  "Hood panel stitch -0.038",
+  "Hood panel stitch 0.038",
+  "Upper-arm orange pull",
+  "Upper-arm pocket zipper"
+ ],
+ "product_objects": 92
+}

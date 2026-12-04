@@ -1,4 +1,6 @@
-// Losslessly pack dense position and normal morphs for the longer Liten sequence.
+// Losslessly pack morph vectors and animation samples for the longer Liten sequence.
+// Dense and sparse morph vectors, and float animation samples, are meshopt-encoded only when
+// decoding returns every byte unchanged.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import meshoptimizer from 'meshoptimizer';
@@ -10,14 +12,32 @@ const raw = fs.readFileSync(file);
 const jsonEnd = 20 + raw.readUInt32LE(12);
 const doc = JSON.parse(raw.subarray(20, jsonEnd));
 const binary = raw.subarray(jsonEnd + 8);
-const morphViews = new Set();
+const morphViews = new Map();          // bufferView -> element size in bytes
+const users = new Map();
+const use = (view, role) => users.set(view, [...(users.get(view) ?? []), role]);
+doc.accessors.forEach((a, i) => {
+  if (a.bufferView !== undefined) use(a.bufferView, i);
+  if (a.sparse) for (const key of ['indices', 'values']) use(a.sparse[key].bufferView, `${i}.${key}`);
+});
+const candidate = (viewIndex, bytesPerElement, count) => {
+  const view = doc.bufferViews[viewIndex];
+  if (users.get(viewIndex)?.length === 1 && !view.byteStride && view.byteLength === bytesPerElement * count)
+    morphViews.set(viewIndex, bytesPerElement);
+};
+const width = {SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4};
 for (const mesh of doc.meshes) for (const prim of mesh.primitives) {
   for (const target of prim.targets ?? []) for (const index of Object.values(target)) {
     const a = doc.accessors[index];
-    if (a.bufferView !== undefined && !a.sparse && a.type === 'VEC3' && a.componentType === 5126) {
-      const view = doc.bufferViews[a.bufferView];
-      if (!a.byteOffset && view.byteLength === a.count * 12 && !view.byteStride) morphViews.add(a.bufferView);
-    }
+    if (a.type !== 'VEC3' || a.componentType !== 5126 || a.byteOffset) continue;
+    if (a.bufferView !== undefined && !a.sparse) candidate(a.bufferView, 12, a.count);
+    if (a.sparse && a.bufferView === undefined) candidate(a.sparse.values.bufferView, 12, a.sparse.count);
+  }
+}
+for (const animation of doc.animations ?? []) for (const sampler of animation.samplers) {
+  for (const index of [sampler.input, sampler.output]) {
+    const a = doc.accessors[index];
+    if (a.componentType === 5126 && !a.sparse && !a.byteOffset && a.bufferView !== undefined)
+      candidate(a.bufferView, 4 * width[a.type], a.count);
   }
 }
 let offset = 0, decodedSize = 0;
@@ -34,14 +54,15 @@ for (const [i, view] of doc.bufferViews.entries()) {
   const start = view.byteOffset ?? 0;
   const bytes = binary.subarray(start, start + view.byteLength);
   if (morphViews.has(i)) {
-    const count = bytes.length / 12;
-    const packed = MeshoptEncoder.encodeGltfBuffer(bytes, count, 12, 'ATTRIBUTES');
+    const stride = morphViews.get(i);
+    const count = bytes.length / stride;
+    const packed = MeshoptEncoder.encodeGltfBuffer(bytes, count, stride, 'ATTRIBUTES');
     if (packed.length < bytes.length) {
       const decoded = new Uint8Array(bytes.length);
-      MeshoptDecoder.decodeGltfBuffer(decoded, count, 12, packed, 'ATTRIBUTES');
-      assert(Buffer.from(decoded).equals(bytes), 'Morph compression changed a float');
+      MeshoptDecoder.decodeGltfBuffer(decoded, count, stride, packed, 'ATTRIBUTES');
+      assert(Buffer.from(decoded).equals(bytes), 'Morph or animation compression changed a float');
       view.extensions = {[ext]: {buffer:0, byteOffset:append(packed), byteLength:packed.length,
-        byteStride:12, count, mode:'ATTRIBUTES'}};
+        byteStride:stride, count, mode:'ATTRIBUTES'}};
       view.buffer = 1;
       view.byteOffset = decodedSize;
       decodedSize += bytes.length;

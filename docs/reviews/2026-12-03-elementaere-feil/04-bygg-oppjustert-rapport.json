@@ -1,0 +1,565 @@
+{
+ "grid": {
+  "bulge_max": 0.0114887563394885,
+  "gap": 0.0174887563394885
+ },
+ "lift_objects": 31,
+ "pushed_out_of_body_max_cm": {
+  "01 | continuous quilted body": 1.97,
+  "Body seam 0.665": 0.32,
+  "Body seam 0.855": 2.01,
+  "Lower section joining seam 0.851": 2.01,
+  "Lower section joining seam 0.858": 2.01
+ },
+ "waist_tighten_max_cm": 2.79,
+ "jacket_drivers_limited_to_345": 66,
+ "action": "Utekos TechDown - HavdypAction.001",
+ "frame_346_vs_frame_1_max_m": 0.0,
+ "cord_loop_end_lifted": [
+  -0.203,
+  -0.055,
+  1.118
+ ],
+ "cord_loop_end_long": [
+  -0.203,
+  -0.055,
+  0.868
+ ],
+ "converted_curves": {
+  "Body seam 0.060": {
+   "vertices": 512,
+   "pose_frames": 154,
+   "pose_keys": 148,
+   "max_interpolation_error_m": 4.8662448534742e-05
+  },
+  "Body seam 0.200": {
+   "vertices": 512,
+   "pose_frames": 103,
+   "pose_keys": 97,
+   "max_interpolation_error_m": 4.851237463299185e-05
+  },
+  "Body seam 0.350": {
+   "vertices": 512,
+   "pose_frames": 87,
+   "pose_keys": 81,
+   "max_interpolation_error_m": 4.1347295336890966e-05
+  },
+  "Body seam 0.500": {
+   "vertices": 512,
+   "pose_frames": 62,
+   "pose_keys": 56,
+   "max_interpolation_error_m": 4.690885543823242e-05
+  },
+  "Body seam 0.665": {
+   "vertices": 512,
+   "pose_frames": 45,
+   "pose_keys": 40,
+   "max_interpolation_error_m": 4.690885543823242e-05
+  },
+  "Body seam 0.855": {
+   "vertices": 512,
+   "pose_frames": 79,
+   "pose_keys": 70,
+   "max_interpolation_error_m": 4.951831579091959e-05
+  },
+  "Body seam 0.995": {
+   "vertices": 512,
+   "pose_frames": 39,
+   "pose_keys": 36,
+   "max_interpolation_error_m": 4.468394035939127e-05
+  },
+  "Body seam 1.155": {
+   "vertices": 516,
+   "pose_frames": 68,
+   "pose_keys": 54,
+   "max_interpolation_error_m": 4.3392181396484375e-05
+  },
+  "Body seam 1.315": {
+   "vertices": 520,
+   "pose_frames": 68,
+   "pose_keys": 52,
+   "max_interpolation_error_m": 4.231930142850615e-05
+  },
+  "Body seam 1.465": {
+   "vertices": 516,
+   "pose_frames": 66,
+   "pose_keys": 47,
+   "max_interpolation_error_m": 0.0
+  },
+  "Body seam 1.595": {
+   "vertices": 512,
+   "pose_frames": 80,
+   "pose_keys": 59,
+   "max_interpolation_error_m": 0.0
+  },
+  "Body seam 1.745": {
+   "vertices": 492,
+   "pose_frames": 99,
+   "pose_keys": 76,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Left | badge arm 0.15": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Left | badge arm 0.65": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Left | badge arm 0.82": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Left | badge arm 1.00": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Cuff edge Left | badge arm": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Cuff edge Left | badge arm.001": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Right 0.15": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Right 0.31": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Right 0.48": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Right 0.65": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Right 0.82": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Sleeve stitch Right 1.00": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Cuff edge Right": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Cuff edge Right.001": {
+   "vertices": 256,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Hood opening | bound fabric edge": {
+   "vertices": 1280,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Muff horizontal seam 1.015": {
+   "vertices": 196,
+   "pose_frames": 49,
+   "pose_keys": 41,
+   "max_interpolation_error_m": 4.5093467633705586e-05
+  },
+  "Muff horizontal seam 1.250": {
+   "vertices": 196,
+   "pose_frames": 70,
+   "pose_keys": 54,
+   "max_interpolation_error_m": 4.8041343688964844e-05
+  },
+  "Hood adjustment cord -1": {
+   "vertices": 16,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Hood adjustment cord 1": {
+   "vertices": 16,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Lower section joining seam 0.851": {
+   "vertices": 1024,
+   "pose_frames": 82,
+   "pose_keys": 73,
+   "max_interpolation_error_m": 4.0752816858002916e-05
+  },
+  "Lower section joining seam 0.858": {
+   "vertices": 1024,
+   "pose_frames": 81,
+   "pose_keys": 72,
+   "max_interpolation_error_m": 4.165517020737752e-05
+  },
+  "Side hem drawcord": {
+   "vertices": 24,
+   "pose_frames": 133,
+   "pose_keys": 122,
+   "max_interpolation_error_m": 4.684925079345703e-05
+  },
+  "Bottom drawcord loop": {
+   "vertices": 222,
+   "pose_frames": 180,
+   "pose_keys": 174,
+   "max_interpolation_error_m": 4.9533155106473714e-05
+  },
+  "10 | rear pocket | double mouth topstitch": {
+   "vertices": 2880,
+   "pose_frames": 98,
+   "pose_keys": 92,
+   "max_interpolation_error_m": 4.690885907621123e-05
+  },
+  "10 | rear pocket | side and lower attachment stitches": {
+   "vertices": 2480,
+   "pose_frames": 205,
+   "pose_keys": 199,
+   "max_interpolation_error_m": 4.9298083467874676e-05
+  },
+  "Chest pocket -1 | Orange zipper pull cord 1": {
+   "vertices": 528,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  },
+  "Chest pocket 1 | Orange zipper pull cord 1": {
+   "vertices": 528,
+   "pose_frames": 2,
+   "pose_keys": 0,
+   "max_interpolation_error_m": 0.0
+  }
+ },
+ "figure_vertices_limited_to_4": 608,
+ "panels": [
+  "01 | continuous quilted body",
+  "02 | Left | badge arm quilted sleeve",
+  "02 | Right quilted sleeve",
+  "03 | Left | badge arm cuff with thumb opening",
+  "03 | Right cuff with thumb opening",
+  "04 | hood dark inner lining",
+  "04 | hood opening | folded nylon return",
+  "04 | hood outer shell"
+ ],
+ "made_single_user": [],
+ "detail_hosts": {
+  "01 | continuous quilted body": null,
+  "02 | Left | badge arm quilted sleeve + 03 | Left | badge arm cuff with thumb opening": null,
+  "02 | Right quilted sleeve + 03 | Right cuff with thumb opening": null,
+  "04 | hood outer shell + 04 | hood dark inner lining + 04 | hood opening | folded nylon return": null
+ },
+ "skinned": [
+  "02 | Left | badge arm quilted sleeve",
+  "03 | Left | badge arm cuff with thumb opening",
+  "02 | Right quilted sleeve",
+  "03 | Right cuff with thumb opening"
+ ],
+ "body_skinned": [
+  "01 | continuous quilted body",
+  "Hem lining | open underside",
+  "04 | hood outer shell",
+  "04 | hood dark inner lining",
+  "05 | insulated hand muff",
+  "06 | V zipper tape -1",
+  "06 | V zipper tape 1",
+  "06 | zipper teeth",
+  "Neck inner facing",
+  "10 | rear pocket | unquilted outer panel",
+  "10 | rear pocket | folded mouth binding",
+  "10 | rear pocket | inner mouth facing",
+  "Bottom drawcord | bored barrel and push-button",
+  "Bottom drawcord | textile outlet surrounds",
+  "Chest pocket -1 | woven zipper tapes",
+  "Chest pocket -1 | narrow sewn fabric welts",
+  "Chest pocket -1 | closed staggered polymer teeth",
+  "Chest pocket 1 | woven zipper tapes",
+  "Chest pocket 1 | narrow sewn fabric welts",
+  "Chest pocket 1 | closed staggered polymer teeth",
+  "04 | hood opening | folded nylon return",
+  "Muff side opening -1",
+  "Muff side opening 1",
+  "Body seam 0.060",
+  "Body seam 0.200",
+  "Body seam 0.350",
+  "Body seam 0.500",
+  "Body seam 0.665",
+  "Body seam 0.855",
+  "Body seam 0.995",
+  "Body seam 1.155",
+  "Body seam 1.315",
+  "Body seam 1.465",
+  "Body seam 1.595",
+  "Body seam 1.745",
+  "Sleeve stitch Left | badge arm 0.15",
+  "Sleeve stitch Left | badge arm 0.31",
+  "Sleeve stitch Left | badge arm 0.48",
+  "Sleeve stitch Left | badge arm 0.65",
+  "Sleeve stitch Left | badge arm 0.82",
+  "Sleeve stitch Left | badge arm 1.00",
+  "Cuff edge Left | badge arm",
+  "Cuff edge Left | badge arm.001",
+  "Sleeve stitch Right 0.15",
+  "Sleeve stitch Right 0.31",
+  "Sleeve stitch Right 0.48",
+  "Sleeve stitch Right 0.65",
+  "Sleeve stitch Right 0.82",
+  "Sleeve stitch Right 1.00",
+  "Cuff edge Right",
+  "Cuff edge Right.001",
+  "Hood opening | bound fabric edge",
+  "Muff horizontal seam 1.015",
+  "Muff horizontal seam 1.250",
+  "Hood adjustment cord -1",
+  "Hood adjustment cord 1",
+  "Lower section joining seam 0.851",
+  "Lower section joining seam 0.858",
+  "Side hem drawcord",
+  "Bottom drawcord loop",
+  "10 | rear pocket | double mouth topstitch",
+  "10 | rear pocket | side and lower attachment stitches"
+ ],
+ "shoulder_field": {
+  "z": [
+   1.25,
+   1.38
+  ],
+  "cell_m": 0.01,
+  "sigma_cells": 2.5,
+  "grid": [
+   75,
+   44,
+   103
+  ]
+ },
+ "torso_followers": [
+  "P3b | original zipper path -1",
+  "P3b | original zipper path 1"
+ ],
+ "grip": {
+  "l": [
+   0.192,
+   -0.0,
+   0.883
+  ],
+  "r": [
+   -0.191,
+   0.0,
+   0.883
+  ]
+ },
+ "hardware_rigid": [
+  "Chest pocket -1 | Orange zipper pull cord 1",
+  "Chest pocket -1 | Rubber zipper pull 1",
+  "Chest pocket -1 | Zipper pull 1 | original Utekos symbol",
+  "Chest pocket -1 | Zipper slider 1",
+  "Chest pocket 1 | Orange zipper pull cord 1",
+  "Chest pocket 1 | Rubber zipper pull 1",
+  "Chest pocket 1 | Zipper pull 1 | original Utekos symbol",
+  "Chest pocket 1 | Zipper slider 1",
+  "Hood cord lock -1",
+  "Hood cord lock 1",
+  "Hood rear adjustment tab",
+  "Side drawcord toggle"
+ ],
+ "rigid_followers": [
+  "Hood rear adjustment tab",
+  "Hood cord lock -1",
+  "Hood cord lock 1",
+  "07 | oval sleeve badge | ORIGINAL logo and wordmark",
+  "Badge sewn edge",
+  "Side drawcord toggle",
+  "07 | original SVG logo decal",
+  "Chest pocket -1 | Zipper slider 1",
+  "Chest pocket -1 | Rubber zipper pull 1",
+  "Chest pocket -1 | Zipper pull 1 | original Utekos symbol",
+  "Chest pocket 1 | Zipper slider 1",
+  "Chest pocket 1 | Rubber zipper pull 1",
+  "Chest pocket 1 | Zipper pull 1 | original Utekos symbol",
+  "Chest pocket -1 | Orange zipper pull cord 1",
+  "Chest pocket 1 | Orange zipper pull cord 1"
+ ],
+ "lattices": {
+  "kropp": {
+   "points": [
+    21,
+    7,
+    40
+   ],
+   "cell_cm": [
+    1.95,
+    1.89,
+    1.95
+   ],
+   "curves": 2
+  }
+ },
+ "lattice_followers": [
+  "P3b | original zipper path -1",
+  "P3b | original zipper path 1"
+ ],
+ "p3b_props_probe": {
+  "1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "157": [
+   1.0,
+   1.0,
+   0.0
+  ],
+  "205": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "273": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "300": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "345": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "346": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "378": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "protected_changed_frame1": [
+  "Utekos TechDown - Havdyp"
+ ],
+ "skinned_rest_deviation_m": {
+  "01 | continuous quilted body": 2.384185791015625e-07,
+  "Hem lining | open underside": 8.940696716308594e-08,
+  "02 | Left | badge arm quilted sleeve": 2.384185791015625e-07,
+  "03 | Left | badge arm cuff with thumb opening": 1.7881393432617188e-07,
+  "02 | Right quilted sleeve": 2.384185791015625e-07,
+  "03 | Right cuff with thumb opening": 1.7881393432617188e-07,
+  "04 | hood outer shell": 2.384185791015625e-07,
+  "04 | hood dark inner lining": 2.384185791015625e-07,
+  "05 | insulated hand muff": 2.9802322387695312e-08,
+  "06 | V zipper tape -1": 1.1920928955078125e-07,
+  "06 | V zipper tape 1": 1.1920928955078125e-07,
+  "06 | zipper teeth": 1.1920928955078125e-07,
+  "Neck inner facing": 1.1920928955078125e-07,
+  "10 | rear pocket | unquilted outer panel": 8.940696716308594e-08,
+  "10 | rear pocket | folded mouth binding": 8.940696716308594e-08,
+  "10 | rear pocket | inner mouth facing": 8.940696716308594e-08,
+  "Bottom drawcord | bored barrel and push-button": 1.4901161193847656e-08,
+  "Bottom drawcord | textile outlet surrounds": 1.4901161193847656e-08,
+  "Chest pocket -1 | woven zipper tapes": 2.9802322387695312e-08,
+  "Chest pocket -1 | narrow sewn fabric welts": 1.1920928955078125e-07,
+  "Chest pocket -1 | closed staggered polymer teeth": 2.9802322387695312e-08,
+  "Chest pocket 1 | woven zipper tapes": 2.9802322387695312e-08,
+  "Chest pocket 1 | narrow sewn fabric welts": 1.1920928955078125e-07,
+  "Chest pocket 1 | closed staggered polymer teeth": 2.9802322387695312e-08,
+  "04 | hood opening | folded nylon return": 2.384185791015625e-07,
+  "Muff side opening -1": 2.9802322387695312e-08,
+  "Muff side opening 1": 2.9802322387695312e-08,
+  "Body seam 0.060": 7.450580596923828e-08,
+  "Body seam 0.200": 8.940696716308594e-08,
+  "Body seam 0.350": 1.1920928955078125e-07,
+  "Body seam 0.500": 1.1920928955078125e-07,
+  "Body seam 0.665": 5.960464477539063e-08,
+  "Body seam 0.855": 7.450580596923828e-09,
+  "Body seam 0.995": 1.8189894035458565e-11,
+  "Body seam 1.155": 2.9802322387695312e-08,
+  "Body seam 1.315": 1.1920928955078125e-07,
+  "Body seam 1.465": 2.384185791015625e-07,
+  "Body seam 1.595": 2.9802322387695312e-08,
+  "Body seam 1.745": 1.1920928955078125e-07,
+  "Sleeve stitch Left | badge arm 0.15": 2.384185791015625e-07,
+  "Sleeve stitch Left | badge arm 0.31": 2.384185791015625e-07,
+  "Sleeve stitch Left | badge arm 0.48": 2.384185791015625e-07,
+  "Sleeve stitch Left | badge arm 0.65": 2.384185791015625e-07,
+  "Sleeve stitch Left | badge arm 0.82": 2.384185791015625e-07,
+  "Sleeve stitch Left | badge arm 1.00": 1.7881393432617188e-07,
+  "Cuff edge Left | badge arm": 1.7881393432617188e-07,
+  "Cuff edge Left | badge arm.001": 2.9802322387695312e-08,
+  "Sleeve stitch Right 0.15": 2.384185791015625e-07,
+  "Sleeve stitch Right 0.31": 2.384185791015625e-07,
+  "Sleeve stitch Right 0.48": 1.1920928955078125e-07,
+  "Sleeve stitch Right 0.65": 1.1920928955078125e-07,
+  "Sleeve stitch Right 0.82": 1.1920928955078125e-07,
+  "Sleeve stitch Right 1.00": 1.7881393432617188e-07,
+  "Cuff edge Right": 5.960464477539063e-08,
+  "Cuff edge Right.001": 1.7881393432617188e-07,
+  "Hood opening | bound fabric edge": 2.384185791015625e-07,
+  "Muff horizontal seam 1.015": 0.0,
+  "Muff horizontal seam 1.250": 2.9802322387695312e-08,
+  "Hood adjustment cord -1": 1.1920928955078125e-07,
+  "Hood adjustment cord 1": 5.21540641784668e-08,
+  "Lower section joining seam 0.851": 7.450580596923828e-09,
+  "Lower section joining seam 0.858": 7.450580596923828e-09,
+  "Side hem drawcord": 1.4901161193847656e-08,
+  "Bottom drawcord loop": 1.4901161193847656e-08,
+  "10 | rear pocket | double mouth topstitch": 8.940696716308594e-08,
+  "10 | rear pocket | side and lower attachment stitches": 8.940696716308594e-08,
+  "P3b | original zipper path -1": 1.1920928955078125e-07,
+  "P3b | original zipper path 1": 1.1920928955078125e-07
+ },
+ "skin_weight_violations": {},
+ "figure_hidden_arm_faces": 880,
+ "identity_lock": {
+  "07 | original SVG logo decal": true,
+  "07 | oval sleeve badge | ORIGINAL logo and wordmark": true,
+  "Badge sewn edge": true
+ }
+}

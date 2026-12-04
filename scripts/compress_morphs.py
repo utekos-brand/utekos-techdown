@@ -14,7 +14,7 @@ def compress(path):
     length,kind=struct.unpack_from('<II',raw,12)
     assert kind==0x4e4f534a
     doc=json.loads(raw[20:20+length])
-    assert doc.get('animations') and not doc.get('skins') and len(doc['buffers'])==1
+    assert doc.get('animations') and len(doc['buffers'])==1
     binary=bytearray(raw[28+length:])
     targets={index for mesh in doc['meshes'] for primitive in mesh['primitives']
              for target in primitive.get('targets',[]) for index in target.values()}

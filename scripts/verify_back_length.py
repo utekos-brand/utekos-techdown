@@ -11,6 +11,11 @@ report = folder / 'back-length-validation.json'
 samples = json.loads(report.read_text())
 bpy.ops.wm.open_mainfile(filepath=str(folder / 'techdown.blend'), load_ui=False, use_scripts=False)
 scene = bpy.context.scene
+# Rygglengden er plaggets mål i oppreist holdning: kroppens bevegelse (skjelettet) holdes utenfor målingen.
+for name in ('04 | hood outer shell', '01 | continuous quilted body'):
+    for modifier in bpy.data.objects[name].modifiers:
+        if modifier.type == 'ARMATURE':
+            modifier.show_viewport = False
 
 
 def lowest_back(name):

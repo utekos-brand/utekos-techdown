@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {AnimationClip, NumberKeyframeTrack, Mesh, BufferGeometry, Float32BufferAttribute} from 'three';
-import {ProductTimeline, zipperSegment} from '../web/timeline.mjs';
+import {ProductTimeline, zipperSegment, stepLabel, TRANSFORM_END, RAISED_START, RAISED_END, WAIST_START, WAIST_END, inRaised, inWaist} from '../web/timeline.mjs';
 
 function fixture() {
   const geometry = new BufferGeometry();
@@ -66,4 +66,48 @@ test('zipper slider stays within the stationary long and parka lengths', () => {
   for (const frame of [0, 1, 25, 49, 61]) assert.deepEqual(zipperSegment(frame/24), long);
   for (const frame of [62, 157, 204]) assert.equal(zipperSegment(frame/24), null);
   for (const frame of [205, 217, 241, 265, 273]) assert.deepEqual(zipperSegment(frame/24), parka);
+});
+
+test('raised mode has its own labels and leaves the transformation labels unchanged', () => {
+  assert.equal(TRANSFORM_END, 345/24);
+  assert.ok(RAISED_START > TRANSFORM_END && RAISED_END > RAISED_START);
+  assert.equal(stepLabel(345/24), 'Jakkelengde');
+  assert.equal(stepLabel(345.9/24), 'Jakkelengde');
+  assert.ok(!inRaised(399/24) && inRaised(400/24));
+  assert.deepEqual([400,410,430,460,478,495,520].map(f=>stepLabel(f/24)),
+    ['Langform','Griper i sidene','Løfter nederdelen','Holder og finner sidesnoren','Strammer sidesnoren','Slipper taket','Oppjustert']);
+  assert.equal(stepLabel(478/24,true), 'Slakker sidesnoren');
+  assert.equal(stepLabel(430/24,true), 'Senker nederdelen');
+  assert.equal(zipperSegment(478/24), null);
+});
+
+test('playback to an end time past the float32 clip duration still stops', () => {
+  const {timeline} = fixture();
+  timeline.seek(9);
+  timeline.play(1, 10 + 1e-7);
+  timeline.tick(2);
+  assert.equal(timeline.time, 10);
+  assert.equal(timeline.playing, false);
+  timeline.dispose();
+});
+
+test('waist tightening in long form has its own segment between the transformation and raised mode', () => {
+  assert.ok(WAIST_START > TRANSFORM_END && WAIST_END < RAISED_START);
+  assert.ok(!inWaist(345/24) && inWaist(346/24) && inWaist(399/24) && !inWaist(400/24));
+  assert.deepEqual([346,354,368,380,392].map(f=>stepLabel(f/24)),
+    ['Langform','Finner sidesnoren','Strammer livet','Livet er stramt','Livet er stramt']);
+  assert.equal(stepLabel(368/24,true), 'Slakker livet');
+  assert.equal(stepLabel(350/24,true), 'Langform');
+  assert.equal(zipperSegment(368/24), null);
+});
+
+test('the hands reach the zipper pulls before the zippers open, then go inside', () => {
+  assert.equal(stepLabel(0), 'Langform');
+  assert.deepEqual([6,20,55,100].map(f=>stepLabel(f/24,false,true)),
+    ['Tar glidelåshempene','Åpner glidelåsene','Fører hendene ned på innsiden','Løfter nederdelen på innsiden']);
+  assert.deepEqual([6,55,300].map(f=>stepLabel(f/24)),['Åpner glidelåsene','Glidelåsene er åpne','Forkorter ryggen']);
+  // Parkas → jakke med hender: åpne, dra kanten opp, lukke.
+  assert.deepEqual([277,290,300,313,325,333,345].map(f=>stepLabel(f/24,false,true)),
+    ['Tar glidelåshempene','Åpner glidelåsene','Fører hendene inn','Forkorter ryggen','Slipper kanten','Lukker glidelåsene','Jakkelengde']);
+  assert.equal(stepLabel(313/24,true,true),'Forlenger ryggen');
 });

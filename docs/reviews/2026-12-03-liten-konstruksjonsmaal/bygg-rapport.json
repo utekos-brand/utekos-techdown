@@ -1,0 +1,495 @@
+{
+ "source": "source/studies/techdown-parkas-liten-rygglengde.blend",
+ "source_sha256": "37b91b3df3973e2df3ffb0b73735be4cb21e8504fbde2b1b5589f4be8fe40aa5",
+ "dest": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-konstruksjon.blend",
+ "targets": "utekos-fit-studio-discovery/HANDOFF-3D-LITEN.md",
+ "unit": "m unless stated",
+ "parameters": {
+  "z_old": [
+   0.225,
+   0.3758,
+   0.5373,
+   0.6989,
+   0.8019,
+   0.9095,
+   0.9118,
+   0.9136,
+   0.995,
+   1.155,
+   1.315,
+   1.465,
+   1.595
+  ],
+  "z_new": [
+   0.225,
+   0.305,
+   0.46,
+   0.62,
+   0.78,
+   0.935,
+   0.9475,
+   0.96,
+   1.12,
+   1.2688,
+   1.4176,
+   1.5571,
+   1.678
+  ],
+  "upper_scale": 0.93,
+  "front_rise": 0.047,
+  "girth_targets_m": [
+   [
+    0.275,
+    1.22
+   ],
+   [
+    0.3825,
+    1.24
+   ],
+   [
+    0.54,
+    1.24
+   ],
+   [
+    0.7,
+    1.24
+   ],
+   [
+    0.8575,
+    1.24
+   ],
+   [
+    0.935,
+    1.16
+   ],
+   [
+    0.96,
+    1.16
+   ],
+   [
+    1.12,
+    1.125
+   ],
+   [
+    1.2688,
+    1.1
+   ],
+   [
+    1.4176,
+    1.065
+   ],
+   [
+    1.4874,
+    1.08
+   ],
+   [
+    1.53,
+    1.08
+   ],
+   [
+    1.68,
+    null
+   ]
+  ],
+  "k_out": [
+   [
+    0.0,
+    1.05
+   ],
+   [
+    0.96,
+    1.05
+   ],
+   [
+    1.12,
+    1.0
+   ],
+   [
+    1.2,
+    0.86
+   ],
+   [
+    1.485,
+    0.86
+   ],
+   [
+    1.555,
+    1.03
+   ],
+   [
+    1.6,
+    1.1
+   ],
+   [
+    1.64,
+    1.28
+   ],
+   [
+    1.68,
+    1.33
+   ],
+   [
+    1.745,
+    1.0
+   ],
+   [
+    2.3,
+    1.0
+   ]
+  ],
+  "k_in": [
+   [
+    0.0,
+    1.05
+   ],
+   [
+    0.96,
+    1.05
+   ],
+   [
+    1.12,
+    1.0
+   ],
+   [
+    2.3,
+    1.0
+   ]
+  ],
+  "sleeve_scale": [
+   [
+    -0.2,
+    0.95
+   ],
+   [
+    0.049,
+    0.96
+   ],
+   [
+    0.166,
+    0.945
+   ],
+   [
+    0.3,
+    0.86
+   ],
+   [
+    0.434,
+    0.8
+   ],
+   [
+    1.0,
+    0.8
+   ]
+  ],
+  "sleeve_armpit_z": 1.526
+ },
+ "depth_scale": [
+  [
+   0.0,
+   1.3342
+  ],
+  [
+   0.275,
+   1.3342
+  ],
+  [
+   0.3825,
+   1.3407
+  ],
+  [
+   0.54,
+   1.342
+  ],
+  [
+   0.7,
+   1.3333
+  ],
+  [
+   0.8575,
+   1.5233
+  ],
+  [
+   0.935,
+   1.6317
+  ],
+  [
+   0.96,
+   1.6275
+  ],
+  [
+   1.12,
+   1.4598
+  ],
+  [
+   1.2688,
+   1.3307
+  ],
+  [
+   1.4176,
+   1.2533
+  ],
+  [
+   1.4874,
+   1.1704
+  ],
+  [
+   1.53,
+   1.1683
+  ],
+  [
+   1.68,
+   1.0
+  ],
+  [
+   2.3,
+   1.0
+  ]
+ ],
+ "removed": [
+  "Upper-arm pocket zipper",
+  "Upper-arm orange pull"
+ ],
+ "muff": {
+  "angle_scale_bottom_top": [
+   1.0184,
+   0.8125
+  ],
+  "z_shift": 0.125,
+  "seam_len_cm": [
+   29.0,
+   23.5
+  ]
+ },
+ "rear_pocket": {
+  "z_scale": 1.2729,
+  "angle_scale": 0.8881,
+  "arc_cm": 57.04,
+  "max_push_out_cm": {
+   "10 | rear pocket | unquilted outer panel": 3.67,
+   "10 | rear pocket | folded mouth binding": 1.23,
+   "10 | rear pocket | inner mouth facing": 1.37,
+   "10 | rear pocket | double mouth topstitch": 1.12,
+   "10 | rear pocket | side and lower attachment stitches": 3.38
+  }
+ },
+ "chest_pocket": {
+  "-1": {
+   "delta": [
+    -0.0143,
+    -0.0048,
+    0.0863
+   ],
+   "rotation_deg": 24.08
+  },
+  "1": {
+   "delta": [
+    0.0151,
+    -0.0046,
+    0.0863
+   ],
+   "rotation_deg": 24.27
+  }
+ },
+ "sleeves": {
+  "Right": {
+   "side": -1.0,
+   "x_bottom": 0.2574,
+   "z_bottom": 1.016,
+   "u_armpit_cm": 51.0,
+   "u_knots_cm": [
+    0.0,
+    11.0,
+    25.0,
+    39.5,
+    54.0,
+    65.0,
+    72.0
+   ],
+   "u_cuff_end_cm": -10.58,
+   "chamber_scale": 1.0,
+   "cuff_radial_scale": 0.8271,
+   "cuff_axial_scale": 1.527
+  },
+  "Left": {
+   "side": 1.0,
+   "x_bottom": 0.2577,
+   "z_bottom": 1.016,
+   "u_armpit_cm": 51.0,
+   "u_knots_cm": [
+    0.0,
+    11.0,
+    25.0,
+    39.5,
+    54.0,
+    65.0,
+    72.0
+   ],
+   "u_cuff_end_cm": -10.58,
+   "chamber_scale": 1.0,
+   "cuff_radial_scale": 0.8271,
+   "cuff_axial_scale": 1.527,
+   "badge": {
+    "from": [
+     0.2672,
+     -0.0079,
+     1.414
+    ],
+    "to": [
+     0.3159,
+     -0.0131,
+     1.5228
+    ],
+    "sleeve_chamber": 2,
+    "fraction_from_chamber_top": 0.28,
+    "tilt_deg": -10.5,
+    "offset_outside_surface_cm_source_upper_lower": [
+     0.22,
+     0.25
+    ],
+    "offset_outside_surface_cm_new_upper_lower": [
+     0.23,
+     0.24
+    ]
+   }
+  }
+ },
+ "thumb_hole": {
+  "03 | Right cuff with thumb opening": {
+   "before": {
+    "verts": 20,
+    "height_cm": 3.98,
+    "width_cm": 1.25
+   },
+   "filled_side_arms": 2,
+   "rim_verts": 16,
+   "height_cm": 3.0,
+   "width_cm": 0.8
+  },
+  "03 | Left | badge arm cuff with thumb opening": {
+   "before": {
+    "verts": 20,
+    "height_cm": 3.98,
+    "width_cm": 1.25
+   },
+   "filled_side_arms": 2,
+   "rim_verts": 16,
+   "height_cm": 3.0,
+   "width_cm": 0.8
+  }
+ },
+ "classes": {
+  "badge (rigid)": [
+   "07 | original SVG logo decal",
+   "07 | oval sleeve badge | ORIGINAL logo and wordmark",
+   "Badge sewn edge"
+  ],
+  "body": [
+   "01 | continuous quilted body",
+   "06 | V zipper tape -1",
+   "06 | V zipper tape 1",
+   "06 | zipper teeth",
+   "Body seam 0.060",
+   "Body seam 0.200",
+   "Body seam 0.350",
+   "Body seam 0.500",
+   "Body seam 0.665",
+   "Body seam 0.855",
+   "Body seam 0.995",
+   "Body seam 1.155",
+   "Body seam 1.315",
+   "Body seam 1.465",
+   "Body seam 1.595",
+   "Body seam 1.745",
+   "Bottom drawcord loop",
+   "Hem lining | open underside",
+   "Hood adjustment cord -1",
+   "Hood adjustment cord 1",
+   "Lower section joining seam 0.851",
+   "Lower section joining seam 0.858",
+   "Neck inner facing",
+   "Side hem drawcord"
+  ],
+  "chest": [
+   "Chest pocket -1 | Orange zipper pull cord 1",
+   "Chest pocket -1 | Rubber zipper pull 1",
+   "Chest pocket -1 | Zipper pull 1 | original Utekos symbol",
+   "Chest pocket -1 | Zipper slider 1",
+   "Chest pocket -1 | closed staggered polymer teeth",
+   "Chest pocket -1 | narrow sewn fabric welts",
+   "Chest pocket -1 | woven zipper tapes",
+   "Chest pocket 1 | Orange zipper pull cord 1",
+   "Chest pocket 1 | Rubber zipper pull 1",
+   "Chest pocket 1 | Zipper pull 1 | original Utekos symbol",
+   "Chest pocket 1 | Zipper slider 1",
+   "Chest pocket 1 | closed staggered polymer teeth",
+   "Chest pocket 1 | narrow sewn fabric welts",
+   "Chest pocket 1 | woven zipper tapes"
+  ],
+  "hood": [
+   "04 | hood dark inner lining",
+   "04 | hood opening | folded nylon return",
+   "04 | hood outer shell",
+   "Hood opening | bound fabric edge",
+   "Hood panel stitch -0.038",
+   "Hood panel stitch 0.038"
+  ],
+  "muff": [
+   "05 | insulated hand muff",
+   "Muff horizontal seam 1.015",
+   "Muff horizontal seam 1.250",
+   "Muff side opening -1",
+   "Muff side opening 1"
+  ],
+  "path": [
+   "P3b | original zipper path -1",
+   "P3b | original zipper path 1"
+  ],
+  "rear pocket": [
+   "10 | rear pocket | double mouth topstitch",
+   "10 | rear pocket | folded mouth binding",
+   "10 | rear pocket | inner mouth facing",
+   "10 | rear pocket | side and lower attachment stitches",
+   "10 | rear pocket | unquilted outer panel"
+  ],
+  "rigid": [
+   "Bottom drawcord | bored barrel and push-button",
+   "Bottom drawcord | textile outlet surrounds",
+   "Hood cord lock -1",
+   "Hood cord lock 1",
+   "Hood rear adjustment tab",
+   "Side drawcord toggle"
+  ],
+  "sleeve": [
+   "02 | Left | badge arm quilted sleeve",
+   "02 | Right quilted sleeve",
+   "03 | Left | badge arm cuff with thumb opening",
+   "03 | Right cuff with thumb opening",
+   "Cuff edge Left | badge arm",
+   "Cuff edge Left | badge arm.001",
+   "Cuff edge Right",
+   "Cuff edge Right.001",
+   "Sleeve stitch Left | badge arm 0.15",
+   "Sleeve stitch Left | badge arm 0.31",
+   "Sleeve stitch Left | badge arm 0.48",
+   "Sleeve stitch Left | badge arm 0.65",
+   "Sleeve stitch Left | badge arm 0.82",
+   "Sleeve stitch Left | badge arm 1.00",
+   "Sleeve stitch Right 0.15",
+   "Sleeve stitch Right 0.31",
+   "Sleeve stitch Right 0.48",
+   "Sleeve stitch Right 0.65",
+   "Sleeve stitch Right 0.82",
+   "Sleeve stitch Right 1.00"
+  ]
+ },
+ "untouched": [
+  "Orange zipper pull cord -1",
+  "Orange zipper pull cord 1",
+  "Rubber zipper pull -1",
+  "Rubber zipper pull 1",
+  "Zipper pull -1 | original Utekos symbol",
+  "Zipper pull 1 | original Utekos symbol",
+  "Zipper slider -1",
+  "Zipper slider 1"
+ ]
+}

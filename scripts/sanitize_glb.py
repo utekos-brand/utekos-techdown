@@ -3,6 +3,7 @@
 The Blender exporter adds tangents to untextured bevelled hardware too. Some of
 those unused vectors are zero. Remove that unused attribute, not the geometry.
 This narrowly scoped writer accepts only this static single-buffer GLB profile.
+The animated profile may also carry one baked skeleton (skins with inverse bind matrices).
 """
 import json
 import struct
@@ -23,7 +24,8 @@ offset=20+length
 bin_length,bin_kind=struct.unpack_from('<II',raw,offset)
 assert bin_kind==0x004E4942 and offset+8+bin_length==len(raw)
 binary=raw[offset+8:]
-assert len(doc['buffers'])==1 and not doc.get('skins')
+assert len(doc['buffers'])==1 and (animated or not doc.get('skins')), 'Skins require the animated profile'
+assert len(doc.get('skins', [])) <= 1, 'One skeleton expected'
 assert bool(doc.get('animations')) == animated, 'Animation requires the explicit animated profile'
 
 
@@ -53,6 +55,9 @@ for animation in doc.get('animations', []):
         assert channel['target']['path'] in {'weights', 'translation', 'rotation', 'scale'}
     for sampler in animation['samplers']:
         used.update([sampler['input'], sampler['output']])
+for skin in doc.get('skins', []):
+    if 'inverseBindMatrices' in skin:
+        used.add(skin['inverseBindMatrices'])
 accessor_map={old:new for new,old in enumerate(sorted(used))}
 accessors=[doc['accessors'][i] for i in sorted(used)]
 for mesh in doc['meshes']:
@@ -66,6 +71,9 @@ for animation in doc.get('animations', []):
     for sampler in animation['samplers']:
         sampler['input'] = accessor_map[sampler['input']]
         sampler['output'] = accessor_map[sampler['output']]
+for skin in doc.get('skins', []):
+    if 'inverseBindMatrices' in skin:
+        skin['inverseBindMatrices'] = accessor_map[skin['inverseBindMatrices']]
 used_views={a['bufferView'] for a in accessors if 'bufferView' in a}
 for accessor in accessors:
     if 'sparse' in accessor:

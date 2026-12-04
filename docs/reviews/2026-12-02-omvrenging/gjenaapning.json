@@ -1,0 +1,22 @@
+{
+ "file": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-omvrenging.blend",
+ "autoexec": false,
+ "frames": [
+  1,
+  345
+ ],
+ "liten_back_length": true,
+ "lengths": {
+  "1": 152.0,
+  "49": 152.0,
+  "109": 128.943,
+  "157": 103.0,
+  "205": 103.0,
+  "273": 103.0,
+  "309": 91.5,
+  "345": 80.0
+ },
+ "invalid_drivers": [],
+ "objects": 96,
+ "triangles": 192486
+}

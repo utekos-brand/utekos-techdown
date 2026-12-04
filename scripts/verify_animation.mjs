@@ -30,11 +30,12 @@ const key=(x,y,z)=>`${x}|${y}|${z}`;
 const result=[];
 const framing=[];
 const vector=new Vector3();
-for(const frame of [1,49,97,187,265,273,...(samples[345]?[282,300,327,345]:[]),157,1,265,1]) {
+const raised=samples[520]?[13,61,135,211,250,289,313,333,346,358,370,378,392,346,400,412,446,455,472,478,488,505,520,416,345,400]:[];
+for(const frame of [1,49,97,187,265,273,...(samples[345]?[282,300,327,345]:[]),157,1,265,1,...raised]) {
   // Blender exports absolute frame / fps times (first key is 1/24, not zero).
   timeline.seek(frame/24);
   gltf.scene.updateMatrixWorld(true);
-  if ([1,157,273].includes(frame)) {
+  if ([1,157,273,478].includes(frame) && samples[frame]) {
     for (const [width,height] of [[1440,900],[390,426]]) {
       const camera=new PerspectiveCamera(34,width/height,.01,100);
       const view=fitProductView(gltf.scene,camera);

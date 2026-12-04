@@ -1,0 +1,332 @@
+{
+ "baseline_frame1": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 175,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 203,
+  "01 | continuous quilted body x 06 | zipper teeth": 3731,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 32,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 14,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 2116,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 2140
+ },
+ "13": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 131,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 114,
+  "01 | continuous quilted body x 06 | zipper teeth": 159,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 8,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 10
+ },
+ "13_z": [
+  1.522,
+  1.605,
+  1.613
+ ],
+ "25": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 161,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 171,
+  "01 | continuous quilted body x 06 | zipper teeth": 186,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 31,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 30
+ },
+ "25_z": [
+  1.023,
+  1.343,
+  1.378
+ ],
+ "37": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 222,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 198,
+  "01 | continuous quilted body x 06 | zipper teeth": 240,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 55,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 54
+ },
+ "37_z": [
+  0.543,
+  1.085,
+  1.128
+ ],
+ "49": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "49_z": [
+  0.371,
+  0.983,
+  1.066
+ ],
+ "61": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "61_z": [
+  0.371,
+  0.983,
+  1.066
+ ],
+ "67": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 51,
+  "01 | continuous quilted body x Hem lining | open underside": 2,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "67_z": [
+  0.229,
+  0.946,
+  1.066
+ ],
+ "73": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 75,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "73_z": [
+  0.233,
+  0.884,
+  1.066
+ ],
+ "79": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 102,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 25,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "79_z": [
+  0.258,
+  0.793,
+  1.066
+ ],
+ "85": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 170,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 28,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "85_z": [
+  0.289,
+  0.728,
+  1.066
+ ],
+ "97": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 46,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 36,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "97_z": [
+  0.371,
+  0.823,
+  1.066
+ ],
+ "109": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 36,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "109_z": [
+  0.371,
+  0.952,
+  1.066
+ ],
+ "121": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 40,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "121_z": [
+  0.371,
+  0.952,
+  1.066
+ ],
+ "133": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 30,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "133_z": [
+  0.371,
+  1.008,
+  1.066
+ ],
+ "145": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 36,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "145_z": [
+  0.371,
+  1.015,
+  1.126
+ ],
+ "157": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 36,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "157_z": [
+  0.371,
+  1.015,
+  1.168
+ ],
+ "181": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 32,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "181_z": [
+  0.371,
+  1.014,
+  1.168
+ ],
+ "205": {
+  "01 | continuous quilted body x 05 | insulated hand muff": 44,
+  "01 | continuous quilted body x 06 | V zipper tape -1": 210,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 200,
+  "01 | continuous quilted body x 06 | zipper teeth": 250,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 21,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 56,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 48
+ },
+ "205_z": [
+  0.371,
+  1.008,
+  1.168
+ ],
+ "229": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 222,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 198,
+  "01 | continuous quilted body x 06 | zipper teeth": 240,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 21,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 55,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 54
+ },
+ "229_z": [
+  0.543,
+  1.087,
+  1.168
+ ],
+ "241": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 161,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 171,
+  "01 | continuous quilted body x 06 | zipper teeth": 186,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 21,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 31,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 30
+ },
+ "241_z": [
+  1.023,
+  1.319,
+  1.378
+ ],
+ "253": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 131,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 114,
+  "01 | continuous quilted body x 06 | zipper teeth": 159,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 21,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 8,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 10
+ },
+ "253_z": [
+  1.165,
+  1.605,
+  1.613
+ ],
+ "265": {
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 21
+ },
+ "265_z": [
+  1.165,
+  1.165,
+  1.168
+ ],
+ "273": {
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 21
+ },
+ "273_z": [
+  1.165,
+  1.165,
+  1.168
+ ],
+ "291": {
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 18
+ },
+ "291_z": [
+  1.294,
+  1.294,
+  1.296
+ ],
+ "309": {
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 17
+ },
+ "309_z": [
+  1.395,
+  1.395,
+  1.397
+ ],
+ "327": {
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 10
+ },
+ "327_z": [
+  1.514,
+  1.514,
+  1.516
+ ],
+ "345": {
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 9
+ },
+ "345_z": [
+  1.63,
+  1.63,
+  1.63
+ ]
+}

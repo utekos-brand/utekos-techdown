@@ -14,3 +14,4 @@ __pycache__/
 /.playwright-mcp/
 /*.log
 /references/final-cut/*.mov
+/.tools/

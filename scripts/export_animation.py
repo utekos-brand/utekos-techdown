@@ -13,7 +13,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from garment_state import snapshot, compare  # noqa: E402
+from garment_state import snapshot, compare, identity_objects  # noqa: E402
 from export_materials import ExportMaterials  # noqa: E402
 
 OUT = Path(sys.argv[sys.argv.index('--') + 1])
@@ -21,15 +21,38 @@ OUT.mkdir(parents=True, exist_ok=True)
 SOURCE = Path(bpy.data.filepath)
 CONFIG = json.loads((ROOT / 'product.json').read_text())
 scene = bpy.context.scene
-last_frame = 345 if scene.get('liten_back_length') else 273
+# Oppjustert-studien legger bilde 400–520 etter omstillingen, med mannekeng og skjelett (hud).
+figure_study = bool(scene.get('oppjustert_figur'))
+last_frame = 520 if figure_study else 345 if scene.get('liten_back_length') else 273
 assert scene.frame_start == 1 and scene.frame_end == last_frame, 'Unexpected product timeline'
 assert 'P3b | aktiv' in bpy.data.objects['Utekos TechDown - Havdyp']
 original_frame = scene.frame_current
 scene.frame_set(1)
 protected = snapshot()
-for name, expected in json.loads((ROOT / 'references/identity-lock.json').read_text())['objects'].items():
+for name, expected in identity_objects(ROOT / 'references/identity-lock.json').items():
     assert hashlib.sha256(json.dumps(protected[name], sort_keys=True).encode()).hexdigest() == expected
 objects = [o for o in bpy.data.collections[CONFIG['product_collection']].objects if o.type in {'MESH', 'CURVE'}]
+figure = [bpy.data.objects['Mannekeng']] if figure_study else []
+objects += figure
+
+
+def armature_of(obj):
+    mods = [m for m in obj.modifiers if m.type == 'ARMATURE']
+    assert len(mods) <= 1 and (not mods or mods[-1] == obj.modifiers[-1]), ('Armature must be last', obj.name)
+    return mods[0].object if mods else None
+
+
+rigs = {armature_of(o) for o in objects} - {None}
+assert len(rigs) <= 1, 'One skeleton expected'
+rig = next(iter(rigs), None)
+skinned = {o.name for o in objects if armature_of(o)}
+assert not rig or figure_study, 'Skins require the explicit figure study'
+bone_basis = {}
+# Formene samples i hvilestilling: huden i GLB legger kroppsbevegelsen oppå, som i Blender.
+skin_modifiers = [m for o in objects for m in o.modifiers if m.type == 'ARMATURE']
+for m in skin_modifiers:
+    m.show_viewport = False
+bpy.context.view_layer.update()
 frames = list(range(1, last_frame + 1))
 weights, transforms, curve_poses = {}, {}, {}
 pose_frames = {}
@@ -78,6 +101,10 @@ for obj in objects:
         curve_poses[obj.name] = {}
 for frame in frames:
     scene.frame_set(frame)
+    if rig:
+        # Evaluert stilling (med IK) som lokale beinmatriser; kopien får rene nøkler uten begrensninger.
+        bone_basis[frame] = {pb.name: rig.convert_space(pose_bone=pb, matrix=pb.matrix, from_space='POSE', to_space='LOCAL')
+                             for pb in rig.pose.bones}
     for obj in objects:
         transforms[obj.name].append(obj.matrix_world.copy())
         for name in weights.get(obj.name, {}):
@@ -92,6 +119,25 @@ export_scene.render.fps = 24
 export_scene.frame_start, export_scene.frame_end = 1, last_frame
 materials = ExportMaterials()
 copies, details = {}, {}
+rig_copy = None
+if rig:
+    rig_copy = bpy.data.objects.new(rig.name + ' | P3c', rig.data.copy())
+    export_scene.collection.objects.link(rig_copy)
+    rig_copy.matrix_world = rig.matrix_world.copy()
+    bpy.context.window.scene = export_scene      # kopien får en stilling først når scenen evalueres
+    bpy.context.view_layer.update()
+    for pb in rig_copy.pose.bones:
+        pb.rotation_mode = 'QUATERNION'
+        previous = None
+        for frame in frames:
+            location, rotation, scale = bone_basis[frame][pb.name].decompose()
+            if previous and previous.dot(rotation) < 0:
+                rotation.negate()
+            previous = rotation.copy()
+            pb.location, pb.rotation_quaternion, pb.scale = location, rotation, scale
+            for path in ['location', 'rotation_quaternion', 'scale']:
+                pb.keyframe_insert(data_path=path, frame=frame)
+    bpy.context.window.scene = scene
 for obj in objects:
     mesh = evaluated_mesh(obj)
     mesh.materials.clear()
@@ -101,6 +147,16 @@ for obj in objects:
     export_scene.collection.objects.link(copy)
     copy.matrix_world = transforms[obj.name][0]
     copy['source_object'] = obj.name
+    # Blender-importøren flytter animerte hudmasker til et nytt objekt; navnet følger da maskedataene.
+    mesh['source_object'] = obj.name
+    if obj in figure:
+        copy['figure'] = True
+    if obj.name in skinned:
+        names = [g.name for g in obj.vertex_groups]
+        assert [g.name for g in copy.vertex_groups] == names, ('Vertex groups not carried to export mesh', obj.name)
+        # glTF: en hudmaske er en rotnode; foreldretransformasjoner virker ikke på den.
+        armature = copy.modifiers.new('Armature', 'ARMATURE')
+        armature.object = rig_copy
     if scene.get('liten_back_length') and obj.name == '01 | continuous quilted body':
         copy['back_length_profile'] = 'Liten'
     copies[obj.name] = copy
@@ -171,6 +227,7 @@ for obj in objects:
                             key.interpolation = 'LINEAR'
     matrices = transforms[obj.name]
     moving = any(np.max(np.abs(np.array(m) - np.array(matrices[0]))) > 1e-7 for m in matrices)
+    assert not (moving and obj.name in skinned), ('Skinned object has transform animation', obj.name)
     if moving:
         copy.rotation_mode = 'QUATERNION'
         previous = None
@@ -183,8 +240,10 @@ for obj in objects:
             for path in ['location', 'rotation_quaternion', 'scale']:
                 copy.keyframe_insert(data_path=path, frame=frame)
     details[obj.name] = {'morph_targets': len(copy.data.shape_keys.key_blocks)-1 if copy.data.shape_keys else 0,
-                        'transform_animation': moving, 'vertices': len(mesh.vertices)}
+                        'transform_animation': moving, 'skinned': obj.name in skinned, 'vertices': len(mesh.vertices)}
     print(obj.name, details[obj.name], flush=True)
+for m in skin_modifiers:
+    m.show_viewport = True
 scene.frame_set(1)
 assert not compare(protected, snapshot()), 'Source product changed during bake'
 bpy.context.window.scene = export_scene
@@ -197,6 +256,7 @@ bpy.ops.export_scene.gltf(filepath=str(OUT/'techdown.glb'), export_format='GLB',
     export_animation_mode='ACTIVE_ACTIONS', export_frame_range=True,
     export_force_sampling=True, export_morph=True, export_morph_normal=True,
     export_morph_tangent=False, export_try_sparse_sk=False,
+    export_skins=bool(rig), export_influence_nb=4, export_all_influences=False,
     export_cameras=False, export_lights=False)
 bpy.context.window.scene = scene
 scene.frame_set(1)
@@ -212,4 +272,8 @@ bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'techdown.blend'), compress=True)
     'source_protected': True, 'frames': [1,last_frame], 'fps': 24,
     'adaptive_pose_frames': pose_frames,
     'adaptive_vertex_tolerance': CONFIG['animation_review']['pose_interpolation_error_model_units'], 'objects': details,
-    'profile': 'P3c morph targets and rigid transforms; no skins, studio, camera or source mutation.'}, indent=2)+'\n')
+    'skeleton': {'source': rig.name, 'bones': len(rig.data.bones), 'skinned_objects': sorted(skinned)} if rig else None,
+    'figure': [o.name for o in figure],
+    'profile': ('P3c morph targets, rigid transforms and one baked skeleton (skins, max 4 influences)' if rig else
+                'P3c morph targets and rigid transforms; no skins')
+               + '; no studio, camera or source mutation.'}, indent=2)+'\n')

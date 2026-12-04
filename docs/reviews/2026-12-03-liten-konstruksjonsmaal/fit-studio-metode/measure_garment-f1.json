@@ -1,0 +1,1047 @@
+{
+ "file": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-konstruksjon.blend",
+ "frame": 1.0,
+ "units": 1.0,
+ "measures": {
+  "body_z_range_m": [
+   0.22500000894069672,
+   1.7920000553131104
+  ],
+  "body_vertical_extent_cm": 156.7,
+  "girth_sweep": [
+   {
+    "z_m": 0.25,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 117.47,
+    "hull_perimeter_cm": 117.24,
+    "flat_width_proxy_cm": 58.62,
+    "x_width_cm": 41.07,
+    "y_depth_cm": 30.93,
+    "all_loops_x_width_cm": 41.07
+   },
+   {
+    "z_m": 0.3,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 118.9,
+    "hull_perimeter_cm": 118.09,
+    "flat_width_proxy_cm": 59.05,
+    "x_width_cm": 41.45,
+    "y_depth_cm": 30.92,
+    "all_loops_x_width_cm": 41.45
+   },
+   {
+    "z_m": 0.35,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 122.18,
+    "hull_perimeter_cm": 122.04,
+    "flat_width_proxy_cm": 61.02,
+    "x_width_cm": 42.75,
+    "y_depth_cm": 32.24,
+    "all_loops_x_width_cm": 42.75
+   },
+   {
+    "z_m": 0.39999999999999997,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 123.34,
+    "hull_perimeter_cm": 123.21,
+    "flat_width_proxy_cm": 61.61,
+    "x_width_cm": 43.12,
+    "y_depth_cm": 32.57,
+    "all_loops_x_width_cm": 43.12
+   },
+   {
+    "z_m": 0.44999999999999996,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 119.1,
+    "hull_perimeter_cm": 118.1,
+    "flat_width_proxy_cm": 59.05,
+    "x_width_cm": 41.62,
+    "y_depth_cm": 31.01,
+    "all_loops_x_width_cm": 41.62
+   },
+   {
+    "z_m": 0.49999999999999994,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 121.68,
+    "hull_perimeter_cm": 121.55,
+    "flat_width_proxy_cm": 60.78,
+    "x_width_cm": 42.64,
+    "y_depth_cm": 32.09,
+    "all_loops_x_width_cm": 42.64
+   },
+   {
+    "z_m": 0.5499999999999999,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 123.6,
+    "hull_perimeter_cm": 123.5,
+    "flat_width_proxy_cm": 61.75,
+    "x_width_cm": 43.28,
+    "y_depth_cm": 32.53,
+    "all_loops_x_width_cm": 43.28
+   },
+   {
+    "z_m": 0.5999999999999999,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 119.68,
+    "hull_perimeter_cm": 119.38,
+    "flat_width_proxy_cm": 59.69,
+    "x_width_cm": 42.13,
+    "y_depth_cm": 31.19,
+    "all_loops_x_width_cm": 42.13
+   },
+   {
+    "z_m": 0.6499999999999999,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 119.78,
+    "hull_perimeter_cm": 119.46,
+    "flat_width_proxy_cm": 59.73,
+    "x_width_cm": 42.38,
+    "y_depth_cm": 31.25,
+    "all_loops_x_width_cm": 42.38
+   },
+   {
+    "z_m": 0.7,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 124.06,
+    "hull_perimeter_cm": 123.99,
+    "flat_width_proxy_cm": 61.99,
+    "x_width_cm": 44.19,
+    "y_depth_cm": 32.26,
+    "all_loops_x_width_cm": 44.19
+   },
+   {
+    "z_m": 0.7499999999999999,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 122.44,
+    "hull_perimeter_cm": 122.32,
+    "flat_width_proxy_cm": 61.16,
+    "x_width_cm": 43.18,
+    "y_depth_cm": 32.03,
+    "all_loops_x_width_cm": 43.18
+   },
+   {
+    "z_m": 0.7999999999999998,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 121.36,
+    "hull_perimeter_cm": 121.09,
+    "flat_width_proxy_cm": 60.54,
+    "x_width_cm": 42.44,
+    "y_depth_cm": 32.07,
+    "all_loops_x_width_cm": 42.44
+   },
+   {
+    "z_m": 0.8499999999999999,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 123.74,
+    "hull_perimeter_cm": 123.67,
+    "flat_width_proxy_cm": 61.84,
+    "x_width_cm": 42.46,
+    "y_depth_cm": 34.11,
+    "all_loops_x_width_cm": 42.46
+   },
+   {
+    "z_m": 0.8999999999999999,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 119.83,
+    "hull_perimeter_cm": 119.76,
+    "flat_width_proxy_cm": 59.88,
+    "x_width_cm": 39.91,
+    "y_depth_cm": 34.24,
+    "all_loops_x_width_cm": 39.91
+   },
+   {
+    "z_m": 0.9499999999999998,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 118.93,
+    "hull_perimeter_cm": 114.38,
+    "flat_width_proxy_cm": 57.19,
+    "x_width_cm": 37.52,
+    "y_depth_cm": 33.62,
+    "all_loops_x_width_cm": 37.52
+   },
+   {
+    "z_m": 0.9999999999999998,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 119.44,
+    "hull_perimeter_cm": 119.27,
+    "flat_width_proxy_cm": 59.63,
+    "x_width_cm": 39.25,
+    "y_depth_cm": 34.85,
+    "all_loops_x_width_cm": 39.25
+   },
+   {
+    "z_m": 1.0499999999999998,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 120.27,
+    "hull_perimeter_cm": 120.17,
+    "flat_width_proxy_cm": 60.09,
+    "x_width_cm": 39.42,
+    "y_depth_cm": 35.1,
+    "all_loops_x_width_cm": 39.42
+   },
+   {
+    "z_m": 1.0999999999999999,
+    "n_loops": 1,
+    "main_loop_closed": true,
+    "surface_loop_cm": 115.24,
+    "hull_perimeter_cm": 114.6,
+    "flat_width_proxy_cm": 57.3,
+    "x_width_cm": 37.35,
+    "y_depth_cm": 33.41,
+    "all_loops_x_width_cm": 37.35
+   },
+   {
+    "z_m": 1.15,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 79.36,
+    "hull_perimeter_cm": 111.76,
+    "flat_width_proxy_cm": 55.88,
+    "x_width_cm": 38.17,
+    "y_depth_cm": 26.86,
+    "all_loops_x_width_cm": 38.17
+   },
+   {
+    "z_m": 1.1999999999999997,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 83.2,
+    "hull_perimeter_cm": 114.55,
+    "flat_width_proxy_cm": 57.28,
+    "x_width_cm": 37.36,
+    "y_depth_cm": 28.49,
+    "all_loops_x_width_cm": 37.36
+   },
+   {
+    "z_m": 1.2499999999999998,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 79.59,
+    "hull_perimeter_cm": 109.76,
+    "flat_width_proxy_cm": 54.88,
+    "x_width_cm": 35.9,
+    "y_depth_cm": 26.9,
+    "all_loops_x_width_cm": 35.9
+   },
+   {
+    "z_m": 1.2999999999999998,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 81.0,
+    "hull_perimeter_cm": 110.93,
+    "flat_width_proxy_cm": 55.46,
+    "x_width_cm": 35.71,
+    "y_depth_cm": 27.53,
+    "all_loops_x_width_cm": 35.71
+   },
+   {
+    "z_m": 1.3499999999999996,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 82.79,
+    "hull_perimeter_cm": 113.1,
+    "flat_width_proxy_cm": 56.55,
+    "x_width_cm": 35.78,
+    "y_depth_cm": 28.09,
+    "all_loops_x_width_cm": 35.78
+   },
+   {
+    "z_m": 1.3999999999999997,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 80.72,
+    "hull_perimeter_cm": 107.93,
+    "flat_width_proxy_cm": 53.96,
+    "x_width_cm": 33.27,
+    "y_depth_cm": 27.51,
+    "all_loops_x_width_cm": 33.27
+   },
+   {
+    "z_m": 1.4499999999999997,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 81.99,
+    "hull_perimeter_cm": 107.67,
+    "flat_width_proxy_cm": 53.83,
+    "x_width_cm": 34.06,
+    "y_depth_cm": 27.56,
+    "all_loops_x_width_cm": 34.06
+   },
+   {
+    "z_m": 1.4999999999999998,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 83.43,
+    "hull_perimeter_cm": 107.91,
+    "flat_width_proxy_cm": 53.96,
+    "x_width_cm": 36.1,
+    "y_depth_cm": 27.11,
+    "all_loops_x_width_cm": 36.1
+   },
+   {
+    "z_m": 1.5499999999999998,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 82.91,
+    "hull_perimeter_cm": 105.5,
+    "flat_width_proxy_cm": 52.75,
+    "x_width_cm": 38.84,
+    "y_depth_cm": 24.69,
+    "all_loops_x_width_cm": 38.84
+   },
+   {
+    "z_m": 1.5999999999999996,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 90.17,
+    "hull_perimeter_cm": 112.09,
+    "flat_width_proxy_cm": 56.05,
+    "x_width_cm": 43.06,
+    "y_depth_cm": 24.95,
+    "all_loops_x_width_cm": 43.06
+   },
+   {
+    "z_m": 1.6499999999999997,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 90.74,
+    "hull_perimeter_cm": 111.25,
+    "flat_width_proxy_cm": 55.63,
+    "x_width_cm": 45.81,
+    "y_depth_cm": 22.15,
+    "all_loops_x_width_cm": 45.81
+   },
+   {
+    "z_m": 1.6999999999999997,
+    "n_loops": 2,
+    "main_loop_closed": false,
+    "surface_loop_cm": 82.37,
+    "hull_perimeter_cm": 101.05,
+    "flat_width_proxy_cm": 50.53,
+    "x_width_cm": 41.79,
+    "y_depth_cm": 20.39,
+    "all_loops_x_width_cm": 41.79
+   },
+   {
+    "z_m": 1.7499999999999996,
+    "n_loops": 3,
+    "main_loop_closed": false,
+    "surface_loop_cm": 18.35,
+    "hull_perimeter_cm": 35.27,
+    "flat_width_proxy_cm": 17.63,
+    "x_width_cm": 16.96,
+    "y_depth_cm": 2.69,
+    "all_loops_x_width_cm": 23.71
+   }
+  ],
+  "back_centre": {
+   "n_pts": 469,
+   "z_top_m": 1.7450000047683716,
+   "z_bottom_m": 0.22500000894069672,
+   "vertical_cm": 152.0,
+   "arc_length_cm": 156.68
+  },
+  "back_from_z1745": {
+   "vertical_cm": 152.0,
+   "arc_length_cm": 156.68
+  },
+  "front_centre": {
+   "n_pts": 575,
+   "z_top_m": 1.7920000553131104,
+   "z_bottom_m": 0.22500000894069672,
+   "vertical_cm": 156.7,
+   "arc_length_cm": 160.59
+  },
+  "sleeve::02 | Left | badge arm quilted sleeve": {
+   "cuff_ring_centroid": [
+    0.2765,
+    -0.0338,
+    1.0132
+   ],
+   "shoulder_ring_centroid": [
+    0.2254,
+    -0.0163,
+    1.0154
+   ],
+   "straight_cuff_to_shoulder_cm": 5.4,
+   "centroid_path_cm": 18.02,
+   "cuff_ring_hull_perimeter_cm": 16.82,
+   "sections": [
+    {
+     "t": 0.02,
+     "hull_perimeter_cm": 125.46,
+     "centroid": [
+      0.2881,
+      -0.0308,
+      1.2888
+     ]
+    },
+    {
+     "t": 0.06,
+     "hull_perimeter_cm": 127.36,
+     "centroid": [
+      0.2862,
+      -0.0298,
+      1.2938
+     ]
+    },
+    {
+     "t": 0.1,
+     "hull_perimeter_cm": 129.42,
+     "centroid": [
+      0.2847,
+      -0.0288,
+      1.3047
+     ]
+    },
+    {
+     "t": 0.14,
+     "hull_perimeter_cm": 131.17,
+     "centroid": [
+      0.2827,
+      -0.0289,
+      1.3094
+     ]
+    },
+    {
+     "t": 0.18,
+     "hull_perimeter_cm": 132.75,
+     "centroid": [
+      0.281,
+      -0.0278,
+      1.3146
+     ]
+    },
+    {
+     "t": 0.22,
+     "hull_perimeter_cm": 134.32,
+     "centroid": [
+      0.279,
+      -0.0281,
+      1.3211
+     ]
+    },
+    {
+     "t": 0.26,
+     "hull_perimeter_cm": 135.55,
+     "centroid": [
+      0.2771,
+      -0.0264,
+      1.3201
+     ]
+    },
+    {
+     "t": 0.3,
+     "hull_perimeter_cm": 136.53,
+     "centroid": [
+      0.2755,
+      -0.0255,
+      1.3273
+     ]
+    },
+    {
+     "t": 0.34,
+     "hull_perimeter_cm": 137.74,
+     "centroid": [
+      0.2725,
+      -0.0269,
+      1.3213
+     ]
+    },
+    {
+     "t": 0.38,
+     "hull_perimeter_cm": 139.16,
+     "centroid": [
+      0.2712,
+      -0.0251,
+      1.3342
+     ]
+    },
+    {
+     "t": 0.42,
+     "hull_perimeter_cm": 139.98,
+     "centroid": [
+      0.2689,
+      -0.0248,
+      1.3297
+     ]
+    },
+    {
+     "t": 0.46,
+     "hull_perimeter_cm": 141.0,
+     "centroid": [
+      0.2671,
+      -0.0238,
+      1.3324
+     ]
+    },
+    {
+     "t": 0.5,
+     "hull_perimeter_cm": 142.08,
+     "centroid": [
+      0.2648,
+      -0.0236,
+      1.3311
+     ]
+    },
+    {
+     "t": 0.54,
+     "hull_perimeter_cm": 142.67,
+     "centroid": [
+      0.2629,
+      -0.0234,
+      1.3351
+     ]
+    },
+    {
+     "t": 0.58,
+     "hull_perimeter_cm": 143.7,
+     "centroid": [
+      0.2608,
+      -0.0226,
+      1.3367
+     ]
+    },
+    {
+     "t": 0.62,
+     "hull_perimeter_cm": 144.61,
+     "centroid": [
+      0.2586,
+      -0.0223,
+      1.3359
+     ]
+    },
+    {
+     "t": 0.66,
+     "hull_perimeter_cm": 148.79,
+     "centroid": [
+      0.2565,
+      -0.0217,
+      1.3376
+     ]
+    },
+    {
+     "t": 0.7,
+     "hull_perimeter_cm": 150.39,
+     "centroid": [
+      0.255,
+      -0.0211,
+      1.3574
+     ]
+    },
+    {
+     "t": 0.74,
+     "hull_perimeter_cm": 151.25,
+     "centroid": [
+      0.2533,
+      -0.0215,
+      1.3774
+     ]
+    },
+    {
+     "t": 0.78,
+     "hull_perimeter_cm": 151.76,
+     "centroid": [
+      0.2517,
+      -0.0206,
+      1.3872
+     ]
+    },
+    {
+     "t": 0.82,
+     "hull_perimeter_cm": 152.22,
+     "centroid": [
+      0.2502,
+      -0.0205,
+      1.4009
+     ]
+    },
+    {
+     "t": 0.86,
+     "hull_perimeter_cm": 152.48,
+     "centroid": [
+      0.2484,
+      -0.0202,
+      1.4012
+     ]
+    },
+    {
+     "t": 0.9,
+     "hull_perimeter_cm": 152.87,
+     "centroid": [
+      0.2462,
+      -0.0195,
+      1.3971
+     ]
+    },
+    {
+     "t": 0.94,
+     "hull_perimeter_cm": 153.0,
+     "centroid": [
+      0.2438,
+      -0.0188,
+      1.3886
+     ]
+    },
+    {
+     "t": 0.98,
+     "hull_perimeter_cm": 153.17,
+     "centroid": [
+      0.2414,
+      -0.0177,
+      1.3753
+     ]
+    }
+   ]
+  },
+  "sleeve::02 | Right quilted sleeve": {
+   "cuff_ring_centroid": [
+    -0.2768,
+    -0.0339,
+    1.0132
+   ],
+   "shoulder_ring_centroid": [
+    -0.2257,
+    -0.0164,
+    1.0154
+   ],
+   "straight_cuff_to_shoulder_cm": 5.41,
+   "centroid_path_cm": 18.13,
+   "cuff_ring_hull_perimeter_cm": 16.41,
+   "sections": [
+    {
+     "t": 0.02,
+     "hull_perimeter_cm": 125.35,
+     "centroid": [
+      -0.2883,
+      -0.0305,
+      1.288
+     ]
+    },
+    {
+     "t": 0.06,
+     "hull_perimeter_cm": 127.2,
+     "centroid": [
+      -0.2865,
+      -0.0301,
+      1.2947
+     ]
+    },
+    {
+     "t": 0.1,
+     "hull_perimeter_cm": 128.89,
+     "centroid": [
+      -0.2849,
+      -0.0286,
+      1.3012
+     ]
+    },
+    {
+     "t": 0.14,
+     "hull_perimeter_cm": 130.69,
+     "centroid": [
+      -0.2829,
+      -0.0296,
+      1.3106
+     ]
+    },
+    {
+     "t": 0.18,
+     "hull_perimeter_cm": 132.64,
+     "centroid": [
+      -0.2813,
+      -0.0281,
+      1.3161
+     ]
+    },
+    {
+     "t": 0.22,
+     "hull_perimeter_cm": 134.18,
+     "centroid": [
+      -0.2796,
+      -0.0272,
+      1.3224
+     ]
+    },
+    {
+     "t": 0.26,
+     "hull_perimeter_cm": 134.82,
+     "centroid": [
+      -0.2768,
+      -0.0277,
+      1.317
+     ]
+    },
+    {
+     "t": 0.3,
+     "hull_perimeter_cm": 136.32,
+     "centroid": [
+      -0.2755,
+      -0.0258,
+      1.3267
+     ]
+    },
+    {
+     "t": 0.34,
+     "hull_perimeter_cm": 137.49,
+     "centroid": [
+      -0.2729,
+      -0.0269,
+      1.3247
+     ]
+    },
+    {
+     "t": 0.38,
+     "hull_perimeter_cm": 138.72,
+     "centroid": [
+      -0.2717,
+      -0.0247,
+      1.3325
+     ]
+    },
+    {
+     "t": 0.42,
+     "hull_perimeter_cm": 139.6,
+     "centroid": [
+      -0.2689,
+      -0.0252,
+      1.326
+     ]
+    },
+    {
+     "t": 0.46,
+     "hull_perimeter_cm": 140.63,
+     "centroid": [
+      -0.2671,
+      -0.0249,
+      1.3324
+     ]
+    },
+    {
+     "t": 0.5,
+     "hull_perimeter_cm": 141.73,
+     "centroid": [
+      -0.2648,
+      -0.0238,
+      1.3306
+     ]
+    },
+    {
+     "t": 0.54,
+     "hull_perimeter_cm": 142.46,
+     "centroid": [
+      -0.2627,
+      -0.024,
+      1.3325
+     ]
+    },
+    {
+     "t": 0.58,
+     "hull_perimeter_cm": 143.2,
+     "centroid": [
+      -0.261,
+      -0.0228,
+      1.3353
+     ]
+    },
+    {
+     "t": 0.62,
+     "hull_perimeter_cm": 144.33,
+     "centroid": [
+      -0.2586,
+      -0.0226,
+      1.335
+     ]
+    },
+    {
+     "t": 0.66,
+     "hull_perimeter_cm": 148.8,
+     "centroid": [
+      -0.2566,
+      -0.0223,
+      1.3402
+     ]
+    },
+    {
+     "t": 0.7,
+     "hull_perimeter_cm": 150.34,
+     "centroid": [
+      -0.2552,
+      -0.0211,
+      1.357
+     ]
+    },
+    {
+     "t": 0.74,
+     "hull_perimeter_cm": 151.03,
+     "centroid": [
+      -0.2536,
+      -0.0214,
+      1.3781
+     ]
+    },
+    {
+     "t": 0.78,
+     "hull_perimeter_cm": 151.57,
+     "centroid": [
+      -0.2518,
+      -0.0208,
+      1.3861
+     ]
+    },
+    {
+     "t": 0.82,
+     "hull_perimeter_cm": 152.19,
+     "centroid": [
+      -0.2502,
+      -0.0213,
+      1.3989
+     ]
+    },
+    {
+     "t": 0.86,
+     "hull_perimeter_cm": 152.66,
+     "centroid": [
+      -0.2483,
+      -0.0211,
+      1.4015
+     ]
+    },
+    {
+     "t": 0.9,
+     "hull_perimeter_cm": 153.05,
+     "centroid": [
+      -0.2466,
+      -0.019,
+      1.3961
+     ]
+    },
+    {
+     "t": 0.94,
+     "hull_perimeter_cm": 152.8,
+     "centroid": [
+      -0.2441,
+      -0.0186,
+      1.3893
+     ]
+    },
+    {
+     "t": 0.98,
+     "hull_perimeter_cm": 153.03,
+     "centroid": [
+      -0.2418,
+      -0.0174,
+      1.3789
+     ]
+    }
+   ]
+  },
+  "component_bboxes": {
+   "03 | Left | badge arm cuff with thumb opening": {
+    "x_cm": 7.74,
+    "y_cm": 6.46,
+    "z_cm": 11.39,
+    "z_min_m": 0.9102,
+    "z_max_m": 1.0241
+   },
+   "03 | Right cuff with thumb opening": {
+    "x_cm": 7.68,
+    "y_cm": 6.47,
+    "z_cm": 11.39,
+    "z_min_m": 0.9102,
+    "z_max_m": 1.0241
+   },
+   "04 | hood dark inner lining": {
+    "x_cm": 21.27,
+    "y_cm": 22.48,
+    "z_cm": 32.89,
+    "z_min_m": 1.733,
+    "z_max_m": 2.0619
+   },
+   "04 | hood opening | folded nylon return": {
+    "x_cm": 23.44,
+    "y_cm": 5.87,
+    "z_cm": 29.17,
+    "z_min_m": 1.7795,
+    "z_max_m": 2.0713
+   },
+   "04 | hood outer shell": {
+    "x_cm": 23.44,
+    "y_cm": 24.07,
+    "z_cm": 32.63,
+    "z_min_m": 1.745,
+    "z_max_m": 2.0713
+   },
+   "05 | insulated hand muff": {
+    "x_cm": 27.18,
+    "y_cm": 5.04,
+    "z_cm": 23.5,
+    "z_min_m": 1.14,
+    "z_max_m": 1.375
+   },
+   "06 | V zipper tape -1": {
+    "x_cm": 10.08,
+    "y_cm": 6.88,
+    "z_cm": 67.08,
+    "z_min_m": 1.1131,
+    "z_max_m": 1.7839
+   },
+   "06 | V zipper tape 1": {
+    "x_cm": 10.05,
+    "y_cm": 7.06,
+    "z_cm": 67.09,
+    "z_min_m": 1.1131,
+    "z_max_m": 1.784
+   },
+   "06 | zipper teeth": {
+    "x_cm": 33.63,
+    "y_cm": 6.33,
+    "z_cm": 66.29,
+    "z_min_m": 1.1198,
+    "z_max_m": 1.7827
+   },
+   "10 | rear pocket | folded mouth binding": {
+    "x_cm": 42.68,
+    "y_cm": 13.49,
+    "z_cm": 2.39,
+    "z_min_m": 0.4711,
+    "z_max_m": 0.4951
+   },
+   "10 | rear pocket | inner mouth facing": {
+    "x_cm": 42.68,
+    "y_cm": 13.54,
+    "z_cm": 4.18,
+    "z_min_m": 0.4533,
+    "z_max_m": 0.495
+   },
+   "10 | rear pocket | unquilted outer panel": {
+    "x_cm": 43.09,
+    "y_cm": 13.84,
+    "z_cm": 26.8,
+    "z_min_m": 0.2272,
+    "z_max_m": 0.4951
+   },
+   "Chest pocket -1 | closed staggered polymer teeth": {
+    "x_cm": 1.86,
+    "y_cm": 1.97,
+    "z_cm": 12.44,
+    "z_min_m": 1.5116,
+    "z_max_m": 1.636
+   },
+   "Chest pocket -1 | narrow sewn fabric welts": {
+    "x_cm": 3.38,
+    "y_cm": 2.75,
+    "z_cm": 13.4,
+    "z_min_m": 1.5078,
+    "z_max_m": 1.6418
+   },
+   "Chest pocket -1 | Rubber zipper pull 1": {
+    "x_cm": 1.38,
+    "y_cm": 0.67,
+    "z_cm": 2.4,
+    "z_min_m": 1.5875,
+    "z_max_m": 1.6115
+   },
+   "Chest pocket -1 | woven zipper tapes": {
+    "x_cm": 2.6,
+    "y_cm": 2.53,
+    "z_cm": 13.31,
+    "z_min_m": 1.5083,
+    "z_max_m": 1.6414
+   },
+   "Chest pocket -1 | Zipper pull 1 | original Utekos symbol": {
+    "x_cm": 0.78,
+    "y_cm": 0.19,
+    "z_cm": 0.72,
+    "z_min_m": 1.5938,
+    "z_max_m": 1.601
+   },
+   "Chest pocket -1 | Zipper slider 1": {
+    "x_cm": 0.91,
+    "y_cm": 1.1,
+    "z_cm": 1.73,
+    "z_min_m": 1.6242,
+    "z_max_m": 1.6414
+   },
+   "Chest pocket 1 | closed staggered polymer teeth": {
+    "x_cm": 1.98,
+    "y_cm": 2.35,
+    "z_cm": 12.3,
+    "z_min_m": 1.5125,
+    "z_max_m": 1.6355
+   },
+   "Chest pocket 1 | narrow sewn fabric welts": {
+    "x_cm": 3.39,
+    "y_cm": 2.95,
+    "z_cm": 13.37,
+    "z_min_m": 1.5082,
+    "z_max_m": 1.6419
+   },
+   "Chest pocket 1 | Rubber zipper pull 1": {
+    "x_cm": 1.35,
+    "y_cm": 0.78,
+    "z_cm": 2.4,
+    "z_min_m": 1.5874,
+    "z_max_m": 1.6114
+   },
+   "Chest pocket 1 | woven zipper tapes": {
+    "x_cm": 2.65,
+    "y_cm": 2.81,
+    "z_cm": 13.26,
+    "z_min_m": 1.5087,
+    "z_max_m": 1.6414
+   },
+   "Chest pocket 1 | Zipper pull 1 | original Utekos symbol": {
+    "x_cm": 0.77,
+    "y_cm": 0.3,
+    "z_cm": 0.73,
+    "z_min_m": 1.5937,
+    "z_max_m": 1.6011
+   },
+   "Chest pocket 1 | Zipper slider 1": {
+    "x_cm": 0.96,
+    "y_cm": 1.14,
+    "z_cm": 1.73,
+    "z_min_m": 1.6241,
+    "z_max_m": 1.6415
+   },
+   "Rubber zipper pull -1": {
+    "x_cm": 1.36,
+    "y_cm": 0.36,
+    "z_cm": 2.4,
+    "z_min_m": 1.7124,
+    "z_max_m": 1.7364
+   },
+   "Rubber zipper pull 1": {
+    "x_cm": 1.36,
+    "y_cm": 0.36,
+    "z_cm": 2.4,
+    "z_min_m": 1.7124,
+    "z_max_m": 1.7364
+   }
+  },
+  "hood": {
+   "crown_z_m": 2.0712966918945312,
+   "lowest_z_m": 1.7450000047683716,
+   "height_above_z1745_cm": 32.63,
+   "total_vertical_cm": 32.63
+  }
+ }
+}

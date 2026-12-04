@@ -9,5 +9,17 @@
     "07 | original SVG logo decal": "cd096b1af729dc69165b24a2079564f6e555d2a739c670f59a45c96b2912e8e9",
     "07 | oval sleeve badge | ORIGINAL logo and wordmark": "cc0663a61dc0880c84e1a18fa3c9fd2ca02dfd88fa77dd88e160d99b336ba754",
     "Badge sewn edge": "017725f7ea78bf0fa69f3f93c1a4402b45ee628429c16e599ccdd0e90a0ce38d"
+  },
+  "variants": {
+    "liten_konstruksjon": {
+      "scene_property": "liten_konstruksjon",
+      "basis": "Owner 2026-12-03 answered 'Ja' to moving the mannequin study chain to the Liten construction study with a new identity lock for the arm badge. Badge, logo decal and sewn edge are moved rigidly to ermekammer 2 (centre z 1.523) to match the product photographs; local geometry, UVs, materials and size unchanged (badge_local_geometry in docs/reviews/2026-12-03-liten-konstruksjonsmaal/kontroll-konstruksjon.json). Applies only to files carrying the scene property 'liten_konstruksjon'; the main model keeps 'objects' above. Evidence docs/reviews/2026-12-03-liten-konstruksjonsmaal and docs/reviews/2026-12-03-konstruksjon-med-figur; visual approval remains owner decision.",
+      "source_sha256": "cb47551f9848b9632abb7e6e9234e584db3a84968085978de03fa8e84e085365",
+      "objects": {
+        "07 | original SVG logo decal": "3dc4a9577655ffda07b6282391a66dd6eb0e6d74fed4c0f1a28781f070870110",
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": "ad2bdce439eff8b70791f5b3a8899864c1b2ec9ce97ba9d14d7ea03dc08b9149",
+        "Badge sewn edge": "f7cdb123b81ce2669ecc1e362b18732c92e2e88cf6dd637d82ce5d7333af696b"
+      }
+    }
   }
 }

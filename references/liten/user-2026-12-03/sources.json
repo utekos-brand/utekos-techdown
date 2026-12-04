@@ -1,0 +1,102 @@
+{
+  "supplied": "Prosjekteier, i samtalen 3. desember 2026, sammen med svaret «Ja». Plagget er båret av prosjekteier.",
+  "limits": "Bildene er referanse for hvordan mansjett, erme, skulder og hette sitter på en kropp. Ingen mål er avlest og godkjent herfra; tommestokken ligger skrått og nær kamera. Ingen instruks eller publiseringsfullmakt er utledet.",
+  "files": [
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/fbf3610c-image.jpg",
+      "file": "references/liten/user-2026-12-03/01-hette-bredde-ved-oynene.jpg",
+      "sha256": "0c7766f1a73b4e93e06876a1d9a9ec1e677eb760b2cb839a5825676b06d089e9",
+      "role": "Hetta på hodet, tommestokk vannrett i øyehøyde."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/5a3dd251-image.jpg",
+      "file": "references/liten/user-2026-12-03/02-bryst-tommestokk.jpg",
+      "sha256": "48d62c140facfd68bb910c09aa50cf55939a5885757c0b5a9790207ccabd3e6a",
+      "role": "Overkroppen forfra, tommestokk vannrett over brystet."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/b4444939-image.jpg",
+      "file": "references/liten/user-2026-12-03/03-mansjett-ved-haandleddet-haandbak.jpg",
+      "sha256": "4693c3ba83cab6f8bed8c29ec851174e59dfdb9e6dd09acf3e201160f6142d95",
+      "role": "Mansjetten ved håndleddet, håndbaken, hele hånden ute."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/4ea69874-image.jpg",
+      "file": "references/liten/user-2026-12-03/04-mansjett-ved-haandleddet-haandflate.jpg",
+      "sha256": "bd2127e57dbcdea20312f1c8c12905caf64550cb419ffa74a2b3b0b7e3b9395b",
+      "role": "Mansjetten ved håndleddet, håndflaten. Tommelhullet er en spalte i mansjetten."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/cae8adf8-image.jpg",
+      "file": "references/liten/user-2026-12-03/05-mansjett-tommelhull-spalte.jpg",
+      "sha256": "c259554b8746f5a1d52aafbbdf4d3967891d947054b1a79b68ce71e5d2e42981",
+      "role": "Mansjetten ved håndleddet fra siden, tommelhullet synlig som spalte."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/3f1a6607-image.jpg",
+      "file": "references/liten/user-2026-12-03/06-mansjett-over-haanden-haandbak.jpg",
+      "sha256": "77791490e47ab2adfb571f93ec93e2836486e3f3b9f873ab37007fcd412d3b37",
+      "role": "Tommelen gjennom tommelhullet, mansjetten dekker håndbaken til knokene."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/f8689b06-image.jpg",
+      "file": "references/liten/user-2026-12-03/07-mansjett-over-haanden-haandflate.jpg",
+      "sha256": "6cd4b5fe4e116aae18bb2b128fcce2cdeedc3f35f87e1bca30923bc57672961a",
+      "role": "Tommelen gjennom tommelhullet, mansjetten dekker håndflaten."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/c1988496-image.jpg",
+      "file": "references/liten/user-2026-12-03/08-mansjett-over-haanden-skraa.jpg",
+      "sha256": "de17ad1faa0726f2940ae3782dfa8297a0bfc41106f896f604c5c883dd8cb69f",
+      "role": "Tommelen gjennom tommelhullet, sett skrått."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/ecdcf9d3-image.jpg",
+      "file": "references/liten/user-2026-12-03/09-mansjett-lengde-tommestokk.jpg",
+      "sha256": "6c3f2104a22d87d3b7044cfb5b8d5d0dd94772ddf66976ea22a766465ba42735",
+      "role": "Mansjett og nederste ermekammer med tommestokk langs ermet."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/cbaa42a5-image.jpg",
+      "file": "references/liten/user-2026-12-03/10-erme-fra-skulder-39-51.jpg",
+      "sha256": "e7e1025a8f511cac71103d2da7e9c04ece644748c6c725e62eb5ba25418c4b30",
+      "role": "Ermet fra skulderen, tommestokk langs armen (39–51 synlig)."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/0bb98ee5-image.jpg",
+      "file": "references/liten/user-2026-12-03/11-erme-fra-skulder-28-57.jpg",
+      "sha256": "474f133ef475315b5ef71c3c033a475a7f591a530a002f9dfe7326dcb406c984",
+      "role": "Ermet fra skulderen, tommestokk langs armen (28–57 synlig)."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/0c0b1b8c-image.jpg",
+      "file": "references/liten/user-2026-12-03/12-nederste-ermekammer.jpg",
+      "sha256": "fad5403a8df1e765c21c1e8dc624d25d929178ece13d821d7da57bb213339b1e",
+      "role": "Nederste ermekammer og mansjett med tommestokk."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/43c26b0d-image.jpg",
+      "file": "references/liten/user-2026-12-03/13-skulder-fra-kragen-uskarp.jpg",
+      "sha256": "630930c00d9efe7de9b6f138701a175b979f24b658bffa31958a8c1b2ce24868",
+      "role": "Skulderen fra kragen, uskarpt."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/5522c0d6-image.jpg",
+      "file": "references/liten/user-2026-12-03/14-skulder-fra-kragen.jpg",
+      "sha256": "ac861892ef68f658ada969dc2ed23ee8c95d8758913e1c925fc6c23c7d875525",
+      "role": "Skulderen fra kragen med tommestokk."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/c6b40045-image.jpg",
+      "file": "references/liten/user-2026-12-03/15-krage-til-skuldersom.jpg",
+      "sha256": "cf710b74937915067072d5b0c3182e2f74f69cfd65403b126fca6515244e80ba",
+      "role": "Fra kragen til skuldersømmen med tommestokk."
+    },
+    {
+      "original": "/Users/kristofferohnstadhjelmeland/.claude/uploads/f8f051df-c4d4-430a-9f41-9cf35791b3ec/36ee8b22-image.jpg",
+      "file": "references/liten/user-2026-12-03/16-underarm-tommestokk.jpg",
+      "sha256": "81f9a0704e874e80c13a92a9613ac75a7682e3b5fbc96919bc962d1d3d3320e0",
+      "role": "Underarmen og ermekamrene med tommestokk."
+    }
+  ]
+}

@@ -1,0 +1,828 @@
+{
+ "file": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-konstruksjon.blend",
+ "frame": 1.0,
+ "stations": {
+  "sleeves": {
+   "02 | Left | badge arm quilted sleeve": {
+    "axis": [
+     -0.0937,
+     0.0313,
+     0.9951
+    ],
+    "axis_length_cm": 73.19,
+    "cuff_end": [
+     0.2876,
+     -0.0485,
+     1.0124
+    ],
+    "shoulder_end": [
+     0.17,
+     -0.0048,
+     1.7355
+    ],
+    "top_point": [
+     0.1751,
+     -0.0093,
+     1.7359
+    ],
+    "inner_band_z_range_m": [
+     1.6329,
+     1.7273
+    ],
+    "max_section_hull_cm": 41.81,
+    "sections": [
+     {
+      "from_cuff_cm": 1.0,
+      "hull_cm": 27.57,
+      "centroid": [
+       0.2525,
+       -0.0231,
+       1.0186
+      ]
+     },
+     {
+      "from_cuff_cm": 3.5,
+      "hull_cm": 28.74,
+      "centroid": [
+       0.2519,
+       -0.027,
+       1.0429
+      ]
+     },
+     {
+      "from_cuff_cm": 5.9,
+      "hull_cm": 29.21,
+      "centroid": [
+       0.2583,
+       -0.0281,
+       1.0682
+      ]
+     },
+     {
+      "from_cuff_cm": 8.4,
+      "hull_cm": 29.26,
+      "centroid": [
+       0.2645,
+       -0.0196,
+       1.0931
+      ]
+     },
+     {
+      "from_cuff_cm": 10.8,
+      "hull_cm": 28.64,
+      "centroid": [
+       0.2582,
+       -0.0282,
+       1.1176
+      ]
+     },
+     {
+      "from_cuff_cm": 13.3,
+      "hull_cm": 31.06,
+      "centroid": [
+       0.2573,
+       -0.0252,
+       1.1423
+      ]
+     },
+     {
+      "from_cuff_cm": 15.7,
+      "hull_cm": 33.81,
+      "centroid": [
+       0.2568,
+       -0.0242,
+       1.1669
+      ]
+     },
+     {
+      "from_cuff_cm": 18.2,
+      "hull_cm": 35.08,
+      "centroid": [
+       0.2568,
+       -0.0235,
+       1.1917
+      ]
+     },
+     {
+      "from_cuff_cm": 20.6,
+      "hull_cm": 34.48,
+      "centroid": [
+       0.2602,
+       -0.0235,
+       1.216
+      ]
+     },
+     {
+      "from_cuff_cm": 23.1,
+      "hull_cm": 32.78,
+      "centroid": [
+       0.2584,
+       -0.0224,
+       1.2405
+      ]
+     },
+     {
+      "from_cuff_cm": 25.5,
+      "hull_cm": 30.72,
+      "centroid": [
+       0.2581,
+       -0.0217,
+       1.2654
+      ]
+     },
+     {
+      "from_cuff_cm": 28.0,
+      "hull_cm": 33.14,
+      "centroid": [
+       0.2621,
+       -0.0214,
+       1.2908
+      ]
+     },
+     {
+      "from_cuff_cm": 30.5,
+      "hull_cm": 35.19,
+      "centroid": [
+       0.2582,
+       -0.0198,
+       1.3147
+      ]
+     },
+     {
+      "from_cuff_cm": 32.9,
+      "hull_cm": 36.05,
+      "centroid": [
+       0.2577,
+       -0.0199,
+       1.3392
+      ]
+     },
+     {
+      "from_cuff_cm": 35.4,
+      "hull_cm": 35.78,
+      "centroid": [
+       0.2573,
+       -0.0183,
+       1.3635
+      ]
+     },
+     {
+      "from_cuff_cm": 37.8,
+      "hull_cm": 34.22,
+      "centroid": [
+       0.2571,
+       -0.0176,
+       1.3882
+      ]
+     },
+     {
+      "from_cuff_cm": 40.3,
+      "hull_cm": 32.2,
+      "centroid": [
+       0.2577,
+       -0.0169,
+       1.4128
+      ]
+     },
+     {
+      "from_cuff_cm": 42.7,
+      "hull_cm": 33.87,
+      "centroid": [
+       0.2583,
+       -0.0162,
+       1.4372
+      ]
+     },
+     {
+      "from_cuff_cm": 45.2,
+      "hull_cm": 35.53,
+      "centroid": [
+       0.258,
+       -0.0153,
+       1.4624
+      ]
+     },
+     {
+      "from_cuff_cm": 47.6,
+      "hull_cm": 36.46,
+      "centroid": [
+       0.2539,
+       -0.0137,
+       1.4865
+      ]
+     },
+     {
+      "from_cuff_cm": 50.1,
+      "hull_cm": 36.23,
+      "centroid": [
+       0.2474,
+       -0.0208,
+       1.5116
+      ]
+     },
+     {
+      "from_cuff_cm": 52.6,
+      "hull_cm": 35.26,
+      "centroid": [
+       0.251,
+       -0.009,
+       1.5349
+      ]
+     },
+     {
+      "from_cuff_cm": 55.0,
+      "hull_cm": 35.59,
+      "centroid": [
+       0.2377,
+       -0.0125,
+       1.56
+      ]
+     },
+     {
+      "from_cuff_cm": 57.5,
+      "hull_cm": 38.36,
+      "centroid": [
+       0.2331,
+       -0.0101,
+       1.5834
+      ]
+     },
+     {
+      "from_cuff_cm": 59.9,
+      "hull_cm": 39.88,
+      "centroid": [
+       0.2272,
+       -0.011,
+       1.6077
+      ]
+     },
+     {
+      "from_cuff_cm": 62.4,
+      "hull_cm": 39.99,
+      "centroid": [
+       0.2185,
+       -0.0105,
+       1.6318
+      ]
+     },
+     {
+      "from_cuff_cm": 64.8,
+      "hull_cm": 39.51,
+      "centroid": [
+       0.1948,
+       -0.0092,
+       1.6542
+      ]
+     },
+     {
+      "from_cuff_cm": 67.3,
+      "hull_cm": 41.81,
+      "centroid": [
+       0.1983,
+       -0.0076,
+       1.679
+      ]
+     },
+     {
+      "from_cuff_cm": 69.7,
+      "hull_cm": 37.44,
+      "centroid": [
+       0.21,
+       -0.0086,
+       1.7044
+      ]
+     },
+     {
+      "from_cuff_cm": 72.2,
+      "hull_cm": 26.43,
+      "centroid": [
+       0.1919,
+       -0.0064,
+       1.7278
+      ]
+     }
+    ],
+    "arm_from_centre_proxy_cm": 90.86,
+    "neck_to_shoulder_top_cm": 17.53,
+    "shoulder_top_to_cuff_end_cm": 73.32
+   },
+   "02 | Right quilted sleeve": {
+    "axis": [
+     0.0934,
+     0.0314,
+     0.9951
+    ],
+    "axis_length_cm": 73.18,
+    "cuff_end": [
+     -0.2894,
+     -0.0446,
+     1.0125
+    ],
+    "shoulder_end": [
+     -0.1746,
+     -0.0073,
+     1.7359
+    ],
+    "top_point": [
+     -0.1746,
+     -0.0073,
+     1.7359
+    ],
+    "inner_band_z_range_m": [
+     1.6331,
+     1.7267
+    ],
+    "max_section_hull_cm": 41.8,
+    "sections": [
+     {
+      "from_cuff_cm": 1.0,
+      "hull_cm": 27.54,
+      "centroid": [
+       -0.2527,
+       -0.0232,
+       1.0186
+      ]
+     },
+     {
+      "from_cuff_cm": 3.5,
+      "hull_cm": 28.72,
+      "centroid": [
+       -0.2517,
+       -0.0271,
+       1.0429
+      ]
+     },
+     {
+      "from_cuff_cm": 5.9,
+      "hull_cm": 29.2,
+      "centroid": [
+       -0.2578,
+       -0.0288,
+       1.0681
+      ]
+     },
+     {
+      "from_cuff_cm": 8.4,
+      "hull_cm": 29.25,
+      "centroid": [
+       -0.2634,
+       -0.0192,
+       1.093
+      ]
+     },
+     {
+      "from_cuff_cm": 10.8,
+      "hull_cm": 28.66,
+      "centroid": [
+       -0.2578,
+       -0.0285,
+       1.1176
+      ]
+     },
+     {
+      "from_cuff_cm": 13.3,
+      "hull_cm": 31.05,
+      "centroid": [
+       -0.257,
+       -0.0254,
+       1.1423
+      ]
+     },
+     {
+      "from_cuff_cm": 15.7,
+      "hull_cm": 33.81,
+      "centroid": [
+       -0.2565,
+       -0.0244,
+       1.1669
+      ]
+     },
+     {
+      "from_cuff_cm": 18.2,
+      "hull_cm": 35.08,
+      "centroid": [
+       -0.2565,
+       -0.0237,
+       1.1917
+      ]
+     },
+     {
+      "from_cuff_cm": 20.6,
+      "hull_cm": 34.49,
+      "centroid": [
+       -0.2599,
+       -0.0236,
+       1.216
+      ]
+     },
+     {
+      "from_cuff_cm": 23.1,
+      "hull_cm": 32.78,
+      "centroid": [
+       -0.2574,
+       -0.0222,
+       1.2405
+      ]
+     },
+     {
+      "from_cuff_cm": 25.5,
+      "hull_cm": 30.7,
+      "centroid": [
+       -0.2587,
+       -0.0209,
+       1.2653
+      ]
+     },
+     {
+      "from_cuff_cm": 28.0,
+      "hull_cm": 33.17,
+      "centroid": [
+       -0.2612,
+       -0.0201,
+       1.2907
+      ]
+     },
+     {
+      "from_cuff_cm": 30.5,
+      "hull_cm": 35.17,
+      "centroid": [
+       -0.2581,
+       -0.0201,
+       1.3145
+      ]
+     },
+     {
+      "from_cuff_cm": 32.9,
+      "hull_cm": 36.05,
+      "centroid": [
+       -0.2579,
+       -0.0187,
+       1.339
+      ]
+     },
+     {
+      "from_cuff_cm": 35.4,
+      "hull_cm": 35.77,
+      "centroid": [
+       -0.2569,
+       -0.0185,
+       1.3635
+      ]
+     },
+     {
+      "from_cuff_cm": 37.8,
+      "hull_cm": 34.24,
+      "centroid": [
+       -0.2568,
+       -0.0177,
+       1.3882
+      ]
+     },
+     {
+      "from_cuff_cm": 40.3,
+      "hull_cm": 32.15,
+      "centroid": [
+       -0.2573,
+       -0.017,
+       1.4127
+      ]
+     },
+     {
+      "from_cuff_cm": 42.7,
+      "hull_cm": 33.86,
+      "centroid": [
+       -0.2579,
+       -0.0164,
+       1.4371
+      ]
+     },
+     {
+      "from_cuff_cm": 45.2,
+      "hull_cm": 35.5,
+      "centroid": [
+       -0.2591,
+       -0.0157,
+       1.4621
+      ]
+     },
+     {
+      "from_cuff_cm": 47.6,
+      "hull_cm": 36.43,
+      "centroid": [
+       -0.2526,
+       -0.0139,
+       1.4863
+      ]
+     },
+     {
+      "from_cuff_cm": 50.1,
+      "hull_cm": 36.24,
+      "centroid": [
+       -0.2479,
+       -0.0209,
+       1.5117
+      ]
+     },
+     {
+      "from_cuff_cm": 52.5,
+      "hull_cm": 35.3,
+      "centroid": [
+       -0.2514,
+       -0.0099,
+       1.5349
+      ]
+     },
+     {
+      "from_cuff_cm": 55.0,
+      "hull_cm": 35.56,
+      "centroid": [
+       -0.2359,
+       -0.0121,
+       1.5597
+      ]
+     },
+     {
+      "from_cuff_cm": 57.5,
+      "hull_cm": 38.38,
+      "centroid": [
+       -0.2322,
+       -0.0119,
+       1.5832
+      ]
+     },
+     {
+      "from_cuff_cm": 59.9,
+      "hull_cm": 39.87,
+      "centroid": [
+       -0.2261,
+       -0.0112,
+       1.6075
+      ]
+     },
+     {
+      "from_cuff_cm": 62.4,
+      "hull_cm": 39.97,
+      "centroid": [
+       -0.2183,
+       -0.0105,
+       1.6317
+      ]
+     },
+     {
+      "from_cuff_cm": 64.8,
+      "hull_cm": 39.57,
+      "centroid": [
+       -0.1947,
+       -0.0087,
+       1.6541
+      ]
+     },
+     {
+      "from_cuff_cm": 67.3,
+      "hull_cm": 41.8,
+      "centroid": [
+       -0.1971,
+       -0.0076,
+       1.6786
+      ]
+     },
+     {
+      "from_cuff_cm": 69.7,
+      "hull_cm": 37.57,
+      "centroid": [
+       -0.2096,
+       -0.0098,
+       1.7044
+      ]
+     },
+     {
+      "from_cuff_cm": 72.2,
+      "hull_cm": 26.71,
+      "centroid": [
+       -0.1914,
+       -0.007,
+       1.7276
+      ]
+     }
+    ],
+    "arm_from_centre_proxy_cm": 90.82,
+    "neck_to_shoulder_top_cm": 17.48,
+    "shoulder_top_to_cuff_end_cm": 73.34
+   }
+  },
+  "cuffs": {
+   "03 | Left | badge arm cuff with thumb opening": {
+    "length_along_arm_cm": 6.07,
+    "outer_hull_perimeter_cm": 33.52,
+    "z_min_m": 0.9102
+   },
+   "03 | Right cuff with thumb opening": {
+    "length_along_arm_cm": 6.07,
+    "outer_hull_perimeter_cm": 33.52,
+    "z_min_m": 0.9102
+   }
+  },
+  "cord_markers": {
+   "Bottom drawcord loop": {
+    "z_min_m": 0.1671,
+    "z_max_m": 0.2281,
+    "z_mean_m": 0.1954
+   },
+   "Bottom drawcord | bored barrel and push-button": {
+    "z_min_m": 0.2122,
+    "z_max_m": 0.225,
+    "z_mean_m": 0.2168
+   },
+   "Bottom drawcord | textile outlet surrounds": {
+    "z_min_m": 0.2256,
+    "z_max_m": 0.229,
+    "z_mean_m": 0.2273
+   },
+   "Side drawcord toggle": {
+    "z_min_m": 0.9249,
+    "z_max_m": 0.9301,
+    "z_mean_m": 0.9275
+   },
+   "Side hem drawcord": {
+    "z_min_m": 0.8738,
+    "z_max_m": 0.9423,
+    "z_mean_m": 0.9057
+   }
+  },
+  "sleeve_top_z_m": 1.7359,
+  "union_girths": {
+   "0.30": {
+    "z_m": 0.3,
+    "n_loops": 1,
+    "surface_sum_cm": 118.9,
+    "union_hull_cm": 118.09,
+    "flat_width_proxy_cm": 59.05,
+    "x_width_cm": 41.45,
+    "y_depth_cm": 30.92
+   },
+   "0.50": {
+    "z_m": 0.5,
+    "n_loops": 1,
+    "surface_sum_cm": 121.68,
+    "union_hull_cm": 121.55,
+    "flat_width_proxy_cm": 60.78,
+    "x_width_cm": 42.64,
+    "y_depth_cm": 32.09
+   },
+   "0.70": {
+    "z_m": 0.7,
+    "n_loops": 1,
+    "surface_sum_cm": 124.06,
+    "union_hull_cm": 123.99,
+    "flat_width_proxy_cm": 61.99,
+    "x_width_cm": 44.19,
+    "y_depth_cm": 32.26
+   },
+   "0.80": {
+    "z_m": 0.8,
+    "n_loops": 1,
+    "surface_sum_cm": 121.36,
+    "union_hull_cm": 121.09,
+    "flat_width_proxy_cm": 60.54,
+    "x_width_cm": 42.44,
+    "y_depth_cm": 32.07
+   },
+   "0.85": {
+    "z_m": 0.85,
+    "n_loops": 1,
+    "surface_sum_cm": 123.74,
+    "union_hull_cm": 123.67,
+    "flat_width_proxy_cm": 61.84,
+    "x_width_cm": 42.46,
+    "y_depth_cm": 34.11
+   },
+   "0.90": {
+    "z_m": 0.9,
+    "n_loops": 1,
+    "surface_sum_cm": 119.83,
+    "union_hull_cm": 119.76,
+    "flat_width_proxy_cm": 59.88,
+    "x_width_cm": 39.91,
+    "y_depth_cm": 34.24
+   },
+   "0.95": {
+    "z_m": 0.95,
+    "n_loops": 1,
+    "surface_sum_cm": 118.93,
+    "union_hull_cm": 114.38,
+    "flat_width_proxy_cm": 57.19,
+    "x_width_cm": 37.52,
+    "y_depth_cm": 33.62
+   },
+   "1.00": {
+    "z_m": 1.0,
+    "n_loops": 1,
+    "surface_sum_cm": 119.44,
+    "union_hull_cm": 119.27,
+    "flat_width_proxy_cm": 59.63,
+    "x_width_cm": 39.25,
+    "y_depth_cm": 34.85
+   },
+   "1.05": {
+    "z_m": 1.05,
+    "n_loops": 1,
+    "surface_sum_cm": 120.27,
+    "union_hull_cm": 120.17,
+    "flat_width_proxy_cm": 60.09,
+    "x_width_cm": 39.42,
+    "y_depth_cm": 35.1
+   },
+   "1.10": {
+    "z_m": 1.1,
+    "n_loops": 1,
+    "surface_sum_cm": 115.24,
+    "union_hull_cm": 114.6,
+    "flat_width_proxy_cm": 57.3,
+    "x_width_cm": 37.35,
+    "y_depth_cm": 33.41
+   },
+   "1.15": {
+    "z_m": 1.15,
+    "n_loops": 2,
+    "surface_sum_cm": 116.4,
+    "union_hull_cm": 116.21,
+    "flat_width_proxy_cm": 58.1,
+    "x_width_cm": 38.17,
+    "y_depth_cm": 33.76
+   },
+   "1.20": {
+    "z_m": 1.2,
+    "n_loops": 2,
+    "surface_sum_cm": 117.67,
+    "union_hull_cm": 117.5,
+    "flat_width_proxy_cm": 58.75,
+    "x_width_cm": 37.36,
+    "y_depth_cm": 33.83
+   },
+   "1.25": {
+    "z_m": 1.25,
+    "n_loops": 2,
+    "surface_sum_cm": 112.74,
+    "union_hull_cm": 112.43,
+    "flat_width_proxy_cm": 56.22,
+    "x_width_cm": 35.9,
+    "y_depth_cm": 31.93
+   },
+   "1.30": {
+    "z_m": 1.3,
+    "n_loops": 2,
+    "surface_sum_cm": 113.37,
+    "union_hull_cm": 113.25,
+    "flat_width_proxy_cm": 56.63,
+    "x_width_cm": 35.71,
+    "y_depth_cm": 32.04
+   },
+   "1.35": {
+    "z_m": 1.35,
+    "n_loops": 2,
+    "surface_sum_cm": 115.42,
+    "union_hull_cm": 115.32,
+    "flat_width_proxy_cm": 57.66,
+    "x_width_cm": 35.78,
+    "y_depth_cm": 32.58
+   },
+   "1.40": {
+    "z_m": 1.4,
+    "n_loops": 2,
+    "surface_sum_cm": 109.87,
+    "union_hull_cm": 109.38,
+    "flat_width_proxy_cm": 54.69,
+    "x_width_cm": 33.27,
+    "y_depth_cm": 30.98
+   },
+   "1.45": {
+    "z_m": 1.45,
+    "n_loops": 2,
+    "surface_sum_cm": 108.73,
+    "union_hull_cm": 108.6,
+    "flat_width_proxy_cm": 54.3,
+    "x_width_cm": 34.06,
+    "y_depth_cm": 30.17
+   },
+   "1.50": {
+    "z_m": 1.5,
+    "n_loops": 2,
+    "surface_sum_cm": 108.6,
+    "union_hull_cm": 108.52,
+    "flat_width_proxy_cm": 54.26,
+    "x_width_cm": 36.1,
+    "y_depth_cm": 29.22
+   },
+   "1.55": {
+    "z_m": 1.55,
+    "n_loops": 2,
+    "surface_sum_cm": 107.06,
+    "union_hull_cm": 106.19,
+    "flat_width_proxy_cm": 53.09,
+    "x_width_cm": 38.84,
+    "y_depth_cm": 26.69
+   }
+  },
+  "shoulder_top_points_x_distance_cm": 34.97
+ }
+}

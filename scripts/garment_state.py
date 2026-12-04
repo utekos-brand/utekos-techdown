@@ -71,3 +71,14 @@ def compare(before,after):
     keys=set(before) | set(after)
     # JSON checkpoints convert tuples to lists; compare their canonical values.
     return [key for key in sorted(keys) if json.dumps(before.get(key),sort_keys=True)!=json.dumps(after.get(key),sort_keys=True)]
+
+
+def identity_objects(path, scene=None):
+    """Låste hasher for merket på armen. Grunnformer med egen godkjent merkeplassering (variants) velges
+    med scene-egenskapen de er merket med; alle andre filer bruker hovedmodellens lås (objects)."""
+    lock = json.loads(open(path, encoding='utf-8').read())
+    scene = scene or bpy.context.scene
+    for variant in lock.get('variants', {}).values():
+        if scene.get(variant['scene_property']):
+            return variant['objects']
+    return lock['objects']

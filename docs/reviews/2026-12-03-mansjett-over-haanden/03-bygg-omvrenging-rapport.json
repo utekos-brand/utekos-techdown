@@ -1,0 +1,351 @@
+{
+ "source": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r5-figur.blend",
+ "dest": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r5-omvrenging.blend",
+ "objects": {
+  "open": [
+   "01 | continuous quilted body",
+   "Body seam 1.155",
+   "Body seam 1.315",
+   "Body seam 1.465",
+   "Body seam 1.595",
+   "Body seam 1.745",
+   "Hood opening | bound fabric edge",
+   "05 | insulated hand muff",
+   "Muff horizontal seam 1.015",
+   "Muff horizontal seam 1.250",
+   "06 | V zipper tape -1",
+   "06 | V zipper tape 1",
+   "06 | zipper teeth",
+   "Neck inner facing",
+   "Muff side opening -1",
+   "Muff side opening 1"
+  ],
+  "lift": [
+   "01 | continuous quilted body",
+   "Body seam 0.060",
+   "Body seam 0.200",
+   "Body seam 0.350",
+   "Body seam 0.500",
+   "Hem lining | open underside",
+   "Bottom drawcord loop",
+   "10 | rear pocket | unquilted outer panel",
+   "10 | rear pocket | folded mouth binding",
+   "10 | rear pocket | inner mouth facing",
+   "10 | rear pocket | double mouth topstitch",
+   "10 | rear pocket | side and lower attachment stitches",
+   "Bottom drawcord | bored barrel and push-button",
+   "Bottom drawcord | textile outlet surrounds"
+  ],
+  "cinch": [
+   "01 | continuous quilted body",
+   "Body seam 0.060",
+   "Hem lining | open underside",
+   "Bottom drawcord loop",
+   "Bottom drawcord | bored barrel and push-button",
+   "Bottom drawcord | textile outlet surrounds"
+  ]
+ },
+ "panel": {
+  "hinge_z": 1.1459071636199951,
+  "top_z": 1.7920000553131104,
+  "top_s": 0.6568105717676311,
+  "bend_radius": 0.022,
+  "slider_z_p0": 1.7583413124084473,
+  "slider_z_p1": 1.1235041618347168,
+  "lateral_a_range": [
+   1.1588899552146459,
+   4.576942245055982
+  ],
+  "states": [
+   {
+    "slider_z": 1.7206410434206887,
+    "s_fold": 0.5830878798772736,
+    "free_length": 0.07372269189035752,
+    "max_push": 0.023156111667678447
+   },
+   {
+    "slider_z": 1.680926223559619,
+    "s_fold": 0.5432348106722926,
+    "free_length": 0.11357576109533851,
+    "max_push": 0.020776168060479272
+   },
+   {
+    "slider_z": 1.6418060279620357,
+    "s_fold": 0.5019007892334659,
+    "free_length": 0.1549097825341652,
+    "max_push": 0.021668946250067295
+   },
+   {
+    "slider_z": 1.6027357267845208,
+    "s_fold": 0.4612240447944264,
+    "free_length": 0.19558652697320472,
+    "max_push": 0.017545940779008257
+   },
+   {
+    "slider_z": 1.562181214158873,
+    "s_fold": 0.4205853975101914,
+    "free_length": 0.23622517425743972,
+    "max_push": 0.022205077434731768
+   },
+   {
+    "slider_z": 1.5218893560266709,
+    "s_fold": 0.379324904756408,
+    "free_length": 0.2774856670112231,
+    "max_push": 0.020254302682466682
+   },
+   {
+    "slider_z": 1.4813914264604218,
+    "s_fold": 0.33833053174638256,
+    "free_length": 0.3184800400212486,
+    "max_push": 0.019115143582300986
+   },
+   {
+    "slider_z": 1.440704107284546,
+    "s_fold": 0.2974902846052262,
+    "free_length": 0.35932028716240494,
+    "max_push": 0.021975363957756358
+   },
+   {
+    "slider_z": 1.4006807294360548,
+    "s_fold": 0.25716869557891336,
+    "free_length": 0.39964187618871777,
+    "max_push": 0.029718405989860724
+   },
+   {
+    "slider_z": 1.3613319598878306,
+    "s_fold": 0.21693910518619366,
+    "free_length": 0.4398714665814375,
+    "max_push": 0.029922362319066666
+   },
+   {
+    "slider_z": 1.320542294659375,
+    "s_fold": 0.1760735358034726,
+    "free_length": 0.4807370359641585,
+    "max_push": 0.04163505142885565
+   },
+   {
+    "slider_z": 1.279983416878001,
+    "s_fold": 0.13517890971207663,
+    "free_length": 0.5216316620555546,
+    "max_push": 0.04844384500378757
+   },
+   {
+    "slider_z": 1.2391030992627454,
+    "s_fold": 0.0939559293688887,
+    "free_length": 0.5628546423987424,
+    "max_push": 0.0436119323264761
+   },
+   {
+    "slider_z": 1.1986426890188324,
+    "s_fold": 0.05284714734482846,
+    "free_length": 0.6039634244228027,
+    "max_push": 0.04128934806010989
+   },
+   {
+    "slider_z": 1.1592850049144685,
+    "s_fold": 0.013386130648447559,
+    "free_length": 0.6434244411191836,
+    "max_push": 0.046441823386864506
+   },
+   {
+    "slider_z": 1.1459071636199951,
+    "s_fold": 0.0,
+    "free_length": 0.6568105717676311,
+    "max_push": 0.019307100556798715
+   }
+  ]
+ },
+ "body_radius_from_vertices_max_gain_cm": 19.49,
+ "body_obstacle": {
+  "c_body": 0.011,
+  "g_out": 0.004,
+  "c_min": 0.004,
+  "bulge_out_max": 0.0078392962014636,
+  "inner_moved_out_max_cm": 4.29,
+  "inner_to_body_min_cm": -2.8,
+  "outer_valley_to_body_min_cm": -2.4,
+  "cells_where_room_is_less_than_c_body": 1179,
+  "cells": 65032
+ },
+ "lift": {
+  "hem_z": 0.22500000894069672,
+  "bulge_max": 0.010140702326648801,
+  "gap": 0.006,
+  "fold_schedule_z": [
+   0.255,
+   0.29,
+   0.3214,
+   0.3527,
+   0.3841,
+   0.4154,
+   0.4468,
+   0.4781,
+   0.5095,
+   0.5409,
+   0.5722,
+   0.6036,
+   0.6349,
+   0.6663,
+   0.6976,
+   0.729
+  ],
+  "fold_end_z": 0.7290005944381914,
+  "hem_end_z": [
+   1.17301433210544,
+   1.1750320576492834
+  ]
+ },
+ "cinch_added_to": [
+  "Body seam 0.200",
+  "Body seam 0.350",
+  "Body seam 0.500",
+  "10 | rear pocket | unquilted outer panel",
+  "10 | rear pocket | folded mouth binding",
+  "10 | rear pocket | inner mouth facing",
+  "10 | rear pocket | double mouth topstitch",
+  "10 | rear pocket | side and lower attachment stitches"
+ ],
+ "cinch": {
+  "depth": 0.12,
+  "scale": 0.86,
+  "pleats": 14
+ },
+ "jacket_fold_z": [
+  0.7855,
+  0.8484,
+  0.9035,
+  0.9609
+ ],
+ "jacket": {
+  "01 | continuous quilted body": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Body seam 0.060": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Body seam 0.200": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Body seam 0.350": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Body seam 0.500": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Body seam 0.665": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Body seam 0.855": [
+   "Liten | jakkebrett 4"
+  ],
+  "Hem lining | open underside": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Lower section joining seam 0.851": [
+   "Liten | jakkebrett 4"
+  ],
+  "Lower section joining seam 0.858": [
+   "Liten | jakkebrett 4"
+  ],
+  "Side hem drawcord": [
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Side drawcord toggle": [
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Bottom drawcord loop": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "10 | rear pocket | unquilted outer panel": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "10 | rear pocket | folded mouth binding": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "10 | rear pocket | inner mouth facing": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "10 | rear pocket | double mouth topstitch": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "10 | rear pocket | side and lower attachment stitches": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Bottom drawcord | bored barrel and push-button": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ],
+  "Bottom drawcord | textile outlet surrounds": [
+   "Liten | jakkebrett 1",
+   "Liten | jakkebrett 2",
+   "Liten | jakkebrett 3",
+   "Liten | jakkebrett 4"
+  ]
+ },
+ "jacket_unkeyed_below_fold": [],
+ "protected_changed": [],
+ "other_keys_changed": [],
+ "back_length_cm": {
+  "1": 152.0,
+  "49": 152.0,
+  "61": 152.0,
+  "73": 150.164,
+  "85": 144.81,
+  "109": 127.673,
+  "133": 109.757,
+  "157": 103.0,
+  "205": 103.0,
+  "265": 103.0,
+  "273": 103.0,
+  "291": 97.25,
+  "309": 91.5,
+  "327": 85.75,
+  "345": 80.0
+ },
+ "lift_monotonic": true,
+ "lift_max_rise_cm": 0.0,
+ "jacket_monotonic": true
+}

@@ -1,0 +1,341 @@
+{
+ "baseline_frame1": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 175,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 203,
+  "01 | continuous quilted body x 06 | zipper teeth": 3731,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 32,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 14,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 2116,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 2140
+ },
+ "13": {
+  "01 | continuous quilted body x 06 | V zipper tape 1": 1,
+  "01 | continuous quilted body x 06 | zipper teeth": 81,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 2,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 3
+ },
+ "13_z": [
+  1.612,
+  1.682,
+  1.703
+ ],
+ "25": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 12,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 23,
+  "01 | continuous quilted body x 06 | zipper teeth": 78,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 2,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 2
+ },
+ "25_z": [
+  1.393,
+  1.515,
+  1.635
+ ],
+ "37": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 18,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 10,
+  "01 | continuous quilted body x 06 | zipper teeth": 107,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 10,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 7
+ },
+ "37_z": [
+  0.996,
+  1.126,
+  1.243
+ ],
+ "49": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "49_z": [
+  0.79,
+  1.029,
+  1.135
+ ],
+ "61": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "61_z": [
+  0.79,
+  1.029,
+  1.135
+ ],
+ "67": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 264,
+  "01 | continuous quilted body x Hem lining | open underside": 9,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 24,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "67_z": [
+  0.233,
+  0.234,
+  1.135
+ ],
+ "73": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 1344,
+  "01 | continuous quilted body x Hem lining | open underside": 17,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 21,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16,
+  "10 | rear pocket | unquilted outer panel x Hem lining | open underside": 19
+ },
+ "73_z": [
+  0.245,
+  0.247,
+  1.135
+ ],
+ "79": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 922,
+  "01 | continuous quilted body x Bottom drawcord | bored barrel and push-button": 64,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 28,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "79_z": [
+  0.26,
+  0.262,
+  1.135
+ ],
+ "85": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 1380,
+  "01 | continuous quilted body x Bottom drawcord | bored barrel and push-button": 6,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 21,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16,
+  "Hem lining | open underside x Bottom drawcord | bored barrel and push-button": 56
+ },
+ "85_z": [
+  0.289,
+  0.301,
+  1.135
+ ],
+ "97": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 1134,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16,
+  "Hem lining | open underside x Bottom drawcord | bored barrel and push-button": 52
+ },
+ "97_z": [
+  0.367,
+  0.455,
+  1.135
+ ],
+ "109": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 119,
+  "01 | continuous quilted body x Bottom drawcord | bored barrel and push-button": 66,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "109_z": [
+  0.46,
+  0.646,
+  1.135
+ ],
+ "121": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "121_z": [
+  0.79,
+  1.029,
+  1.135
+ ],
+ "133": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "133_z": [
+  0.79,
+  1.029,
+  1.135
+ ],
+ "145": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "145_z": [
+  0.79,
+  1.026,
+  1.135
+ ],
+ "157": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "157_z": [
+  0.79,
+  1.026,
+  1.135
+ ],
+ "181": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 6,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 22,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "181_z": [
+  0.79,
+  1.026,
+  1.135
+ ],
+ "205": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 8,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 7,
+  "01 | continuous quilted body x 06 | zipper teeth": 103,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 80,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 21,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 16
+ },
+ "205_z": [
+  0.79,
+  1.008,
+  1.135
+ ],
+ "229": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 18,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 10,
+  "01 | continuous quilted body x 06 | zipper teeth": 107,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 80,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 10,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 7
+ },
+ "229_z": [
+  0.908,
+  1.094,
+  1.243
+ ],
+ "241": {
+  "01 | continuous quilted body x 06 | V zipper tape -1": 12,
+  "01 | continuous quilted body x 06 | V zipper tape 1": 23,
+  "01 | continuous quilted body x 06 | zipper teeth": 78,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 80,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 2,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 2
+ },
+ "241_z": [
+  0.908,
+  1.4,
+  1.635
+ ],
+ "253": {
+  "01 | continuous quilted body x 06 | V zipper tape 1": 1,
+  "01 | continuous quilted body x 06 | zipper teeth": 81,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 80,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20,
+  "06 | V zipper tape -1 x 06 | zipper teeth": 2,
+  "06 | V zipper tape 1 x 06 | zipper teeth": 3
+ },
+ "253_z": [
+  0.908,
+  0.951,
+  1.703
+ ],
+ "265": {
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 80,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20
+ },
+ "265_z": [
+  0.908,
+  0.913,
+  0.951
+ ],
+ "273": {
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 80,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20
+ },
+ "273_z": [
+  0.908,
+  0.913,
+  0.951
+ ],
+ "291": {
+  "01 | continuous quilted body x 01 | continuous quilted body": 1116,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 80,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20
+ },
+ "291_z": [
+  0.802,
+  0.805,
+  0.951
+ ],
+ "309": {
+  "01 | continuous quilted body x 01 | continuous quilted body": 2320,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 757,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20
+ },
+ "309_z": [
+  0.836,
+  0.908,
+  0.951
+ ],
+ "327": {
+  "01 | continuous quilted body x 01 | continuous quilted body": 12,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 755,
+  "01 | continuous quilted body x Hem lining | open underside": 374,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 20
+ },
+ "327_z": [
+  0.888,
+  0.939,
+  0.951
+ ],
+ "345": {
+  "01 | continuous quilted body x 01 | continuous quilted body": 4,
+  "01 | continuous quilted body x 10 | rear pocket | unquilted outer panel": 677,
+  "01 | continuous quilted body x Hem lining | open underside": 725,
+  "01 | continuous quilted body x Bottom drawcord | textile outlet surrounds": 42,
+  "10 | rear pocket | unquilted outer panel x Hem lining | open underside": 463,
+  "Hem lining | open underside x Bottom drawcord | bored barrel and push-button": 70
+ },
+ "345_z": [
+  0.945,
+  0.946,
+  0.961
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "shorten_m": 0.172,
+ "bulge_m": 0.011,
+ "sleeves": {
+  "l": {
+   "axis": [
+    0.0657,
+    -0.016,
+    -0.9977
+   ],
+   "pivot": [
+    0.1943,
+    -0.0092,
+    1.3646
+   ],
+   "chambers_u_m": [
+    0.0,
+    0.0958,
+    0.2062,
+    0.31,
+    0.4258
+   ],
+   "compression": 0.5961,
+   "moved_max_cm": {
+    "02 | Left | badge arm quilted sleeve": 17.2,
+    "03 | Left | badge arm cuff with thumb opening": 17.2,
+    "Cuff edge Left | badge arm": 17.18,
+    "Cuff edge Left | badge arm.001": 17.2,
+    "Sleeve stitch Left | badge arm 0.48": 3.94,
+    "Sleeve stitch Left | badge arm 0.65": 8.49,
+    "Sleeve stitch Left | badge arm 0.82": 12.84,
+    "Sleeve stitch Left | badge arm 1.00": 17.2
+   },
+   "cuff_end_before": [
+    0.2265,
+    -0.017,
+    0.876
+   ],
+   "cuff_end_after": [
+    0.2152,
+    -0.0142,
+    1.0476
+   ]
+  },
+  "r": {
+   "axis": [
+    -0.0657,
+    -0.016,
+    -0.9977
+   ],
+   "pivot": [
+    -0.1943,
+    -0.0092,
+    1.3646
+   ],
+   "chambers_u_m": [
+    0.0,
+    0.0958,
+    0.2062,
+    0.31,
+    0.4258
+   ],
+   "compression": 0.5961,
+   "moved_max_cm": {
+    "02 | Right quilted sleeve": 17.2,
+    "03 | Right cuff with thumb opening": 17.2,
+    "Cuff edge Right": 17.18,
+    "Cuff edge Right.001": 17.2,
+    "Sleeve stitch Right 0.48": 3.94,
+    "Sleeve stitch Right 0.65": 8.49,
+    "Sleeve stitch Right 0.82": 12.84,
+    "Sleeve stitch Right 1.00": 17.2
+   },
+   "cuff_end_before": [
+    -0.2265,
+    -0.017,
+    0.876
+   ],
+   "cuff_end_after": [
+    -0.2152,
+    -0.0142,
+    1.0476
+   ]
+  }
+ },
+ "hood_edge": {
+  "points": 160,
+  "points_following_front_panel": 32,
+  "x_range_following": [
+   -0.07484731823205948,
+   0.07743359357118607
+  ],
+  "max_drop_m": 1.135103021597268
+ },
+ "changed": [
+  "02 | Left | badge arm quilted sleeve",
+  "02 | Right quilted sleeve",
+  "03 | Left | badge arm cuff with thumb opening",
+  "03 | Right cuff with thumb opening",
+  "Cuff edge Left | badge arm",
+  "Cuff edge Left | badge arm.001",
+  "Cuff edge Right",
+  "Cuff edge Right.001",
+  "Hood opening | bound fabric edge",
+  "Sleeve stitch Left | badge arm 0.48",
+  "Sleeve stitch Left | badge arm 0.65",
+  "Sleeve stitch Left | badge arm 0.82",
+  "Sleeve stitch Left | badge arm 1.00",
+  "Sleeve stitch Right 0.48",
+  "Sleeve stitch Right 0.65",
+  "Sleeve stitch Right 0.82",
+  "Sleeve stitch Right 1.00"
+ ],
+ "changed_outside_scope": []
+}

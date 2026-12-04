@@ -5,7 +5,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {setView, fitProductView, trackPoseBounds, VIEW_PRESETS} from './views.mjs';
-import {ProductTimeline, stepLabel, zipperSegment} from './timeline.mjs';
+import {ProductTimeline, stepLabel, zipperSegment, TRANSFORM_END, RAISED_START, RAISED_END, WAIST_START, WAIST_END, hasRaised, inRaised, inWaist} from './timeline.mjs';
 import {installZipperDrag} from './zipper-drag.mjs';
 import {createBackLength} from './back-length.mjs';
 
@@ -109,6 +109,9 @@ for (const [name, preset] of Object.entries(VIEW_PRESETS)) {
   };
 }
 const progress = document.querySelector('#progress');
+const raisedRange = document.querySelector('#raised-range');
+// Omstillingen og oppjustert modus deler tidslinje, men har hver sin glidebryter.
+const transformEnd = () => Math.min(timeline.duration, TRANSFORM_END);
 const opening = document.querySelector('#opening');
 const lengthRange = document.querySelector('#length-range');
 const lengthNumber = document.querySelector('#length-number');
@@ -142,9 +145,21 @@ const updateMotion = () => {
   opening.disabled = !segment;
   opening.value = String(Math.round(1000 * fraction));
   opening.setAttribute('aria-valuetext', fraction === 0 ? 'Lukket' : fraction === 1 ? 'Åpen' : 'Delvis åpen');
-  progress.value = String(Math.round(timeline.time / timeline.duration * 1000));
-  const label = stepLabel(timeline.time,timeline.playing && timeline.direction === -1);
-  progress.setAttribute('aria-valuetext', label);
+  const raised = inRaised(timeline.time), tightening = inWaist(timeline.time);
+  progress.value = String(raised || tightening ? 0 : Math.round(Math.min(1, timeline.time / transformEnd()) * 1000));
+  const label = stepLabel(timeline.time,timeline.playing && timeline.direction === -1,hasRaised(timeline));
+  progress.setAttribute('aria-valuetext', raised || tightening ? 'Langform' : label);
+  if (hasRaised(timeline)) {
+    // Livet i langform er ekte animasjon i denne modellen (bilde 346–392).
+    const percent = tightening ? Math.round(Math.min(1, (timeline.time - WAIST_START) / (WAIST_END - WAIST_START)) * 100) : 0;
+    waistRange.value = String(percent);
+    // Skyveren følger tidslinjen, så teksten sier hva som skjer, ikke en prosent av strammingen.
+    waistRange.setAttribute('aria-valuetext', percent === 0 ? 'Slakk' : label);
+  }
+  if (hasRaised(timeline)) {
+    raisedRange.value = String(raised ? Math.round((timeline.time - RAISED_START) / (RAISED_END - RAISED_START) * 1000) : 0);
+    raisedRange.setAttribute('aria-valuetext', raised ? label : 'Langform');
+  }
   document.querySelector('#step').textContent = label;
   document.querySelector('#pause').disabled = !timeline.playing;
   if (backLength) {
@@ -157,6 +172,8 @@ const updateMotion = () => {
 };
 const goTo = time => {
   if (!timeline) return;
+  // Fra oppjustert eller livsstramming tilbake til omstillingen: start i langform (bilde 346, 400 og 1 er samme form).
+  if (timeline.time > TRANSFORM_END + 1e-6 && time <= TRANSFORM_END) timeline.seek(0);
   if (reducedMotion.matches) { timeline.pause(); timeline.seek(time); }
   else timeline.play(time >= timeline.time ? 1 : -1, time);
   updateMotion(); draw();
@@ -165,8 +182,20 @@ document.querySelector('#long').onclick = () => goTo(0);
 document.querySelector('#parka').onclick = () => { if (timeline) goTo(Math.min(273 / 24, timeline.duration)); };
 document.querySelector('#play').onclick = () => {
   if (!timeline) return;
-  if (timeline.time >= timeline.duration) timeline.seek(0);
-  goTo(timeline.duration);
+  if (inRaised(timeline.time) || timeline.time >= transformEnd()) timeline.seek(0);
+  goTo(transformEnd());
+};
+document.querySelector('#raised').onclick = () => {
+  if (!timeline || !hasRaised(timeline)) return;
+  if (!inRaised(timeline.time) || timeline.time >= RAISED_END - 1e-6) timeline.seek(RAISED_START);
+  goTo(RAISED_END);
+};
+raisedRange.oninput = () => {
+  if (!timeline || !hasRaised(timeline)) return;
+  const part = Number(raisedRange.value) / 1000;
+  // Helt til venstre er langform i bilde 0 (samme form som bilde 400), så frontkontrollene virker.
+  timeline.pause(); timeline.seek(part === 0 ? 0 : RAISED_START + part * (RAISED_END - RAISED_START));
+  updateMotion(); draw();
 };
 document.querySelector('#pause').onclick = () => { timeline?.pause(); updateMotion(); };
 opening.oninput = () => {
@@ -178,7 +207,7 @@ opening.oninput = () => {
 };
 progress.oninput = () => {
   if (!timeline) return;
-  timeline.pause(); timeline.seek(Number(progress.value) / 1000 * timeline.duration);
+  timeline.pause(); timeline.seek(Number(progress.value) / 1000 * transformEnd());
   updateMotion(); draw();
 };
 document.addEventListener('visibilitychange', () => {
@@ -196,6 +225,13 @@ function showWaist() {
 document.querySelector('#show-waist').onclick = showWaist;
 waistRange.oninput = () => {
   const value = waistRange.valueAsNumber;
+  if (timeline && hasRaised(timeline)) {
+    timeline.pause();
+    // Helt slakk er langform i bilde 0, der hempene og frontskyveren virker (bilde 346 er samme form).
+    timeline.seek(value === 0 ? 0 : WAIST_START + value / 100 * (WAIST_END - WAIST_START));
+    updateMotion(); draw();
+    return;
+  }
   if (!waist) return;
   if (timeline.time || timeline.playing) showWaist();
   waist.set(value / 100);
@@ -215,8 +251,9 @@ const loaded = gltf => {
     timeline = new ProductTimeline(gltf.scene, gltf.animations);
     backLength = createBackLength(gltf.scene, timeline);
     if (backLength) {
-      waist = createWaistAdjustment(loadedModel);
-      document.querySelector('#waist').hidden = !waist;
+      // Modellen med mannekeng har livsstrammingen som ekte animasjon; ellers illustreres den i hvilestilling.
+      waist = hasRaised(timeline) ? null : createWaistAdjustment(loadedModel);
+      document.querySelector('#waist').hidden = !waist && !hasRaised(timeline);
       const cm = Number(new URLSearchParams(location.search).get('cm'));
       if (Number.isInteger(cm) && cm >= 80 && cm <= 152) backLength.set(cm);
       document.querySelector('#length').hidden = false;
@@ -225,6 +262,7 @@ const loaded = gltf => {
     draggableFront = installZipperDrag(renderer.domElement, camera, controls, loadedModel, timeline, () => {
       updateMotion(); draw();
     });
+    document.querySelector('#raised-controls').hidden = !hasRaised(timeline);
     document.querySelector('#motion').hidden = false;
     document.body.classList.add('motion-enabled');
     updateMotion();
@@ -248,11 +286,13 @@ const loaded = gltf => {
       frame(part,anchor) {
         wholeView = null;
         revealCord = part==='bottom';
-        if (part === 'bottom' || part === 'waist') {
-          const side = part === 'waist';
+        if (part === 'bottom' || part === 'waist' || part === 'cord') {
+          const side = part !== 'bottom';
           const target = anchor.clone();
           target.y += side ? .025 : .04;
-          const distance = side ? Math.max(.50,.47/camera.aspect) : Math.max(1.65,.78/camera.aspect);
+          // Med mannekeng skal hånden og mansjetten også være i bildet.
+          const near = hasRaised(timeline) ? .85 : .50;
+          const distance = side ? Math.max(near,near*.94/camera.aspect) : Math.max(1.65,.78/camera.aspect);
           const direction = new THREE.Vector3(side ? -.8 : .35,side ? -.05 : .12,side ? .75 : 1).normalize();
           setView(camera, controls, {position:target.clone().addScaledVector(direction,distance).toArray(),target:target.toArray()});
         } else {
@@ -336,13 +376,15 @@ renderer.setAnimationLoop(time=>{
   controls.update();
   if (timeline?.playing) { timeline.tick(delta); updateMotion(); draw(); }
 });
+// Fast kamera for dokumenterte kontrollbilder (three.js-koordinater: Y opp, -Z bak).
+window.reviewView = (position,target) => { wholeView = null; setView(camera, controls, {position,target}); draw(); };
 window.reviewDiagnostics = () => ({frames,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
   loaded:window.assetStats,camera:camera.position.toArray(),target:controls.target.toArray(),
   bounds:loadedModel?new THREE.Box3().setFromObject(loadedModel):null,
   size:renderer.getSize(new THREE.Vector2()).toArray(),visibility:document.visibilityState,
   waist:waist?.amount,
   backLengthCm: backLength?.measure(),
-  animation:timeline?{time:timeline.time,duration:timeline.duration,playing:timeline.playing,step:stepLabel(timeline.time)}:null});
+  animation:timeline?{time:timeline.time,duration:timeline.duration,playing:timeline.playing,step:stepLabel(timeline.time,false,hasRaised(timeline))}:null});
 if(location.search.includes('diagnostic')){
   const status=document.createElement('pre');status.style='position:absolute;left:24px;top:110px;z-index:10;font-size:12px;background:#f0eee9;max-width:50vw;white-space:pre-wrap';
   document.body.appendChild(status);

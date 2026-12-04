@@ -280,4 +280,29 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(self.contents(self.destination), old_files)
 
 
+
+
+class IdentityLockTests(unittest.TestCase):
+    """Merkelåsen: hovedmodellens lås står, og hver variant låser de samme tre delene."""
+
+    def setUp(self):
+        self.lock = json.loads((ROOT / "references/identity-lock.json").read_text())
+
+    def test_main_lock_is_unchanged(self):
+        self.assertEqual(self.lock["objects"], {
+            "07 | original SVG logo decal": "0e7dafb8af1ace0f779d839586c71c471dfd0402e40b62e5fe64c98fcc2fc85c",
+            "07 | oval sleeve badge | ORIGINAL logo and wordmark": "407fe164f83dc0a7117cd13cc691ad22da64139c4fdefe2e133ece6896ba4ab5",
+            "Badge sewn edge": "22f3ae5f8ed7a10c1bc9d467d0d9778ef6771aff8da93220931bfcb985ba9078",
+        })
+
+    def test_variants_lock_the_same_parts(self):
+        for name, variant in self.lock.get("variants", {}).items():
+            with self.subTest(variant=name):
+                self.assertTrue(variant["scene_property"])
+                self.assertTrue(variant["basis"])
+                self.assertEqual(set(variant["objects"]), set(self.lock["objects"]))
+                for digest in variant["objects"].values():
+                    self.assertRegex(digest, r"^[0-9a-f]{64}$")
+
+
 if __name__ == "__main__": unittest.main()
