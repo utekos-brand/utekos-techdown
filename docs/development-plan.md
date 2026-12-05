@@ -50,6 +50,57 @@ Rettelse til notatet under: kildene ble sjekket inn i `a511bc8`.
   - Hånden når sidesnoren først på 6,4 cm i bilde 358.
 - **Neste handling:** prosjekteier vurderer siden. Deretter fase B (bevegelsene), som starter med storyboard for oppjustert med gange.
 
+5. desember, viser, Claude (samme økt). **Lokalt bygget, ikke publisert.** Prosjekteier ba om en sentrert pil i steg 2/4, tydeligere grep og et mer gjennomført uttrykk på siden, med camping, norsk sjøutsikt og en delvis synlig bobil. 3D-modellen skal ha hovedfokus.
+
+- **Pilen:** pilen for nederkanten peker nå midt foran på nederkanten (`web/grip-pose.mjs`). Den var 4,6 % av scenebredden til høyre for midten.
+- **Grepene:** 60 px, oransje med pulserende ring. Ringen står stille ved redusert bevegelse.
+- **Uttrykket:**
+  - Bakgrunnen er et miljøbilde av en campingplass ved fjorden, med bobil, dempet og uskarpt (`assets/backgrounds/camping-fjord-bobil.webp`, 84 KB).
+  - Bildet er hentet fra designskissen i `designforslag-techdown`, som kaller bildene «miljøbilder fra Utekos». Opphavet er ikke bekreftet videre.
+  - Modellen står i en lys sone, så det mørke plagget og de svarte snorene synes, slik designplanen krever.
+  - Panel, nedtrekksmeny og knapper har mørkt glass i Utekos-farger (#001715 / #082421, sjøgrønt fokus, oransje hovedhandling). Lerretet er gjennomsiktig.
+- **Bakgrunnsbilde:** prosjekteier tilbyr et eget bilde. Spesifikasjonen står i samtalen 5. desember: 16:9, rolig modellsone på 45–80 % av bredden, bobilen til venstre, horisont på 45–55 %. Det nye bildet byttes inn ved å erstatte én fil.
+- **Kontroller:**
+  - Nettleser på 1440 × 900, 800 × 908 og 375 × 812, med guide, bevegelse og «Tilbake».
+  - 38 Python- og 50 JS-tester består.
+  - Grunnmodellen er byte for byte uendret.
+- **Etter tilbakemelding samme dag:**
+  - Stiplet linje fra gripepunktet ut forbi plaggets kant, med en kort tekst for hvert steg i guiden («Dra ned · åpne glidelåsen» m.m.). På mobil brytes teksten over to linjer.
+  - Egen modusvelger (`web/route-picker.mjs`, listbox) i stedet for systemets nedtrekksmeny. Valgene står i to grupper, med tittel, én setning, lengdeendring og antall grep. På mobil åpner listen som et ark nederst.
+  - Zoomknapper (+ og −) nederst til høyre på scenen.
+  - «Liten» er fjernet fra overskriften og rygglengden. Egne versjoner per størrelse krever kontrollerte mål og en egen modell per størrelse, og rekkes ikke nå.
+  - 38 Python- og 54 JS-tester består. Nettleser på 1440 × 900 og 375 × 812, også med tastatur i modusvelgeren.
+- **Ny tilbakemelding fra prosjekteier:** «Kan ikke publisere dette.»
+  - Brukerflaten er rettet etter tilbakemeldingen:
+    - Modusvelgeren viser bare titler, uten lengder, cm-merker og antall grep. Overskriften står på én linje.
+    - Beskrivelsen ligger i en lukket accordion i shadcn/ui-stil («Om modusskiftet»).
+    - Prosjekteiers maritime gradient (ASE, gjort 20 % mørkere) brukes på flater og overganger. Champagne-gradienten (uten de to mørkeste verdiene på hver side) brukes i lys sone, overskrift og detaljer. Oransje brukes bare til handlinger.
+    - Gripepunktene er tynne ringer uten pil, så logoene på hempene synes.
+    - Linjen fra gripepunktet har én kort tekst («Dra ned»).
+  - Rapporterte 3D-mangler, som kartlegges mot referansebildene (`jpg/Design uten navn (1)` og `(3)`, `techdown-full-diagonal`):
+    - ruglete glidelåser når man zoomer inn
+    - ruglete kant på panelet som henger ned
+    - manglende oransje bånd på innsiden av frontglidelåsene
+    - logoene på hempene forsvinner når de dras ned
+    - brystlommen mangler
+    - merket roterer bakover på overarmen
+- **Revisjon 8 publisert 5. desember** etter prosjekteiers «publisere siste endring». Se [review](reviews/2026-12-05-r8-vekter-glidelas-lommer/README.md).
+  - Vektene mellom plagg og skjelett er rettet: glidelåser og det hengende panelet er rene.
+  - Oransje bånd på innsiden av frontglidelåsene.
+  - Brystlommene ligger utenpå kroppen, og logoene på hempene holder seg på plass.
+  - Gangfilen er bygget fra r8.
+  - Kontroller:
+    - glTF 0 feil, gjenimport 0,072 og 0,082 mm, 236 742 trekanter
+    - 0 synlige piksler i 13 av 16 bilder
+    - 38 Python- og 54 JS-tester består
+    - lokal nettleser
+  - Gjenstår:
+    - skulderstoffet i oppjustert
+    - baklommen 11 mm under gulvet i bilde 417 i gangfilen
+    - Safari og fysisk telefon
+    - prosjekteiers vurdering
+- **Neste handling:** prosjekteier vurderer siden.
+
 5. desember, P5 (fase B, bevegelse 2), Claude (samme økt). **Under arbeid, overlevert til Codex.** Prosjekteier godkjente storyboardet, løftet og skrittene («Ja, godkjent»), og ba deretter om en overlevering til en ny Codex-chat: [overlevering](overlevering/2026-12-05-fase-b-codex.md).
 
 - **Bygget, innsjekket på grenen `fase-b/oppjustert-gange` (ikke `main`, ikke publisert):**

@@ -64,6 +64,7 @@ def preview(out, *, external_model=False):
     template = (ROOT / "web/template.html").read_text()
     values = {
         "__FONT__": base64.b64encode((ROOT / "assets/fonts/GoogleSansFlex120pt-Latin.woff2").read_bytes()).decode(),
+        "__BACKDROP__": base64.b64encode((ROOT / "assets/backgrounds/camping-fjord-bobil.webp").read_bytes()).decode(),
         "__MODEL__": '' if external_model else base64.b64encode((out / "techdown.glb").read_bytes()).decode(),
         "__MODEL_URL__": 'techdown.glb' if external_model else '',
         "__SCRIPT__": (out / "viewer.bundle.js").read_text(),

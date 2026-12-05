@@ -1,0 +1,125 @@
+{
+ "source": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-konstruksjon-r8.blend",
+ "source_sha256": "61df033fadc04646863c25809c695a9296691ebacba0f3725bcb0f0dcd5f4074",
+ "shorten_m": 0.121,
+ "bulge_m": 0.007,
+ "removed": [
+  "Hood panel stitch -0.038",
+  "Hood panel stitch 0.038"
+ ],
+ "sleeves": {
+  "l": {
+   "axis": [
+    0.0993,
+    -0.0178,
+    -0.9949
+   ],
+   "pivot": [
+    0.2098,
+    -0.0138,
+    1.4823
+   ],
+   "chambers_u_m": [
+    0.0,
+    0.0612,
+    0.2062,
+    0.3456,
+    0.4579
+   ],
+   "compression": 0.7357,
+   "moved_max_cm": {
+    "02 | Left | badge arm quilted sleeve": 12.1,
+    "03 | Left | badge arm cuff with thumb opening": 12.1,
+    "Cuff edge Left | badge arm": 12.1,
+    "Cuff edge Left | badge arm.001": 12.1,
+    "Sleeve stitch Left | badge arm 0.48": 1.7,
+    "Sleeve stitch Left | badge arm 0.65": 5.48,
+    "Sleeve stitch Left | badge arm 0.82": 9.29,
+    "Sleeve stitch Left | badge arm 1.00": 12.1
+   },
+   "cuff_end_before": [
+    0.2654,
+    -0.0238,
+    0.9258
+   ],
+   "cuff_end_after": [
+    0.2534,
+    -0.0216,
+    1.0462
+   ]
+  },
+  "r": {
+   "axis": [
+    -0.101,
+    -0.0176,
+    -0.9947
+   ],
+   "pivot": [
+    -0.2099,
+    -0.014,
+    1.4823
+   ],
+   "chambers_u_m": [
+    0.0,
+    0.0611,
+    0.2062,
+    0.3456,
+    0.4578
+   ],
+   "compression": 0.7357,
+   "moved_max_cm": {
+    "02 | Right quilted sleeve": 12.1,
+    "03 | Right cuff with thumb opening": 12.1,
+    "Cuff edge Right": 12.1,
+    "Cuff edge Right.001": 12.1,
+    "Sleeve stitch Right 0.48": 1.7,
+    "Sleeve stitch Right 0.65": 5.48,
+    "Sleeve stitch Right 0.82": 9.29,
+    "Sleeve stitch Right 1.00": 12.1
+   },
+   "cuff_end_before": [
+    -0.2664,
+    -0.0238,
+    0.9259
+   ],
+   "cuff_end_after": [
+    -0.2542,
+    -0.0217,
+    1.0462
+   ]
+  }
+ },
+ "hood_edge": {
+  "points": 160,
+  "points_following_front_panel": 32,
+  "x_range_following": [
+   -0.07484731823205948,
+   0.07743359357118607
+  ],
+  "max_drop_m": 1.135103021597268
+ },
+ "changed": [
+  "02 | Left | badge arm quilted sleeve",
+  "02 | Right quilted sleeve",
+  "03 | Left | badge arm cuff with thumb opening",
+  "03 | Right cuff with thumb opening",
+  "Cuff edge Left | badge arm",
+  "Cuff edge Left | badge arm.001",
+  "Cuff edge Right",
+  "Cuff edge Right.001",
+  "Hood opening | bound fabric edge",
+  "Hood panel stitch -0.038",
+  "Hood panel stitch 0.038",
+  "Sleeve stitch Left | badge arm 0.48",
+  "Sleeve stitch Left | badge arm 0.65",
+  "Sleeve stitch Left | badge arm 0.82",
+  "Sleeve stitch Left | badge arm 1.00",
+  "Sleeve stitch Right 0.48",
+  "Sleeve stitch Right 0.65",
+  "Sleeve stitch Right 0.82",
+  "Sleeve stitch Right 1.00"
+ ],
+ "changed_outside_scope": [],
+ "badge_lowest_z": 1.5003188070323814,
+ "product_objects": 90
+}

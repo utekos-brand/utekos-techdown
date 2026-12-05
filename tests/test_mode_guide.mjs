@@ -72,3 +72,52 @@ test('a model with the mannequin opens, folds and closes natively from parka to 
   // Uten mannekeng åpnes fronten ved siden av tidslinjen, som før.
   assert.deepEqual(available(345/24).find(r=>r.route.name==='Parkas → jakke').route.steps.map(s=>s.front),[undefined,[1,1],[1,0]]);
 });
+
+test('every guide step has a short callout text for its dashed line', async () => {
+  const {transitions, calloutText} = await import('../web/mode-guide.mjs');
+  for (const route of transitions) for (const step of route.steps) {
+    const text = calloutText(step);
+    assert.ok(typeof text === 'string' && text.length > 3 && text.length <= 14 && !text.includes('·'), `${route.name}: ${step.part}/${step.direction} → ${text}`);
+  }
+  assert.equal(calloutText({part:'zip',direction:'down'}), 'Dra ned');
+});
+
+test('callout line leaves the garment toward the side with room, and gives up when nothing fits', async () => {
+  const {calloutLayout} = await import('../web/mode-guide.mjs');
+  const base = {radius:24, boxLeft:300, boxRight:500, stageWidth:1000, labelWidth:180};
+  const right = calloutLayout({...base, gripX:440});
+  assert.equal(right.side, 'right');
+  assert.equal(right.x1, 464);
+  assert.equal(right.x2, 528, 'ends 28 px outside the garment');
+  const left = calloutLayout({...base, gripX:700, boxLeft:560, boxRight:760});
+  assert.equal(left.side, 'left');
+  assert.ok(left.x2 <= 560 - 28 && left.x2 >= 180 + 10);
+  const clamped = calloutLayout({...base, gripX:400, boxRight:950});
+  assert.equal(clamped.x2, 1000 - 180 - 10, 'label stays inside the stage');
+  assert.equal(calloutLayout({...base, gripX:180, boxLeft:0, boxRight:360, stageWidth:360}), null);
+});
+
+test('the route picker groups every available route with a title and a summary for the accordion', async () => {
+  const {routeCards, ROUTE_INFO} = await import('../web/route-picker.mjs');
+  for (const duration of [273/24, 345/24, 520/24]) {
+    const routes = available(duration);
+    const cards = routeCards(routes);
+    const values = cards.flatMap(g => g.items.map(i => i.value)).sort((a, b) => a - b);
+    assert.deepEqual(values, routes.map((_, i) => i), 'every route appears exactly once');
+    for (const g of cards) for (const item of g.items) {
+      assert.ok(ROUTE_INFO[item.name], `copy for ${item.name}`);
+      assert.ok(item.title && item.summary);
+      assert.ok(!/cm|grep/.test(item.title), 'no lengths or grip counts in the titles');
+    }
+  }
+  assert.deepEqual(routeCards(available(520/24)).map(g => g.label), ['Bytt lengde', 'Juster i langform']);
+});
+
+test('on a narrow stage the callout falls back to a short line beside the grip', async () => {
+  const {calloutLayout} = await import('../web/mode-guide.mjs');
+  // tekst på to linjer (112 px) får plass på vanlig vis ved siden av plagget
+  assert.ok(calloutLayout({gripX:210, radius:24, boxLeft:110, boxRight:262, stageWidth:375, labelWidth:112}));
+  // ingen side har 36 px linje: kort linje mot siden med mest plass, teksten innenfor scenen
+  const narrow = calloutLayout({gripX:190, radius:24, boxLeft:100, boxRight:280, stageWidth:375, labelWidth:150});
+  assert.deepEqual(narrow, {side:'left', x1:166, x2:160});
+});

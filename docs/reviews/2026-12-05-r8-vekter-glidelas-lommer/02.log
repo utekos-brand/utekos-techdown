@@ -1,0 +1,8 @@
+00:00.484  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r8-deler.blend"
+/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/docs/reviews/2026-12-05-r8-vekter-glidelas-lommer/02_figur_tilpass.py:876: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+Info: Saved copy as "techdown-parkas-liten-r8-figur.blend"
+FIGUR_OK
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

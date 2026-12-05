@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Bevegelser (fase B) som viseren kan laste ved behov, i den rekkefølgen knappene vises.
 MOTION_LABELS = {'oppjustert-gange': 'Oppjustert og gå'}
+# Miljøet bak modellen (campingplass ved fjorden med bobil), komprimert til WebP og bygget inn i siden.
+BACKDROP = ROOT / 'assets/backgrounds/camping-fjord-bobil.webp'
 
 
 def pack(source, folder, prefix):
@@ -59,6 +61,7 @@ def build(source, output, *, mode_review=False, standalone=False, motions=()):
             html = html.replace('<header>', f'<header><a class="return-link" href="{back_link}">← {back_label}</a>')
         for token, value in {
             '__FONT__': base64.b64encode(font.read_bytes()).decode(),
+            '__BACKDROP__': base64.b64encode(BACKDROP.read_bytes()).decode(),
             '__MODEL__': '', '__MODEL_URL__': model_url,
             '__MOTIONS__': json.dumps([entry for _, _, entry in packed], ensure_ascii=False).replace('</', '<\\/'),
             '__EXPOSURE__': str(json.loads((ROOT / 'product.json').read_text())['presentation']['web_exposure']),

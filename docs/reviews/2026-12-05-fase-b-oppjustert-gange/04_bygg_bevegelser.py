@@ -6,8 +6,8 @@ Identitetslåsen for merket er varianten «liten_konstruksjon_r7» (merket flytt
 
 Revisjon 5, trinn 4 (som revisjon 4; tommelen ligger i tommelåpningen og bøyes bare i ytterleddet): hender og kropp i modusskiftet, livsstramming og oppjustert på konstruksjonsstudien.
 
-  Blender --background --factory-startup source/studies/techdown-parkas-liten-r7-omvrenging.blend \
-    --python docs/reviews/2026-12-04-erme-langs-armen/04_bygg_bevegelser.py -- DEST.blend RAPPORT.json
+  Blender --background --factory-startup source/studies/techdown-parkas-liten-r8-omvrenging.blend \
+    --python docs/reviews/2026-12-05-r8-vekter-glidelas-lommer/04_bygg_bevegelser.py -- DEST.blend RAPPORT.json
 
 Samme bevegelser og tidslinje som revisjon 3 (bilde 1–273 langform → parkas, 273–345 parkas → jakke,
 346–392 livsstramming, 400–520 oppjustert). Høydene som før var faste tall for den gamle grunnformen
@@ -31,9 +31,9 @@ from garment_state import snapshot, compare, identity_objects  # noqa: E402
 ARGS = sys.argv[sys.argv.index('--') + 1:]
 DEST, REPORT = Path(ARGS[0]).resolve(), Path(ARGS[1]).resolve()
 OPTS = dict(a.split('=', 1) for a in ARGS[2:])
-SOURCE = ROOT / 'source/studies/techdown-parkas-liten-r7-omvrenging.blend'
+SOURCE = ROOT / 'source/studies/techdown-parkas-liten-r8-omvrenging.blend'
 if Path(bpy.data.filepath).resolve() != SOURCE.resolve():
-    raise RuntimeError('Åpne techdown-parkas-liten-r7-omvrenging.blend før bygging')
+    raise RuntimeError('Åpne techdown-parkas-liten-r8-omvrenging.blend før bygging')
 if DEST.exists():
     raise RuntimeError(f'DEST finnes allerede: {DEST}')
 
@@ -777,6 +777,52 @@ def sleeve_weights(v, s):
     return w
 
 
+# ------------------------------------------------------------- oransje bånd på innsiden av frontglidelåsene
+# Produktbildet (jpg/Design uten navn (3).jpg) viser et oransje bånd på innsiden av glidelåsene; utenfra er
+# glidelåsen mørk (produktvideoen, references/parkas/frame-00/10). Båndet er en kopi av glidelåsbåndet,
+# 0,8 mm innenfor det, med samme formnøkler (følger åpningen) og egen oransje farge (#e35205, som snorene).
+def _srgb_lin(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+orange_mat = bpy.data.materials.get('Zipper inner binding | orange grosgrain') or bpy.data.materials.new('Zipper inner binding | orange grosgrain')
+orange_mat.use_nodes = True
+_bsdf = orange_mat.node_tree.nodes.get('Principled BSDF')
+_bsdf.inputs['Base Color'].default_value = (*[_srgb_lin(v / 255) for v in (227, 82, 5)], 1.0)
+_bsdf.inputs['Roughness'].default_value = 0.72
+inner_binding = {}
+for side in ('-1', '1'):
+    src = bpy.data.objects[f'06 | V zipper tape {side}']
+    me = src.data.copy()
+    ob = bpy.data.objects.new(f'06 | V zipper tape {side} | orange inner binding', me)
+    for c in src.users_collection:
+        c.objects.link(ob)
+    ob.parent = src.parent
+    ob.matrix_parent_inverse = src.matrix_parent_inverse.copy()
+    ob.matrix_world = src.matrix_world.copy()
+    me.materials.clear()
+    me.materials.append(orange_mat)
+    base_co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get('co', base_co)
+    kbs = me.shape_keys.key_blocks if me.shape_keys else []
+    new = {}
+    for kb in (list(kbs) or [None]):
+        co = np.empty(len(me.vertices) * 3, np.float32)
+        (kb.data if kb else me.vertices).foreach_get('co', co)
+        me.vertices.foreach_set('co', co)
+        me.update()
+        nrm = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get('normal', nrm)
+        new[kb.name if kb else None] = co.reshape(-1, 3) - nrm.reshape(-1, 3) * 0.0008
+    for kb in kbs:
+        kb.data.foreach_set('co', new[kb.name].ravel())
+    me.vertices.foreach_set('co', new[kbs[0].name if kbs else None].ravel())
+    me.flip_normals()          # flaten vender innover, mot den som ser inn i åpningen
+    me.update()
+    product.append(ob)
+    inner_binding[ob.name] = {'vertices': len(me.vertices), 'faces': len(me.polygons), 'keys': len(kbs)}
+report['zipper_inner_binding'] = inner_binding
+
 # ------------------------------------------------------------- hele plagget følger kroppen
 FRAMES = range(1, WALK_END + 1)
 bones = rig.data.bones
@@ -838,16 +884,21 @@ kdU.balance()
 
 
 def body_weights(v):
-    _, i, _ = kdU.find(v)
+    """Vektene til figuren under, glattet over de 8 nærmeste punktene (gaussisk etter avstand).
+    Én nærmeste nabo gir trinn i vektene, og trinnene river stoffet når armen beveger seg."""
+    near = kdU.find_n(v, 8)
+    d0 = near[0][2]
     w = {}
-    for g in fig.data.vertices[i].groups:
-        n = fgi[g.group]
-        if n.startswith(FINGER):
-            n = 'hand_' + n[-1]
-        elif n == 'head':
-            n = 'neck_01'               # kragen følger nakken; bare hetta følger hodet
-        if n in BI:
-            w[n] = w.get(n, 0.0) + g.weight
+    for _, i, d in near:
+        k = math.exp(-0.5 * ((d - d0) / 0.012) ** 2)
+        for g in fig.data.vertices[i].groups:
+            n = fgi[g.group]
+            if n.startswith(FINGER):
+                n = 'hand_' + n[-1]
+            elif n == 'head':
+                n = 'neck_01'               # kragen følger nakken; bare hetta følger hodet
+            if n in BI:
+                w[n] = w.get(n, 0.0) + g.weight * k
     tot = sum(w.values())
     return {k: x / tot for k, x in w.items()}
 
@@ -975,6 +1026,31 @@ def assign_groups(obj, W):
 # lommer, glidelåser) arver vektene til nærmeste punkt på panelet de sitter på, så de følger det.
 PANEL = ('01 |', '02 |', '03 |', '04 |')
 final = {n: limit4(field_blend(P_, W)) for n, (P_, W) in dense.items() if n.startswith(PANEL)}
+# Kroppens stoff foran og bak på brystet følger armen bare nær ermesømmen. Figurens egne vekter gir
+# brystet arm- og kragebeinvekter helt inn mot midten, og da krøller og revner stoffet ved brystlommene
+# når armene går fram. Armens andel avtar fra 3 til 10 cm fra ermet, kragebeinets fra 5 til 16 cm;
+# det som fjernes, går til brystkassen (spine_03).
+_sl = np.concatenate([dense[n][0] for n in dense if n.startswith('02 |')])
+_kds = KDTree(len(_sl))
+for _i, _v in enumerate(_sl):
+    _kds.insert(_v, _i)
+_kds.balance()
+ARM_BONES = [BI[b] for b in BONESET if b.startswith(('upperarm', 'lowerarm', 'hand'))]
+CLAV_BONES = [BI[b] for b in BONESET if b.startswith('clavicle')]
+arm_fade = {}
+for n in [n for n in final if n.startswith('01 |')]:
+    P_ = dense[n][0]
+    d = np.array([_kds.find(v)[2] for v in P_])
+    Wn = final[n].copy()
+    ka = 1 - smoothstep(0.03, 0.10, d)
+    kc = 1 - smoothstep(0.05, 0.16, d)
+    _wb = Wn[:, ARM_BONES].sum(1) + Wn[:, CLAV_BONES].sum(1)
+    Wn[:, ARM_BONES] *= ka[:, None]
+    Wn[:, CLAV_BONES] *= kc[:, None]
+    Wn[:, BI['spine_03']] += _wb - Wn[:, ARM_BONES].sum(1) - Wn[:, CLAV_BONES].sum(1)
+    final[n] = limit4(Wn)
+    arm_fade[n] = int((_wb - Wn[:, ARM_BONES].sum(1) - Wn[:, CLAV_BONES].sum(1) > 0.01).sum())
+report['body_arm_fade_vertices'] = arm_fade
 
 
 def host(name, P_):
@@ -1009,13 +1085,74 @@ for n, (P_, W) in dense.items():
         kd.balance()
         hosts[key] = (kd, hP, np.concatenate([rest_normals(h) for h in key]), np.concatenate([final[h] for h in key]))
     kd, hP, hN, hW = hosts[key]
-    pick = []
-    for v in P_:
-        # nærmeste punkt på den siden av panelet delen sitter på (ikke kragens eller fôrets innside)
-        cand = [i for _, i, _ in kd.find_n(v, 16)]
-        ok = [i for i in cand if float(hN[i] @ (v - hP[i])) >= -0.002]
-        pick.append(ok[0] if ok else cand[0])
-    final[n] = hW[pick]
+    rows = np.zeros((len(P_), hW.shape[1]))
+    for j, v in enumerate(P_):
+        # nærmeste punkter på den siden av panelet delen sitter på (ikke kragens eller fôrets innside),
+        # vektet etter avstand, så vektene ikke går i trinn langs smale deler (glidelåser, bånd, lommer)
+        cand = kd.find_n(v, 16)
+        ok = [(i, d) for _, i, d in cand if float(hN[i] @ (v - hP[i])) >= -0.002][:4] or [(cand[0][1], cand[0][2])]
+        wts = np.array([1.0 / (d + 0.002) ** 2 for _, d in ok])
+        rows[j] = (hW[[i for i, _ in ok]] * wts[:, None]).sum(0) / wts.sum()
+    final[n] = limit4(rows)
+# Frontpanelet henger åpent opptil 0,9 m fra skulderen. Med arm-, kragebein- og nakkevekter fra lukket
+# stilling rives det når armene beveger seg, så det som åpningsnøklene flytter, følger bare overkroppen.
+TORSO_ONLY = ('spine_02', 'spine_03', 'spine_01', 'pelvis')
+
+
+def torso_weights(z):
+    w = zone_weights(float(z))
+    out = {}
+    for k, x in w.items():
+        k = 'spine_03' if k == 'neck_01' else k
+        if k in TORSO_ONLY:
+            out[k] = out.get(k, 0.0) + x
+    return out or {'spine_03': 1.0}
+
+
+opening_moved = {}
+for n in sorted(final, key=lambda k: k != '01 | continuous quilted body'):
+    o = bpy.data.objects[n]
+    kb = o.data.shape_keys.key_blocks if o.data.shape_keys else []
+    keys = [k for k in kb if k.name.startswith('P3b | glidelås åpning')]
+    if keys:
+        B_ = read(o, kb[0])
+        disp = np.max([np.linalg.norm(read(o, k) - B_, axis=1) for k in keys], axis=0)
+        m = smoothstep(0.004, 0.03, disp)
+        if n == '01 | continuous quilted body':
+            body_open_mask = m
+    elif 'body_open_mask' in globals() and n != '01 | continuous quilted body' and not n.startswith(HOOD):
+        # deler uten egne åpningsnøkler (kurver som er gjort om til masker) arver kroppens maske
+        Pb_ = dense['01 | continuous quilted body'][0]
+        if '_kdb' not in globals():
+            _kdb = KDTree(len(Pb_))
+            for _i, _v in enumerate(Pb_):
+                _kdb.insert(_v, _i)
+            _kdb.balance()
+        m = np.array([max(body_open_mask[i] for _, i, _ in _kdb.find_n(v, 4)) for v in dense[n][0]])
+    else:
+        m = np.zeros(len(dense[n][0]))
+    # Sømmen mot sidepanelet: også sidepanelet nær frontpanelet får overkroppsvekter (full innen 1 cm,
+    # avtar til 6 cm), så vektene er like på begge sider av den lukkede glidelåsen og sømmen ikke åpner seg.
+    if 'body_open_mask' in globals() and not n.startswith(HOOD):      # hetta følger hodet og nakken som før
+        Pb_ = dense['01 | continuous quilted body'][0]
+        if '_kdm' not in globals():
+            _moved = np.nonzero(body_open_mask > 0.5)[0]
+            _kdm = KDTree(len(_moved))
+            for _j, _i in enumerate(_moved):
+                _kdm.insert(Pb_[_i], _j)
+            _kdm.balance()
+        dm = np.array([_kdm.find(v)[2] for v in dense[n][0]])
+        m = np.maximum(m, 1 - smoothstep(0.01, 0.06, dm))
+    if not (m > 0).any():
+        continue
+    P_ = dense[n][0]
+    T_ = np.zeros_like(final[n])
+    for j, v in enumerate(P_):
+        for k, x in torso_weights(v[2]).items():
+            T_[j, BI[k]] += x
+    final[n] = limit4(final[n] * (1 - m[:, None]) + T_ * m[:, None])
+    opening_moved[n] = int((m > 0).sum())
+report['opening_follows_torso'] = opening_moved
 report['panels'] = sorted(n for n in dense if n.startswith(PANEL))
 report['made_single_user'] = shared
 report['detail_hosts'] = {' + '.join(k): None for k in hosts}
@@ -1513,10 +1650,38 @@ for n in fingers:
     rig.pose.bones[n].rotation_euler = (0.0, 0.0, 0.0)
 
 # ------------------------------------------------------------- stive deler på ermene følger armen
+# Logoene på glidelåshempene ligger nesten i flukt med hempen (median 0,03 mm) og forsvinner i hempen på
+# avstand. De løftes 0,3 mm langs sin egen normal; formen er uendret.
+logo_lift = {}
+for obj in [o for o in bpy.data.objects if o.type == 'MESH' and 'original Utekos symbol' in o.name and o.name not in LOCKED]:
+    Nl = np.empty(len(obj.data.vertices) * 3, np.float32)
+    obj.data.vertices.foreach_get('normal', Nl)
+    nl = np.array(obj.matrix_world.to_3x3()) @ Nl.reshape(-1, 3).mean(0)
+    if np.linalg.norm(nl) > 1e-6:
+        obj.matrix_world.translation += Vector(nl / np.linalg.norm(nl) * 0.0003)
+        logo_lift[obj.name] = 0.3
+report['pull_logo_lift_mm'] = logo_lift
+# Harde deler som sitter sammen (glider, hempe, logo og snor på samme glidelås) får felles vekter fra
+# settets midtpunkt; med egne vekter glir logoen inn i hempen når kroppen beveger seg.
+hard = [o for o in product if o.name in LOCKED or o.name in HARDWARE]
+centers = {o.name: base_points(o).mean(0) for o in hard}
+groups_ = []
+for n in sorted(centers, key=lambda k: tuple(centers[k])):
+    for g in groups_:
+        if not (n in LOCKED) == (g[0] in LOCKED):
+            continue                     # låste deler (armmerket) holdes for seg
+        if min(np.linalg.norm(centers[n] - centers[m]) for m in g) < 0.04:
+            g.append(n)
+            break
+    else:
+        groups_.append([n])
 arm_followers = {}
-for obj in [o for o in product if o.name in LOCKED or o.name in HARDWARE]:
-    c = base_points(obj).mean(0)
-    arm_followers[obj.name] = (weights_at(obj.name, c), Vector(c))
+for g in groups_:
+    c = np.mean([centers[n] for n in g], axis=0)
+    w = weights_at(g[0], c)
+    for n in g:
+        arm_followers[n] = (w, Vector(c))
+report['hardware_sets'] = [g for g in groups_ if len(g) > 1]
 followers = {**torso_followers, **arm_followers}
 assert not set(followers) & set(skinned), 'følgere kan ikke også være festet til skjelettet'
 # låste deler (merket, logoen og merkekanten) og harde beslag følger stivt; låste deler er identiske i bilde 1
@@ -1875,12 +2040,11 @@ if WALK:
             P = worlds[fw].get(o.name)
             if P is None or P[:, 2].min() > FLOOR_Z + 0.003:
                 continue
-            dz = np.maximum(0.0, FLOOR_Z + 0.003 - P[:, 2])
-            rad = P[:, :2] - c_hem
-            rn = np.maximum(np.linalg.norm(rad, axis=1), 1e-6)
+            # Jevnt løft av de nederste 15 cm (myk overgang oppover), ikke klemming per punkt: klemmingen
+            # bretter panelet, og stofftykkelsen (Solidify, jevn tykkelse) gir da pigger på opptil 235 mm.
+            lift = max(0.0, FLOOR_Z + 0.003 - float(P[:, 2].min()))
             D = np.zeros_like(P)
-            D[:, 2] = dz
-            D[:, :2] = rad / rn[:, None] * (0.30 * dz)[:, None]
+            D[:, 2] = lift * (1 - smoothstep(FLOOR_Z, FLOOR_Z + 0.15, P[:, 2]))
             moved[o.name] = round(add_delta_key(o, 'Gulv | bøy', D, 'Gulv | bøy', 'q') * 1000, 2)
         for f in range(399, 472):
             root['Gulv | bøy'] = min(1.0, need.get(f, 0.0) / need[fw])

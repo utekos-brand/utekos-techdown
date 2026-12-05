@@ -23,10 +23,11 @@ let guide;
 let draggableFront = false;
 let frames = 0;
 let motions = null;
-scene.background = new THREE.Color('#f0eee9');
+// Lerretet er gjennomsiktig: miljøet og lyssonen bak modellen ligger i siden (template.html).
+scene.background = null;
 const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, .01, 100);
 function createRenderer() {
-  try { return new THREE.WebGLRenderer({antialias:true}); }
+  try { return new THREE.WebGLRenderer({antialias:true, alpha:true}); }
   catch (error) {
     document.querySelector('#status').textContent = 'Denne nettleseren kunne ikke starte 3D-visningen. Du finner plaggmålene i størrelsesguiden.';
     throw error;
@@ -34,6 +35,7 @@ function createRenderer() {
 }
 const renderer = createRenderer();
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
 renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = window.WEB_EXPOSURE;
@@ -105,6 +107,26 @@ function frameGarment() {
 }
 setView(camera, controls, VIEW_PRESETS.reset);
 controls.addEventListener('start', () => { wholeView = null; });
+// Synlige zoomknapper på scenen: kameraet flyttes mot eller fra målpunktet, innenfor kontrollenes grenser.
+let zoomAnimation = 0;
+function zoomBy(factor) {
+  wholeView = null;
+  cancelAnimationFrame(zoomAnimation);
+  const target = controls.target.clone();
+  const from = camera.position.clone().sub(target);
+  const to = from.clone().setLength(THREE.MathUtils.clamp(from.length() * factor, controls.minDistance, controls.maxDistance));
+  const apply = t => { setView(camera, controls, {position: target.clone().add(from.clone().lerp(to, t)).toArray(), target: target.toArray()}); draw(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(1);
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - start) / 220);
+    apply(1 - (1 - t) ** 3);
+    if (t < 1) zoomAnimation = requestAnimationFrame(step);
+  };
+  zoomAnimation = requestAnimationFrame(step);
+}
+document.querySelector('#zoom-in').onclick = () => zoomBy(.78);
+document.querySelector('#zoom-out').onclick = () => zoomBy(1.28);
 for (const [name, preset] of Object.entries(VIEW_PRESETS)) {
   document.getElementById(name).onclick = () => {
     if (['reset', 'front', 'back'].includes(name)) {

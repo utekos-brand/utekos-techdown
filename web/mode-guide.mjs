@@ -1,5 +1,6 @@
-import {Vector3} from 'three';
+import {Box3, Vector3} from 'three';
 import {createGripPose, gripAnchors} from './grip-pose.mjs';
+import {installRoutePicker} from './route-picker.mjs';
 
 const open = {part:'zip',direction:'down',text:'Dra en av hempene ned for å åpne frontpanelet.'};
 const close = {part:'zip',direction:'up',text:'Dra hempen opp for å lukke frontpanelet.'};
@@ -27,7 +28,6 @@ export const transitions = [
     clip({part:'raise',direction:'down',text:'Senk nederdelen til full lengde.'},455,400)]}
 ];
 transitions[5].steps=[clip(open,265,217),...transitions[2].steps.slice(2)];
-const arrows={up:'↑',down:'↓',left:'←',right:'→'};
 const names={zip:'Glidelåshempe',hem:'Nederkant',bottom:'Snorløkke',fold:'Nederkant',back:'Ryggstoff',waist:'Livssnor',
   raise:'Sidene',cord:'Sidesnor'};
 // Ruter i oppjustert modus krever bilde 400–520 (modellen med mannekeng). Den modellen har også
@@ -46,6 +46,31 @@ export const available = duration => transitions.map((route,index)=>({index,
     route:nativeSteps[route.name] && duration>=520/24-1e-6 ? {...route,steps:nativeSteps[route.name]} : route}))
   .filter(({route})=>route.steps.every(s=>Math.max(s.from,s.to)/24<=duration+1e-6));
 const clamp=x=>Math.min(1,Math.max(0,x));
+// Kort tekst ved enden av den stiplede linjen fra gripepunktet, så det er tydelig hva som kan dras.
+const calloutTexts={
+  zip:{down:'Dra ned',up:'Dra opp'},
+  hem:{up:'Løft opp',down:'Trekk ned'},
+  bottom:{down:'Trekk ned',up:'Før tilbake'},
+  fold:{up:'Dra opp',down:'Dra ned'},
+  waist:{left:'Trekk ut'},
+  raise:{up:'Løft opp',down:'Senk'},
+  cord:{left:'Trekk ut',right:'Slakk'}};
+export const calloutText=s=>calloutTexts[s.part]?.[s.direction]??names[s.part];
+// Linjen går vannrett fra gripepunktet ut forbi plaggets kant (px i scenen) mot siden med mest plass.
+// Returnerer null når ingen side har plass; da vises bare gripepunktet.
+export function calloutLayout({gripX,radius=24,boxLeft,boxRight,stageWidth,labelWidth,margin=10,minLine=36}) {
+  const right={side:'right',x1:gripX+radius,x2:Math.min(Math.max(boxRight+28,gripX+radius+minLine),stageWidth-labelWidth-margin)};
+  const left={side:'left',x1:gripX-radius,x2:Math.max(Math.min(boxLeft-28,gripX-radius-minLine),labelWidth+margin)};
+  const fits=c=>c.side==='right'?c.x2-c.x1>=minLine:c.x1-c.x2>=minLine;
+  const order=stageWidth-gripX>=gripX?[right,left]:[left,right];
+  const best=order.find(fits);
+  if (best) return best;
+  // Trangt (mobil): kort linje, teksten rett utenfor gripepunktet mot siden med mest plass.
+  const short=order[0].side==='right'
+    ? {side:'right',x1:gripX+radius,x2:Math.min(gripX+radius+12,stageWidth-labelWidth-margin)}
+    : {side:'left',x1:gripX-radius,x2:Math.max(gripX-radius-12,labelWidth+margin)};
+  return (short.side==='right'?short.x2>=short.x1+4:short.x1>=short.x2+4)?short:null;
+}
 export function installModeGuide({timeline,model,camera,stage,waist,controls,redraw,saveView,frame}) {
   const el=id=>document.getElementById(id);
   const panel=el('guide-panel'), select=el('guide-route');
@@ -53,12 +78,14 @@ export function installModeGuide({timeline,model,camera,stage,waist,controls,red
   const time=timeline.time;
   timeline.seek(0);
   const anchors=gripAnchors(model);
+  const box=new Box3().setFromObject(model);           // plaggets omriss i langform, for linjens lengde
   timeline.seek(time);
   const point=new Vector3();
   let index=0, fraction=0, originalTime=0, restore, drag=null, done=false;
   const routes=available(timeline.duration);
   const route=()=>routes[select.selectedIndex].route, step=()=>route().steps[index];
   routes.forEach(({route:r,index:i})=>select.add(new Option(r.name,String(i))));
+  const picker=installRoutePicker({select,routes,root:panel,label:el('guide-route-label')});
   function apply() {
     const s=step();
     pose.set(s.from+(s.to-s.from)*fraction,s.front && s.front[0]+(s.front[1]-s.front[0])*fraction);
@@ -66,24 +93,45 @@ export function installModeGuide({timeline,model,camera,stage,waist,controls,red
     waist?.set(s.part==='waist'?fraction:0,0);
     redraw();
   }
+  const corner=new Vector3();
   function position() {
-    if (panel.hidden || done) return;
-    const s=step();
-    anchors[s.part].forEach((anchor,i)=>{
+    if (panel.hidden || done) {callout.hidden=true;return;}
+    const s=step(), w=stage.clientWidth, h=stage.clientHeight;
+    const screen=anchors[s.part].map((anchor,i)=>{
       anchor(point).project(camera);
       grips[i].style.left=((point.x+1)*50)+'%';
       grips[i].style.top=((1-point.y)*50)+'%';
+      return {x:(point.x+1)/2*w,y:(1-point.y)/2*h};
     });
+    let boxLeft=Infinity, boxRight=-Infinity;
+    for (const x of [box.min.x,box.max.x]) for (const y of [box.min.y,box.max.y]) for (const z of [box.min.z,box.max.z]) {
+      const px=(corner.set(x,y,z).project(camera).x+1)/2*w;
+      boxLeft=Math.min(boxLeft,px);boxRight=Math.max(boxRight,px);
+    }
+    // ved to gripepunkter (glidelåsene) går linjen fra det som ligger nærmest siden med mest plass
+    const g=screen.length>1 ? screen.reduce((a,b)=>(w-b.x>=b.x ? b.x>a.x : b.x<a.x)?b:a) : screen[0];
+    const layout=calloutLayout({gripX:g.x,radius:Math.max(20,grips[0].offsetWidth/2-4),boxLeft,boxRight,stageWidth:w,labelWidth:calloutLabel.offsetWidth||140});
+    callout.hidden=!layout || g.y<0 || g.y>h;
+    if (callout.hidden) return;
+    callout.dataset.side=layout.side;
+    const lineWidth=Math.abs(layout.x2-layout.x1);
+    calloutLine.style.width=lineWidth+'px';
+    callout.style.top=g.y+'px';
+    callout.style.left=(layout.side==='right'?layout.x1:layout.x2-calloutLabel.offsetWidth)+'px';
   }
   function refresh(refit=true) {
+    picker.sync();
     const s=step();
     el('guide-title').textContent=done?route().result:(index+1)+' / '+route().steps.length+' · '+names[s.part]+(s.part==='bottom'?' på innsiden':'');
     el('guide-text').textContent=done?'Velg et nytt modusskifte, eller prøv håndgrepet igjen.':s.text;
     el('guide-prev').hidden=!done && index===0;
     el('guide-replay').hidden=!done;
+    calloutLabel.textContent=calloutText(s);
+    callout.dataset.part=s.part;
+    callout.classList.remove('enter');void callout.offsetWidth;callout.classList.add('enter');
     for (const [i,g] of grips.entries()) {
       g.hidden=done || i>=anchors[s.part].length;
-      g.textContent=arrows[s.direction];
+      g.textContent='';                 // ringen viser hvor du griper; retningen står ved enden av linjen
       g.setAttribute('aria-label',names[s.part]+' · '+s.text);
       g.dataset.direction=s.direction;
       g.dataset.part=s.part;
@@ -104,6 +152,11 @@ export function installModeGuide({timeline,model,camera,stage,waist,controls,red
     if (g.hasPointerCapture(id)) g.releasePointerCapture(id);
     controls.enabled=true;
   }
+  const callout=document.createElement('div');callout.className='callout';callout.hidden=true;
+  callout.setAttribute('aria-hidden','true');      // teksten står også i gripepunktets etikett og i panelet
+  const calloutLine=document.createElement('span');calloutLine.className='callout-line';
+  const calloutLabel=document.createElement('span');calloutLabel.className='callout-label';
+  callout.append(calloutLine,calloutLabel);stage.append(callout);
   const grips=Array.from({length:2},()=>{
     const g=document.createElement('button');g.type='button';g.className='grip';g.hidden=true;
     stage.append(g);
@@ -144,9 +197,10 @@ export function installModeGuide({timeline,model,camera,stage,waist,controls,red
     restart();
   }
   el('guide-close').onclick=()=>{
+    picker.close(false);
     release();pose.clear();waist?.set(0,0);timeline.seek(originalTime);
     panel.hidden=true;document.body.classList.remove('guide-active');
-    grips.forEach(g=>{g.hidden=true;});restore();redraw();el('guide-start').focus();
+    grips.forEach(g=>{g.hidden=true;});callout.hidden=true;restore();redraw();el('guide-start').focus();
   };
   select.onchange=restart;
   el('guide-prev').onclick=()=>{release();if (!done) index=Math.max(0,index-1);done=false;fraction=0;refresh();};

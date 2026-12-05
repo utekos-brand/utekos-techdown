@@ -109,7 +109,8 @@ export function gripAnchors(model) {
   const raiseHeight=Number.isFinite(channel) ? channel+.014 : .925;
   return {
     zip:[-1,1].map(side=>find('Rubber zipper pull '+side,p=>-p.y)),
-    hem:[find('Hem lining | open underside',p=>p.z+.25*p.x-.1*p.y)],
+    // Midt foran på nederkanten (Y opp, +Z foran): pilen står midt på plagget, ikke ute på siden.
+    hem:[find('Hem lining | open underside',p=>p.z-3*Math.abs(p.x)-.1*p.y)],
     fold:[foldPoint],
     bottom:[find('Bottom drawcord loop',p=>-p.y)],
     waist:[find('Side hem drawcord',p=>-p.y)],

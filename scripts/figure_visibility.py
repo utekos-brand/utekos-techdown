@@ -59,6 +59,19 @@ for v in me.vertices:
 attr = me.color_attributes.new('visibility_class', 'FLOAT_COLOR', 'POINT')
 me.color_attributes.active_color = attr
 body = bpy.data.objects.get('01 | continuous quilted body')
+# Frontpanelet som henger ned når glidelåsene er åpne, er ikke nederkanten rundt bena: punkter som
+# åpningsnøklene flytter mer enn 1 cm, holdes utenfor målingen av nederkanten.
+panel_moved = None
+if body is not None and body.data.shape_keys:
+    _kb = body.data.shape_keys.key_blocks
+    _open = [k for k in _kb if k.name.startswith('P3b | glidelås åpning')]
+    if _open:
+        _b0 = np.empty(len(body.data.vertices) * 3, np.float32); _kb[0].data.foreach_get('co', _b0)
+        _d = np.zeros(len(body.data.vertices))
+        for k in _open:
+            _c = np.empty(len(body.data.vertices) * 3, np.float32); k.data.foreach_get('co', _c)
+            _d = np.maximum(_d, np.linalg.norm((_c - _b0).reshape(-1, 3), axis=1))
+        panel_moved = _d > 0.01
 
 
 
@@ -70,7 +83,12 @@ def classify(dg):
     hem = None
     if body is not None:
         eb = body.evaluated_get(dg); mb = eb.to_mesh()
-        hem = float(min((eb.matrix_world @ v.co).z for v in mb.vertices)); eb.to_mesh_clear()
+        zb = np.empty(len(mb.vertices) * 3, np.float32); mb.vertices.foreach_get('co', zb)
+        Mb = np.array(eb.matrix_world); eb.to_mesh_clear()
+        zb = zb.reshape(-1, 3) @ Mb[2, :3] + Mb[2, 3]
+        if panel_moved is not None and len(zb) >= len(panel_moved):
+            zb = zb[:len(panel_moved)][~panel_moved]
+        hem = float(zb.min())
     # Bena er bare tillatt under nederkanten (8 cm over dens laveste punkt), ikke gjennom stoffet over den.
     ef = figure.evaluated_get(dg); mf = ef.to_mesh()
     fz = np.empty(len(mf.vertices) * 3, np.float32); mf.vertices.foreach_get('co', fz)

@@ -1,0 +1,2972 @@
+{
+ "1": {},
+ "13": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1814,
+   "max_growth_mm": 33.3,
+   "worst_at": [
+    -0.153,
+    0.015,
+    1.487
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 353,
+   "max_growth_mm": 47.4,
+   "worst_at": [
+    0.213,
+    -0.121,
+    1.386
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 374,
+   "max_growth_mm": 46.9,
+   "worst_at": [
+    -0.212,
+    -0.121,
+    1.386
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 87,
+   "max_growth_mm": 25.6,
+   "worst_at": [
+    -0.157,
+    -0.092,
+    1.62
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 83,
+   "max_growth_mm": 26.7,
+   "worst_at": [
+    0.161,
+    -0.09,
+    1.619
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 142,
+   "max_growth_mm": 16.7,
+   "worst_at": [
+    0.137,
+    -0.089,
+    1.648
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 131,
+   "max_growth_mm": 24.1,
+   "worst_at": [
+    -0.227,
+    -0.04,
+    1.611
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 104,
+   "max_growth_mm": 23.9,
+   "worst_at": [
+    -0.243,
+    -0.016,
+    1.634
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 136,
+   "max_growth_mm": 25.5,
+   "worst_at": [
+    -0.206,
+    -0.056,
+    1.604
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 148,
+   "max_growth_mm": 24.2,
+   "worst_at": [
+    0.206,
+    -0.061,
+    1.6
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 121,
+   "max_growth_mm": 24.7,
+   "worst_at": [
+    0.204,
+    -0.063,
+    1.601
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 139,
+   "max_growth_mm": 21.2,
+   "worst_at": [
+    0.219,
+    -0.031,
+    1.632
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 44,
+   "max_growth_mm": 18.7,
+   "worst_at": [
+    0.16,
+    0.027,
+    1.426
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 108,
+   "max_growth_mm": 20.9,
+   "worst_at": [
+    0.196,
+    -0.062,
+    1.57
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 52,
+   "max_growth_mm": 23.4,
+   "worst_at": [
+    -0.191,
+    0.002,
+    1.681
+   ]
+  },
+  "Sleeve stitch Right 0.65": {
+   "torn_edges": 11,
+   "max_growth_mm": 7.1,
+   "worst_at": [
+    -0.19,
+    -0.157,
+    1.434
+   ]
+  }
+ },
+ "30": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1681,
+   "max_growth_mm": 40.0,
+   "worst_at": [
+    0.169,
+    -0.087,
+    1.445
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 419,
+   "max_growth_mm": 36.7,
+   "worst_at": [
+    0.295,
+    0.047,
+    1.368
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 406,
+   "max_growth_mm": 36.3,
+   "worst_at": [
+    -0.295,
+    0.048,
+    1.368
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 5,
+   "max_growth_mm": 3.2,
+   "worst_at": [
+    -0.008,
+    0.085,
+    1.808
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 141,
+   "max_growth_mm": 29.9,
+   "worst_at": [
+    -0.127,
+    -0.199,
+    1.387
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 143,
+   "max_growth_mm": 33.5,
+   "worst_at": [
+    0.131,
+    -0.198,
+    1.391
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 235,
+   "max_growth_mm": 27.0,
+   "worst_at": [
+    -0.129,
+    -0.2,
+    1.36
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 25,
+   "max_growth_mm": 14.2,
+   "worst_at": [
+    0.079,
+    -0.148,
+    1.186
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 131,
+   "max_growth_mm": 23.8,
+   "worst_at": [
+    -0.225,
+    -0.045,
+    1.624
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 105,
+   "max_growth_mm": 24.5,
+   "worst_at": [
+    -0.18,
+    -0.079,
+    1.562
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 136,
+   "max_growth_mm": 25.3,
+   "worst_at": [
+    -0.206,
+    -0.06,
+    1.614
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 149,
+   "max_growth_mm": 24.3,
+   "worst_at": [
+    0.205,
+    -0.065,
+    1.608
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 122,
+   "max_growth_mm": 24.5,
+   "worst_at": [
+    0.203,
+    -0.066,
+    1.609
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 139,
+   "max_growth_mm": 19.4,
+   "worst_at": [
+    0.216,
+    -0.043,
+    1.648
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 40,
+   "max_growth_mm": 22.3,
+   "worst_at": [
+    -0.187,
+    -0.065,
+    1.428
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 87,
+   "max_growth_mm": 25.1,
+   "worst_at": [
+    0.199,
+    -0.058,
+    1.574
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 60,
+   "max_growth_mm": 16.4,
+   "worst_at": [
+    -0.182,
+    -0.022,
+    1.696
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 12,
+   "max_growth_mm": 4.3,
+   "worst_at": [
+    0.245,
+    0.007,
+    1.591
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "torn_edges": 12,
+   "max_growth_mm": 5.0,
+   "worst_at": [
+    0.3,
+    -0.004,
+    1.471
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 12,
+   "max_growth_mm": 4.4,
+   "worst_at": [
+    -0.247,
+    0.009,
+    1.592
+   ]
+  },
+  "Sleeve stitch Right 0.48": {
+   "torn_edges": 12,
+   "max_growth_mm": 5.5,
+   "worst_at": [
+    -0.295,
+    -0.011,
+    1.471
+   ]
+  },
+  "Sleeve stitch Right 0.65": {
+   "torn_edges": 4,
+   "max_growth_mm": 4.1,
+   "worst_at": [
+    -0.273,
+    -0.015,
+    1.35
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 48,
+   "max_growth_mm": 13.7,
+   "worst_at": [
+    0.073,
+    -0.119,
+    1.176
+   ]
+  }
+ },
+ "61": {
+  "01 | continuous quilted body": {
+   "torn_edges": 673,
+   "max_growth_mm": 18.5,
+   "worst_at": [
+    -0.131,
+    0.024,
+    1.464
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    0.216,
+    -0.035,
+    1.559
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    -0.11,
+    -0.046,
+    1.422
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 41,
+   "max_growth_mm": 4.0,
+   "worst_at": [
+    -0.008,
+    -0.089,
+    1.78
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 9,
+   "max_growth_mm": 4.5,
+   "worst_at": [
+    -0.004,
+    -0.087,
+    1.743
+   ]
+  },
+  "05 | insulated hand muff": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    0.038,
+    -0.187,
+    1.088
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 19,
+   "max_growth_mm": 8.7,
+   "worst_at": [
+    -0.129,
+    -0.196,
+    1.523
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 14,
+   "max_growth_mm": 8.9,
+   "worst_at": [
+    0.13,
+    -0.196,
+    1.526
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 25,
+   "max_growth_mm": 6.4,
+   "worst_at": [
+    0.119,
+    -0.198,
+    1.553
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 50,
+   "max_growth_mm": 7.3,
+   "worst_at": [
+    -0.175,
+    -0.176,
+    1.523
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 44,
+   "max_growth_mm": 7.8,
+   "worst_at": [
+    -0.181,
+    -0.184,
+    1.547
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 54,
+   "max_growth_mm": 7.7,
+   "worst_at": [
+    -0.168,
+    -0.173,
+    1.516
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 43,
+   "max_growth_mm": 7.4,
+   "worst_at": [
+    0.185,
+    -0.178,
+    1.558
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 46,
+   "max_growth_mm": 7.7,
+   "worst_at": [
+    0.16,
+    -0.177,
+    1.51
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 30,
+   "max_growth_mm": 6.7,
+   "worst_at": [
+    0.178,
+    -0.179,
+    1.547
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 28,
+   "max_growth_mm": 11.1,
+   "worst_at": [
+    0.139,
+    0.035,
+    1.407
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 32,
+   "max_growth_mm": 10.4,
+   "worst_at": [
+    -0.178,
+    -0.16,
+    1.613
+   ]
+  },
+  "10 | rear pocket | side and lower attachment stitches": {
+   "torn_edges": 4,
+   "max_growth_mm": 4.3,
+   "worst_at": [
+    -0.005,
+    0.142,
+    0.217
+   ]
+  }
+ },
+ "90": {
+  "01 | continuous quilted body": {
+   "torn_edges": 641,
+   "max_growth_mm": 18.4,
+   "worst_at": [
+    -0.132,
+    0.024,
+    1.464
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 51,
+   "max_growth_mm": 8.9,
+   "worst_at": [
+    0.243,
+    -0.045,
+    1.318
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    -0.111,
+    -0.046,
+    1.422
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 41,
+   "max_growth_mm": 4.0,
+   "worst_at": [
+    -0.008,
+    -0.089,
+    1.78
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 9,
+   "max_growth_mm": 4.5,
+   "worst_at": [
+    -0.004,
+    -0.087,
+    1.743
+   ]
+  },
+  "05 | insulated hand muff": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    0.038,
+    -0.187,
+    1.088
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 19,
+   "max_growth_mm": 8.7,
+   "worst_at": [
+    -0.129,
+    -0.196,
+    1.523
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 14,
+   "max_growth_mm": 9.9,
+   "worst_at": [
+    0.131,
+    -0.196,
+    1.527
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 27,
+   "max_growth_mm": 6.6,
+   "worst_at": [
+    0.119,
+    -0.198,
+    1.554
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 50,
+   "max_growth_mm": 7.3,
+   "worst_at": [
+    -0.175,
+    -0.176,
+    1.523
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 45,
+   "max_growth_mm": 7.9,
+   "worst_at": [
+    -0.181,
+    -0.184,
+    1.547
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 54,
+   "max_growth_mm": 7.8,
+   "worst_at": [
+    -0.168,
+    -0.173,
+    1.516
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 53,
+   "max_growth_mm": 9.3,
+   "worst_at": [
+    0.168,
+    -0.176,
+    1.513
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 61,
+   "max_growth_mm": 9.6,
+   "worst_at": [
+    0.165,
+    -0.177,
+    1.514
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 55,
+   "max_growth_mm": 7.9,
+   "worst_at": [
+    0.18,
+    -0.179,
+    1.553
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 28,
+   "max_growth_mm": 9.9,
+   "worst_at": [
+    0.148,
+    0.035,
+    1.405
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 8,
+   "max_growth_mm": 4.1,
+   "worst_at": [
+    0.168,
+    -0.148,
+    1.49
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 32,
+   "max_growth_mm": 10.4,
+   "worst_at": [
+    -0.178,
+    -0.16,
+    1.613
+   ]
+  },
+  "10 | rear pocket | side and lower attachment stitches": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.6,
+   "worst_at": [
+    -0.002,
+    0.083,
+    0.388
+   ]
+  }
+ },
+ "120": {
+  "01 | continuous quilted body": {
+   "torn_edges": 670,
+   "max_growth_mm": 18.3,
+   "worst_at": [
+    -0.131,
+    0.025,
+    1.465
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    0.216,
+    -0.032,
+    1.561
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    -0.11,
+    -0.045,
+    1.424
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 40,
+   "max_growth_mm": 3.9,
+   "worst_at": [
+    -0.008,
+    -0.082,
+    1.783
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 9,
+   "max_growth_mm": 4.4,
+   "worst_at": [
+    -0.004,
+    -0.081,
+    1.745
+   ]
+  },
+  "05 | insulated hand muff": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    0.038,
+    -0.188,
+    1.089
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 19,
+   "max_growth_mm": 8.7,
+   "worst_at": [
+    -0.129,
+    -0.194,
+    1.527
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 14,
+   "max_growth_mm": 8.9,
+   "worst_at": [
+    0.13,
+    -0.194,
+    1.53
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 25,
+   "max_growth_mm": 6.4,
+   "worst_at": [
+    0.119,
+    -0.195,
+    1.557
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 50,
+   "max_growth_mm": 7.2,
+   "worst_at": [
+    -0.175,
+    -0.174,
+    1.526
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 43,
+   "max_growth_mm": 7.8,
+   "worst_at": [
+    -0.182,
+    -0.181,
+    1.551
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 53,
+   "max_growth_mm": 7.6,
+   "worst_at": [
+    -0.168,
+    -0.171,
+    1.52
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 43,
+   "max_growth_mm": 7.4,
+   "worst_at": [
+    0.185,
+    -0.175,
+    1.562
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 46,
+   "max_growth_mm": 7.6,
+   "worst_at": [
+    0.16,
+    -0.175,
+    1.514
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 31,
+   "max_growth_mm": 6.7,
+   "worst_at": [
+    0.178,
+    -0.176,
+    1.551
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 28,
+   "max_growth_mm": 11.0,
+   "worst_at": [
+    0.14,
+    0.036,
+    1.407
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 32,
+   "max_growth_mm": 10.4,
+   "worst_at": [
+    -0.178,
+    -0.156,
+    1.616
+   ]
+  }
+ },
+ "157": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1508,
+   "max_growth_mm": 40.2,
+   "worst_at": [
+    0.141,
+    -0.227,
+    0.746
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 316,
+   "max_growth_mm": 32.2,
+   "worst_at": [
+    0.315,
+    0.009,
+    1.37
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 322,
+   "max_growth_mm": 31.9,
+   "worst_at": [
+    -0.315,
+    0.009,
+    1.37
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 19,
+   "max_growth_mm": 3.6,
+   "worst_at": [
+    -0.008,
+    0.04,
+    1.809
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 3,
+   "max_growth_mm": 3.9,
+   "worst_at": [
+    0.025,
+    0.025,
+    1.771
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 149,
+   "max_growth_mm": 34.5,
+   "worst_at": [
+    -0.137,
+    -0.225,
+    0.743
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 148,
+   "max_growth_mm": 38.9,
+   "worst_at": [
+    0.142,
+    -0.227,
+    0.748
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 218,
+   "max_growth_mm": 30.5,
+   "worst_at": [
+    -0.138,
+    -0.227,
+    0.716
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 52,
+   "max_growth_mm": 25.0,
+   "worst_at": [
+    0.079,
+    -0.102,
+    0.569
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 115,
+   "max_growth_mm": 16.0,
+   "worst_at": [
+    -0.208,
+    -0.104,
+    1.605
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 95,
+   "max_growth_mm": 16.7,
+   "worst_at": [
+    -0.174,
+    -0.106,
+    1.544
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 136,
+   "max_growth_mm": 17.2,
+   "worst_at": [
+    -0.193,
+    -0.108,
+    1.594
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 119,
+   "max_growth_mm": 16.5,
+   "worst_at": [
+    0.191,
+    -0.112,
+    1.588
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 103,
+   "max_growth_mm": 16.7,
+   "worst_at": [
+    0.188,
+    -0.114,
+    1.589
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 126,
+   "max_growth_mm": 13.1,
+   "worst_at": [
+    0.201,
+    -0.101,
+    1.629
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 20,
+   "max_growth_mm": 14.3,
+   "worst_at": [
+    -0.179,
+    -0.08,
+    1.415
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 57,
+   "max_growth_mm": 16.1,
+   "worst_at": [
+    0.189,
+    -0.095,
+    1.557
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 52,
+   "max_growth_mm": 11.1,
+   "worst_at": [
+    -0.174,
+    -0.073,
+    1.682
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 8,
+   "max_growth_mm": 3.3,
+   "worst_at": [
+    0.227,
+    -0.06,
+    1.577
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "torn_edges": 12,
+   "max_growth_mm": 3.6,
+   "worst_at": [
+    0.283,
+    -0.064,
+    1.457
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.3,
+   "worst_at": [
+    -0.24,
+    -0.053,
+    1.581
+   ]
+  },
+  "Sleeve stitch Right 0.48": {
+   "torn_edges": 12,
+   "max_growth_mm": 4.3,
+   "worst_at": [
+    -0.274,
+    -0.068,
+    1.456
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 52,
+   "max_growth_mm": 24.1,
+   "worst_at": [
+    0.079,
+    -0.069,
+    0.565
+   ]
+  }
+ },
+ "180": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1437,
+   "max_growth_mm": 39.6,
+   "worst_at": [
+    0.14,
+    -0.227,
+    0.746
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 316,
+   "max_growth_mm": 32.3,
+   "worst_at": [
+    0.315,
+    0.008,
+    1.37
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 270,
+   "max_growth_mm": 34.2,
+   "worst_at": [
+    -0.262,
+    -0.014,
+    1.344
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 62,
+   "max_growth_mm": 4.3,
+   "worst_at": [
+    -0.008,
+    0.038,
+    1.812
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 34,
+   "max_growth_mm": 5.0,
+   "worst_at": [
+    0.02,
+    0.031,
+    1.772
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 125,
+   "max_growth_mm": 23.6,
+   "worst_at": [
+    -0.127,
+    -0.229,
+    0.712
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 151,
+   "max_growth_mm": 38.4,
+   "worst_at": [
+    0.142,
+    -0.227,
+    0.747
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 213,
+   "max_growth_mm": 20.4,
+   "worst_at": [
+    -0.126,
+    -0.231,
+    0.713
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 58,
+   "max_growth_mm": 32.0,
+   "worst_at": [
+    0.079,
+    -0.069,
+    0.57
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 108,
+   "max_growth_mm": 14.4,
+   "worst_at": [
+    -0.205,
+    -0.107,
+    1.598
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 90,
+   "max_growth_mm": 14.0,
+   "worst_at": [
+    -0.208,
+    -0.104,
+    1.597
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 130,
+   "max_growth_mm": 15.5,
+   "worst_at": [
+    -0.19,
+    -0.11,
+    1.589
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 115,
+   "max_growth_mm": 16.2,
+   "worst_at": [
+    0.19,
+    -0.113,
+    1.588
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 102,
+   "max_growth_mm": 16.3,
+   "worst_at": [
+    0.188,
+    -0.115,
+    1.589
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 125,
+   "max_growth_mm": 12.8,
+   "worst_at": [
+    0.2,
+    -0.102,
+    1.629
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 24,
+   "max_growth_mm": 9.3,
+   "worst_at": [
+    0.163,
+    0.044,
+    1.417
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 56,
+   "max_growth_mm": 15.8,
+   "worst_at": [
+    0.188,
+    -0.096,
+    1.556
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 53,
+   "max_growth_mm": 12.3,
+   "worst_at": [
+    -0.18,
+    -0.072,
+    1.679
+   ]
+  },
+  "Body seam 1.745": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    0.066,
+    -0.069,
+    0.565
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 8,
+   "max_growth_mm": 3.2,
+   "worst_at": [
+    0.226,
+    -0.06,
+    1.577
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "torn_edges": 12,
+   "max_growth_mm": 3.6,
+   "worst_at": [
+    0.282,
+    -0.065,
+    1.457
+   ]
+  },
+  "Sleeve stitch Right 0.65": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.5,
+   "worst_at": [
+    -0.206,
+    -0.049,
+    1.321
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 54,
+   "max_growth_mm": 30.1,
+   "worst_at": [
+    0.079,
+    -0.031,
+    0.568
+   ]
+  }
+ },
+ "205": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1378,
+   "max_growth_mm": 37.4,
+   "worst_at": [
+    0.138,
+    -0.228,
+    0.745
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 314,
+   "max_growth_mm": 32.6,
+   "worst_at": [
+    0.315,
+    0.005,
+    1.37
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 271,
+   "max_growth_mm": 34.8,
+   "worst_at": [
+    -0.268,
+    -0.01,
+    1.347
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 62,
+   "max_growth_mm": 4.3,
+   "worst_at": [
+    -0.008,
+    0.038,
+    1.812
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 34,
+   "max_growth_mm": 5.0,
+   "worst_at": [
+    0.02,
+    0.031,
+    1.772
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 121,
+   "max_growth_mm": 23.0,
+   "worst_at": [
+    -0.127,
+    -0.228,
+    0.711
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 144,
+   "max_growth_mm": 36.1,
+   "worst_at": [
+    0.14,
+    -0.227,
+    0.746
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 209,
+   "max_growth_mm": 20.0,
+   "worst_at": [
+    -0.126,
+    -0.23,
+    0.713
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 58,
+   "max_growth_mm": 32.0,
+   "worst_at": [
+    0.079,
+    -0.069,
+    0.57
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 105,
+   "max_growth_mm": 13.7,
+   "worst_at": [
+    -0.203,
+    -0.109,
+    1.598
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 86,
+   "max_growth_mm": 13.5,
+   "worst_at": [
+    -0.172,
+    -0.108,
+    1.541
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 126,
+   "max_growth_mm": 14.9,
+   "worst_at": [
+    -0.189,
+    -0.112,
+    1.589
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 115,
+   "max_growth_mm": 15.1,
+   "worst_at": [
+    0.188,
+    -0.115,
+    1.587
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 102,
+   "max_growth_mm": 15.2,
+   "worst_at": [
+    0.185,
+    -0.117,
+    1.587
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 118,
+   "max_growth_mm": 12.0,
+   "worst_at": [
+    0.197,
+    -0.105,
+    1.628
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 24,
+   "max_growth_mm": 9.0,
+   "worst_at": [
+    0.163,
+    0.044,
+    1.417
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 44,
+   "max_growth_mm": 14.6,
+   "worst_at": [
+    0.186,
+    -0.097,
+    1.556
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 52,
+   "max_growth_mm": 11.4,
+   "worst_at": [
+    -0.178,
+    -0.074,
+    1.679
+   ]
+  },
+  "Body seam 1.745": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    0.066,
+    -0.069,
+    0.565
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    0.224,
+    -0.063,
+    1.575
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "torn_edges": 8,
+   "max_growth_mm": 3.4,
+   "worst_at": [
+    0.279,
+    -0.068,
+    1.455
+   ]
+  },
+  "Sleeve stitch Right 0.65": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.7,
+   "worst_at": [
+    -0.211,
+    -0.042,
+    1.322
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 54,
+   "max_growth_mm": 30.1,
+   "worst_at": [
+    0.079,
+    -0.031,
+    0.568
+   ]
+  }
+ },
+ "240": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1582,
+   "max_growth_mm": 41.2,
+   "worst_at": [
+    0.17,
+    -0.087,
+    1.445
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 421,
+   "max_growth_mm": 36.7,
+   "worst_at": [
+    0.31,
+    0.061,
+    1.378
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 411,
+   "max_growth_mm": 36.3,
+   "worst_at": [
+    -0.31,
+    0.061,
+    1.378
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 137,
+   "max_growth_mm": 33.4,
+   "worst_at": [
+    -0.13,
+    -0.21,
+    1.298
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 140,
+   "max_growth_mm": 37.4,
+   "worst_at": [
+    0.135,
+    -0.209,
+    1.302
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 231,
+   "max_growth_mm": 30.1,
+   "worst_at": [
+    -0.132,
+    -0.211,
+    1.271
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 17,
+   "max_growth_mm": 10.8,
+   "worst_at": [
+    0.079,
+    -0.172,
+    1.1
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 131,
+   "max_growth_mm": 23.0,
+   "worst_at": [
+    -0.224,
+    -0.05,
+    1.626
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 105,
+   "max_growth_mm": 24.3,
+   "worst_at": [
+    -0.18,
+    -0.08,
+    1.563
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 136,
+   "max_growth_mm": 24.6,
+   "worst_at": [
+    -0.205,
+    -0.063,
+    1.615
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 149,
+   "max_growth_mm": 23.6,
+   "worst_at": [
+    0.204,
+    -0.068,
+    1.61
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 122,
+   "max_growth_mm": 23.8,
+   "worst_at": [
+    0.202,
+    -0.07,
+    1.61
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 139,
+   "max_growth_mm": 18.6,
+   "worst_at": [
+    0.214,
+    -0.048,
+    1.65
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 36,
+   "max_growth_mm": 23.2,
+   "worst_at": [
+    -0.188,
+    -0.065,
+    1.429
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 80,
+   "max_growth_mm": 25.0,
+   "worst_at": [
+    0.198,
+    -0.06,
+    1.575
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 60,
+   "max_growth_mm": 14.9,
+   "worst_at": [
+    -0.18,
+    -0.027,
+    1.697
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 12,
+   "max_growth_mm": 4.5,
+   "worst_at": [
+    0.238,
+    -0.007,
+    1.593
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "torn_edges": 12,
+   "max_growth_mm": 5.6,
+   "worst_at": [
+    0.306,
+    -0.001,
+    1.477
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 12,
+   "max_growth_mm": 4.6,
+   "worst_at": [
+    -0.249,
+    0.007,
+    1.597
+   ]
+  },
+  "Sleeve stitch Right 0.48": {
+   "torn_edges": 16,
+   "max_growth_mm": 5.9,
+   "worst_at": [
+    -0.3,
+    -0.008,
+    1.476
+   ]
+  },
+  "Sleeve stitch Right 0.65": {
+   "torn_edges": 4,
+   "max_growth_mm": 4.0,
+   "worst_at": [
+    -0.285,
+    0.001,
+    1.354
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 35,
+   "max_growth_mm": 10.6,
+   "worst_at": [
+    0.073,
+    -0.146,
+    1.09
+   ]
+  }
+ },
+ "273": {},
+ "300": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1410,
+   "max_growth_mm": 37.8,
+   "worst_at": [
+    0.133,
+    -0.241,
+    0.739
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 259,
+   "max_growth_mm": 25.7,
+   "worst_at": [
+    0.315,
+    0.024,
+    1.378
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 269,
+   "max_growth_mm": 25.5,
+   "worst_at": [
+    -0.314,
+    0.024,
+    1.378
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 6,
+   "max_growth_mm": 3.3,
+   "worst_at": [
+    -0.008,
+    0.085,
+    1.808
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 141,
+   "max_growth_mm": 34.0,
+   "worst_at": [
+    -0.13,
+    -0.239,
+    0.736
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 145,
+   "max_growth_mm": 38.3,
+   "worst_at": [
+    0.135,
+    -0.24,
+    0.74
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 221,
+   "max_growth_mm": 30.0,
+   "worst_at": [
+    -0.132,
+    -0.24,
+    0.709
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 56,
+   "max_growth_mm": 30.6,
+   "worst_at": [
+    0.079,
+    -0.082,
+    0.54
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 110,
+   "max_growth_mm": 14.4,
+   "worst_at": [
+    -0.206,
+    -0.084,
+    1.616
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 88,
+   "max_growth_mm": 15.3,
+   "worst_at": [
+    -0.173,
+    -0.09,
+    1.559
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 135,
+   "max_growth_mm": 15.7,
+   "worst_at": [
+    -0.191,
+    -0.089,
+    1.607
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 113,
+   "max_growth_mm": 14.8,
+   "worst_at": [
+    0.189,
+    -0.093,
+    1.602
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 100,
+   "max_growth_mm": 14.9,
+   "worst_at": [
+    0.186,
+    -0.095,
+    1.602
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 118,
+   "max_growth_mm": 11.9,
+   "worst_at": [
+    0.199,
+    -0.08,
+    1.64
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 12,
+   "max_growth_mm": 12.6,
+   "worst_at": [
+    -0.177,
+    -0.076,
+    1.425
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 44,
+   "max_growth_mm": 14.6,
+   "worst_at": [
+    0.187,
+    -0.078,
+    1.569
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 48,
+   "max_growth_mm": 10.0,
+   "worst_at": [
+    -0.174,
+    -0.047,
+    1.692
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.1,
+   "worst_at": [
+    0.224,
+    -0.041,
+    1.584
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "torn_edges": 8,
+   "max_growth_mm": 3.4,
+   "worst_at": [
+    0.275,
+    -0.051,
+    1.463
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.2,
+   "worst_at": [
+    -0.237,
+    -0.034,
+    1.587
+   ]
+  },
+  "Sleeve stitch Right 0.48": {
+   "torn_edges": 12,
+   "max_growth_mm": 3.9,
+   "worst_at": [
+    -0.265,
+    -0.055,
+    1.462
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 54,
+   "max_growth_mm": 29.8,
+   "worst_at": [
+    0.075,
+    -0.043,
+    0.531
+   ]
+  }
+ },
+ "313": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1812,
+   "max_growth_mm": 49.4,
+   "worst_at": [
+    0.145,
+    -0.237,
+    0.744
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 430,
+   "max_growth_mm": 46.4,
+   "worst_at": [
+    0.279,
+    0.017,
+    1.37
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 433,
+   "max_growth_mm": 45.9,
+   "worst_at": [
+    -0.279,
+    0.018,
+    1.37
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 19,
+   "max_growth_mm": 3.6,
+   "worst_at": [
+    -0.008,
+    0.084,
+    1.81
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 3,
+   "max_growth_mm": 3.9,
+   "worst_at": [
+    0.025,
+    0.065,
+    1.774
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 171,
+   "max_growth_mm": 44.6,
+   "worst_at": [
+    -0.141,
+    -0.236,
+    0.74
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 180,
+   "max_growth_mm": 50.0,
+   "worst_at": [
+    0.147,
+    -0.237,
+    0.745
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 277,
+   "max_growth_mm": 39.5,
+   "worst_at": [
+    -0.143,
+    -0.237,
+    0.713
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 58,
+   "max_growth_mm": 33.6,
+   "worst_at": [
+    0.079,
+    -0.067,
+    0.54
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 131,
+   "max_growth_mm": 20.2,
+   "worst_at": [
+    -0.22,
+    -0.063,
+    1.622
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 103,
+   "max_growth_mm": 20.9,
+   "worst_at": [
+    -0.178,
+    -0.084,
+    1.561
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 136,
+   "max_growth_mm": 21.7,
+   "worst_at": [
+    -0.202,
+    -0.073,
+    1.612
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 145,
+   "max_growth_mm": 20.6,
+   "worst_at": [
+    0.201,
+    -0.078,
+    1.606
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 119,
+   "max_growth_mm": 20.8,
+   "worst_at": [
+    0.198,
+    -0.08,
+    1.607
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 137,
+   "max_growth_mm": 16.6,
+   "worst_at": [
+    0.211,
+    -0.059,
+    1.646
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 40,
+   "max_growth_mm": 18.6,
+   "worst_at": [
+    -0.184,
+    -0.071,
+    1.426
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 76,
+   "max_growth_mm": 20.9,
+   "worst_at": [
+    0.195,
+    -0.068,
+    1.573
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 68,
+   "max_growth_mm": 14.2,
+   "worst_at": [
+    -0.181,
+    -0.032,
+    1.695
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 12,
+   "max_growth_mm": 3.9,
+   "worst_at": [
+    0.234,
+    -0.022,
+    1.588
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "torn_edges": 12,
+   "max_growth_mm": 4.7,
+   "worst_at": [
+    0.292,
+    -0.03,
+    1.465
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 12,
+   "max_growth_mm": 4.0,
+   "worst_at": [
+    -0.246,
+    -0.01,
+    1.591
+   ]
+  },
+  "Sleeve stitch Right 0.48": {
+   "torn_edges": 12,
+   "max_growth_mm": 4.6,
+   "worst_at": [
+    -0.295,
+    -0.028,
+    1.468
+   ]
+  },
+  "Sleeve stitch Right 0.65": {
+   "torn_edges": 12,
+   "max_growth_mm": 6.8,
+   "worst_at": [
+    -0.233,
+    -0.028,
+    1.376
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 54,
+   "max_growth_mm": 32.7,
+   "worst_at": [
+    0.075,
+    -0.026,
+    0.532
+   ]
+  }
+ },
+ "345": {},
+ "358": {
+  "01 | continuous quilted body": {
+   "torn_edges": 800,
+   "max_growth_mm": 35.0,
+   "worst_at": [
+    -0.28,
+    -0.075,
+    1.535
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 178,
+   "max_growth_mm": 10.1,
+   "worst_at": [
+    -0.296,
+    -0.022,
+    1.487
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 3,
+   "max_growth_mm": 3.3,
+   "worst_at": [
+    -0.204,
+    0.015,
+    1.77
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 89,
+   "max_growth_mm": 27.6,
+   "worst_at": [
+    -0.241,
+    -0.113,
+    1.527
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 77,
+   "max_growth_mm": 15.5,
+   "worst_at": [
+    -0.213,
+    -0.13,
+    1.569
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.5,
+   "worst_at": [
+    -0.221,
+    -0.007,
+    1.695
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 131,
+   "max_growth_mm": 26.8,
+   "worst_at": [
+    -0.3,
+    -0.044,
+    1.502
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 107,
+   "max_growth_mm": 26.1,
+   "worst_at": [
+    -0.299,
+    -0.041,
+    1.501
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 136,
+   "max_growth_mm": 28.4,
+   "worst_at": [
+    -0.279,
+    -0.065,
+    1.501
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 27,
+   "max_growth_mm": 17.3,
+   "worst_at": [
+    -0.2,
+    -0.076,
+    1.364
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 60,
+   "max_growth_mm": 22.2,
+   "worst_at": [
+    -0.264,
+    -0.064,
+    1.47
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 24,
+   "max_growth_mm": 23.1,
+   "worst_at": [
+    -0.292,
+    -0.031,
+    1.59
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 8,
+   "max_growth_mm": 3.3,
+   "worst_at": [
+    -0.293,
+    0.0,
+    1.47
+   ]
+  },
+  "Sleeve stitch Right 0.48": {
+   "torn_edges": 8,
+   "max_growth_mm": 3.5,
+   "worst_at": [
+    -0.286,
+    -0.036,
+    1.354
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.4,
+   "worst_at": [
+    -0.084,
+    -0.166,
+    1.781
+   ]
+  }
+ },
+ "378": {
+  "01 | continuous quilted body": {
+   "torn_edges": 864,
+   "max_growth_mm": 35.6,
+   "worst_at": [
+    -0.288,
+    -0.075,
+    1.528
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 161,
+   "max_growth_mm": 11.9,
+   "worst_at": [
+    -0.304,
+    -0.043,
+    1.373
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 10,
+   "max_growth_mm": 3.7,
+   "worst_at": [
+    -0.22,
+    0.009,
+    1.763
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 103,
+   "max_growth_mm": 28.3,
+   "worst_at": [
+    -0.249,
+    -0.114,
+    1.519
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 77,
+   "max_growth_mm": 15.7,
+   "worst_at": [
+    -0.222,
+    -0.133,
+    1.559
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 131,
+   "max_growth_mm": 27.8,
+   "worst_at": [
+    -0.309,
+    -0.044,
+    1.496
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 109,
+   "max_growth_mm": 27.1,
+   "worst_at": [
+    -0.308,
+    -0.042,
+    1.494
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 142,
+   "max_growth_mm": 29.3,
+   "worst_at": [
+    -0.288,
+    -0.066,
+    1.493
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 28,
+   "max_growth_mm": 20.8,
+   "worst_at": [
+    -0.207,
+    -0.079,
+    1.359
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 60,
+   "max_growth_mm": 23.2,
+   "worst_at": [
+    -0.273,
+    -0.066,
+    1.462
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 24,
+   "max_growth_mm": 23.5,
+   "worst_at": [
+    -0.297,
+    -0.03,
+    1.581
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 8,
+   "max_growth_mm": 3.2,
+   "worst_at": [
+    -0.307,
+    -0.003,
+    1.462
+   ]
+  },
+  "Sleeve stitch Right 0.48": {
+   "torn_edges": 8,
+   "max_growth_mm": 4.3,
+   "worst_at": [
+    -0.312,
+    -0.046,
+    1.35
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.8,
+   "worst_at": [
+    -0.103,
+    -0.174,
+    1.771
+   ]
+  }
+ },
+ "412": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1539,
+   "max_growth_mm": 34.6,
+   "worst_at": [
+    0.168,
+    -0.136,
+    1.569
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 194,
+   "max_growth_mm": 9.0,
+   "worst_at": [
+    0.224,
+    -0.031,
+    1.481
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 192,
+   "max_growth_mm": 9.0,
+   "worst_at": [
+    -0.218,
+    -0.051,
+    1.541
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 1,
+   "max_growth_mm": 3.4,
+   "worst_at": [
+    0.091,
+    -0.08,
+    1.721
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 82,
+   "max_growth_mm": 27.1,
+   "worst_at": [
+    -0.158,
+    -0.145,
+    1.553
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 78,
+   "max_growth_mm": 28.2,
+   "worst_at": [
+    0.162,
+    -0.142,
+    1.552
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 144,
+   "max_growth_mm": 17.6,
+   "worst_at": [
+    0.139,
+    -0.155,
+    1.583
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 2,
+   "max_growth_mm": 4.3,
+   "worst_at": [
+    -0.088,
+    -0.064,
+    1.718
+   ]
+  },
+  "10 | rear pocket | unquilted outer panel": {
+   "torn_edges": 2,
+   "max_growth_mm": 4.8,
+   "worst_at": [
+    0.006,
+    0.122,
+    0.212
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 131,
+   "max_growth_mm": 25.7,
+   "worst_at": [
+    -0.222,
+    -0.077,
+    1.554
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 106,
+   "max_growth_mm": 25.3,
+   "worst_at": [
+    -0.24,
+    -0.06,
+    1.581
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 136,
+   "max_growth_mm": 27.5,
+   "worst_at": [
+    -0.203,
+    -0.097,
+    1.546
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 149,
+   "max_growth_mm": 25.6,
+   "worst_at": [
+    0.203,
+    -0.1,
+    1.54
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 122,
+   "max_growth_mm": 26.0,
+   "worst_at": [
+    0.202,
+    -0.102,
+    1.54
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 139,
+   "max_growth_mm": 22.8,
+   "worst_at": [
+    0.217,
+    -0.081,
+    1.58
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 32,
+   "max_growth_mm": 15.8,
+   "worst_at": [
+    0.155,
+    0.021,
+    1.402
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 96,
+   "max_growth_mm": 23.9,
+   "worst_at": [
+    0.192,
+    -0.094,
+    1.513
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 52,
+   "max_growth_mm": 23.4,
+   "worst_at": [
+    -0.194,
+    -0.08,
+    1.641
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 8,
+   "max_growth_mm": 3.7,
+   "worst_at": [
+    0.219,
+    -0.028,
+    1.53
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 8,
+   "max_growth_mm": 3.5,
+   "worst_at": [
+    -0.22,
+    -0.026,
+    1.531
+   ]
+  },
+  "10 | rear pocket | double mouth topstitch": {
+   "torn_edges": 18,
+   "max_growth_mm": 5.2,
+   "worst_at": [
+    -0.009,
+    0.143,
+    0.456
+   ]
+  },
+  "10 | rear pocket | side and lower attachment stitches": {
+   "torn_edges": 12,
+   "max_growth_mm": 8.1,
+   "worst_at": [
+    -0.005,
+    0.123,
+    0.214
+   ]
+  }
+ },
+ "450": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1638,
+   "max_growth_mm": 64.1,
+   "worst_at": [
+    0.167,
+    -0.072,
+    1.447
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 667,
+   "max_growth_mm": 39.2,
+   "worst_at": [
+    0.187,
+    0.242,
+    1.444
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 658,
+   "max_growth_mm": 38.8,
+   "worst_at": [
+    -0.186,
+    0.242,
+    1.445
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 3,
+   "max_growth_mm": 7.4,
+   "worst_at": [
+    0.091,
+    0.018,
+    1.75
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 97,
+   "max_growth_mm": 28.6,
+   "worst_at": [
+    -0.157,
+    -0.082,
+    1.621
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 92,
+   "max_growth_mm": 30.1,
+   "worst_at": [
+    0.161,
+    -0.077,
+    1.619
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 150,
+   "max_growth_mm": 17.0,
+   "worst_at": [
+    0.137,
+    -0.088,
+    1.647
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 5,
+   "max_growth_mm": 8.4,
+   "worst_at": [
+    -0.088,
+    0.039,
+    1.747
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 141,
+   "max_growth_mm": 30.0,
+   "worst_at": [
+    -0.218,
+    -0.002,
+    1.629
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 114,
+   "max_growth_mm": 33.7,
+   "worst_at": [
+    -0.176,
+    -0.06,
+    1.564
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 142,
+   "max_growth_mm": 32.2,
+   "worst_at": [
+    -0.2,
+    -0.027,
+    1.617
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 157,
+   "max_growth_mm": 31.3,
+   "worst_at": [
+    0.2,
+    -0.029,
+    1.611
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 130,
+   "max_growth_mm": 31.5,
+   "worst_at": [
+    0.2,
+    -0.03,
+    1.611
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 143,
+   "max_growth_mm": 24.3,
+   "worst_at": [
+    0.166,
+    -0.073,
+    1.57
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 48,
+   "max_growth_mm": 37.9,
+   "worst_at": [
+    -0.179,
+    -0.028,
+    1.433
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 72,
+   "max_growth_mm": 37.1,
+   "worst_at": [
+    0.192,
+    -0.025,
+    1.578
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 44,
+   "max_growth_mm": 14.9,
+   "worst_at": [
+    -0.186,
+    -0.025,
+    1.693
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 16,
+   "max_growth_mm": 6.3,
+   "worst_at": [
+    0.216,
+    0.068,
+    1.612
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "torn_edges": 30,
+   "max_growth_mm": 10.3,
+   "worst_at": [
+    0.244,
+    0.151,
+    1.509
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 16,
+   "max_growth_mm": 6.4,
+   "worst_at": [
+    -0.217,
+    0.072,
+    1.614
+   ]
+  },
+  "Sleeve stitch Right 0.48": {
+   "torn_edges": 24,
+   "max_growth_mm": 11.0,
+   "worst_at": [
+    -0.245,
+    0.157,
+    1.513
+   ]
+  },
+  "Sleeve stitch Right 0.65": {
+   "torn_edges": 8,
+   "max_growth_mm": 4.7,
+   "worst_at": [
+    -0.202,
+    0.194,
+    1.398
+   ]
+  }
+ },
+ "488": {
+  "01 | continuous quilted body": {
+   "torn_edges": 1612,
+   "max_growth_mm": 63.3,
+   "worst_at": [
+    0.162,
+    -0.075,
+    1.447
+   ]
+  },
+  "02 | Left | badge arm quilted sleeve": {
+   "torn_edges": 672,
+   "max_growth_mm": 39.0,
+   "worst_at": [
+    0.173,
+    0.234,
+    1.462
+   ]
+  },
+  "02 | Right quilted sleeve": {
+   "torn_edges": 475,
+   "max_growth_mm": 30.0,
+   "worst_at": [
+    -0.233,
+    0.141,
+    1.351
+   ]
+  },
+  "04 | hood outer shell": {
+   "torn_edges": 4,
+   "max_growth_mm": 3.3,
+   "worst_at": [
+    -0.077,
+    0.067,
+    1.801
+   ]
+  },
+  "04 | hood dark inner lining": {
+   "torn_edges": 2,
+   "max_growth_mm": 6.4,
+   "worst_at": [
+    0.063,
+    -0.006,
+    1.75
+   ]
+  },
+  "06 | V zipper tape -1": {
+   "torn_edges": 102,
+   "max_growth_mm": 29.1,
+   "worst_at": [
+    -0.178,
+    -0.079,
+    1.603
+   ]
+  },
+  "06 | V zipper tape 1": {
+   "torn_edges": 95,
+   "max_growth_mm": 30.6,
+   "worst_at": [
+    0.137,
+    -0.091,
+    1.621
+   ]
+  },
+  "06 | zipper teeth": {
+   "torn_edges": 157,
+   "max_growth_mm": 17.4,
+   "worst_at": [
+    0.112,
+    -0.103,
+    1.647
+   ]
+  },
+  "Neck inner facing": {
+   "torn_edges": 5,
+   "max_growth_mm": 6.8,
+   "worst_at": [
+    -0.112,
+    0.038,
+    1.737
+   ]
+  },
+  "Chest pocket -1 | woven zipper tapes": {
+   "torn_edges": 141,
+   "max_growth_mm": 30.1,
+   "worst_at": [
+    -0.237,
+    0.002,
+    1.601
+   ]
+  },
+  "Chest pocket -1 | narrow sewn fabric welts": {
+   "torn_edges": 114,
+   "max_growth_mm": 31.2,
+   "worst_at": [
+    -0.195,
+    -0.06,
+    1.541
+   ]
+  },
+  "Chest pocket -1 | closed staggered polymer teeth": {
+   "torn_edges": 142,
+   "max_growth_mm": 32.0,
+   "worst_at": [
+    -0.22,
+    -0.024,
+    1.591
+   ]
+  },
+  "Chest pocket 1 | woven zipper tapes": {
+   "torn_edges": 157,
+   "max_growth_mm": 31.8,
+   "worst_at": [
+    0.179,
+    -0.043,
+    1.617
+   ]
+  },
+  "Chest pocket 1 | narrow sewn fabric welts": {
+   "torn_edges": 130,
+   "max_growth_mm": 32.0,
+   "worst_at": [
+    0.178,
+    -0.044,
+    1.617
+   ]
+  },
+  "Chest pocket 1 | closed staggered polymer teeth": {
+   "torn_edges": 143,
+   "max_growth_mm": 24.7,
+   "worst_at": [
+    0.146,
+    -0.087,
+    1.573
+   ]
+  },
+  "Body seam 1.315": {
+   "torn_edges": 44,
+   "max_growth_mm": 30.1,
+   "worst_at": [
+    -0.187,
+    -0.044,
+    1.414
+   ]
+  },
+  "Body seam 1.465": {
+   "torn_edges": 92,
+   "max_growth_mm": 37.6,
+   "worst_at": [
+    0.172,
+    -0.039,
+    1.584
+   ]
+  },
+  "Body seam 1.595": {
+   "torn_edges": 44,
+   "max_growth_mm": 19.1,
+   "worst_at": [
+    -0.203,
+    -0.005,
+    1.676
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.31": {
+   "torn_edges": 20,
+   "max_growth_mm": 6.4,
+   "worst_at": [
+    0.195,
+    0.053,
+    1.623
+   ]
+  },
+  "Sleeve stitch Left | badge arm 0.48": {
+   "torn_edges": 28,
+   "max_growth_mm": 10.2,
+   "worst_at": [
+    0.229,
+    0.142,
+    1.526
+   ]
+  },
+  "Sleeve stitch Right 0.31": {
+   "torn_edges": 12,
+   "max_growth_mm": 5.2,
+   "worst_at": [
+    -0.238,
+    0.062,
+    1.571
+   ]
+  },
+  "Sleeve stitch Right 0.48": {
+   "torn_edges": 20,
+   "max_growth_mm": 7.4,
+   "worst_at": [
+    -0.279,
+    0.092,
+    1.45
+   ]
+  },
+  "Hood opening | bound fabric edge": {
+   "torn_edges": 2,
+   "max_growth_mm": 3.6,
+   "worst_at": [
+    0.029,
+    -0.123,
+    1.81
+   ]
+  }
+ },
+ "520": {}
+}
