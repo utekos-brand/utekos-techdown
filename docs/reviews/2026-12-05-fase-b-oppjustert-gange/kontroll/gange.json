@@ -1,0 +1,27 @@
+{
+ "blend": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r7-oppjustert-gange.blend",
+ "floor_z": 0.3765717148780823,
+ "frames": [
+  400,
+  611
+ ],
+ "stance_foot_max_slip_mm": {
+  "l": 1.77,
+  "r": 7.96
+ },
+ "lowest_point_above_floor_mm": {
+  "worst_frame": 417,
+  "mm": -21.14
+ },
+ "hem_above_floor_cm": {
+  "400": 0.4,
+  "520": 22.8,
+  "533": 22.8,
+  "548": 21.7,
+  "563": 21.7,
+  "578": 21.7,
+  "593": 22.8,
+  "611": 22.8
+ },
+ "requirement": "slip < 2 mm per frame; nothing below the floor (> -1 mm)"
+}

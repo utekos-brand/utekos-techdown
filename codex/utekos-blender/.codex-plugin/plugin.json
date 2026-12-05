@@ -1,0 +1,23 @@
+{
+  "name": "utekos-blender",
+  "version": "0.1.0",
+  "description": "Blender MCP (Blender Lab) for Codex, with the working rules of the Utekos TechDown project.",
+  "author": {
+    "name": "Utekos / KELC"
+  },
+  "keywords": ["blender", "mcp", "techdown", "utekos", "3d"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Utekos Blender",
+    "shortDescription": "Live Blender inspection and scripting through the Blender Lab MCP server.",
+    "longDescription": "Connects Codex to a running Blender (5.x) with the Blender Lab MCP add-on enabled: scene and data-block summaries, object details, Python execution, API and manual search, viewport renders and screenshots. The bundled skill carries the Blender MCP server's own usage rules and the Utekos TechDown rules (identity lock, headless build chain, no unconfirmed destructive edits).",
+    "developerName": "Utekos / KELC",
+    "category": "Coding",
+    "capabilities": ["Read", "Analyze"],
+    "defaultPrompt": [
+      "Use $utekos-blender to inspect the open Blender file before changing anything.",
+      "Use $utekos-blender to continue the TechDown handoff in docs/overlevering."
+    ]
+  }
+}

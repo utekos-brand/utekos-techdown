@@ -29,7 +29,8 @@ export function installZipperDrag(canvas, camera, controls, model, timeline, onC
   };
   function pick(event) {
     const segment = zipperSegment(timeline.time);
-    if (!segment || !paths.has(segment.closed) || document.body.classList.contains('guide-active')) return null;
+    if (!segment || !paths.has(segment.closed) || document.body.classList.contains('guide-active')
+        || document.body.classList.contains('motion-active')) return null;
     const rect = canvas.getBoundingClientRect();
     let radius = event.pointerType === 'touch' ? 26 : 16;
     let match = null;

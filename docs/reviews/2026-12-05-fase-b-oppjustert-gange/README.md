@@ -1,6 +1,6 @@
 # Fase B, bevegelse 2: oppjustert med gange. Storyboard til godkjenning
 
-5. desember 2026, Claude (økten «Utekos Fit Studio chat»). Status: **Til vurdering (storyboard).** Ingenting er bygget. Byggingen starter når prosjekteier har godkjent storyboardet.
+5. desember 2026, Claude (økten «Utekos Fit Studio chat»). Status: **Bygget, til vurdering.** Prosjekteier godkjente storyboardet, løftet til ca. 23 cm og fire skritt på ca. 45 cm («Ja, godkjent»). Resultatet står under [Bygget](#bygget).
 
 Prosjekteier bestilte følgende 4. desember: «Heve plagget ved å ta tak i sidene og løfte det litt opp fra bakken og litt lenger opp på hoftene, stramme snoren på siden og se hvordan plagget danner en slags poseformet form [...] og demonstrerer at føttene nå har mobilitet og enkelt kan spasere uten å snuble og ha rekkevidde per skritt.»
 

@@ -11,6 +11,7 @@ import {createBackLength} from './back-length.mjs';
 
 import {installModeGuide} from './mode-guide.mjs';
 import {createWaistAdjustment} from './waist.mjs';
+import {installMotions, motionBounds, createFloor} from './motions.mjs';
 
 const scene = new THREE.Scene();
 const waistRange = document.querySelector('#waist-range');
@@ -21,6 +22,7 @@ let backLength = null;
 let guide;
 let draggableFront = false;
 let frames = 0;
+let motions = null;
 scene.background = new THREE.Color('#f0eee9');
 const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, .01, 100);
 function createRenderer() {
@@ -92,6 +94,12 @@ let poseBounds;
 let framedLength;
 function frameGarment() {
   if (!wholeView || !loadedModel) return;
+  const motion = motions?.active;
+  if (motion) {
+    // Hele bevegelsen (figuren går fram) får plass, så kameraet står stille under avspillingen.
+    setView(camera, controls, fitProductView(motion.gltf.scene, camera, VIEW_PRESETS[wholeView], motion.bounds));
+    return;
+  }
   setView(camera, controls, fitProductView(loadedModel, camera, VIEW_PRESETS[wholeView], poseBounds()));
   framedLength = backLength ? Math.round(backLength.measure()) : undefined;
 }
@@ -238,13 +246,49 @@ waistRange.oninput = () => {
   waistRange.setAttribute('aria-valuetext',value === 0 ? 'Slakk' : value === 100 ? 'Stram' : value + ' prosent');
   updateMotion(); draw();
 };
+const cordColor = model => model.traverse(mesh => {
+  for (const material of [].concat(mesh.material ?? [])) {
+    if (/^(Zipper grip cords \| orange braid|Physical zipper cords \| orange from reference)\./.test(material.name)) material.color.set('#e35205');
+  }
+});
+function setupMotions() {
+  motions = installMotions({
+    motions: window.MOTIONS ?? [],
+    elements: {container: document.querySelector('#motions'), buttons: document.querySelector('#motion-buttons'),
+      player: document.querySelector('#motion-player'), step: document.querySelector('#motion-step'),
+      range: document.querySelector('#motion-range'), play: document.querySelector('#motion-play'),
+      leave: document.querySelector('#motion-exit'), status: document.querySelector('#status')},
+    load: loadVisitorModel,
+    prepare(gltf, motionTimeline, motion) {
+      cordColor(gltf.scene);
+      const bounds = motionBounds(motionTimeline, trackPoseBounds(gltf.scene));
+      return {bounds, floor: createFloor(motion.floorY, bounds)};
+    },
+    enter(active) {
+      if (document.body.classList.contains('guide-active')) document.querySelector('#guide-close').click();
+      timeline?.pause();
+      revealCord = false;
+      loadedModel.visible = false;
+      scene.add(active.gltf.scene, active.floor);
+      // Med gulv går kameraet aldri under vannrett (føttene står på gulvet).
+      controls.maxPolarAngle = Math.PI / 2;
+      wholeView = 'reset';
+      frameGarment();
+    },
+    exit(active) {
+      scene.remove(active.gltf.scene, active.floor);
+      loadedModel.visible = true;
+      controls.maxPolarAngle = Math.PI;
+      wholeView = 'reset';
+      queueMicrotask(() => { frameGarment(); updateHint(); updateMotion(); draw(); });
+    },
+    redraw: () => draw(),
+    reducedMotion,
+  });
+}
 const loaded = gltf => {
   loadedModel = gltf.scene;
-  loadedModel.traverse(mesh => {
-    for (const material of [].concat(mesh.material ?? [])) {
-      if (/^(Zipper grip cords \| orange braid|Physical zipper cords \| orange from reference)\./.test(material.name)) material.color.set('#e35205');
-    }
-  });
+  cordColor(loadedModel);
   poseBounds = trackPoseBounds(loadedModel);
   scene.add(gltf.scene);
   if (gltf.animations.length) {
@@ -264,6 +308,7 @@ const loaded = gltf => {
     });
     document.querySelector('#raised-controls').hidden = !hasRaised(timeline);
     document.querySelector('#motion').hidden = false;
+    setupMotions();
     document.body.classList.add('motion-enabled');
     updateMotion();
   }
@@ -374,7 +419,8 @@ renderer.setAnimationLoop(time=>{
   const delta = lastTime === null ? 0 : Math.min(.1, Math.max(0, (time-lastTime)/1000));
   lastTime = time;
   controls.update();
-  if (timeline?.playing) { timeline.tick(delta); updateMotion(); draw(); }
+  if (motions?.tick(delta)) draw();
+  else if (timeline?.playing) { timeline.tick(delta); updateMotion(); draw(); }
 });
 // Fast kamera for dokumenterte kontrollbilder (three.js-koordinater: Y opp, -Z bak).
 window.reviewView = (position,target) => { wholeView = null; setView(camera, controls, {position,target}); draw(); };
@@ -384,6 +430,9 @@ window.reviewDiagnostics = () => ({frames,drawCalls:renderer.info.render.calls,t
   size:renderer.getSize(new THREE.Vector2()).toArray(),visibility:document.visibilityState,
   waist:waist?.amount,
   backLengthCm: backLength?.measure(),
+  motion: motions?.active ? {id: motions.active.motion.id, time: motions.active.timeline.time,
+    duration: motions.active.timeline.duration, playing: motions.active.timeline.playing,
+    step: document.querySelector('#motion-step').textContent} : null,
   animation:timeline?{time:timeline.time,duration:timeline.duration,playing:timeline.playing,step:stepLabel(timeline.time,false,hasRaised(timeline))}:null});
 if(location.search.includes('diagnostic')){
   const status=document.createElement('pre');status.style='position:absolute;left:24px;top:110px;z-index:10;font-size:12px;background:#f0eee9;max-width:50vw;white-space:pre-wrap';

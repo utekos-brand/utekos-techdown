@@ -2,6 +2,7 @@
 node_modules/
 /build
 /animation
+/motions
 /.deliveries/
 __pycache__/
 *.py[cod]

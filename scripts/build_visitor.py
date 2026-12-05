@@ -9,21 +9,43 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Bevegelser (fase B) som viseren kan laste ved behov, i den rekkefølgen knappene vises.
+MOTION_LABELS = {'oppjustert-gange': 'Oppjustert og gå'}
 
 
-def build(source, output, *, mode_review=False, standalone=False):
+def pack(source, folder, prefix):
+    """Pakk én animert GLB som besøksfil: kvantiserte bevegelser, validert, gzip med innholdshash i navnet."""
+    glb = folder / f'{prefix}.glb'
+    for script, args in [('pack-visitor-model.mjs', [source, glb]), ('validate_glb.cjs', [glb])]:
+        subprocess.run(['node', ROOT / 'scripts' / script, *args], check=True)
+    compressed = gzip.compress(glb.read_bytes(), compresslevel=9, mtime=0)
+    return f'{prefix}-{hashlib.sha256(compressed).hexdigest()[:12]}.bin', compressed
+
+
+def motion_entry(delivery, folder):
+    """En levert bevegelse (motions/<navn>) blir én .bin og én oppføring i window.MOTIONS."""
+    meta = json.loads((delivery / 'animation-export.json').read_text())
+    motion = meta['motion']
+    if motion not in MOTION_LABELS:
+        raise SystemExit(f'Unknown motion {motion!r}; add its button label to MOTION_LABELS')
+    for check in ('animation-validation.json', 'three-animation-validation.json'):
+        if not (delivery / check).is_file():
+            raise SystemExit(f'{delivery} is not a verified delivery (missing {check})')
+    name, compressed = pack(delivery / 'techdown.glb', folder, motion)
+    return name, compressed, {'id': motion, 'label': MOTION_LABELS[motion], 'url': name,
+                              'frames': meta['frames'][1], 'floorY': round(meta['floor_z'], 5),
+                              'steps': meta['steps']}
+
+
+def build(source, output, *, mode_review=False, standalone=False, motions=()):
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
-        glb = folder / 'techdown.glb'
         bundle = folder / 'viewer.js'
-        for script, args in [
-            ('pack-visitor-model.mjs', [source, glb]),
-            ('validate_glb.cjs', [glb]),
-            ('bundle_viewer.mjs', [bundle]),
-        ]:
-            subprocess.run(['node', ROOT / 'scripts' / script, *args], check=True)
-        compressed = gzip.compress(glb.read_bytes(), compresslevel=9, mtime=0)
-        name = f'liten-{hashlib.sha256(compressed).hexdigest()[:12]}.bin'
+        name, compressed = pack(source, folder, 'liten')
+        subprocess.run(['node', ROOT / 'scripts' / 'bundle_viewer.mjs', bundle], check=True)
+        packed = [motion_entry(Path(m), folder) for m in motions]
+        if mode_review and packed:
+            raise SystemExit('The mode review embeds one model; build motions into the site instead')
         font = ROOT / 'assets/fonts/GoogleSansFlex120pt-Latin.woff2'
         html = (ROOT / 'web/template.html').read_text()
         back_link = '/handlehjelp/storrelsesguide#techdown-3d'
@@ -38,6 +60,7 @@ def build(source, output, *, mode_review=False, standalone=False):
         for token, value in {
             '__FONT__': base64.b64encode(font.read_bytes()).decode(),
             '__MODEL__': '', '__MODEL_URL__': model_url,
+            '__MOTIONS__': json.dumps([entry for _, _, entry in packed], ensure_ascii=False).replace('</', '<\\/'),
             '__EXPOSURE__': str(json.loads((ROOT / 'product.json').read_text())['presentation']['web_exposure']),
             '__SCRIPT__': bundle.read_text(),
         }.items():
@@ -47,6 +70,9 @@ def build(source, output, *, mode_review=False, standalone=False):
             (output / 'modusskifte.html').write_text(html)
         else:
             (output / name).write_bytes(compressed)
+            for motion_name, motion_bytes, _ in packed:
+                (output / motion_name).write_bytes(motion_bytes)
+                print(f'{motion_name}: {len(motion_bytes):,} bytes')
             (output / ('index.html' if standalone else 'viser.html')).write_text(html)
         print(f'{name}: {len(compressed):,} bytes')
 
@@ -58,5 +84,7 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--mode-review', action='store_true', help='Build a standalone local review with interactive grips')
     mode.add_argument('--standalone', action='store_true', help='Build the standalone website homepage')
+    parser.add_argument('--motion', type=Path, action='append', default=[],
+                        help='Verified motion delivery (motions/<name>) to load on demand; repeatable')
     args = parser.parse_args()
-    build(args.source, args.output, mode_review=args.mode_review, standalone=args.standalone)
+    build(args.source, args.output, mode_review=args.mode_review, standalone=args.standalone, motions=args.motion)

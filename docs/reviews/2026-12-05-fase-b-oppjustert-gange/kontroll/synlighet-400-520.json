@@ -1,0 +1,267 @@
+{
+ "blend": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r7-oppjustert-gange.blend",
+ "frames": {
+  "400": {
+   "garment_lowest_z": 0.381,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "404": {
+   "garment_lowest_z": 0.375,
+   "open_front": false,
+   "forbidden_views": {
+    "30,35": {
+     "pixels": 2,
+     "z_range": [
+      1.613,
+      1.616
+     ]
+    },
+    "330,35": {
+     "pixels": 2,
+     "z_range": [
+      1.613,
+      1.616
+     ]
+    }
+   },
+   "forbidden_pixels": 4
+  },
+  "408": {
+   "garment_lowest_z": 0.369,
+   "open_front": false,
+   "forbidden_views": {
+    "30,35": {
+     "pixels": 1,
+     "z_range": [
+      1.557,
+      1.557
+     ]
+    }
+   },
+   "forbidden_pixels": 1
+  },
+  "412": {
+   "garment_lowest_z": 0.369,
+   "open_front": false,
+   "forbidden_views": {
+    "30,35": {
+     "pixels": 1,
+     "z_range": [
+      1.557,
+      1.557
+     ]
+    }
+   },
+   "forbidden_pixels": 1
+  },
+  "416": {
+   "garment_lowest_z": 0.369,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "420": {
+   "garment_lowest_z": 0.373,
+   "open_front": false,
+   "forbidden_views": {
+    "30,35": {
+     "pixels": 1,
+     "z_range": [
+      1.563,
+      1.563
+     ]
+    }
+   },
+   "forbidden_pixels": 1
+  },
+  "424": {
+   "garment_lowest_z": 0.383,
+   "open_front": false,
+   "forbidden_views": {
+    "30,35": {
+     "pixels": 4,
+     "z_range": [
+      1.576,
+      1.588
+     ]
+    },
+    "330,35": {
+     "pixels": 2,
+     "z_range": [
+      1.579,
+      1.585
+     ]
+    }
+   },
+   "forbidden_pixels": 6
+  },
+  "428": {
+   "garment_lowest_z": 0.397,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "432": {
+   "garment_lowest_z": 0.413,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "436": {
+   "garment_lowest_z": 0.43,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "440": {
+   "garment_lowest_z": 0.484,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "444": {
+   "garment_lowest_z": 0.534,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "448": {
+   "garment_lowest_z": 0.574,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "452": {
+   "garment_lowest_z": 0.599,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "456": {
+   "garment_lowest_z": 0.605,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "460": {
+   "garment_lowest_z": 0.605,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "464": {
+   "garment_lowest_z": 0.603,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "468": {
+   "garment_lowest_z": 0.602,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "472": {
+   "garment_lowest_z": 0.601,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "476": {
+   "garment_lowest_z": 0.601,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "480": {
+   "garment_lowest_z": 0.601,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "484": {
+   "garment_lowest_z": 0.601,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "488": {
+   "garment_lowest_z": 0.601,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "492": {
+   "garment_lowest_z": 0.602,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "496": {
+   "garment_lowest_z": 0.603,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "500": {
+   "garment_lowest_z": 0.605,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "504": {
+   "garment_lowest_z": 0.605,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "508": {
+   "garment_lowest_z": 0.605,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "512": {
+   "garment_lowest_z": 0.605,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "516": {
+   "garment_lowest_z": 0.605,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "520": {
+   "garment_lowest_z": 0.605,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  }
+ },
+ "resolution": [
+  450,
+  600
+ ],
+ "floor_z": 0.3765717148780823,
+ "elevations": [
+  5,
+  10,
+  35
+ ],
+ "allowed_bone_prefixes": [
+  "head",
+  "neck",
+  "hand",
+  "thumb",
+  "index",
+  "middle",
+  "ring",
+  "pinky"
+ ],
+ "requirement": "0 forbidden pixels",
+ "forbidden_pixels_total": 13
+}

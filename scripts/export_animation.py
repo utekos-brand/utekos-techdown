@@ -23,8 +23,23 @@ CONFIG = json.loads((ROOT / 'product.json').read_text())
 scene = bpy.context.scene
 # Oppjustert-studien legger bilde 400–520 etter omstillingen, med mannekeng og skjelett (hud).
 figure_study = bool(scene.get('oppjustert_figur'))
-last_frame = 520 if figure_study else 345 if scene.get('liten_back_length') else 273
-assert scene.frame_start == 1 and scene.frame_end == last_frame, 'Unexpected product timeline'
+# En bevegelsesfil (fase B) har én bevegelse i bildene scene['bevegelse_bilder'] = [første, siste]. Den eksporteres
+# som egen GLB med bilde 1..n, og grunnformen tas i første bilde med de animerte formnøklene på null.
+motion = scene.get('bevegelse')
+if motion:
+    first_frame, last_frame = (int(v) for v in scene['bevegelse_bilder'])
+    assert figure_study and scene.frame_start == 1 and scene.frame_end == last_frame and 1 < first_frame < last_frame, 'Unexpected motion timeline'
+else:
+    first_frame = 1
+    last_frame = 520 if figure_study else 345 if scene.get('liten_back_length') else 273
+    assert scene.frame_start == 1 and scene.frame_end == last_frame, 'Unexpected product timeline'
+
+
+def out(frame):
+    """Bildenummer i GLB-en: produktets tidslinje er uendret, en bevegelse starter i bilde 1."""
+    return frame - first_frame + 1
+
+
 assert 'P3b | aktiv' in bpy.data.objects['Utekos TechDown - Havdyp']
 original_frame = scene.frame_current
 scene.frame_set(1)
@@ -53,7 +68,7 @@ skin_modifiers = [m for o in objects for m in o.modifiers if m.type == 'ARMATURE
 for m in skin_modifiers:
     m.show_viewport = False
 bpy.context.view_layer.update()
-frames = list(range(1, last_frame + 1))
+frames = list(range(first_frame, last_frame + 1))
 weights, transforms, curve_poses = {}, {}, {}
 pose_frames = {}
 
@@ -73,8 +88,8 @@ def coords(mesh):
 def adaptive_frames(poses):
     """Bound linear interpolation error at every native frame, per vertex."""
     tolerance = CONFIG['animation_review']['pose_interpolation_error_model_units']
-    selected = {1,last_frame}
-    stack = [(1,last_frame)]
+    selected = {first_frame,last_frame}
+    stack = [(first_frame,last_frame)]
     while stack:
         first,last = stack.pop()
         if last-first <= 1:
@@ -113,10 +128,10 @@ for frame in frames:
             mesh = evaluated_mesh(obj)
             curve_poses[obj.name][frame] = coords(mesh)
             bpy.data.meshes.remove(mesh)
-scene.frame_set(1)
+scene.frame_set(first_frame)
 export_scene = bpy.data.scenes.new('P3c | controlled product animation')
 export_scene.render.fps = 24
-export_scene.frame_start, export_scene.frame_end = 1, last_frame
+export_scene.frame_start, export_scene.frame_end = 1, out(last_frame)
 materials = ExportMaterials()
 copies, details = {}, {}
 rig_copy = None
@@ -136,10 +151,34 @@ if rig:
             previous = rotation.copy()
             pb.location, pb.rotation_quaternion, pb.scale = location, rotation, scale
             for path in ['location', 'rotation_quaternion', 'scale']:
-                pb.keyframe_insert(data_path=path, frame=frame)
+                pb.keyframe_insert(data_path=path, frame=out(frame))
     bpy.context.window.scene = scene
-for obj in objects:
+
+
+def motion_basis_mesh(obj):
+    """Grunnform for en bevegelse: første bilde, med formnøklene som endres i bevegelsen satt til null."""
+    keys = obj.data.shape_keys
+    animated = {name for name, values in weights.get(obj.name, {}).items() if max(values) != min(values)}
+    if not (motion and animated and obj.name not in curve_poses):
+        return evaluated_mesh(obj)
+    muted = [(fc, fc.mute) for fc in keys.animation_data.drivers] if keys.animation_data else []
+    saved = {name: keys.key_blocks[name].value for name in animated}
+    for fc, _ in muted:
+        fc.mute = True
+    for name in animated:
+        keys.key_blocks[name].value = 0
+    bpy.context.view_layer.update()
     mesh = evaluated_mesh(obj)
+    for name, value in saved.items():
+        keys.key_blocks[name].value = value
+    for fc, value in muted:
+        fc.mute = value
+    bpy.context.view_layer.update()
+    return mesh
+
+
+for obj in objects:
+    mesh = motion_basis_mesh(obj)
     mesh.materials.clear()
     for mat in obj.data.materials:
         mesh.materials.append(materials.copy(mat))
@@ -184,7 +223,7 @@ for obj in objects:
             for index, key in enumerate(targets):
                 for frame in curve_frames:
                     key.value = float(frame_targets[frame] == index)
-                    key.keyframe_insert(data_path='value', frame=frame)
+                    key.keyframe_insert(data_path='value', frame=out(frame))
                 key.value = 0
         else:
             keys = obj.data.shape_keys
@@ -209,7 +248,7 @@ for obj in objects:
                 target.data.foreach_set('co', basis_coords + displacement)
                 for frame, value in zip(frames, values):
                     target.value = value
-                    target.keyframe_insert(data_path='value', frame=frame)
+                    target.keyframe_insert(data_path='value', frame=out(frame))
                 target.value = 0
                 source_key.value = 0
             for name, value in saved.items():
@@ -238,7 +277,7 @@ for obj in objects:
             previous = rotation.copy()
             copy.location, copy.rotation_quaternion, copy.scale = location, rotation, scale
             for path in ['location', 'rotation_quaternion', 'scale']:
-                copy.keyframe_insert(data_path=path, frame=frame)
+                copy.keyframe_insert(data_path=path, frame=out(frame))
     details[obj.name] = {'morph_targets': len(copy.data.shape_keys.key_blocks)-1 if copy.data.shape_keys else 0,
                         'transform_animation': moving, 'skinned': obj.name in skinned, 'vertices': len(mesh.vertices)}
     print(obj.name, details[obj.name], flush=True)
@@ -269,7 +308,9 @@ scene.frame_set(original_frame)
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'techdown.blend'), compress=True)
 (OUT/'animation-export.json').write_text(json.dumps({'source': str(SOURCE.relative_to(ROOT)),
     'source_sha256': hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
-    'source_protected': True, 'frames': [1,last_frame], 'fps': 24,
+    'source_protected': True, 'frames': [1,out(last_frame)], 'fps': 24,
+    **({'motion': motion, 'source_frames': [first_frame, last_frame], 'floor_z': float(scene['gulv_z']),
+        'steps': [[out(f), label] for f, label in json.loads(scene.get('bevegelse_steg', '[]'))]} if motion else {}),
     'adaptive_pose_frames': pose_frames,
     'adaptive_vertex_tolerance': CONFIG['animation_review']['pose_interpolation_error_model_units'], 'objects': details,
     'skeleton': {'source': rig.name, 'bones': len(rig.data.bones), 'skinned_objects': sorted(skinned)} if rig else None,

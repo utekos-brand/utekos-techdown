@@ -68,6 +68,7 @@ def preview(out, *, external_model=False):
         "__MODEL_URL__": 'techdown.glb' if external_model else '',
         "__SCRIPT__": (out / "viewer.bundle.js").read_text(),
         "__EXPOSURE__": str(json.loads((ROOT / "product.json").read_text())["presentation"]["web_exposure"]),
+        "__MOTIONS__": "[]",
     }
     for key, value in values.items():
         template = template.replace(key, value)
@@ -177,6 +178,10 @@ def build_animation(source=None):
                         raise RuntimeError('Animation source changed during job')
 
         native('export_animation.py', 'animation-export.log')
+        # En bevegelsesfil (fase B) leveres til motions/<navn>; produktets tidslinje til animation/.
+        motion = json.loads((candidate/'animation-export.json').read_text()).get('motion')
+        if motion and not motion.replace('-', '').isalnum():
+            raise RuntimeError(f'Unexpected motion name: {motion!r}')
         run([sys.executable, ROOT/'scripts/compress_morphs.py', candidate/'techdown.glb'])
         run([sys.executable, ROOT/'scripts/sanitize_glb.py', candidate/'techdown.glb', '--animated'])
         run(['node', ROOT/'scripts/validate_glb.cjs', candidate/'techdown.glb'])
@@ -190,8 +195,10 @@ def build_animation(source=None):
         (candidate/'checksums.json').write_text(json.dumps({
             p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in candidate.iterdir()
             if p.suffix in {'.blend','.glb','.html','.gz'}}, indent=2)+'\n')
-        publish_delivery(candidate, ROOT/'animation', deliveries)
-    print('Verified animated local review: animation/preview.html; static build preserved')
+        destination = ROOT/'motions'/motion if motion else ROOT/'animation'
+        destination.parent.mkdir(exist_ok=True)
+        publish_delivery(candidate, destination, deliveries)
+    print(f'Verified animated local review: {destination.relative_to(ROOT)}/preview.html; static build preserved')
 
 
 def main():

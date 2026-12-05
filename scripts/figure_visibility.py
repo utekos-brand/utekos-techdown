@@ -64,14 +64,20 @@ body = bpy.data.objects.get('01 | continuous quilted body')
 
 
 def classify(dg):
-    """Ben og føtter er tillatt når plaggets nederkant er løftet over langform (parkas, jakke, oppjustert,
-    løftet innenfra); da synes de under kanten. I langform er de forbudt (tærne skal ikke stikke ut)."""
+    """Ben og føtter er tillatt under plaggets nederkant (parkas, jakke, oppjustert, mens kanten løftes).
+    Over kanten er de forbudt: da går de gjennom stoffet. I langform uten gulv henger kanten under sålene,
+    så tær som stikker ut, er forbudt."""
     hem = None
     if body is not None:
         eb = body.evaluated_get(dg); mb = eb.to_mesh()
         hem = float(min((eb.matrix_world @ v.co).z for v in mb.vertices)); eb.to_mesh_clear()
-    short = hem is not None and hem > 0.25            # nederkanten er løftet (parkas, jakke, oppjustert, løftet innenfra)
-    ok = allowed | (leg & short)
+    # Bena er bare tillatt under nederkanten (8 cm over dens laveste punkt), ikke gjennom stoffet over den.
+    ef = figure.evaluated_get(dg); mf = ef.to_mesh()
+    fz = np.empty(len(mf.vertices) * 3, np.float32); mf.vertices.foreach_get('co', fz)
+    Mf = np.array(ef.matrix_world); ef.to_mesh_clear()
+    zw = fz.reshape(-1, 3) @ Mf[2, :3] + Mf[2, 3]
+    below = zw < (hem + 0.08 if hem is not None else -1e9)
+    ok = allowed | (leg & below)      # ben under nederkanten synes alltid (også mens kanten løftes)
     cols = np.where(ok[:, None], [[0.0, 1.0, 0.0, 1.0]], [[1.0, 0.0, 0.0, 1.0]]).astype(np.float32)
     attr.data.foreach_set('color', cols.ravel())
     me.update()
@@ -89,10 +95,13 @@ scene.render.image_settings.file_format = 'PNG'
 scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = int(res * 0.75), res, 100
 # Plagget har ingen slik fargeegenskap og gjengis nøytralt (aldri rent rødt).
 
+# Med gulv (bevegelsesfiler) kan kameraet ikke gå under gulvet: viseren stopper banen ved vannrett, og med
+# målet i figurens midte (ca. 0,8 m over gulvet) og høyst 8 m avstand ser kameraet minst 5,9° ned på gulvet.
+ELEVATIONS = (5, 10, 35) if scene.get('gulv_z') is not None else (-15, 10, 35)
 cd = bpy.data.cameras.new('visibility cam'); cd.type = 'ORTHO'
 cam = bpy.data.objects.new('visibility cam', cd); scene.collection.objects.link(cam); scene.camera = cam
 
-report = {'blend': bpy.data.filepath, 'frames': {}, 'resolution': [scene.render.resolution_x, res],
+report = {'blend': bpy.data.filepath, 'frames': {}, 'resolution': [scene.render.resolution_x, res], 'floor_z': scene.get('gulv_z'), 'elevations': list(ELEVATIONS),
           'allowed_bone_prefixes': list(ALLOWED_PREFIX), 'requirement': '0 forbidden pixels'}
 total = 0
 for f in frames:
@@ -111,7 +120,7 @@ for f in frames:
     cd.ortho_scale = span
     rows = {}
     for az in range(0, 360, 30):
-        for el in (-15, 10, 35):
+        for el in ELEVATIONS:
             a, b = math.radians(az), math.radians(el)
             d = Vector((math.sin(a) * math.cos(b), -math.cos(a) * math.cos(b), math.sin(b)))
             cam.location = Vector((0, 0, zc)) + d * 6
@@ -133,7 +142,7 @@ for f in frames:
             if n:
                 ys, xs = np.nonzero(red)
                 mpp = span / h
-                rows[f'{az},{el}'] = {'pixels': n, 'z_range': [round(zc + (h / 2 - ys.max()) * mpp, 3), round(zc + (h / 2 - ys.min()) * mpp, 3)]}
+                rows[f'{az},{el}'] = {'pixels': n, 'z_range': [round(zc + (ys.min() - h / 2) * mpp, 3), round(zc + (ys.max() - h / 2) * mpp, 3)]}   # bilderad 0 er nederst
                 path.rename(OUT / f'forbidden_f{f}_{az}_{el}.png')
             else:
                 path.unlink()

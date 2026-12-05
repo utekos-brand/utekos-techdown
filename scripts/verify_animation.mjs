@@ -30,12 +30,18 @@ const key=(x,y,z)=>`${x}|${y}|${z}`;
 const result=[];
 const framing=[];
 const vector=new Vector3();
+const exported=JSON.parse(fs.readFileSync(path.join(folder,'animation-export.json'),'utf8'));
+// En bevegelsesfil (fase B) kontrolleres i alle utvalgte bilder, framover, bakover og med hopp.
+const motionFrames=exported.motion?Object.keys(samples).map(Number).sort((a,b)=>a-b):null;
+const framed=motionFrames?[motionFrames[0],motionFrames[Math.floor(motionFrames.length/2)],motionFrames.at(-1)]:[1,157,273,478];
 const raised=samples[520]?[13,61,135,211,250,289,313,333,346,358,370,378,392,346,400,412,446,455,472,478,488,505,520,416,345,400]:[];
-for(const frame of [1,49,97,187,265,273,...(samples[345]?[282,300,327,345]:[]),157,1,265,1,...raised]) {
+const order=motionFrames?[...motionFrames,...[...motionFrames].reverse(),motionFrames.at(-1),motionFrames[0],framed[1]]
+  :[1,49,97,187,265,273,...(samples[345]?[282,300,327,345]:[]),157,1,265,1,...raised];
+for(const frame of order) {
   // Blender exports absolute frame / fps times (first key is 1/24, not zero).
   timeline.seek(frame/24);
   gltf.scene.updateMatrixWorld(true);
-  if ([1,157,273,478].includes(frame) && samples[frame]) {
+  if (framed.includes(frame) && samples[frame]) {
     for (const [width,height] of [[1440,900],[390,426]]) {
       const camera=new PerspectiveCamera(34,width/height,.01,100);
       const view=fitProductView(gltf.scene,camera);
@@ -92,7 +98,7 @@ if (samples[345]) {
 }
 timeline.dispose();
 fs.writeFileSync(path.join(folder,'three-animation-validation.json'),JSON.stringify({
-  status:'PASS',loader:'Actual installed Three.js GLTFLoader and ProductTimeline',
+  status:'PASS',loader:'Actual installed Three.js GLTFLoader and ProductTimeline',motion:exported.motion??null,
   clips:gltf.animations.length,frames:result,framing,
   limits:'Geometry transport test with placeholder textures; not WebGL or visual approval.'},null,2)+'\n');
 console.log('Actual GLTFLoader/native samples: PASS, repeated and reverse seeking.');

@@ -40,6 +40,8 @@ button{min-height:44px;border:1px solid #001a18;border-radius:8px;background:#f0
 .grip[data-part=bottom]::after,.grip[data-part=waist]::after{content:'';position:absolute;left:50%;width:10px;height:2px;background:white;box-shadow:0 1px #082421}
 .grip:hover,.grip:focus-visible{background:#e3520522}.grip:active{cursor:grabbing}.grip[hidden]{display:none}
 @media(max-width:600px) and (orientation:portrait){.guide-active #motion{max-height:38dvh}}
+#motions{display:grid;gap:6px;margin:4px 0}#motion-player .actions{grid-template-columns:1fr 1fr}.motions-heading{font-weight:800}#motion-buttons{display:grid;gap:6px}#motion-player{display:grid;gap:6px}#motion-player[hidden]{display:none}#motion-step{min-height:18px}
+.motion-active #motion>:not(#motions),.motion-active #motion-buttons,.motion-active .motions-heading,.motion-active nav #shoulder,.motion-active nav #badge,.motion-active nav #pocket{display:none}
 </style>
 <header><h1>Utekos TechDown™</h1><p>Havdyp · Maritime Blue</p></header>
 <p id="status" role="status">Åpner modellen …</p>
@@ -47,6 +49,8 @@ button{min-height:44px;border:1px solid #001a18;border-radius:8px;background:#f0
 <section id="motion" aria-label="Juster plagget" hidden>
 <button id="guide-start" hidden>Slik bytter du modus</button>
 <div id="guide-panel" hidden><button id="guide-close">Lukk</button><label for="guide-route">Slik bytter du modus</label><select id="guide-route"></select><div aria-live="polite"><h2 id="guide-title"></h2><p id="guide-text"></p></div><div id="guide-buttons"><button id="guide-prev">Gjenta forrige grep</button><button id="guide-replay">Prøv igjen</button></div></div>
+<div id="motions" hidden><p class="motions-heading">Se plagget i bruk</p><div id="motion-buttons"></div>
+<div id="motion-player" hidden><label for="motion-range">Bevegelsen</label><input id="motion-range" type="range" min="0" max="1000" step="1" value="0" aria-valuetext="Langform"><p id="motion-step" aria-live="polite"></p><div class="actions"><button id="motion-play">Spill av</button><button id="motion-exit">Tilbake</button></div></div></div>
 <div id="length" hidden>
 <label for="length-range">Rygglengde · Liten<small>Fra hettesømmen midt bak</small></label>
 <input id="length-number" aria-label="Skriv rygglengde i centimeter" type="number" inputmode="numeric" min="80" max="152" step="1" value="152"><span>cm</span>
@@ -57,5 +61,5 @@ button{min-height:44px;border:1px solid #001a18;border-radius:8px;background:#f0
 <details id="extra-controls" open><summary>Glidelås og omstilling</summary><div class="motion-controls">
 <label for="progress">Fra langform til parkas</label><input id="progress" type="range" min="0" max="1000" step="1" value="0" aria-valuetext="Langform"><p id="step">Langform</p><label for="opening">Åpne fronten</label><input id="opening" type="range" min="0" max="1000" step="1" value="0" aria-valuetext="Lukket"><div class="actions"><button id="long">Langform</button><button id="play">Spill av</button><button id="pause">Stopp</button><button id="parka">Parkas</button></div></div></details></section>
 <nav aria-label="Velg visning"><button id="reset">Sentrer modellen</button><button id="front">Forfra</button><button id="back">Bakfra</button><button id="shoulder">Skulder</button><button id="badge">Armlogo</button><button id="pocket">Baklomme</button></nav>
-<script>window.MODEL_BASE64='__MODEL__';window.MODEL_URL='__MODEL_URL__';window.WEB_EXPOSURE=__EXPOSURE__;</script><script>__SCRIPT__</script>
+<script>window.MODEL_BASE64='__MODEL__';window.MODEL_URL='__MODEL_URL__';window.WEB_EXPOSURE=__EXPOSURE__;window.MOTIONS=__MOTIONS__;</script><script>__SCRIPT__</script>
 </html>

@@ -50,6 +50,25 @@ Rettelse til notatet under: kildene ble sjekket inn i `a511bc8`.
   - Hånden når sidesnoren først på 6,4 cm i bilde 358.
 - **Neste handling:** prosjekteier vurderer siden. Deretter fase B (bevegelsene), som starter med storyboard for oppjustert med gange.
 
+5. desember, P5 (fase B, bevegelse 2), Claude (samme økt). **Under arbeid, overlevert til Codex.** Prosjekteier godkjente storyboardet, løftet og skrittene («Ja, godkjent»), og ba deretter om en overlevering til en ny Codex-chat: [overlevering](overlevering/2026-12-05-fase-b-codex.md).
+
+- **Bygget, innsjekket på grenen `fase-b/oppjustert-gange` (ikke `main`, ikke publisert):**
+  - Oppjustert med gange som egen bevegelsesfil, bilde 400–611. Kanten løftes til 22,8 cm over sålene.
+  - Gulv ved sålene, fire skritt på 45 cm og 46 skrittformer som dekker bena.
+  - Eksport, verifisering og utlevering per bevegelse (`motions/<navn>`, `--motion`).
+  - Bevegelsesvelger med gulv i viseren.
+- **Kontroller:**
+  - 0 forbudte piksler i alle 91 gangbilder.
+  - Leveransen: glTF 0 feil, 0,065 mm, 42,7 MiB.
+  - 38 Python- og 50 JS-tester består.
+  - Lokal nettleser på skrivebord og mobil.
+- **Gjenstår før publisering:**
+  - Gulvformen på baklommen gir en feil på 235 mm i prøvebygget. Kilden har fortsatt 21 mm under gulvet og 8 mm glidning i bilde 593.
+  - Halsen i kragen viser 1–6 piksler i bilde 404–424.
+  - Prosjekteiers vurdering.
+- **Verktøy:** Codex-pluginen `utekos-blender` (Blender Lab MCP og prosjektregler) er laget i `codex/utekos-blender/` og installert.
+- **Neste handling:** Codex retter gulvformen etter overleveringens steg 1–6. Publisering skjer bare etter prosjekteiers ja.
+
 5. desember, P5 (fase B), Claude (samme økt). **Til vurdering (storyboard).** Prosjekteier sa «Ja, start fase B». Storyboardet for bevegelse 2, oppjustert med gange, er laget fra prosjekteiers video `full-process-primary.mp4` (31,5–38,5 s) og r7. Det ligger i `docs/reviews/2026-12-05-fase-b-oppjustert-gange/README.md`.
 
 - **Forslag:** løftet økes fra 9,8 til ca. 23 cm over sålene, og figuren går fire skritt på ca. 45 cm.

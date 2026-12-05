@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "blender-lab": {
+      "command": "/Users/kristofferohnstadhjelmeland/Library/Application Support/Claude/Claude Extensions/ant.dir.gh.blender.blender-mcp/.venv/bin/blender-mcp",
+      "args": [
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "BLENDER_MCP_HOST": "localhost",
+        "BLENDER_MCP_PORT": "9876"
+      },
+      "note": "Same Blender Lab MCP server (blender-mcp 1.0.0) as the Claude desktop extension ant.dir.gh.blender.blender-mcp, started from that extension's environment. Fallback if the extension is removed: command \"uvx\", args [\"--from\", \"git+https://projects.blender.org/lab/blender_mcp.git\", \"blender-mcp\"]. Blender must run with the Blender Lab MCP add-on enabled and its server started (default localhost:9876). Named blender-lab because the user config already has a different, disabled server called blender (uvx mcp-for-blender)."
+    }
+  }
+}
