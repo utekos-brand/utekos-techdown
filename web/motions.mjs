@@ -50,16 +50,17 @@ export function motionBounds(timeline, poseBounds, samples = 16) {
   return box;
 }
 
-// Et rolig gulv under hele bevegelsen: matt flekk som glir over i bakgrunnsfargen. Kameraet stopper ved
+// Et rolig gulv under hele bevegelsen: en myk skygge som glir over i bakgrunnen. Kameraet stopper ved
 // vannrett, så gulvet sees aldri nedenfra.
 export function createFloor(floorY, box, makeCanvas = () => document.createElement('canvas')) {
   const canvas = makeCanvas();
   canvas.width = canvas.height = 256;
   const g = canvas.getContext('2d');
   const gradient = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-  gradient.addColorStop(0, 'rgba(206,201,191,0.95)');
-  gradient.addColorStop(0.55, 'rgba(220,216,207,0.65)');
-  gradient.addColorStop(1, 'rgba(240,238,233,0)');
+  // mørk, myk kontaktskygge som glir over i den mørke maritime bakgrunnen
+  gradient.addColorStop(0, 'rgba(6,9,16,0.55)');
+  gradient.addColorStop(0.5, 'rgba(6,9,16,0.25)');
+  gradient.addColorStop(1, 'rgba(6,9,16,0)');
   g.fillStyle = gradient;
   g.fillRect(0, 0, 256, 256);
   const texture = new CanvasTexture(canvas);

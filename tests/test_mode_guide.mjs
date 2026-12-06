@@ -14,10 +14,10 @@ test('the visitor controls the opening, lift, drawcord and closure in order',()=
   }
 });
 
-test('raised mode lifts at the sides, then the side cord holds it, and reverses back to long form',()=>{
+test('raised mode: one hand holds the cord lock while the other lifts and pulls the cord, and it reverses back to long form',()=>{
   const raised=transitions.find(r=>r.name==='Oppjustert'), back=transitions.find(r=>r.name==='Oppjustert → langform');
-  assert.deepEqual(raised.steps.map(s=>[s.part,s.from,s.to]),[['raise',400,455],['cord',455,520]]);
-  assert.deepEqual(back.steps.map(s=>[s.part,s.from,s.to]),[['cord',520,455],['raise',455,400]]);
+  assert.deepEqual(raised.steps.map(s=>[s.part,s.from,s.to]),[['raise',400,452],['cord',452,520]]);
+  assert.deepEqual(back.steps.map(s=>[s.part,s.from,s.to]),[['cord',520,452],['raise',452,400]]);
   assert.ok(raised.steps.every(s=>s.part!=='waist' && s.part!=='back'), 'no illustrated waist or back gathering');
 });
 

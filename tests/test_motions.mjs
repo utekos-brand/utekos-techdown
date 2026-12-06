@@ -59,6 +59,6 @@ test('floor lies flat at the soles, centred under the walk and wider than it', (
   assert.ok(Math.abs(floor.rotation.x + Math.PI / 2) < 1e-12);
   assert.ok(floor.geometry.parameters.radius >= 1.7 / 2 + .6 - 1e-9);
   assert.equal(floor.material.depthWrite, false);
-  assert.equal(calls.at(-1)[1], 'rgba(240,238,233,0)', 'edge fades into the page background');
+  assert.equal(calls.at(-1)[1], 'rgba(6,9,16,0)', 'edge fades out completely');
   floor.geometry.dispose(); floor.material.map.dispose(); floor.material.dispose();
 });

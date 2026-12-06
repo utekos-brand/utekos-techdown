@@ -66,3 +66,124 @@ Alle de geometriske feilene fantes i Blender-kilden, ikke bare i eksporten. Med 
 - **Oppjustert (bilde 450–488):** skulderstoffet krøller fortsatt når armene holdes ut. Det er en svakhet ved lineær skinning og krever egne korreksjonsformer.
 - **Det oransje båndets bredde og plassering** følger glidelåsbåndet og er anslått fra bildet, ikke målt.
 - **Merket på armen** roterer 50–90° bakover når hendene går fram (bilde 13–313), som på en ekte arm. Albuemålene endrer dette med høyst 25°.
+
+## r8b: brystlomme, glidelås ved muffen og bevegelsen i oppjustert
+
+6. desember 2026, Claude. Status: **Bygget lokalt, til vurdering. Ikke publisert.** Forrige lokale r8-bygg ligger i `source/studies/.r8a-2026-12-05/`.
+
+### Bestilling
+
+Prosjekteier, 6. desember (med to skjermbilder):
+
+- «Dam» rundt plagget på gulvet, og beina synes gjennom plagget.
+- Løftet til oppjustert er urealistisk: begge hender gjør det samme, «som om det er en snor på begge sider». I praksis holder hånden lengst unna snorlåsen og presser den inn mot plagget, nærmeste hånd trekker snoren ut, og hodet vris lett ned mot låsen.
+- Glidelåsen er «direkte stygg og ødelagt» i enkelte scener nederst ved muffen. «Denne og alle andre tilfeller av slikt utseende må fikses.»
+- Brystlommen er for lang: «Hele partiet som vrir seg 45 grader innover skal helt vekk.»
+
+### Årsaker (målt)
+
+| Feil | Årsak |
+| --- | --- |
+| Glidelåsen ved muffen | I løftet fulgte hvert punkt på smådelene (tenner, bånd, oransje bånd) ett nærmeste stoffpunkt. Over folden har naboene ulik vinkel, så tennene spredte seg og båndet stakk ut (synlig ved «Slipper taket», bilde 489). |
+| Brystlommen | Delen under kammersømmen (z ca. 1,555) følger kammerets bue og vrir seg innover. |
+| Hendene | Begge hender tok sidene og løftet likt (bilde 400–455), og først etterpå tok høyre hånd snoren. |
+| «Dam» og ben (gangfilen) | Stoffet som henger 21 cm under sålene, ble klemt flatt mot gulvet og bredt 30 % utover. Kneløftet i grepet (bekkenet 1,2 cm ned) bøyde knærne inn i stoffet. |
+
+### Rettinger
+
+- **`bygg_konstruksjon.py`:** brystlommen kuttes ved kammersømmen. Hele tenner fjernes; bånd og kanter kuttes under sømmen. Glider, hempe og logo står over kuttet og er urørt. Lengde: 12,4 → 7,6 cm og 12,3 → 8,2 cm. Ny kilde-SHA i `01_deler_ermer_hals.py`: `f911e42a…`.
+- **`04_bygg_bevegelser.py` (også gangfilen):**
+  - **Smådeler i løftet:** følger et vektet snitt av de 6 nærmeste stoffpunktene (vekt 1/(d + 3 mm)²), ikke ett.
+  - **Ny bevegelse:**
+    - venstre hånd (lengst unna) krysser foran magen og tar snorlåsen på høyre side (404–440), holder den og presser den lett inn
+    - høyre hånd løfter siden like bak låsen (400–452), tar snorløkka lavere og fra utsiden (452–460) og trekker den ut (460–488)
+    - overkroppen vris og bøyes lett mot låsen, og hodet bøyes og vris ned mot den
+    - ingen knebøy
+    - venstre albue peker bakover og ned, for med albuen ut til siden vred overarmen seg i ermet og stakk gjennom over merket
+  - **Tidslinjen:**
+    - løft 416–452, snor 460–488
+    - etiketter: «Tar tak ved snorlåsen», «Løfter nederdelen», «Tar snoren», «Strammer sidesnoren», «Slipper taket», «Oppjustert»
+- **Viseren:** guiden «Oppjustert» har én ring på snorlåsen, med ny tekst og grensen 452. `timeline.mjs`, `mode-guide.mjs`, `grip-pose.mjs` og testene er oppdatert.
+
+### Bilder
+
+- [Brystlommen før (øverst) og etter](bilder/r8b-brystlomme-for-etter.jpg)
+- [Glidelåsen ved muffen, bilde 489 og 470, før (venstre) og etter](bilder/r8b-glidelas-muffe-for-etter.jpg)
+- [Gangfilen: gulvet før og etter](../2026-12-05-fase-b-oppjustert-gange/bilder/r8b-gulv-for-etter.jpg)
+- [Gangfilen: hendene, bilde 400–516](../2026-12-05-fase-b-oppjustert-gange/bilder/r8b-hender-400-516.jpg)
+- [Gangfilen: låsen og snoren, nærbilder](../2026-12-05-fase-b-oppjustert-gange/bilder/r8b-laas-og-snor.jpg)
+
+### Kontroller
+
+- **Synlig figur:**
+  - grunnmodellen (`kontroll/synlighet-r8b/`, 18 bilder × 36 visninger): 0 piksler i 12 bilder
+    - bilde 412: 2 piksler; 430 og 452: 1 piksel hver
+    - bilde 90: 354 piksler (anklene nedenfra, som før); 358 og 378: 7 piksler hver (som før)
+  - gangfilen (47 bilder): 0–6 piksler per bilde, 42 i alt
+  - første r8b-bygg hadde 112 piksler i bilde 432 (overarmen). Det ble rettet med albueretningen.
+- **Håndledd mot mål:**
+  - 0 cm fra bilde 452 i begge filer
+  - venstre hånd er på vei ved bilde 430 (2,3 og 5,5 cm)
+  - i grunnmodellen er venstre hånd 2,3 cm fra låsen ved bilde 440, mens fingrene lukker seg
+- **Gange:** standfoten glir 1,8 og 1,3 mm, og laveste punkt er 0,0 mm over gulvet.
+- **Eksport:**
+  - grunnmodellen: glTF 0 feil og 0 advarsler, 63,8 MB, 235 512 trekanter
+  - gangfilen: 47,4 MB
+  - merkelåsen holder
+- **Tester og bygg:** ruff, 38 Python- og 54 JS-tester og `npm run build` består.
+- **Nettleser:** skrivebord og mobil (375 × 812), 0 konsollfeil. Guiden viser ringen på låsen, og gangfilen lastes og spoles.
+- **Kildefiler:** `…-r8-bevegelser.blend` er `48e16e72…`, `…-r8-oppjustert-gange.blend` er `d787f04b…`.
+
+### Kjente begrensninger
+
+- I overgangen fra gulv til løft (bilde 425–440) står det små kantete buler foran ved føttene i noen bilder, mens tærne kommer til syne under kanten.
+- Det oransje båndets bredde er fortsatt anslått.
+
+## r8c: oransje bånd bare på sidekantene, og armmerket på utsiden av armen
+
+6. desember 2026, Claude. Status: **Publisert sammen med r8b, til vurdering.**
+
+### Bestilling
+
+Prosjekteier, 6. desember: oransje på innsiden av glidelåsen, logoplasseringen i bestemte stillinger og brystlommens glidelås skulle justeres etter referansebildene. «Du har plassert oransje på innsiden av den midtdelen som faller ned – der er det ikke oransje.» Referansebildene er lagret i `references/liten/user-2026-12-06/`.
+
+### Hva referansene viser
+
+- **Oransje bånd:** på sidepanelenes glidelåskant, fra muffen helt opp i kragen. Det synes forfra når glidelåsen er åpen, er ca. 1,5–2 cm bredt og ligger innenfor tennene (`apen-front-oransje-sidekanter.jpg`, `oransje-sidekant-og-armmerke.jpg`, `apen-paa-stol.jpg`).
+- **Midtpanelet:** kanten er svart, uten oransje (`midtpanel-nede-uten-oransje.jpg`).
+- **Lukket glidelås:** mørk. Oransje synes bare der glidelåsen står åpen over glideren (`glidelas-og-brystlomme-naerbilde.jpg`).
+- **Armmerket:** på utsiden av overarmen (`parkas-paa-person.jpg`, `oransje-sidekant-og-armmerke.jpg`). I viseren lå det bak på overarmen (`viser-merke-bakfra.webp`).
+
+### Årsaker (målt)
+
+| Feil | Årsak |
+| --- | --- |
+| Oransje på midtpanelet | I r8 var båndet en kopi av hele glidelåsbåndet. Båndet har to halvdeler: 686 punkter følger midtpanelet (flyttes opptil 0,47 m av åpningen), og 762 sitter på sidepanelet (flyttes ikke). Kopien fikk begge. Den lå dessuten 0,8 mm bak båndet og synes ikke forfra på sidekanten. |
+| Merket bak på armen | Merket og ermet fulgte hele overarmens vridning. Med albuen ut til siden vrir overarmen seg, og merket vendte opptil 122° bakover fra armens utside (bilde 409). I omstillingen var det 92–101° bakover i bilde 9–29 og 245–265. |
+
+### Rettinger (`04_bygg_bevegelser.py`, begge filer)
+
+- **Oransje bånd:**
+  - nytt bånd langs sidepanelets halvdel av glidelåsbåndet, fra muffen til kragen (0,68 m)
+  - 21 mm bredt: 5 mm under båndet og 16 mm som bøyer seg 40° inn i åpningen bak tennene
+  - beregnet på nytt i alle 27 formnøklene, så det følger plagget
+  - midtpanelet har ikke oransje
+- **Ermet og merket:** to hjelpeben per arm følger overarmens retning fullt, men bare 25 % og 60 % av vridningen.
+  - øvre del av ermet og merket følger det første
+  - overgangen mot albuen følger det andre
+  - nederst ved albuen følger ermet overarmen helt, som før
+  - figurens arm er uendret
+- Brystlommen er kuttet i r8b (over). Den r8b-versjonen var ikke publisert, så prosjekteier så fortsatt den lange lommen på domenet.
+
+### Kontroller
+
+- **Merkets vinkel bakover fra armens utside** (hvert 4. bilde): i omstillingen (1–345) høyst 31° mot 101° før. I oppjustert (404–512) følger ermet armen fullt, fordi dempet vridning der åpnet en glipe bak i armhulen (1567 piksler i bilde 430). Der vrir merket seg fortsatt opptil 122° når venstre arm krysser kroppen. Det rettes i neste runde.
+- **Synlig figur og gange:** som r8b (grunnmodellen 0–2 piksler i oppjustert, gangfilen 0–6). Eksport: glTF 0/0, trekantgrensen holder.
+- **Merkelåsen holder.** Merket er uendret og flyttes bare stivt.
+- **Lukket glidelås:** intet oransje synes.
+
+### Bilder
+
+- [Oransje bånd: r8 (øverst) og r8c, bilde 49, 90 og 157](bilder/r8c-oransje-baand-for-etter.jpg). Workbench viser båndet grått; fargen i modellfilen er #e35205.
+- [Armmerket: r8 (øverst) og r8c, bakfra og fra siden](bilder/r8c-armmerke-for-etter.jpg)
+- [Lukket glidelås og åpen krage: r8 (venstre) og r8c](bilder/r8c-lukket-og-krage-for-etter.jpg)

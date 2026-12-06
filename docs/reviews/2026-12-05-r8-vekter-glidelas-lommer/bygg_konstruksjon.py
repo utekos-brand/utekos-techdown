@@ -1246,6 +1246,60 @@ for o in [x for x in bpy.data.objects if x.name.startswith('Chest pocket')]:
     chest_fit[o.name] = {'max_push_mm': round(float(sm.max()) * 1000, 2), 'pushed': int((sm > 0).sum()), 'n': len(P)}
 report['chest_pocket_fit'] = chest_fit
 
+# Brystlommen følger skulderkammeret ned til kammersømmen; under sømmen gikk den videre inn i neste kammer
+# og vred seg skrått innover. Prosjekteier (5. des.): «for lang vertikalt», «hele partiet som vrir seg 45
+# grader innover skal helt vekk». Lommen kuttes ved sømmen (der tennene ligger dypest, nærmest kroppen):
+# tenner fjernes som hele elementer, bånd og kanter kuttes rett av. Glider, hempe og snor er urørt.
+chest_cut = {}
+for side in ('-1', '1'):
+    teeth = bpy.data.objects[f'Chest pocket {side} | closed staggered polymer teeth']
+    T_ = base_world(teeth)
+    zlo, zhi = float(T_[:, 2].min()), float(T_[:, 2].max())
+    zs = np.linspace(zlo, zlo + 0.65 * (zhi - zlo), 24)
+    depth = []
+    for z_ in zs:
+        m_ = np.abs(T_[:, 2] - z_) < 0.004
+        depth.append(np.hypot(T_[m_, 0], T_[m_, 1]).mean() if m_.any() else np.inf)
+    z_cut = float(zs[int(np.argmin(depth))]) + 0.003     # sømmen: tennene ligger nærmest kroppens akse
+    removed = {}
+    for o in [x for x in bpy.data.objects if x.name.startswith(f'Chest pocket {side} |') and x.type == 'MESH']:
+        if any(w_ in o.name.lower() for w_ in HARD_WORDS):
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        Mw = o.matrix_world
+        bm.verts.ensure_lookup_table()
+        if 'teeth' in o.name:
+            # hele tenner (sammenhengende elementer) under kuttet
+            seen, kill = set(), []
+            for v in bm.verts:
+                if v in seen:
+                    continue
+                isl, stack = [], [v]
+                seen.add(v)
+                while stack:
+                    w = stack.pop()
+                    isl.append(w)
+                    for e in w.link_edges:
+                        u = e.other_vert(w)
+                        if u not in seen:
+                            seen.add(u)
+                            stack.append(u)
+                cz = sum((Mw @ w.co).z for w in isl) / len(isl)
+                if cz < z_cut:
+                    kill += isl
+        else:
+            kill = [v for v in bm.verts if (Mw @ v.co).z < z_cut]
+        n0 = len(bm.verts)
+        bmesh.ops.delete(bm, geom=kill, context='VERTS')
+        bm.to_mesh(o.data)
+        bm.free()
+        o.data.update()
+        removed[o.name] = n0 - len(o.data.vertices)
+    chest_cut[side] = {'z_cut': round(z_cut, 4), 'length_before_cm': round((zhi - zlo) * 100, 1),
+                       'length_after_cm': round((zhi - z_cut) * 100, 1), 'removed_vertices': removed}
+report['chest_pocket_cut'] = chest_cut
+
 # ------------------------------------------------------------------ lagre
 if 'liten_konstruksjon' in scene:
     del scene['liten_konstruksjon']

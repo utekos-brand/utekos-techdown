@@ -1,11 +1,14 @@
 {
  "channel_z": 0.9475,
- "oppjustert_top_z": 1.3965,
+ "oppjustert_top_z": 1.5474999999999999,
  "grid": {
   "bulge_max": 0.009728356803882435,
-  "gap": 0.015728356803882435
+  "gap": 0.010864178401941219
  },
- "lift_objects": 30,
+ "toe_cover_removed_in_lift_cm": {
+  "01 | continuous quilted body": 2.94
+ },
+ "lift_objects": 32,
  "pushed_out_of_body_max_cm": {
   "01 | continuous quilted body": 5.21,
   "Body seam 0.060": 5.21,
@@ -50,63 +53,63 @@
  "converted_curves": {
   "Body seam 0.060": {
    "vertices": 512,
-   "pose_frames": 160,
-   "pose_keys": 152,
+   "pose_frames": 156,
+   "pose_keys": 148,
    "max_interpolation_error_m": 4.9019447033060715e-05
   },
   "Body seam 0.200": {
    "vertices": 512,
-   "pose_frames": 127,
-   "pose_keys": 120,
-   "max_interpolation_error_m": 4.586569048115052e-05
+   "pose_frames": 124,
+   "pose_keys": 117,
+   "max_interpolation_error_m": 4.4307038479018956e-05
   },
   "Body seam 0.350": {
    "vertices": 512,
-   "pose_frames": 94,
-   "pose_keys": 88,
-   "max_interpolation_error_m": 4.690885543823242e-05
+   "pose_frames": 91,
+   "pose_keys": 85,
+   "max_interpolation_error_m": 4.565783456200734e-05
   },
   "Body seam 0.500": {
    "vertices": 512,
-   "pose_frames": 78,
-   "pose_keys": 71,
+   "pose_frames": 74,
+   "pose_keys": 67,
    "max_interpolation_error_m": 3.899466901202686e-05
   },
   "Body seam 0.665": {
    "vertices": 512,
-   "pose_frames": 47,
-   "pose_keys": 41,
-   "max_interpolation_error_m": 4.690885543823242e-05
+   "pose_frames": 43,
+   "pose_keys": 37,
+   "max_interpolation_error_m": 4.305435504647903e-05
   },
   "Body seam 0.855": {
    "vertices": 512,
-   "pose_frames": 82,
-   "pose_keys": 72,
-   "max_interpolation_error_m": 4.219326365273446e-05
+   "pose_frames": 81,
+   "pose_keys": 71,
+   "max_interpolation_error_m": 4.613123383023776e-05
   },
   "Body seam 0.995": {
    "vertices": 512,
    "pose_frames": 37,
    "pose_keys": 34,
-   "max_interpolation_error_m": 4.673004514188506e-05
+   "max_interpolation_error_m": 1.7523791029816493e-05
   },
   "Body seam 1.155": {
    "vertices": 516,
-   "pose_frames": 72,
-   "pose_keys": 57,
-   "max_interpolation_error_m": 4.601478940458037e-05
+   "pose_frames": 74,
+   "pose_keys": 59,
+   "max_interpolation_error_m": 4.553795952233486e-05
   },
   "Body seam 1.315": {
    "vertices": 520,
-   "pose_frames": 61,
-   "pose_keys": 45,
+   "pose_frames": 86,
+   "pose_keys": 69,
    "max_interpolation_error_m": 4.9588383262744173e-05
   },
   "Body seam 1.465": {
    "vertices": 516,
    "pose_frames": 79,
-   "pose_keys": 59,
-   "max_interpolation_error_m": 0.0
+   "pose_keys": 60,
+   "max_interpolation_error_m": 1.3828277587890625e-05
   },
   "Body seam 1.595": {
    "vertices": 512,
@@ -212,15 +215,15 @@
   },
   "Muff horizontal seam 1.015": {
    "vertices": 196,
-   "pose_frames": 54,
-   "pose_keys": 42,
-   "max_interpolation_error_m": 4.509492282522842e-05
+   "pose_frames": 52,
+   "pose_keys": 40,
+   "max_interpolation_error_m": 4.732609158963896e-05
   },
   "Muff horizontal seam 1.250": {
    "vertices": 196,
-   "pose_frames": 71,
-   "pose_keys": 55,
-   "max_interpolation_error_m": 4.8399026127299294e-05
+   "pose_frames": 87,
+   "pose_keys": 70,
+   "max_interpolation_error_m": 4.649199763662182e-05
   },
   "Hood adjustment cord -1": {
    "vertices": 16,
@@ -236,39 +239,39 @@
   },
   "Lower section joining seam 0.851": {
    "vertices": 1024,
-   "pose_frames": 83,
-   "pose_keys": 73,
-   "max_interpolation_error_m": 4.696846372098662e-05
+   "pose_frames": 82,
+   "pose_keys": 72,
+   "max_interpolation_error_m": 4.306779010221362e-05
   },
   "Lower section joining seam 0.858": {
    "vertices": 1024,
-   "pose_frames": 82,
-   "pose_keys": 72,
-   "max_interpolation_error_m": 3.9517504774266854e-05
+   "pose_frames": 80,
+   "pose_keys": 70,
+   "max_interpolation_error_m": 4.9528611270943657e-05
   },
   "Side hem drawcord": {
    "vertices": 24,
-   "pose_frames": 117,
-   "pose_keys": 105,
-   "max_interpolation_error_m": 4.684925079345703e-05
+   "pose_frames": 119,
+   "pose_keys": 107,
+   "max_interpolation_error_m": 4.5248343667481095e-05
   },
   "Bottom drawcord loop": {
    "vertices": 222,
-   "pose_frames": 164,
-   "pose_keys": 156,
+   "pose_frames": 160,
+   "pose_keys": 152,
    "max_interpolation_error_m": 4.994863775209524e-05
   },
   "10 | rear pocket | double mouth topstitch": {
    "vertices": 2880,
-   "pose_frames": 95,
-   "pose_keys": 89,
-   "max_interpolation_error_m": 4.690885907621123e-05
+   "pose_frames": 92,
+   "pose_keys": 86,
+   "max_interpolation_error_m": 4.291534423828125e-05
   },
   "10 | rear pocket | side and lower attachment stitches": {
    "vertices": 2480,
-   "pose_frames": 186,
-   "pose_keys": 179,
-   "max_interpolation_error_m": 4.693865776062012e-05
+   "pose_frames": 183,
+   "pose_keys": 176,
+   "max_interpolation_error_m": 4.291534423828125e-05
   },
   "Chest pocket -1 | Orange zipper pull cord 1": {
    "vertices": 528,
@@ -286,14 +289,24 @@
  "figure_vertices_limited_to_4": 608,
  "zipper_inner_binding": {
   "06 | V zipper tape -1 | orange inner binding": {
-   "vertices": 1448,
-   "faces": 1084,
-   "keys": 27
+   "vertices": 900,
+   "faces": 745,
+   "keys": 27,
+   "rows": 150,
+   "side_half_vertices": 762,
+   "panel_half_vertices": 686,
+   "length_m": 0.676,
+   "width_mm": 20.0
   },
   "06 | V zipper tape 1 | orange inner binding": {
-   "vertices": 1448,
-   "faces": 1084,
-   "keys": 27
+   "vertices": 894,
+   "faces": 740,
+   "keys": 27,
+   "rows": 149,
+   "side_half_vertices": 762,
+   "panel_half_vertices": 686,
+   "length_m": 0.677,
+   "width_mm": 20.0
   }
  },
  "zones": [
@@ -319,7 +332,7 @@
   ]
  ],
  "body_arm_fade_vertices": {
-  "01 | continuous quilted body": 4962
+  "01 | continuous quilted body": 5017
  },
  "opening_follows_torso": {
   "01 | continuous quilted body": 5726,
@@ -330,12 +343,12 @@
   "06 | V zipper tape 1": 1446,
   "06 | zipper teeth": 5964,
   "Neck inner facing": 341,
-  "Chest pocket -1 | woven zipper tapes": 334,
-  "Chest pocket -1 | narrow sewn fabric welts": 242,
-  "Chest pocket -1 | closed staggered polymer teeth": 588,
-  "Chest pocket 1 | woven zipper tapes": 332,
-  "Chest pocket 1 | narrow sewn fabric welts": 239,
-  "Chest pocket 1 | closed staggered polymer teeth": 588,
+  "Chest pocket -1 | woven zipper tapes": 198,
+  "Chest pocket -1 | narrow sewn fabric welts": 140,
+  "Chest pocket -1 | closed staggered polymer teeth": 354,
+  "Chest pocket 1 | woven zipper tapes": 212,
+  "Chest pocket 1 | narrow sewn fabric welts": 151,
+  "Chest pocket 1 | closed staggered polymer teeth": 384,
   "Muff side opening -1": 164,
   "Muff side opening 1": 164,
   "Body seam 0.995": 204,
@@ -346,8 +359,8 @@
   "Body seam 1.745": 232,
   "Muff horizontal seam 1.015": 196,
   "Muff horizontal seam 1.250": 196,
-  "06 | V zipper tape -1 | orange inner binding": 1448,
-  "06 | V zipper tape 1 | orange inner binding": 1446
+  "06 | V zipper tape -1 | orange inner binding": 900,
+  "06 | V zipper tape 1 | orange inner binding": 894
  },
  "panels": [
   "01 | continuous quilted body",
@@ -497,6 +510,21 @@
    0.957
   ]
  },
+ "lock_rest": [
+  -0.203,
+  -0.072,
+  0.928
+ ],
+ "grip_side_r": [
+  -0.184,
+  0.023,
+  0.957
+ ],
+ "cord_loop_low_lifted": [
+  -0.23,
+  -0.078,
+  1.132
+ ],
  "pull_logo_lift_mm": {
   "Chest pocket -1 | Zipper pull 1 | original Utekos symbol": 0.3,
   "Chest pocket 1 | Zipper pull 1 | original Utekos symbol": 0.3,
@@ -622,9 +650,9 @@
   "Zipper pull 1 | original Utekos symbol"
  ],
  "skinned_rest_deviation_m": {
-  "01 | continuous quilted body": 2.384185791015625e-07,
+  "01 | continuous quilted body": 1.7881393432617188e-07,
   "Hem lining | open underside": 1.4901161193847656e-07,
-  "02 | Left | badge arm quilted sleeve": 2.384185791015625e-07,
+  "02 | Left | badge arm quilted sleeve": 1.1920928955078125e-07,
   "03 | Left | badge arm cuff with thumb opening": 1.1920928955078125e-07,
   "02 | Right quilted sleeve": 1.1920928955078125e-07,
   "03 | Right cuff with thumb opening": 1.1920928955078125e-07,
@@ -658,18 +686,18 @@
   "Body seam 0.995": 1.1920928955078125e-07,
   "Body seam 1.155": 2.9802322387695312e-08,
   "Body seam 1.315": 1.1920928955078125e-07,
-  "Body seam 1.465": 2.384185791015625e-07,
+  "Body seam 1.465": 5.587935447692871e-08,
   "Body seam 1.595": 1.1920928955078125e-07,
   "Body seam 1.745": 1.1920928955078125e-07,
-  "Sleeve stitch Left | badge arm 0.31": 2.384185791015625e-07,
+  "Sleeve stitch Left | badge arm 0.31": 4.0978193283081055e-08,
   "Sleeve stitch Left | badge arm 0.48": 1.1920928955078125e-07,
   "Sleeve stitch Left | badge arm 0.65": 1.1920928955078125e-07,
   "Sleeve stitch Left | badge arm 0.82": 1.1920928955078125e-07,
   "Sleeve stitch Left | badge arm 1.00": 1.1920928955078125e-07,
   "Cuff edge Left | badge arm": 1.1920928955078125e-07,
   "Cuff edge Left | badge arm.001": 3.3527612686157227e-08,
-  "Sleeve stitch Right 0.31": 1.1920928955078125e-07,
-  "Sleeve stitch Right 0.48": 1.1920928955078125e-07,
+  "Sleeve stitch Right 0.31": 5.960464477539063e-08,
+  "Sleeve stitch Right 0.48": 4.470348358154297e-08,
   "Sleeve stitch Right 0.65": 4.470348358154297e-08,
   "Sleeve stitch Right 0.82": 4.470348358154297e-08,
   "Sleeve stitch Right 1.00": 4.470348358154297e-08,
@@ -710,10 +738,8 @@
    "Body seam 1.465": 24.6,
    "Body seam 1.595": 30.3,
    "Body seam 1.745": 34.8,
-   "Hood opening | bound fabric edge": 55.3,
-   "Muff horizontal seam 1.250": 10.5,
-   "06 | V zipper tape -1 | orange inner binding": 34.6,
-   "06 | V zipper tape 1 | orange inner binding": 34.5
+   "Hood opening | bound fabric edge": 55.6,
+   "Muff horizontal seam 1.250": 10.5
   }
  },
  "wrist_to_target_cm": {
@@ -806,15 +832,31 @@
    "r": 3.08
   },
   "412": {
-   "l": 2.85,
-   "r": 2.83
+   "l": 0.0,
+   "r": 0.0
   },
-  "455": {
+  "430": {
+   "l": 5.53,
+   "r": 0.0
+  },
+  "440": {
+   "l": 2.34,
+   "r": 0.0
+  },
+  "452": {
+   "l": 0.0,
+   "r": 0.0
+  },
+  "460": {
+   "l": 0.0,
+   "r": 0.0
+  },
+  "474": {
    "l": 0.0,
    "r": 0.0
   },
   "488": {
-   "l": 0.01,
+   "l": 0.0,
    "r": 0.0
   }
  },

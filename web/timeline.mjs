@@ -104,14 +104,14 @@ function raisedLabel(time, reverse) {
   const frame = time * 24;
   if (reverse) {
     if (frame > 488) return 'Snoren er stram';
-    if (frame > 468) return 'Slakker sidesnoren';
-    if (frame > 415) return 'Senker nederdelen';
+    if (frame > 460) return 'Slakker sidesnoren';
+    if (frame > 416) return 'Senker nederdelen';
     return 'Langform';
   }
   if (frame < 404) return 'Langform';
-  if (frame < 415) return 'Griper i sidene';
-  if (frame < 455) return 'Løfter nederdelen';
-  if (frame < 468) return 'Holder og finner sidesnoren';
+  if (frame < 416) return 'Tar tak ved snorlåsen';
+  if (frame < 452) return 'Løfter nederdelen';
+  if (frame < 460) return 'Tar snoren';
   if (frame < 488) return 'Strammer sidesnoren';
   if (frame < 505) return 'Slipper taket';
   return 'Oppjustert';

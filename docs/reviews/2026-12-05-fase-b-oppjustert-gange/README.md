@@ -52,3 +52,17 @@ Byggingen starter når disse er avklart:
 1. Storyboardet: rekkefølgen og de seks stegene.
 2. Løftet: nederkanten ca. 23 cm over sålene i stedet for 9,8 cm. Høyden varierer (E-PHYS-010), og videoen viser omtrent midt på leggen.
 3. Gangen: fire skritt på ca. 45 cm, deretter stopp.
+
+## r8b: gulvet uten «dam», og ny bevegelse ved snorlåsen (6. desember)
+
+Status: **Bygget lokalt, til vurdering. Ikke publisert.**
+
+- **Gulvet («Gulv | hviler»):**
+  - de nederste 55 cm presses jevnt sammen i høyden, minst til 65 % av høyden, i stedet for at stoffet klemmes flatt og brer seg utover
+  - laveste punkt måles per retning rundt kanten, så hele kanten når gulvet og dekker føttene, også foran
+  - tåbulen fra trinn 02 fjernes, og et glatt felt (retning × høyde) holder stoffet utenfor føttene, opptil 5,4 cm
+- **Bevegelsen** er som i [r8b-delen av r8-reviewen](../2026-12-05-r8-vekter-glidelas-lommer/README.md#r8b-brystlomme-glidelås-ved-muffen-og-bevegelsen-i-oppjustert): én hånd på låsen og én på snoren, hodet ned mot låsen, ingen knebøy.
+- **Kontroller:**
+  - `kontroll/gange-r8b.json`: standfoten glir 1,8 og 1,3 mm, laveste punkt 0,0 mm over gulvet
+  - `kontroll/synlighet-r8b/`: 0–6 piksler per bilde, 42 i alt over 47 bilder
+- **Bilder:** [gulvet før og etter](bilder/r8b-gulv-for-etter.jpg) · [hendene](bilder/r8b-hender-400-516.jpg) · [låsen og snoren](bilder/r8b-laas-og-snor.jpg)

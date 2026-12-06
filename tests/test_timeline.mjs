@@ -74,8 +74,8 @@ test('raised mode has its own labels and leaves the transformation labels unchan
   assert.equal(stepLabel(345/24), 'Jakkelengde');
   assert.equal(stepLabel(345.9/24), 'Jakkelengde');
   assert.ok(!inRaised(399/24) && inRaised(400/24));
-  assert.deepEqual([400,410,430,460,478,495,520].map(f=>stepLabel(f/24)),
-    ['Langform','Griper i sidene','Løfter nederdelen','Holder og finner sidesnoren','Strammer sidesnoren','Slipper taket','Oppjustert']);
+  assert.deepEqual([400,410,430,455,478,495,520].map(f=>stepLabel(f/24)),
+    ['Langform','Tar tak ved snorlåsen','Løfter nederdelen','Tar snoren','Strammer sidesnoren','Slipper taket','Oppjustert']);
   assert.equal(stepLabel(478/24,true), 'Slakker sidesnoren');
   assert.equal(stepLabel(430/24,true), 'Senker nederdelen');
   assert.equal(zipperSegment(478/24), null);

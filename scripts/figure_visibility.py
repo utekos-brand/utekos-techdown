@@ -21,7 +21,7 @@ ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT = Path(ARGS[0]).resolve() if ARGS else Path(bpy.data.filepath).parent / 'figure-visibility'
 OPTS = dict(a.split('=', 1) for a in ARGS[1:])
 OUT.mkdir(parents=True, exist_ok=True)
-DEFAULT_FRAMES = [1, 13, 61, 90, 157, 205, 273, 297, 313, 345, 358, 378, 412, 455, 488, 520]
+DEFAULT_FRAMES = [1, 13, 61, 90, 157, 205, 273, 297, 313, 345, 358, 378, 412, 430, 452, 474, 488, 520]
 ALLOWED_PREFIX = ('head', 'neck', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')
 LEG_PREFIX = ('thigh', 'calf', 'foot', 'ball', 'toe')   # tillatt bare når plagget er kortere enn langform
 TORSO_PREFIX = ('spine', 'pelvis', 'clavicle', 'upperarm', 'lowerarm')

@@ -19,17 +19,17 @@ export const transitions = [
     clip({part:'hem',direction:'down',text:'Trekk den innvendige nederkanten ned til full lengde.'},157,61),clip(close,49,0)]},
   // Oppjustert (prosjekteiers beskrivelse 2. desember 2026): løft nederdelen i sidene, stram sidesnoren.
   {name:'Oppjustert',result:'Oppjustert · sidesnoren holder nederdelen oppe',steps:[
-    clip({part:'raise',direction:'up',text:'Ta tak i begge sidene og løft nederdelen, så den ikke subber i bakken.'},400,455),
-    clip({part:'cord',direction:'left',text:'Hold med den ene hånden og trekk sidesnoren ut, så stillingen holder.'},455,520)]},
+    clip({part:'raise',direction:'up',text:'Hold snorlåsen med hånden lengst unna, og løft nederdelen med den andre, så den ikke subber i bakken.'},400,452),
+    clip({part:'cord',direction:'left',text:'Press låsen inn mot plagget og trekk snoren ut, så stillingen holder.'},452,520)]},
   {name:'Stram livet i langform',result:'Livssnoren er stram',steps:[clip(side,0,0)]},
   {name:'Parkas → langform',result:'Langform · 152 cm',steps:[]},
   {name:'Oppjustert → langform',result:'Langform · 152 cm',steps:[
-    clip({part:'cord',direction:'right',text:'Ta tak i sidene og slakk sidesnoren.'},520,455),
-    clip({part:'raise',direction:'down',text:'Senk nederdelen til full lengde.'},455,400)]}
+    clip({part:'cord',direction:'right',text:'Trykk på snorlåsen og slakk snoren.'},520,452),
+    clip({part:'raise',direction:'down',text:'Senk nederdelen til full lengde.'},452,400)]}
 ];
 transitions[5].steps=[clip(open,265,217),...transitions[2].steps.slice(2)];
 const names={zip:'Glidelåshempe',hem:'Nederkant',bottom:'Snorløkke',fold:'Nederkant',back:'Ryggstoff',waist:'Livssnor',
-  raise:'Sidene',cord:'Sidesnor'};
+  raise:'Snorlåsen',cord:'Sidesnor'};
 // Ruter i oppjustert modus krever bilde 400–520 (modellen med mannekeng). Den modellen har også
 // livsstrammingen som ekte animasjon med hånd i bilde 346–392; ellers illustreres den i hvilestilling.
 const nativeWaist=[clip({...side,text:'Ta sidesnoren med høyre hånd og dra den ut. Livet strammes inn mot kroppen.'},346,392)];

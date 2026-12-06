@@ -92,21 +92,6 @@ export function gripAnchors(model) {
     return out;
   };
   // Livkanalens høyde leses fra modellen (midt mellom kanalens to sømmer), så gripepunktene følger grunnformen.
-  const seamHeight = name => {
-    let sum=0, count=0;
-    model.traverse(node=>{
-      if (node.userData.source_object!==name) return;
-      node.traverse(mesh=>{
-        if (!mesh.isMesh) return;
-        for (let i=0;i<mesh.geometry.attributes.position.count;i++) {
-          sum+=mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld).y;count++;
-        }
-      });
-    });
-    return count ? sum/count : NaN;
-  };
-  const channel=(seamHeight('Lower section joining seam 0.851')+seamHeight('Lower section joining seam 0.858'))/2;
-  const raiseHeight=Number.isFinite(channel) ? channel+.014 : .925;
   return {
     zip:[-1,1].map(side=>find('Rubber zipper pull '+side,p=>-p.y)),
     // Midt foran på nederkanten (Y opp, +Z foran): pilen står midt på plagget, ikke ute på siden.
@@ -115,8 +100,8 @@ export function gripAnchors(model) {
     bottom:[find('Bottom drawcord loop',p=>-p.y)],
     waist:[find('Side hem drawcord',p=>-p.y)],
     cord:[find('Side hem drawcord',p=>-p.y)],
-    // Gripepunktene i oppjustert: stoffets yttersider like under livkanalen (Y opp, -Z bak).
-    raise:[-1,1].map(side=>find('01 | continuous quilted body',p=>side*p.x-8*Math.abs(p.y-raiseHeight)-8*Math.abs(p.z))),
+    // Oppjustert (prosjekteier 6. desember): hånden lengst unna holder snorlåsen, den andre løfter og trekker.
+    raise:[find('Side drawcord toggle',p=>p.y)],
     back:[find('01 | continuous quilted body',p=>-Math.abs(p.y-.72)-Math.abs(p.x)-p.z)]
   };
 }
