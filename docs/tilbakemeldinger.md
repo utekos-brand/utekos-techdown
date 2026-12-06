@@ -4,6 +4,13 @@
 
 Status: **Åpen**, **Pågår**, **Rettet lokalt**, **Publisert (til vurdering)** eller **Godkjent**.
 
+## 6. desember 2026, etter 3D-seksjonen på forsiden
+
+| Nr. | Punkt (prosjekteiers ord) | Tolkning og årsak | Status |
+| --- | --- | --- | --- |
+| 4.1 | «Igjen: tyter føtter gjennom plagget nederst; skal ikke se sånn ut» | To buler i stoffet over tærne i langform. Figurens ankel sto 1 cm bak midten av nederdelen, så tærne nådde 1,8 cm forbi forsiden, og trinn 02 skjøv stoffet 2,9 cm ut over dem (r7: «stoffet legger seg over tærne»). Nå flyttes ankelen 4 cm bakover (`ankle_back`), så hele foten får plass med 2,3 cm klaring, og stoffet formes ikke etter føttene. Bygget stopper hvis foten når stoffet. | Rettet lokalt (r8f), ikke publisert |
+| 4.2 | Ikke meldt av prosjekteier; funnet i kontrollen av 4.1 | Svarte prikker under baklommens åpning sett bakfra. Lommens innerbelegg (nesten svart) lå opptil 2,2 mm utenpå ytterpanelet i 205 punkter (hjørner, kanter og flater regnet med). Feilen følger med fra den fotobaserte studien. Belegget legges nå 0,8 mm innenfor panelet i hver formnøkkel. | Rettet lokalt (r8f), ikke publisert |
+
 ## 6. desember 2026, liste 3 (20 skjermbilder fra blender.utekos.no, r8d)
 
 Bildene er lagret i `references/liten/user-2026-12-06-liste3/`.

@@ -242,3 +242,29 @@ Status: **Publisert, til vurdering** (etter «Vent til strekene er fikset»). Pu
   - glTF: 0 feil og 0 advarsler, 232 116 trekanter
   - 38 + 55 tester og bygget består, og nettleseren viser 0 konsollfeil
 - [Før (øverst) og etter, del 1](bilder/r8e-for-etter-1.jpg) · [del 2](bilder/r8e-for-etter-2.jpg)
+
+## r8f: føttene og baklommen (6. desember)
+
+Status: **Rettet lokalt, ikke publisert.** Prosjekteier, etter å ha sett 3D-seksjonen for forsiden: «Igjen: tyter føtter gjennom plagget nederst; skal ikke se sånn ut.» Punktene står som 4.1 og 4.2 i [docs/tilbakemeldinger.md](../../tilbakemeldinger.md). Forrige bygg (r8e, publisert) ligger i `source/studies/.r8e-2026-12-06/`.
+
+- **Føttene (4.1), `02_figur_tilpass.py`:**
+  - **Årsak:** foten er 22,8 cm og rommet i nederdelen 32,6 cm, men ankelen sto 1 cm bak midten. Tærne nådde 1,8 cm forbi forsiden, og r7 løste det ved å skyve stoffet 2,9 cm ut over dem. Det ga to buler forfra og en kul fra siden.
+  - **Retting:** ankelen flyttes 4 cm bakover (`ankle_back`), og foten rettes opp så sålen står flatt. Hele foten har nå 2,3 cm klaring til stoffet, og tilpasningen flytter ikke lenger fotens punkter (før 3,3 cm). Stoffet formes ikke etter føttene: `toe_cover` er 0 punkter, og bygget stopper hvis foten når stoffet.
+  - **Følge:** ankelen står 2,3 cm bak hofteleddet (før 1,7 cm foran). Beina er synlige i parkas, jakke og oppjustert; se bildet fra siden.
+- **Baklommen (4.2), `02_figur_tilpass.py`:** innerbelegget («inner mouth facing», nesten svart) lå opptil 2,5 mm utenpå lommens ytterpanel og sto som svarte prikker under åpningen sett bakfra. Det legges 0,8 mm innenfor panelet i hver av de 22 formnøklene, langs panelets normal i den nøkkelen. Hjørner, kantmidter og flatemidter kontrolleres (205 punkter flyttet i langform).
+- **Gangfilen** er bygget på nytt fra samme kilde (`delta_max=0.38 gange=1`, som r8e).
+
+Bilder:
+
+- [Nederkanten i Blender, før og etter, og føttene i parkas](bilder/r8f-for-etter-nederkant.jpg) · [fra siden i parkas, jakke og oppjustert](bilder/r8f-for-etter-fra-siden.jpg)
+- [Førstevisningen (three.js), nederkanten før og etter](bilder/r8f-forstevisning-nederkant-for-etter.jpg) · [hele plagget](bilder/r8f-forstevisning-hel-for-etter.jpg) · [nederkanten rundt i åtte vinkler](bilder/r8f-forstevisning-nederkant-rundt.jpg)
+
+Kontroller:
+
+- **Synlig figur** (`kontroll/synlighet-r8f/`, 16 bilder × 36 visninger): 25 piksler i alt mot 15 i r8e. De 10 nye er i bilde 430, sett nedenfra (−15°) bakfra til siden: hælen ses gjennom plaggets åpne underside, ikke gjennom stoff. Bilde 1–345 har 0. Gangfilen: 15 i alt, som før.
+- **Baklommen bakfra i førstevisningen:** 233 → 12 svært mørke piksler i utsnittet rundt åpningen. De 12 ligger i kantbåndets tekstur, ingen under åpningen. Strålekontroll bakfra i Blender (0,5 mm rutenett): belegget treffes ikke lenger under kantbåndet.
+- **Gange:** standfoten glir 1,7 og 1,4 mm, og ingenting går under gulvet.
+- **Merkelåsen holder.** glTF 0 feil og 0 advarsler for begge filene, 232 116 trekanter, 62,7 MB og 47,5 MB.
+- 38 Python- og 55 JavaScript-tester består, og ruff er uten funn.
+- **Ikke gjort:** publisering til blender.utekos.no, Safari og fysisk telefon, og prosjekteiers visuelle godkjenning.
+

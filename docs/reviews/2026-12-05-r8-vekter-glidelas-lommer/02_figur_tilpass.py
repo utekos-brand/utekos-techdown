@@ -260,11 +260,20 @@ for side, (wrist, ax) in targets.items():
     c = rig.pose.bones[f'lowerarm_{side}'].constraints.new('IK')
     c.target, c.pole_target, c.chain_count, c.pole_angle = t, p, 2, math.radians(-90)
 ANKLE_X = float(P.get('ankle_x', 0.096))
+# r8f (prosjekteier 6. desember: «tyter føtter gjennom plagget nederst; skal ikke se sånn ut»): ankelen
+# flyttes bakover, så hele foten får plass i nederdelen. Foten er 22,8 cm og rommet 32,6 cm, men ankelen
+# sto 1 cm bak midten, så tærne nådde forbi forsiden og stoffet ble skjøvet 2,9 cm ut i to buler.
+ANKLE_BACK = float(P.get('ankle_back', 0.040))
+ball_pitch = {}
+for side in 'lr':
+    _b = rig.data.bones[f'ball_{side}']
+    _d = _b.tail_local - _b.head_local
+    ball_pitch[side] = math.atan2(_d.z, math.hypot(_d.x, _d.y))     # tærnes helling før beinet flyttes
 for side, sx in (('l', 1), ('r', -1)):
     fb = rig.data.bones[f'foot_{side}']
     t = bpy.data.objects.new(f'ik_leg_{side}', None)
     coll.objects.link(t)
-    t.location = Vector((sx * ANKLE_X, fb.head_local.y, fb.head_local.z))
+    t.location = Vector((sx * ANKLE_X, fb.head_local.y + ANKLE_BACK, fb.head_local.z))
     p = bpy.data.objects.new(f'pole_leg_{side}', None)
     coll.objects.link(p)
     kb_ = rig.data.bones[f'calf_{side}'].head_local
@@ -292,7 +301,17 @@ for side, sx in (('l', 1), ('r', -1)):
     Rz = Quaternion(Vector((0, 0, 1)), turn).to_matrix().to_4x4()
     pb.matrix = rig.matrix_world.inverted() @ piv @ Rz @ piv.inverted() @ rig.matrix_world @ pb.matrix.copy()
     bpy.context.view_layer.update()
-    foot_fix[side] = {'toe_angle_before_deg': math.degrees(now), 'turned_deg': math.degrees(turn)}
+    # r8f: foten står like flatt som før beinet ble flyttet (leggen heller litt mer bakover nå).
+    bb = rig.pose.bones[f'ball_{side}']
+    d_now = (bb.tail - bb.head).normalized()
+    h_ = math.hypot(d_now.x, d_now.y)
+    d_goal = Vector((d_now.x / h_ * math.cos(ball_pitch[side]), d_now.y / h_ * math.cos(ball_pitch[side]),
+                     math.sin(ball_pitch[side])))
+    Rp = d_now.rotation_difference(d_goal).to_matrix().to_4x4()
+    pb.matrix = rig.matrix_world.inverted() @ piv @ Rp @ piv.inverted() @ rig.matrix_world @ pb.matrix.copy()
+    bpy.context.view_layer.update()
+    foot_fix[side] = {'toe_angle_before_deg': math.degrees(now), 'turned_deg': math.degrees(turn),
+                      'levelled_deg': math.degrees(d_now.angle(d_goal))}
 apply_pose_as_rest()
 for side in 'lr':
     fb = rig.data.bones[f'foot_{side}']
@@ -743,6 +762,76 @@ if toe_push:
             if np.abs(Dd).max() > 1e-6:
                 shift_with_keys(o_, Dd)
 report['toe_cover'] = {'toe_points': len(toe_push), 'max_push_cm': round(float(np.linalg.norm(disp, axis=1).max()) * 100, 2)}
+report['ankle_back_m'] = ANKLE_BACK
+if toe_push and P.get('allow_toe_cover') != '1':
+    # r8f: stoffet skal ikke formes etter føttene. Får foten ikke plass, er det plasseringen som er feil.
+    raise RuntimeError(f"Foten når stoffet i {len(toe_push)} punkter (inntil {report['toe_cover']['max_push_cm']} cm); øk ankle_back")
+
+# r8f: baklommens innerbelegg («inner mouth facing», nesten svart) lå opptil 1,8 mm utenpå lommens ytterpanel
+# i 79 punkter og sto som svarte prikker under lommeåpningen sett bakfra. Feilen følger med fra den
+# fotobaserte studien. Belegget legges 0,8 mm innenfor panelet i hver formnøkkel for seg, langs panelets
+# normal i den nøkkelen, så det også stemmer der nederdelen er brettet.
+def _key_world(obj, kb):
+    a_ = np.empty(len(kb.data) * 3, np.float32); kb.data.foreach_get('co', a_)
+    M_ = np.array(obj.matrix_world)
+    return a_.reshape(-1, 3).astype(np.float64) @ M_[:3, :3].T + M_[:3, 3]
+
+
+_panel = bpy.data.objects['10 | rear pocket | unquilted outer panel']
+_facing = bpy.data.objects['10 | rear pocket | inner mouth facing']
+_panel.data.calc_loop_triangles()
+_tris = [t_.vertices[:] for t_ in _panel.data.loop_triangles]
+_pk, _fk = _panel.data.shape_keys.key_blocks, _facing.data.shape_keys.key_blocks
+if [k.name for k in _pk] != [k.name for k in _fk]:
+    raise RuntimeError('Baklommens panel og innerbelegg har ulike formnøkler')
+FACING_IN = 0.0008
+_Minv = np.linalg.inv(np.array(_facing.matrix_world))
+_sign = None
+facing_fix = {}
+# Også flatenes og kantenes midtpunkter kontrolleres: der panelet krummer, kan en flate stikke ut selv om
+# hjørnene ligger innenfor (en flekk på 2 × 4 mm sto igjen etter første forsøk med bare hjørnene).
+_f_edges = np.array([e_.vertices[:] for e_ in _facing.data.edges])
+_f_polys = [p_.vertices[:] for p_ in _facing.data.polygons]
+
+
+def _inside(bt_, pts):
+    hits_ = [bt_.find_nearest(Vector(v), 0.01) for v in pts]
+    d_ = np.array([(np.array(v) - np.array(h[0])) @ np.array(h[1]) if h[0] is not None else np.nan for v, h in zip(pts, hits_)])
+    n_ = np.array([np.array(h[1]) if h[0] is not None else np.zeros(3) for h in hits_])
+    return d_, n_
+
+
+for _kp, _kf in zip(_pk, _fk):
+    _Pw, _Fw = _key_world(_panel, _kp), _key_world(_facing, _kf)
+    _bt = BVHTree.FromPolygons([Vector(v) for v in _Pw], _tris)
+    _moved = np.zeros(len(_Fw))
+    for _round in range(6):
+        _d, _N = _inside(_bt, _Fw)
+        if _sign is None:                                   # Basis: de fleste punktene ligger riktig, altså innenfor
+            _sign = 1.0 if np.nanmedian(_d) > 0 else -1.0   # _sign * avstand > 0 betyr innenfor panelet
+        _need = np.where(np.isnan(_d), 0.0, np.maximum(FACING_IN - _sign * _d, 0.0))
+        _mid = (_Fw[_f_edges[:, 0]] + _Fw[_f_edges[:, 1]]) / 2
+        _dm, _ = _inside(_bt, _mid)
+        _lack = np.where(np.isnan(_dm), 0.0, np.maximum(FACING_IN - _sign * _dm, 0.0))
+        np.maximum.at(_need, _f_edges[:, 0], _lack)
+        np.maximum.at(_need, _f_edges[:, 1], _lack)
+        _cen = np.array([_Fw[list(pv)].mean(0) for pv in _f_polys])
+        _dc, _ = _inside(_bt, _cen)
+        for pv, lack_ in zip(_f_polys, np.where(np.isnan(_dc), 0.0, np.maximum(FACING_IN - _sign * _dc, 0.0))):
+            if lack_ > 0:
+                _need[list(pv)] = np.maximum(_need[list(pv)], lack_)
+        if _need.max() < 1e-5:
+            break
+        _Fw = _Fw + _N * (_sign * _need)[:, None]
+        _moved += _need
+    if _moved.max() > 0:
+        _loc = _Fw @ _Minv[:3, :3].T + _Minv[:3, 3]
+        _kf.data.foreach_set('co', _loc.astype(np.float32).ravel())
+    facing_fix[_kf.name] = [int((_moved > 0).sum()), round(float(_moved.max()) * 1000, 2), _round + 1]
+_b0 = np.empty(len(_fk[0].data) * 3, np.float32); _fk[0].data.foreach_get('co', _b0)
+_facing.data.vertices.foreach_set('co', _b0)
+_facing.data.update()
+report['rear_pocket_facing_inside'] = {'inside_mm': FACING_IN * 1000, 'inside_sign': _sign, 'moved_points_max_mm_and_rounds_per_key': facing_fix}
 report['arm_seam_z'] = round(ARM_SEAM_Z, 4)
 report['fit_moved_cm'] = {r: round(float(np.percentile(moved_total[reg == r], 99) * 100), 2) for r in PAD}
 _Vw = np.array([v.co[:] for v in me.vertices])

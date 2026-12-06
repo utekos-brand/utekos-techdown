@@ -1,0 +1,204 @@
+{
+ "blend": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r8-bevegelser.blend",
+ "frames": {
+  "1": {
+   "garment_lowest_z": 0.225,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "13": {
+   "garment_lowest_z": 0.225,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "61": {
+   "garment_lowest_z": 0.214,
+   "open_front": true,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "90": {
+   "garment_lowest_z": 0.313,
+   "open_front": true,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "157": {
+   "garment_lowest_z": 0.698,
+   "open_front": true,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "205": {
+   "garment_lowest_z": 0.698,
+   "open_front": true,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "273": {
+   "garment_lowest_z": 0.699,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "297": {
+   "garment_lowest_z": 0.699,
+   "open_front": true,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "313": {
+   "garment_lowest_z": 0.815,
+   "open_front": true,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "345": {
+   "garment_lowest_z": 0.945,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "358": {
+   "garment_lowest_z": 0.225,
+   "open_front": false,
+   "forbidden_views": {
+    "270,35": {
+     "pixels": 4,
+     "z_range": [
+      1.464,
+      1.471
+     ]
+    },
+    "330,35": {
+     "pixels": 1,
+     "z_range": [
+      1.57,
+      1.57
+     ]
+    }
+   },
+   "forbidden_pixels": 5
+  },
+  "378": {
+   "garment_lowest_z": 0.225,
+   "open_front": false,
+   "forbidden_views": {
+    "270,35": {
+     "pixels": 4,
+     "z_range": [
+      1.446,
+      1.452
+     ]
+    },
+    "330,35": {
+     "pixels": 2,
+     "z_range": [
+      1.526,
+      1.558
+     ]
+    }
+   },
+   "forbidden_pixels": 6
+  },
+  "412": {
+   "garment_lowest_z": 0.225,
+   "open_front": false,
+   "forbidden_views": {
+    "330,35": {
+     "pixels": 2,
+     "z_range": [
+      1.511,
+      1.511
+     ]
+    }
+   },
+   "forbidden_pixels": 2
+  },
+  "430": {
+   "garment_lowest_z": 0.309,
+   "open_front": false,
+   "forbidden_views": {
+    "120,-15": {
+     "pixels": 5,
+     "z_range": [
+      0.376,
+      0.382
+     ]
+    },
+    "240,-15": {
+     "pixels": 5,
+     "z_range": [
+      0.376,
+      0.382
+     ]
+    }
+   },
+   "forbidden_pixels": 10
+  },
+  "452": {
+   "garment_lowest_z": 0.475,
+   "open_front": false,
+   "forbidden_views": {
+    "0,-15": {
+     "pixels": 1,
+     "z_range": [
+      1.347,
+      1.347
+     ]
+    }
+   },
+   "forbidden_pixels": 1
+  },
+  "474": {
+   "garment_lowest_z": 0.475,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  },
+  "488": {
+   "garment_lowest_z": 0.475,
+   "open_front": false,
+   "forbidden_views": {
+    "120,35": {
+     "pixels": 1,
+     "z_range": [
+      1.459,
+      1.459
+     ]
+    }
+   },
+   "forbidden_pixels": 1
+  },
+  "520": {
+   "garment_lowest_z": 0.475,
+   "open_front": false,
+   "forbidden_views": {},
+   "forbidden_pixels": 0
+  }
+ },
+ "resolution": [
+  450,
+  600
+ ],
+ "floor_z": null,
+ "elevations": [
+  -15,
+  10,
+  35
+ ],
+ "allowed_bone_prefixes": [
+  "head",
+  "neck",
+  "hand",
+  "thumb",
+  "index",
+  "middle",
+  "ring",
+  "pinky"
+ ],
+ "requirement": "0 forbidden pixels",
+ "forbidden_pixels_total": 25
+}

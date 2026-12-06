@@ -9,18 +9,15 @@
  "channel_z": 0.9475,
  "oppjustert_top_z": 1.5474999999999999,
  "grid": {
-  "bulge_max": 0.00970899553749007,
-  "gap": 0.010854497768745034
+  "bulge_max": 0.009312056504109417,
+  "gap": 0.010656028252054708
  },
- "toe_cover_removed_in_lift_cm": {
-  "01 | continuous quilted body": 2.94
- },
+ "toe_cover_removed_in_lift_cm": {},
  "lift_objects": 32,
  "pushed_out_of_body_max_cm": {
-  "01 | continuous quilted body": 5.12,
-  "Body seam 0.060": 5.21,
-  "Body seam 0.200": 3.94,
-  "Hem lining | open underside": 5.57
+  "01 | continuous quilted body": 0.95,
+  "Body seam 0.060": 1.01,
+  "Hem lining | open underside": 1.1
  },
  "waist_tighten_max_cm": 2.81,
  "jacket_drivers_limited_to_345": 67,
@@ -60,27 +57,27 @@
  "converted_curves": {
   "Body seam 0.060": {
    "vertices": 512,
-   "pose_frames": 155,
-   "pose_keys": 147,
-   "max_interpolation_error_m": 4.953147436026484e-05
+   "pose_frames": 153,
+   "pose_keys": 145,
+   "max_interpolation_error_m": 4.8743433580966666e-05
   },
   "Body seam 0.200": {
    "vertices": 512,
-   "pose_frames": 124,
-   "pose_keys": 117,
-   "max_interpolation_error_m": 4.746988997794688e-05
+   "pose_frames": 121,
+   "pose_keys": 114,
+   "max_interpolation_error_m": 4.7858709876891226e-05
   },
   "Body seam 0.350": {
    "vertices": 512,
    "pose_frames": 90,
    "pose_keys": 84,
-   "max_interpolation_error_m": 4.9236616177950054e-05
+   "max_interpolation_error_m": 4.909376002615318e-05
   },
   "Body seam 0.500": {
    "vertices": 512,
    "pose_frames": 74,
    "pose_keys": 67,
-   "max_interpolation_error_m": 3.2990177714964375e-05
+   "max_interpolation_error_m": 3.288716106908396e-05
   },
   "Body seam 0.665": {
    "vertices": 512,
@@ -242,7 +239,7 @@
    "vertices": 222,
    "pose_frames": 160,
    "pose_keys": 152,
-   "max_interpolation_error_m": 4.941566658089869e-05
+   "max_interpolation_error_m": 4.8700829211156815e-05
   },
   "10 | rear pocket | double mouth topstitch": {
    "vertices": 2880,
@@ -252,9 +249,9 @@
   },
   "10 | rear pocket | side and lower attachment stitches": {
    "vertices": 2480,
-   "pose_frames": 184,
-   "pose_keys": 177,
-   "max_interpolation_error_m": 4.7713045205455273e-05
+   "pose_frames": 186,
+   "pose_keys": 179,
+   "max_interpolation_error_m": 4.291534423828125e-05
   },
   "Chest pocket -1 | Orange zipper pull cord 1": {
    "vertices": 528,
@@ -473,17 +470,17 @@
   ],
   "hem_157": [
    0.07800000160932541,
-   -0.12399999797344208,
-   1.187999963760376
+   -0.125,
+   1.187000036239624
   ],
   "loop_169": [
    -0.0,
-   -0.12600000202655792,
+   -0.12700000405311584,
    1.2450000047683716
   ],
   "loop_205": [
    -0.0,
-   -0.10300000011920929,
+   -0.10400000214576721,
    1.2450000047683716
   ]
  },
@@ -643,8 +640,8 @@
   "Zipper pull 1 | original Utekos symbol"
  ],
  "skinned_rest_deviation_m": {
-  "01 | continuous quilted body": 1.7881393432617188e-07,
-  "Hem lining | open underside": 1.4901161193847656e-07,
+  "01 | continuous quilted body": 1.1920928955078125e-07,
+  "Hem lining | open underside": 2.9802322387695312e-08,
   "02 | Left | badge arm quilted sleeve": 1.1920928955078125e-07,
   "03 | Left | badge arm cuff with thumb opening": 1.1920928955078125e-07,
   "02 | Right quilted sleeve": 1.1920928955078125e-07,
@@ -656,11 +653,11 @@
   "06 | V zipper tape 1": 1.1920928955078125e-07,
   "06 | zipper teeth": 1.1920928955078125e-07,
   "Neck inner facing": 1.1920928955078125e-07,
-  "10 | rear pocket | unquilted outer panel": 1.4901161193847656e-07,
-  "10 | rear pocket | folded mouth binding": 1.4901161193847656e-07,
-  "10 | rear pocket | inner mouth facing": 1.4901161193847656e-07,
-  "Bottom drawcord | bored barrel and push-button": 7.450580596923828e-08,
-  "Bottom drawcord | textile outlet surrounds": 5.960464477539063e-08,
+  "10 | rear pocket | unquilted outer panel": 2.9802322387695312e-08,
+  "10 | rear pocket | folded mouth binding": 2.9802322387695312e-08,
+  "10 | rear pocket | inner mouth facing": 2.9802322387695312e-08,
+  "Bottom drawcord | bored barrel and push-button": 2.9802322387695312e-08,
+  "Bottom drawcord | textile outlet surrounds": 2.9802322387695312e-08,
   "Chest pocket -1 | woven zipper tapes": 2.384185791015625e-07,
   "Chest pocket -1 | narrow sewn fabric welts": 2.384185791015625e-07,
   "Chest pocket -1 | closed staggered polymer teeth": 2.384185791015625e-07,
@@ -670,12 +667,12 @@
   "04 | hood opening | folded nylon return": 2.384185791015625e-07,
   "Muff side opening -1": 1.1920928955078125e-07,
   "Muff side opening 1": 1.1920928955078125e-07,
-  "Body seam 0.060": 1.341104507446289e-07,
-  "Body seam 0.200": 1.4901161193847656e-07,
-  "Body seam 0.350": 1.4901161193847656e-07,
-  "Body seam 0.500": 1.7881393432617188e-07,
-  "Body seam 0.665": 1.7881393432617188e-07,
-  "Body seam 0.855": 1.7881393432617188e-07,
+  "Body seam 0.060": 2.9802322387695312e-08,
+  "Body seam 0.200": 2.9802322387695312e-08,
+  "Body seam 0.350": 2.9802322387695312e-08,
+  "Body seam 0.500": 2.9802322387695312e-08,
+  "Body seam 0.665": 2.9802322387695312e-08,
+  "Body seam 0.855": 2.9802322387695312e-08,
   "Body seam 0.995": 1.1920928955078125e-07,
   "Body seam 1.155": 2.9802322387695312e-08,
   "Body seam 1.315": 1.1920928955078125e-07,
@@ -697,12 +694,12 @@
   "Muff horizontal seam 1.250": 1.1920928955078125e-07,
   "Hood adjustment cord -1": 1.1920928955078125e-07,
   "Hood adjustment cord 1": 1.1920928955078125e-07,
-  "Lower section joining seam 0.851": 1.7881393432617188e-07,
-  "Lower section joining seam 0.858": 1.7881393432617188e-07,
-  "Side hem drawcord": 1.7881393432617188e-07,
-  "Bottom drawcord loop": 7.450580596923828e-08,
-  "10 | rear pocket | double mouth topstitch": 1.4901161193847656e-07,
-  "10 | rear pocket | side and lower attachment stitches": 1.4901161193847656e-07,
+  "Lower section joining seam 0.851": 2.9802322387695312e-08,
+  "Lower section joining seam 0.858": 4.470348358154297e-08,
+  "Side hem drawcord": 2.9802322387695312e-08,
+  "Bottom drawcord loop": 2.9802322387695312e-08,
+  "10 | rear pocket | double mouth topstitch": 2.9802322387695312e-08,
+  "10 | rear pocket | side and lower attachment stitches": 2.9802322387695312e-08,
   "06 | V zipper tape -1 | orange inner binding": 1.1920928955078125e-07,
   "06 | V zipper tape 1 | orange inner binding": 1.1920928955078125e-07,
   "P3b | original zipper path -1": 2.384185791015625e-07,
@@ -745,7 +742,7 @@
    "r": 0.0
   },
   "61": {
-   "l": 0.68,
+   "l": 0.67,
    "r": 0.68
   },
   "90": {
@@ -754,7 +751,7 @@
   },
   "125": {
    "l": 1.21,
-   "r": 1.22
+   "r": 1.21
   },
   "140": {
    "l": 0.0,

@@ -1,6 +1,6 @@
 # Offisiell utviklingsplan for Utekos TechDown™
 
-Vedtatt av prosjekteier 2. november 2026. Sist oppdatert 4. desember 2026.
+Vedtatt av prosjekteier 2. november 2026. Sist oppdatert 6. desember 2026.
 
 Dette er prosjektets felles plan og statuskilde for videre utvikling. Alle som arbeider med modellen, materialene, animasjonene, miljøene eller leveransen skal lese denne før arbeid og vedlikeholde den underveis. Brukerens nyeste konkrete bestilling har forrang. Planen er ikke en bestilling om å gjennomføre alle fasene automatisk, publisere eller kjøpe ressurser.
 
@@ -278,6 +278,7 @@ Tidligere resultater fra 5.–8. november finnes i daterte reviewer og endringsl
 
 | Dato | Beslutning/endring | Grunnlag og evidens |
 | --- | --- | --- |
+| 2026-12-06 | P3/Fase B og førstevisningen, prosjekteier: «Igjen: tyter føtter gjennom plagget nederst; skal ikke se sånn ut.» Claude, r8f lokalt: ankelen flyttes 4 cm bakover i trinn 02, så foten får plass uten at stoffet formes etter tærne (bulene på 2,9 cm er borte, 2,3 cm klaring). Funnet i samme kontroll: baklommens innerbelegg lå utenpå ytterpanelet (svarte prikker bakfra) og legges 0,8 mm innenfor i alle formnøkler. Grunnmodell og gangfil bygget på nytt: glTF 0/0, merkelåsen holder, synlig figur 25 piksler (10 nye er hælen sett nedenfra gjennom åpen underside), gange 1,7 mm, 38 + 55 tester. Ny førstevisning `872c9fe04f81` og nytt stillbilde ligger på grenen i utekos-v2. Ikke publisert; visuell godkjenning ikke gitt. | [r8f](reviews/2026-12-05-r8-vekter-glidelas-lommer/README.md#r8f-føttene-og-baklommen-6-desember), [tilbakemeldinger](tilbakemeldinger.md) |
 | 2026-12-06 | Lastetid, prosjekteier: «Ja, start» (lett førstevisning og seksjon i utekos-v2). Claude: `npm run first-view` baker bilde 1 fra den publiserte modellen til en statisk GLB på 1,58 MB (meshopt, WebP, merket tapsfritt). Hele modellen er 30,9 MB. Avviket mot hele modellen er målt i nettleser, og glTF-validatoren gir 0/0. Seksjonen i utekos-v2 er på egen gren og er ikke publisert. | [README](../README.md#lett-førstevisning-for-landingssider) |
 | 2026-12-06 | P3/Fase B, prosjekteier: «Vent til strekene er fikset». Claude, r8e publisert: liste 3 rettet unntatt de siste ruglete kantene (delvis). De svarte strekene i åpen front var min egen feil fra r8d (skjult hud fjernet for langt fram) og er rettet. Synlig figur 0–6 piksler per bilde, gange 1,8 mm, glTF 0/0, merkelåsen holder, 38 + 55 tester. Visuell godkjenning ikke gitt. | [r8e](reviews/2026-12-05-r8-vekter-glidelas-lommer/README.md#r8e-liste-3-fra-prosjekteier-6-desember), [tilbakemeldinger](tilbakemeldinger.md) |
 | 2026-12-06 | P3/Fase B, prosjekteier: liste 3 (20 skjermbilder) og «Fiks». Claude, r8e lokalt: 9 av 11 punkter rettet eller delvis rettet (merke, borrelås, brystlommens glidelås, lengdetekst, mansjett, ringer, mansjettringer, oransje bånd, trappete kanter delvis). Svarte streker ved kragen (3.8) er åpen. Ny fast liste over tilbakemeldinger: `docs/tilbakemeldinger.md`. Ikke publisert. | [r8e](reviews/2026-12-05-r8-vekter-glidelas-lommer/README.md#r8e-liste-3-fra-prosjekteier-6-desember) |

@@ -67,14 +67,16 @@
  },
  "feet": {
   "l": {
-   "toe_angle_before_deg": -26.88634848664627,
-   "turned_deg": 33.88634848664627,
-   "toe_angle_after_deg": 6.999837975784315
+   "toe_angle_before_deg": -27.748894453117096,
+   "turned_deg": 34.74889445311709,
+   "levelled_deg": 5.445177070495905,
+   "toe_angle_after_deg": 6.858976900388762
   },
   "r": {
-   "toe_angle_before_deg": 26.88634848664627,
-   "turned_deg": -33.88634848664627,
-   "toe_angle_after_deg": -6.999837975784315
+   "toe_angle_before_deg": 27.748894453117096,
+   "turned_deg": -34.74889445311709,
+   "levelled_deg": 5.445177070495905,
+   "toe_angle_after_deg": -6.858978753544892
   }
  },
  "hand": {
@@ -175,10 +177,127 @@
    "cuff_edge_below_wrist_cm": 8.61
   }
  },
- "fit_strict_points": 1093,
+ "fit_strict_points": 685,
  "toe_cover": {
-  "toe_points": 265,
-  "max_push_cm": 2.94
+  "toe_points": 0,
+  "max_push_cm": 0.0
+ },
+ "ankle_back_m": 0.04,
+ "rear_pocket_facing_inside": {
+  "inside_mm": 0.8,
+  "inside_sign": -1.0,
+  "moved_points_max_mm_and_rounds_per_key": {
+   "Basis | original langform": [
+    205,
+    2.51,
+    5
+   ],
+   "Parkas | standard": [
+    235,
+    1.89,
+    6
+   ],
+   "Parkas | kortere": [
+    317,
+    1.72,
+    6
+   ],
+   "P3b | innvendig l\u00f8ft 01/16": [
+    205,
+    2.51,
+    5
+   ],
+   "P3b | innvendig l\u00f8ft 02/16": [
+    205,
+    2.51,
+    5
+   ],
+   "P3b | innvendig l\u00f8ft 03/16": [
+    205,
+    2.51,
+    5
+   ],
+   "P3b | innvendig l\u00f8ft 04/16": [
+    205,
+    2.51,
+    5
+   ],
+   "P3b | innvendig l\u00f8ft 05/16": [
+    205,
+    2.51,
+    5
+   ],
+   "P3b | innvendig l\u00f8ft 06/16": [
+    222,
+    2.83,
+    5
+   ],
+   "P3b | innvendig l\u00f8ft 07/16": [
+    324,
+    1.75,
+    3
+   ],
+   "P3b | innvendig l\u00f8ft 08/16": [
+    239,
+    0.95,
+    3
+   ],
+   "P3b | innvendig l\u00f8ft 09/16": [
+    198,
+    1.76,
+    6
+   ],
+   "P3b | innvendig l\u00f8ft 10/16": [
+    159,
+    0.77,
+    3
+   ],
+   "P3b | innvendig l\u00f8ft 11/16": [
+    171,
+    0.83,
+    4
+   ],
+   "P3b | innvendig l\u00f8ft 12/16": [
+    175,
+    1.23,
+    4
+   ],
+   "P3b | innvendig l\u00f8ft 13/16": [
+    202,
+    1.05,
+    5
+   ],
+   "P3b | innvendig l\u00f8ft 14/16": [
+    255,
+    1.5,
+    6
+   ],
+   "P3b | innvendig l\u00f8ft 15/16": [
+    207,
+    2.24,
+    6
+   ],
+   "P3b | innvendig l\u00f8ft 16/16": [
+    235,
+    1.89,
+    6
+   ],
+   "Liten | jakkebrett 2": [
+    205,
+    2.51,
+    5
+   ],
+   "Liten | jakkebrett 3": [
+    227,
+    2.82,
+    6
+   ],
+   "Liten | jakkebrett 4": [
+    234,
+    3.92,
+    6
+   ]
+  }
  },
  "arm_seam_z": 1.5647,
  "fit_moved_cm": {
@@ -187,7 +306,7 @@
   "head": 0.0,
   "neck": 1.4,
   "leg": 0.02,
-  "foot": 3.3,
+  "foot": 0.0,
   "torso": 6.11
  },
  "fit_moved_where": {
@@ -230,24 +349,12 @@
    "n": 2,
    "mean_abs_x": 0.13,
    "z_range": [
-    1.233,
-    1.233
+    1.231,
+    1.231
    ],
    "bones": [
     "thigh_l",
     "thigh_r"
-   ]
-  },
-  "foot": {
-   "n": 22,
-   "mean_abs_x": 0.112,
-   "z_range": [
-    0.384,
-    0.385
-   ],
-   "bones": [
-    "ball_l",
-    "ball_r"
    ]
   },
   "torso": {
