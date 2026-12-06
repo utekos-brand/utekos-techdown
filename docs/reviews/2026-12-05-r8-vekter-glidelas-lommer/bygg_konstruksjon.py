@@ -1286,10 +1286,18 @@ for side in ('-1', '1'):
                             seen.add(u)
                             stack.append(u)
                 cz = sum((Mw @ w.co).z for w in isl) / len(isl)
-                if cz < z_cut:
+                if cz < z_cut + 0.002:
                     kill += isl
         else:
-            kill = [v for v in bm.verts if (Mw @ v.co).z < z_cut]
+            # r8d (prosjekteier 6. desember: «ødelagte glidelåspartier»): rett snitt i planet z = z_cut, ikke
+            # sletting av punkter, som ga tagger og hakk i båndenden.
+            n_l = (Mw.to_3x3().transposed() @ Vector((0, 0, 1))).normalized()
+            c_l = Mw.inverted() @ Vector((0, 0, z_cut))
+            bmesh.ops.bisect_plane(bm, geom=list(bm.verts) + list(bm.edges) + list(bm.faces), plane_co=c_l, plane_no=n_l,
+                                   clear_inner=True)
+            # flater med mer enn fire hjørner deles, ellers får eksporten ikke tangenter (glTF-advarsel)
+            bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+            kill = []
         n0 = len(bm.verts)
         bmesh.ops.delete(bm, geom=kill, context='VERTS')
         bm.to_mesh(o.data)
@@ -1299,6 +1307,112 @@ for side in ('-1', '1'):
     chest_cut[side] = {'z_cut': round(z_cut, 4), 'length_before_cm': round((zhi - zlo) * 100, 1),
                        'length_after_cm': round((zhi - z_cut) * 100, 1), 'removed_vertices': removed}
 report['chest_pocket_cut'] = chest_cut
+
+# ------------------------------------------------------------------ glatte kanter
+# Prosjekteier 6. desember: «ruglete og stygg innsidekant». Kantene der stoffet er klippet (åpningen fra muffen
+# til kragen, nederkanten, hettekantene, nakkeforet, baklommens åpning og mansjettenes tommelåpning) går i
+# trapper gjennom rutenettet: avviket fra en jevn linje er like stort som punktavstanden. Kantløkkene glattes
+# som LoopTools Relax (Taubin, uten krymping), men i hver formnøkkel for seg, slik at alle nøklene forblir
+# samsvarende. LoopTools selv virker bare på én formnøkkel i redigeringsmodus. Hjørner og punkter der kanten
+# strekkes kraftig i en nøkkel (der panelet henger fra festet), står fast.
+# Hettekantene er også trappete, men dekkes av den bundne kanten; de glattes ikke, så de ikke skilles fra den.
+RELAX = ('01 | continuous quilted body', 'Neck inner facing', '10 | rear pocket | inner mouth facing')
+
+
+def _boundary_loops(me):
+    adj = {}
+    bm_ = bmesh.new()
+    bm_.from_mesh(me)
+    for e in bm_.edges:
+        if e.is_boundary:
+            a, b = e.verts[0].index, e.verts[1].index
+            adj.setdefault(a, []).append(b)
+            adj.setdefault(b, []).append(a)
+    bm_.free()
+    seen, loops = set(), []
+    for s0 in adj:
+        if s0 in seen or len(adj[s0]) != 2:
+            continue
+        L, prev, cur = [s0], None, s0
+        seen.add(s0)
+        while True:
+            nx = [n for n in adj[cur] if n != prev and n not in seen and len(adj[n]) == 2]
+            if not nx:
+                break
+            prev, cur = cur, nx[0]
+            L.append(cur)
+            seen.add(cur)
+        closed = s0 in adj[cur] and len(L) > 2
+        loops.append((L, closed))
+    return loops
+
+
+def _taubin(X, closed, pin, it=24):
+    X = X.copy()
+    for k in range(it):
+        f = 0.5 if k % 2 == 0 else -0.53
+        if closed:
+            avg = (np.roll(X, 1, 0) + np.roll(X, -1, 0)) / 2
+        else:
+            avg = X.copy()
+            avg[1:-1] = (X[:-2] + X[2:]) / 2
+        d = (avg - X) * f
+        d[pin] = 0.0
+        X += d
+    return X
+
+
+relaxed = {}
+for name in RELAX:
+    o = bpy.data.objects.get(name)
+    if o is None or o.type != 'MESH':
+        continue
+    me = o.data
+    nv = len(me.vertices)
+    kbs = list(me.shape_keys.key_blocks) if me.shape_keys else []
+    Ks = []
+    for kb in (kbs or [None]):
+        a = np.empty(nv * 3, np.float32)
+        (kb.data if kb else me.vertices).foreach_get('co', a)
+        Ks.append(a.reshape(-1, 3).astype(float))
+    B = Ks[0]
+    moved = 0.0
+    nloops = 0
+    for L, closed in _boundary_loops(me):
+        if len(L) < 16:
+            continue
+        X = B[L]
+        d2 = np.linalg.norm(np.roll(X, 1, 0) - 2 * X + np.roll(X, -1, 0), axis=1)
+        seg = float(np.median(np.linalg.norm(np.diff(X, axis=0), axis=1)))
+        if float(np.percentile(d2, 90)) / max(seg, 1e-9) < 0.35:
+            continue
+        # hjørner: retningen over ±4 punkter snur mer enn 50°
+        Tf = np.roll(X, -4, 0) - X
+        Tb = X - np.roll(X, 4, 0)
+        cosang = (Tf * Tb).sum(1) / np.maximum(np.linalg.norm(Tf, axis=1) * np.linalg.norm(Tb, axis=1), 1e-12)
+        pin = cosang < math.cos(math.radians(50))
+        if not closed:
+            pin[:4] = True
+            pin[-4:] = True
+        e0 = np.linalg.norm(np.roll(X, -1, 0) - X, axis=1)
+        for K in Ks[1:]:
+            ek = np.linalg.norm(np.roll(K[L], -1, 0) - K[L], axis=1)
+            st = ek > 2.5 * np.maximum(e0, 1e-6)
+            pin |= st | np.roll(st, 1)
+        for K in Ks:
+            new_ = _taubin(K[L], closed, pin)
+            moved = max(moved, float(np.linalg.norm(new_ - K[L], axis=1).max()))
+            K[L] = new_
+        nloops += 1
+    if not nloops:
+        continue
+    for kb, K in zip((kbs or [None]), Ks):
+        (kb.data if kb else me.vertices).foreach_set('co', K.astype(np.float32).ravel())
+    if kbs:
+        me.vertices.foreach_set('co', Ks[0].astype(np.float32).ravel())
+    me.update()
+    relaxed[name] = {'loops': nloops, 'keys': len(kbs), 'max_move_mm': round(moved * 1000, 2)}
+report['edges_relaxed'] = relaxed
 
 # ------------------------------------------------------------------ lagre
 if 'liten_konstruksjon' in scene:

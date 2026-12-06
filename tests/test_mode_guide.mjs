@@ -121,3 +121,7 @@ test('on a narrow stage the callout falls back to a short line beside the grip',
   const narrow = calloutLayout({gripX:190, radius:24, boxLeft:100, boxRight:280, stageWidth:375, labelWidth:150});
   assert.deepEqual(narrow, {side:'left', x1:166, x2:160});
 });
+
+test('route results name the mode without lengths in centimetres', () => {
+  for (const r of transitions) assert.ok(!/\d\s*cm/.test(r.result), r.result);
+});

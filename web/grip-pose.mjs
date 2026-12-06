@@ -71,6 +71,25 @@ export function gripAnchors(model) {
     const {mesh,i}=selected;
     return out=>mesh.getVertexPosition(i,out).applyMatrix4(mesh.matrixWorld);
   };
+  // Midtpunktet av hele delen (hempene): ett enkelt punkt kunne velges ulikt på venstre og høyre side
+  // (likt laveste punkt), og da sto ringene i ulik høyde mens man dro (prosjekteier 6. desember).
+  const centre = name => {
+    const parts=[];
+    model.traverse(node=>{
+      if (node.userData.source_object!==name) return;
+      node.traverse(mesh=>{if (mesh.isMesh) parts.push(mesh);});
+    });
+    if (!parts.length) throw new Error('Mangler gripepunkt på '+name);
+    const p=new Vector3();
+    return out=>{
+      out.set(0,0,0);let n=0;
+      for (const mesh of parts) {
+        const count=mesh.geometry.attributes.position.count;
+        for (let i=0;i<count;i+=4) {out.add(mesh.getVertexPosition(i,p).applyMatrix4(mesh.matrixWorld));n++;}
+      }
+      return out.multiplyScalar(1/Math.max(n,1));
+    };
+  };
   model.updateMatrixWorld(true);
   const edge=[];
   model.traverse(node=>{
@@ -93,7 +112,7 @@ export function gripAnchors(model) {
   };
   // Livkanalens høyde leses fra modellen (midt mellom kanalens to sømmer), så gripepunktene følger grunnformen.
   return {
-    zip:[-1,1].map(side=>find('Rubber zipper pull '+side,p=>-p.y)),
+    zip:[-1,1].map(side=>centre('Rubber zipper pull '+side)),
     // Midt foran på nederkanten (Y opp, +Z foran): pilen står midt på plagget, ikke ute på siden.
     hem:[find('Hem lining | open underside',p=>p.z-3*Math.abs(p.x)-.1*p.y)],
     fold:[foldPoint],

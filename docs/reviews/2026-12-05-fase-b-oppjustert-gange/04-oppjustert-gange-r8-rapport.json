@@ -1,9 +1,16 @@
 {
+ "removed_cuff_edges": [
+  "Cuff edge Left | badge arm",
+  "Cuff edge Left | badge arm.001",
+  "Cuff edge Right",
+  "Cuff edge Right.001"
+ ],
+ "hood_tab_velcro_face": 3,
  "channel_z": 0.9475,
  "oppjustert_top_z": 1.5474999999999999,
  "grid": {
-  "bulge_max": 0.009728356803882435,
-  "gap": 0.010864178401941219
+  "bulge_max": 0.00970899553749007,
+  "gap": 0.010854497768745034
  },
  "toe_cover_removed_in_lift_cm": {
   "01 | continuous quilted body": 2.94
@@ -53,33 +60,33 @@
  "converted_curves": {
   "Body seam 0.060": {
    "vertices": 512,
-   "pose_frames": 155,
-   "pose_keys": 147,
-   "max_interpolation_error_m": 4.941631414112635e-05
+   "pose_frames": 154,
+   "pose_keys": 146,
+   "max_interpolation_error_m": 4.953147436026484e-05
   },
   "Body seam 0.200": {
    "vertices": 512,
    "pose_frames": 124,
    "pose_keys": 117,
-   "max_interpolation_error_m": 4.4307038479018956e-05
+   "max_interpolation_error_m": 4.746988997794688e-05
   },
   "Body seam 0.350": {
    "vertices": 512,
-   "pose_frames": 92,
-   "pose_keys": 86,
-   "max_interpolation_error_m": 4.565783456200734e-05
+   "pose_frames": 91,
+   "pose_keys": 85,
+   "max_interpolation_error_m": 4.9236616177950054e-05
   },
   "Body seam 0.500": {
    "vertices": 512,
    "pose_frames": 76,
    "pose_keys": 69,
-   "max_interpolation_error_m": 3.899466901202686e-05
+   "max_interpolation_error_m": 3.2990177714964375e-05
   },
   "Body seam 0.665": {
    "vertices": 512,
    "pose_frames": 45,
    "pose_keys": 39,
-   "max_interpolation_error_m": 4.305435504647903e-05
+   "max_interpolation_error_m": 3.123808346572332e-05
   },
   "Body seam 0.855": {
    "vertices": 512,
@@ -91,7 +98,7 @@
    "vertices": 512,
    "pose_frames": 37,
    "pose_keys": 34,
-   "max_interpolation_error_m": 2.9826458558090962e-05
+   "max_interpolation_error_m": 2.9856260880478658e-05
   },
   "Body seam 1.155": {
    "vertices": 516,
@@ -103,13 +110,13 @@
    "vertices": 520,
    "pose_frames": 91,
    "pose_keys": 74,
-   "max_interpolation_error_m": 4.9588383262744173e-05
+   "max_interpolation_error_m": 4.9511312681715935e-05
   },
   "Body seam 1.465": {
    "vertices": 516,
    "pose_frames": 79,
    "pose_keys": 60,
-   "max_interpolation_error_m": 2.4080276489257812e-05
+   "max_interpolation_error_m": 2.384185791015625e-05
   },
   "Body seam 1.595": {
    "vertices": 512,
@@ -153,18 +160,6 @@
    "pose_keys": 0,
    "max_interpolation_error_m": 0.0
   },
-  "Cuff edge Left | badge arm": {
-   "vertices": 256,
-   "pose_frames": 2,
-   "pose_keys": 0,
-   "max_interpolation_error_m": 0.0
-  },
-  "Cuff edge Left | badge arm.001": {
-   "vertices": 256,
-   "pose_frames": 2,
-   "pose_keys": 0,
-   "max_interpolation_error_m": 0.0
-  },
   "Sleeve stitch Right 0.31": {
    "vertices": 256,
    "pose_frames": 2,
@@ -190,18 +185,6 @@
    "max_interpolation_error_m": 0.0
   },
   "Sleeve stitch Right 1.00": {
-   "vertices": 256,
-   "pose_frames": 2,
-   "pose_keys": 0,
-   "max_interpolation_error_m": 0.0
-  },
-  "Cuff edge Right": {
-   "vertices": 256,
-   "pose_frames": 2,
-   "pose_keys": 0,
-   "max_interpolation_error_m": 0.0
-  },
-  "Cuff edge Right.001": {
    "vertices": 256,
    "pose_frames": 2,
    "pose_keys": 0,
@@ -239,8 +222,8 @@
   },
   "Lower section joining seam 0.851": {
    "vertices": 1024,
-   "pose_frames": 82,
-   "pose_keys": 72,
+   "pose_frames": 81,
+   "pose_keys": 71,
    "max_interpolation_error_m": 4.9114227294921875e-05
   },
   "Lower section joining seam 0.858": {
@@ -257,21 +240,21 @@
   },
   "Bottom drawcord loop": {
    "vertices": 222,
-   "pose_frames": 162,
-   "pose_keys": 154,
-   "max_interpolation_error_m": 4.994863775209524e-05
+   "pose_frames": 161,
+   "pose_keys": 153,
+   "max_interpolation_error_m": 4.941566658089869e-05
   },
   "10 | rear pocket | double mouth topstitch": {
    "vertices": 2880,
    "pose_frames": 93,
    "pose_keys": 87,
-   "max_interpolation_error_m": 2.4284705432364717e-05
+   "max_interpolation_error_m": 3.291015309514478e-05
   },
   "10 | rear pocket | side and lower attachment stitches": {
    "vertices": 2480,
-   "pose_frames": 184,
-   "pose_keys": 177,
-   "max_interpolation_error_m": 3.0690222047269344e-05
+   "pose_frames": 185,
+   "pose_keys": 178,
+   "max_interpolation_error_m": 4.7713045205455273e-05
   },
   "Chest pocket -1 | Orange zipper pull cord 1": {
    "vertices": 528,
@@ -285,6 +268,20 @@
    "pose_keys": 0,
    "max_interpolation_error_m": 0.0
   }
+ },
+ "cuff_fit_to_hand": {
+  "03 | Left | badge arm cuff with thumb opening": {
+   "moved_vertices": 148,
+   "max_in_mm": 10.0
+  },
+  "03 | Right cuff with thumb opening": {
+   "moved_vertices": 170,
+   "max_in_mm": 10.0
+  }
+ },
+ "sleeve_under_badge_pushed": {
+  "vertices": 84,
+  "mm": 0.8
  },
  "figure_vertices_limited_to_4": 608,
  "zipper_inner_binding": {
@@ -332,30 +329,30 @@
   ]
  ],
  "body_arm_fade_vertices": {
-  "01 | continuous quilted body": 5017
+  "01 | continuous quilted body": 5018
  },
  "opening_follows_torso": {
-  "01 | continuous quilted body": 5726,
-  "02 | Left | badge arm quilted sleeve": 42,
-  "02 | Right quilted sleeve": 51,
+  "01 | continuous quilted body": 5719,
+  "02 | Left | badge arm quilted sleeve": 41,
+  "02 | Right quilted sleeve": 49,
   "05 | insulated hand muff": 2009,
   "06 | V zipper tape -1": 1448,
   "06 | V zipper tape 1": 1446,
   "06 | zipper teeth": 5964,
   "Neck inner facing": 341,
-  "Chest pocket -1 | woven zipper tapes": 198,
-  "Chest pocket -1 | narrow sewn fabric welts": 140,
-  "Chest pocket -1 | closed staggered polymer teeth": 354,
-  "Chest pocket 1 | woven zipper tapes": 212,
-  "Chest pocket 1 | narrow sewn fabric welts": 151,
-  "Chest pocket 1 | closed staggered polymer teeth": 384,
+  "Chest pocket -1 | woven zipper tapes": 206,
+  "Chest pocket -1 | narrow sewn fabric welts": 146,
+  "Chest pocket -1 | closed staggered polymer teeth": 342,
+  "Chest pocket 1 | woven zipper tapes": 220,
+  "Chest pocket 1 | narrow sewn fabric welts": 158,
+  "Chest pocket 1 | closed staggered polymer teeth": 378,
   "Muff side opening -1": 164,
   "Muff side opening 1": 164,
   "Body seam 0.995": 204,
-  "Body seam 1.155": 224,
-  "Body seam 1.315": 208,
+  "Body seam 1.155": 220,
+  "Body seam 1.315": 204,
   "Body seam 1.465": 176,
-  "Body seam 1.595": 172,
+  "Body seam 1.595": 168,
   "Body seam 1.745": 232,
   "Muff horizontal seam 1.015": 196,
   "Muff horizontal seam 1.250": 196,
@@ -426,15 +423,11 @@
   "Sleeve stitch Left | badge arm 0.65",
   "Sleeve stitch Left | badge arm 0.82",
   "Sleeve stitch Left | badge arm 1.00",
-  "Cuff edge Left | badge arm",
-  "Cuff edge Left | badge arm.001",
   "Sleeve stitch Right 0.31",
   "Sleeve stitch Right 0.48",
   "Sleeve stitch Right 0.65",
   "Sleeve stitch Right 0.82",
   "Sleeve stitch Right 1.00",
-  "Cuff edge Right",
-  "Cuff edge Right.001",
   "Hood opening | bound fabric edge",
   "Muff horizontal seam 1.015",
   "Muff horizontal seam 1.250",
@@ -475,23 +468,23 @@
   ],
   "hem_61": [
    0.08399999886751175,
-   -0.1340000033378601,
+   -0.13500000536441803,
    0.22499999403953552
   ],
   "hem_157": [
-   0.07900000363588333,
-   -0.12600000202655792,
-   1.184000015258789
+   0.07800000160932541,
+   -0.12399999797344208,
+   1.187999963760376
   ],
   "loop_169": [
    -0.0,
-   -0.1289999932050705,
-   1.2410000562667847
+   -0.12600000202655792,
+   1.2450000047683716
   ],
   "loop_205": [
    -0.0,
-   -0.10599999874830246,
-   1.2410000562667847
+   -0.10300000011920929,
+   1.2450000047683716
   ]
  },
  "walk": {
@@ -703,15 +696,11 @@
   "Sleeve stitch Left | badge arm 0.65": 5.960464477539063e-08,
   "Sleeve stitch Left | badge arm 0.82": 1.1920928955078125e-07,
   "Sleeve stitch Left | badge arm 1.00": 1.1920928955078125e-07,
-  "Cuff edge Left | badge arm": 1.1920928955078125e-07,
-  "Cuff edge Left | badge arm.001": 5.029141902923584e-08,
   "Sleeve stitch Right 0.31": 5.960464477539063e-08,
   "Sleeve stitch Right 0.48": 4.470348358154297e-08,
   "Sleeve stitch Right 0.65": 4.470348358154297e-08,
   "Sleeve stitch Right 0.82": 4.470348358154297e-08,
   "Sleeve stitch Right 1.00": 4.470348358154297e-08,
-  "Cuff edge Right": 4.470348358154297e-08,
-  "Cuff edge Right.001": 1.1920928955078125e-07,
   "Hood opening | bound fabric edge": 2.384185791015625e-07,
   "Muff horizontal seam 1.015": 1.1920928955078125e-07,
   "Muff horizontal seam 1.250": 1.1920928955078125e-07,
@@ -729,7 +718,7 @@
   "P3b | original zipper path 1": 2.384185791015625e-07
  },
  "skin_weight_violations": {},
- "figure_hidden_arm_faces": 1207,
+ "figure_hidden_arm_faces": 1115,
  "panel_hangs_straight": {
   "key": "Bøy | panel",
   "lean_max_deg": 24.0,
@@ -780,12 +769,12 @@
   "min_height_ratio": 0.649,
   "feet_field_and_residual_mm": {
    "01 | continuous quilted body": [
-    54.4,
+    53.8,
     0.0
    ],
    "Hem lining | open underside": [
-    53.9,
-    1.74
+    53.3,
+    2.46
    ],
    "Bottom drawcord | bored barrel and push-button": [
     0.3,
@@ -796,7 +785,7 @@
     0.0
    ],
    "Body seam 0.060": [
-    54.4,
+    53.8,
     0.0
    ],
    "Body seam 0.200": [
@@ -904,8 +893,6 @@
     "Body seam 0.200": 0.02,
     "Body seam 0.350": 3.08,
     "Body seam 0.500": 1.69,
-    "Cuff edge Left | badge arm.001": 0.07,
-    "Cuff edge Right.001": 0.07,
     "10 | rear pocket | double mouth topstitch": 0.47,
     "10 | rear pocket | side and lower attachment stitches": 0.5
    }
@@ -925,19 +912,15 @@
     "10 | rear pocket | unquilted outer panel": 2.15,
     "10 | rear pocket | folded mouth binding": 1.09,
     "10 | rear pocket | inner mouth facing": 1.11,
-    "Bottom drawcord | bored barrel and push-button": 0.41,
+    "Bottom drawcord | bored barrel and push-button": 0.42,
     "Bottom drawcord | textile outlet surrounds": 0.38,
-    "Body seam 0.060": 1.67,
+    "Body seam 0.060": 1.69,
     "Body seam 0.200": 2.45,
     "Body seam 0.350": 4.85,
     "Body seam 0.500": 3.01,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.01,
-    "Cuff edge Left | badge arm": 0.01,
-    "Cuff edge Left | badge arm.001": 0.23,
     "Sleeve stitch Right 1.00": 0.01,
-    "Cuff edge Right": 0.01,
-    "Cuff edge Right.001": 0.23,
     "Side hem drawcord": 0.0,
     "Bottom drawcord loop": 0.41,
     "10 | rear pocket | double mouth topstitch": 1.1,
@@ -958,22 +941,18 @@
     "03 | Right cuff with thumb opening": 0.35,
     "10 | rear pocket | unquilted outer panel": 7.01,
     "10 | rear pocket | folded mouth binding": 2.54,
-    "10 | rear pocket | inner mouth facing": 2.94,
+    "10 | rear pocket | inner mouth facing": 2.95,
     "Bottom drawcord | bored barrel and push-button": 2.82,
     "Bottom drawcord | textile outlet surrounds": 2.49,
-    "Body seam 0.060": 5.64,
+    "Body seam 0.060": 5.63,
     "Body seam 0.200": 5.98,
     "Body seam 0.350": 5.79,
     "Body seam 0.500": 3.52,
     "Body seam 0.665": 0.01,
     "Sleeve stitch Left | badge arm 1.00": 0.01,
-    "Cuff edge Left | badge arm": 0.01,
-    "Cuff edge Left | badge arm.001": 0.35,
     "Sleeve stitch Right 1.00": 0.01,
-    "Cuff edge Right": 0.01,
-    "Cuff edge Right.001": 0.35,
     "Side hem drawcord": 0.01,
-    "Bottom drawcord loop": 2.68,
+    "Bottom drawcord loop": 2.74,
     "10 | rear pocket | double mouth topstitch": 2.52,
     "10 | rear pocket | side and lower attachment stitches": 6.85
    }
@@ -992,22 +971,18 @@
     "03 | Right cuff with thumb opening": 0.43,
     "10 | rear pocket | unquilted outer panel": 10.85,
     "10 | rear pocket | folded mouth binding": 4.13,
-    "10 | rear pocket | inner mouth facing": 5.4,
+    "10 | rear pocket | inner mouth facing": 5.39,
     "Bottom drawcord | bored barrel and push-button": 1.7,
-    "Bottom drawcord | textile outlet surrounds": 1.29,
-    "Body seam 0.060": 8.66,
+    "Bottom drawcord | textile outlet surrounds": 1.3,
+    "Body seam 0.060": 8.72,
     "Body seam 0.200": 8.75,
     "Body seam 0.350": 5.93,
     "Body seam 0.500": 3.52,
     "Body seam 0.665": 0.01,
     "Sleeve stitch Left | badge arm 1.00": 0.02,
-    "Cuff edge Left | badge arm": 0.02,
-    "Cuff edge Left | badge arm.001": 0.42,
     "Sleeve stitch Right 1.00": 0.02,
-    "Cuff edge Right": 0.02,
-    "Cuff edge Right.001": 0.43,
     "Side hem drawcord": 0.01,
-    "Bottom drawcord loop": 1.48,
+    "Bottom drawcord loop": 1.5,
     "10 | rear pocket | double mouth topstitch": 4.09,
     "10 | rear pocket | side and lower attachment stitches": 10.9
    }
@@ -1019,27 +994,23 @@
    "rings_at_scale_floor": 10,
    "rings": 60,
    "objects": {
-    "Hem lining | open underside": 10.1,
+    "Hem lining | open underside": 10.17,
     "02 | Left | badge arm quilted sleeve": 0.01,
     "03 | Left | badge arm cuff with thumb opening": 0.48,
     "02 | Right quilted sleeve": 0.01,
     "03 | Right cuff with thumb opening": 0.48,
     "10 | rear pocket | unquilted outer panel": 13.39,
     "10 | rear pocket | folded mouth binding": 5.74,
-    "10 | rear pocket | inner mouth facing": 7.27,
-    "Bottom drawcord | bored barrel and push-button": 1.49,
-    "Bottom drawcord | textile outlet surrounds": 1.14,
-    "Body seam 0.060": 10.54,
+    "10 | rear pocket | inner mouth facing": 7.28,
+    "Bottom drawcord | bored barrel and push-button": 1.48,
+    "Bottom drawcord | textile outlet surrounds": 1.13,
+    "Body seam 0.060": 10.49,
     "Body seam 0.200": 10.31,
     "Body seam 0.350": 5.92,
     "Body seam 0.500": 3.04,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.01,
-    "Cuff edge Left | badge arm": 0.01,
-    "Cuff edge Left | badge arm.001": 0.47,
     "Sleeve stitch Right 1.00": 0.01,
-    "Cuff edge Right": 0.01,
-    "Cuff edge Right.001": 0.48,
     "Side hem drawcord": 0.01,
     "Bottom drawcord loop": 1.38,
     "10 | rear pocket | double mouth topstitch": 5.67,
@@ -1060,20 +1031,16 @@
     "03 | Right cuff with thumb opening": 0.19,
     "10 | rear pocket | unquilted outer panel": 14.39,
     "10 | rear pocket | folded mouth binding": 6.8,
-    "10 | rear pocket | inner mouth facing": 8.07,
-    "Bottom drawcord | bored barrel and push-button": 1.54,
-    "Bottom drawcord | textile outlet surrounds": 1.16,
-    "Body seam 0.060": 11.34,
+    "10 | rear pocket | inner mouth facing": 8.08,
+    "Bottom drawcord | bored barrel and push-button": 1.53,
+    "Bottom drawcord | textile outlet surrounds": 1.15,
+    "Body seam 0.060": 11.3,
     "Body seam 0.200": 10.97,
     "Body seam 0.350": 6.65,
     "Body seam 0.500": 2.23,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.19,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.19,
     "Side hem drawcord": 0.0,
     "Bottom drawcord loop": 1.41,
     "10 | rear pocket | double mouth topstitch": 6.81,
@@ -1094,20 +1061,16 @@
     "03 | Right cuff with thumb opening": 0.19,
     "10 | rear pocket | unquilted outer panel": 14.39,
     "10 | rear pocket | folded mouth binding": 6.8,
-    "10 | rear pocket | inner mouth facing": 8.07,
+    "10 | rear pocket | inner mouth facing": 8.08,
     "Bottom drawcord | bored barrel and push-button": 1.71,
     "Bottom drawcord | textile outlet surrounds": 1.32,
-    "Body seam 0.060": 11.38,
+    "Body seam 0.060": 11.29,
     "Body seam 0.200": 10.96,
     "Body seam 0.350": 6.65,
     "Body seam 0.500": 2.23,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.19,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.19,
     "Side hem drawcord": 0.0,
     "Bottom drawcord loop": 1.59,
     "10 | rear pocket | double mouth topstitch": 6.81,
@@ -1145,8 +1108,8 @@
     "Hem lining | open underside": 2.0,
     "10 | rear pocket | unquilted outer panel": 3.07,
     "Bottom drawcord | bored barrel and push-button": 0.23,
-    "Bottom drawcord | textile outlet surrounds": 0.2,
-    "Body seam 0.060": 1.84,
+    "Bottom drawcord | textile outlet surrounds": 0.21,
+    "Body seam 0.060": 1.85,
     "Body seam 0.200": 0.86,
     "Bottom drawcord loop": 0.22,
     "10 | rear pocket | side and lower attachment stitches": 2.13
@@ -1167,8 +1130,6 @@
     "Body seam 0.200": 0.0,
     "Body seam 0.350": 2.53,
     "Body seam 0.500": 0.86,
-    "Cuff edge Left | badge arm.001": 0.03,
-    "Cuff edge Right.001": 0.03,
     "10 | rear pocket | double mouth topstitch": 0.27,
     "10 | rear pocket | side and lower attachment stitches": 0.28
    }
@@ -1190,19 +1151,15 @@
     "10 | rear pocket | inner mouth facing": 0.95,
     "Bottom drawcord | bored barrel and push-button": 0.38,
     "Bottom drawcord | textile outlet surrounds": 0.35,
-    "Body seam 0.060": 1.56,
+    "Body seam 0.060": 1.51,
     "Body seam 0.200": 2.01,
     "Body seam 0.350": 4.83,
     "Body seam 0.500": 2.34,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.17,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.17,
     "Side hem drawcord": 0.0,
-    "Bottom drawcord loop": 0.37,
+    "Bottom drawcord loop": 0.38,
     "10 | rear pocket | double mouth topstitch": 0.92,
     "10 | rear pocket | side and lower attachment stitches": 2.07
    }
@@ -1222,33 +1179,29 @@
     "10 | rear pocket | unquilted outer panel": 9.39,
     "10 | rear pocket | folded mouth binding": 2.96,
     "10 | rear pocket | inner mouth facing": 4.16,
-    "Bottom drawcord | bored barrel and push-button": 2.08,
+    "Bottom drawcord | bored barrel and push-button": 2.09,
     "Bottom drawcord | textile outlet surrounds": 1.67,
-    "Body seam 0.060": 8.04,
+    "Body seam 0.060": 7.49,
     "Body seam 0.200": 6.98,
     "Body seam 0.350": 5.06,
     "Body seam 0.500": 2.43,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.2,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.2,
     "Side hem drawcord": 0.0,
-    "Bottom drawcord loop": 1.98,
+    "Bottom drawcord loop": 2.02,
     "10 | rear pocket | double mouth topstitch": 2.87,
     "10 | rear pocket | side and lower attachment stitches": 9.35
    }
   },
   "Gange | bilde 561": {
    "frame": 561,
-   "body_max_cm": 11.38,
+   "body_max_cm": 11.21,
    "ring_scale_min": 0.55,
    "rings_at_scale_floor": 2,
    "rings": 60,
    "objects": {
-    "Hem lining | open underside": 9.68,
+    "Hem lining | open underside": 9.5,
     "02 | Left | badge arm quilted sleeve": 0.0,
     "03 | Left | badge arm cuff with thumb opening": 0.24,
     "02 | Right quilted sleeve": 0.0,
@@ -1256,33 +1209,29 @@
     "10 | rear pocket | unquilted outer panel": 12.93,
     "10 | rear pocket | folded mouth binding": 5.95,
     "10 | rear pocket | inner mouth facing": 7.08,
-    "Bottom drawcord | bored barrel and push-button": 2.45,
+    "Bottom drawcord | bored barrel and push-button": 2.42,
     "Bottom drawcord | textile outlet surrounds": 1.96,
-    "Body seam 0.060": 11.39,
+    "Body seam 0.060": 9.85,
     "Body seam 0.200": 9.95,
     "Body seam 0.350": 6.28,
     "Body seam 0.500": 1.9,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.24,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.24,
     "Side hem drawcord": 0.0,
-    "Bottom drawcord loop": 2.36,
+    "Bottom drawcord loop": 2.42,
     "10 | rear pocket | double mouth topstitch": 5.87,
     "10 | rear pocket | side and lower attachment stitches": 12.84
    }
   },
   "Gange | bilde 563": {
    "frame": 563,
-   "body_max_cm": 11.81,
+   "body_max_cm": 11.64,
    "ring_scale_min": 0.55,
    "rings_at_scale_floor": 5,
    "rings": 60,
    "objects": {
-    "Hem lining | open underside": 10.07,
+    "Hem lining | open underside": 9.88,
     "02 | Left | badge arm quilted sleeve": 0.0,
     "03 | Left | badge arm cuff with thumb opening": 0.14,
     "02 | Right quilted sleeve": 0.0,
@@ -1290,28 +1239,24 @@
     "10 | rear pocket | unquilted outer panel": 13.44,
     "10 | rear pocket | folded mouth binding": 6.26,
     "10 | rear pocket | inner mouth facing": 7.41,
-    "Bottom drawcord | bored barrel and push-button": 2.22,
-    "Bottom drawcord | textile outlet surrounds": 1.71,
-    "Body seam 0.060": 11.81,
+    "Bottom drawcord | bored barrel and push-button": 2.18,
+    "Bottom drawcord | textile outlet surrounds": 1.72,
+    "Body seam 0.060": 10.28,
     "Body seam 0.200": 10.35,
     "Body seam 0.350": 6.58,
     "Body seam 0.500": 2.06,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.14,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.14,
     "Side hem drawcord": 0.0,
-    "Bottom drawcord loop": 2.11,
+    "Bottom drawcord loop": 2.16,
     "10 | rear pocket | double mouth topstitch": 6.18,
     "10 | rear pocket | side and lower attachment stitches": 13.35
    }
   },
   "Gange | bilde 565": {
    "frame": 565,
-   "body_max_cm": 11.53,
+   "body_max_cm": 11.4,
    "ring_scale_min": 0.55,
    "rings_at_scale_floor": 2,
    "rings": 60,
@@ -1324,20 +1269,16 @@
     "10 | rear pocket | unquilted outer panel": 13.19,
     "10 | rear pocket | folded mouth binding": 6.06,
     "10 | rear pocket | inner mouth facing": 7.24,
-    "Bottom drawcord | bored barrel and push-button": 1.81,
-    "Bottom drawcord | textile outlet surrounds": 1.36,
-    "Body seam 0.060": 11.53,
+    "Bottom drawcord | bored barrel and push-button": 1.77,
+    "Bottom drawcord | textile outlet surrounds": 1.37,
+    "Body seam 0.060": 10.18,
     "Body seam 0.200": 10.16,
     "Body seam 0.350": 6.46,
     "Body seam 0.500": 1.98,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.13,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.13,
     "Side hem drawcord": 0.0,
-    "Bottom drawcord loop": 1.71,
+    "Bottom drawcord loop": 1.74,
     "10 | rear pocket | double mouth topstitch": 5.98,
     "10 | rear pocket | side and lower attachment stitches": 13.23
    }
@@ -1353,12 +1294,12 @@
     "10 | rear pocket | unquilted outer panel": 6.01,
     "10 | rear pocket | folded mouth binding": 0.0,
     "10 | rear pocket | inner mouth facing": 0.01,
-    "Bottom drawcord | bored barrel and push-button": 1.31,
+    "Bottom drawcord | bored barrel and push-button": 1.32,
     "Bottom drawcord | textile outlet surrounds": 1.08,
-    "Body seam 0.060": 4.67,
+    "Body seam 0.060": 4.36,
     "Body seam 0.200": 3.38,
     "Body seam 0.350": 0.01,
-    "Bottom drawcord loop": 1.28,
+    "Bottom drawcord loop": 1.32,
     "10 | rear pocket | double mouth topstitch": 0.0,
     "10 | rear pocket | side and lower attachment stitches": 5.57
    }
@@ -1370,7 +1311,7 @@
    "rings_at_scale_floor": 0,
    "rings": 60,
    "objects": {
-    "Hem lining | open underside": 0.01,
+    "Hem lining | open underside": 0.0,
     "10 | rear pocket | unquilted outer panel": 0.01,
     "10 | rear pocket | folded mouth binding": 0.01,
     "10 | rear pocket | inner mouth facing": 0.01,
@@ -1399,11 +1340,7 @@
     "Body seam 0.350": 3.67,
     "Body seam 0.500": 1.65,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.1,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.1,
     "10 | rear pocket | double mouth topstitch": 0.53,
     "10 | rear pocket | side and lower attachment stitches": 0.54
    }
@@ -1423,21 +1360,17 @@
     "10 | rear pocket | unquilted outer panel": 5.93,
     "10 | rear pocket | folded mouth binding": 1.39,
     "10 | rear pocket | inner mouth facing": 2.17,
-    "Bottom drawcord | bored barrel and push-button": 1.24,
+    "Bottom drawcord | bored barrel and push-button": 1.25,
     "Bottom drawcord | textile outlet surrounds": 0.96,
-    "Body seam 0.060": 4.67,
+    "Body seam 0.060": 4.76,
     "Body seam 0.200": 5.33,
     "Body seam 0.350": 4.62,
     "Body seam 0.500": 2.46,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.16,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.16,
     "Side hem drawcord": 0.0,
-    "Bottom drawcord loop": 1.12,
+    "Bottom drawcord loop": 1.15,
     "10 | rear pocket | double mouth topstitch": 1.38,
     "10 | rear pocket | side and lower attachment stitches": 5.64
    }
@@ -1456,22 +1389,18 @@
     "03 | Right cuff with thumb opening": 0.25,
     "10 | rear pocket | unquilted outer panel": 11.8,
     "10 | rear pocket | folded mouth binding": 4.76,
-    "10 | rear pocket | inner mouth facing": 5.73,
-    "Bottom drawcord | bored barrel and push-button": 2.07,
+    "10 | rear pocket | inner mouth facing": 5.74,
+    "Bottom drawcord | bored barrel and push-button": 2.09,
     "Bottom drawcord | textile outlet surrounds": 1.61,
-    "Body seam 0.060": 8.83,
+    "Body seam 0.060": 8.86,
     "Body seam 0.200": 8.01,
     "Body seam 0.350": 5.03,
     "Body seam 0.500": 2.46,
     "Body seam 0.665": 0.0,
     "Sleeve stitch Left | badge arm 1.00": 0.01,
-    "Cuff edge Left | badge arm": 0.01,
-    "Cuff edge Left | badge arm.001": 0.25,
     "Sleeve stitch Right 1.00": 0.01,
-    "Cuff edge Right": 0.01,
-    "Cuff edge Right.001": 0.25,
     "Side hem drawcord": 0.0,
-    "Bottom drawcord loop": 1.88,
+    "Bottom drawcord loop": 1.9,
     "10 | rear pocket | double mouth topstitch": 4.71,
     "10 | rear pocket | side and lower attachment stitches": 11.71
    }
@@ -1483,28 +1412,24 @@
    "rings_at_scale_floor": 4,
    "rings": 60,
    "objects": {
-    "Hem lining | open underside": 9.8,
+    "Hem lining | open underside": 9.86,
     "02 | Left | badge arm quilted sleeve": 0.0,
     "03 | Left | badge arm cuff with thumb opening": 0.13,
     "02 | Right quilted sleeve": 0.0,
     "03 | Right cuff with thumb opening": 0.13,
     "10 | rear pocket | unquilted outer panel": 13.74,
     "10 | rear pocket | folded mouth binding": 6.28,
-    "10 | rear pocket | inner mouth facing": 7.12,
-    "Bottom drawcord | bored barrel and push-button": 1.96,
-    "Bottom drawcord | textile outlet surrounds": 1.45,
-    "Body seam 0.060": 10.29,
+    "10 | rear pocket | inner mouth facing": 7.2,
+    "Bottom drawcord | bored barrel and push-button": 1.98,
+    "Bottom drawcord | textile outlet surrounds": 1.46,
+    "Body seam 0.060": 10.32,
     "Body seam 0.200": 10.15,
     "Body seam 0.350": 6.57,
     "Body seam 0.500": 1.94,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.13,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.13,
     "Side hem drawcord": 0.0,
-    "Bottom drawcord loop": 1.75,
+    "Bottom drawcord loop": 1.76,
     "10 | rear pocket | double mouth topstitch": 6.27,
     "10 | rear pocket | side and lower attachment stitches": 13.65
    }
@@ -1523,21 +1448,17 @@
     "03 | Right cuff with thumb opening": 0.13,
     "10 | rear pocket | unquilted outer panel": 13.75,
     "10 | rear pocket | folded mouth binding": 6.3,
-    "10 | rear pocket | inner mouth facing": 7.12,
-    "Bottom drawcord | bored barrel and push-button": 1.81,
-    "Bottom drawcord | textile outlet surrounds": 1.32,
-    "Body seam 0.060": 10.36,
+    "10 | rear pocket | inner mouth facing": 7.2,
+    "Bottom drawcord | bored barrel and push-button": 1.82,
+    "Bottom drawcord | textile outlet surrounds": 1.33,
+    "Body seam 0.060": 10.4,
     "Body seam 0.200": 10.2,
     "Body seam 0.350": 6.57,
     "Body seam 0.500": 1.94,
     "Sleeve stitch Left | badge arm 1.00": 0.0,
-    "Cuff edge Left | badge arm": 0.0,
-    "Cuff edge Left | badge arm.001": 0.13,
     "Sleeve stitch Right 1.00": 0.0,
-    "Cuff edge Right": 0.0,
-    "Cuff edge Right.001": 0.13,
     "Side hem drawcord": 0.0,
-    "Bottom drawcord loop": 1.59,
+    "Bottom drawcord loop": 1.6,
     "10 | rear pocket | double mouth topstitch": 6.28,
     "10 | rear pocket | side and lower attachment stitches": 13.67
    }
@@ -1552,10 +1473,10 @@
     "Hem lining | open underside": 8.84,
     "10 | rear pocket | unquilted outer panel": 11.23,
     "10 | rear pocket | folded mouth binding": 0.72,
-    "10 | rear pocket | inner mouth facing": 2.14,
-    "Bottom drawcord | bored barrel and push-button": 1.61,
+    "10 | rear pocket | inner mouth facing": 2.17,
+    "Bottom drawcord | bored barrel and push-button": 1.62,
     "Bottom drawcord | textile outlet surrounds": 1.17,
-    "Body seam 0.060": 8.41,
+    "Body seam 0.060": 8.45,
     "Body seam 0.200": 6.93,
     "Body seam 0.350": 1.92,
     "Bottom drawcord loop": 1.41,
@@ -1570,16 +1491,16 @@
    "rings_at_scale_floor": 0,
    "rings": 60,
    "objects": {
-    "Hem lining | open underside": 5.15,
+    "Hem lining | open underside": 5.26,
     "10 | rear pocket | unquilted outer panel": 7.48,
     "10 | rear pocket | folded mouth binding": 0.0,
     "10 | rear pocket | inner mouth facing": 0.01,
-    "Bottom drawcord | bored barrel and push-button": 1.64,
-    "Bottom drawcord | textile outlet surrounds": 1.23,
-    "Body seam 0.060": 5.44,
+    "Bottom drawcord | bored barrel and push-button": 1.66,
+    "Bottom drawcord | textile outlet surrounds": 1.24,
+    "Body seam 0.060": 5.45,
     "Body seam 0.200": 3.62,
     "Body seam 0.350": 0.01,
-    "Bottom drawcord loop": 1.47,
+    "Bottom drawcord loop": 1.5,
     "10 | rear pocket | double mouth topstitch": 0.0,
     "10 | rear pocket | side and lower attachment stitches": 7.36
    }
@@ -1591,14 +1512,14 @@
    "rings_at_scale_floor": 0,
    "rings": 60,
    "objects": {
-    "Hem lining | open underside": 2.02,
+    "Hem lining | open underside": 2.07,
     "10 | rear pocket | unquilted outer panel": 2.79,
     "Bottom drawcord | bored barrel and push-button": 0.48,
-    "Bottom drawcord | textile outlet surrounds": 0.42,
-    "Body seam 0.060": 2.1,
+    "Bottom drawcord | textile outlet surrounds": 0.43,
+    "Body seam 0.060": 2.15,
     "Body seam 0.200": 0.12,
     "Bottom drawcord loop": 0.46,
-    "10 | rear pocket | side and lower attachment stitches": 2.74
+    "10 | rear pocket | side and lower attachment stitches": 2.75
    }
   },
   "Gange | bilde 587": {

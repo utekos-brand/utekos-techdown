@@ -219,3 +219,26 @@ Glipen er figurens hud bak overarmen, mellom ermet og kroppen. Merket kan ikke d
 - **Gange:** standfoten glir 1,8 og 1,3 mm.
 - **Eksport og tester:** glTF 0/0, trekantgrensen holder, merkelåsen holder. 38 + 54 tester og bygget består, og nettleseren viser 0 konsollfeil.
 - [Bilder: glipen i bilde 430 og 474, åpen front i bilde 49 og 90, merket i bilde 461](bilder/r8d-merke-oppjustert-og-glipe.jpg)
+
+## r8e: liste 3 fra prosjekteier (6. desember)
+
+Status: **Publisert, til vurdering** (etter «Vent til strekene er fikset»). Punktene, tolkningene og status per punkt står i [docs/tilbakemeldinger.md](../../tilbakemeldinger.md). Skjermbildene ligger i `references/liten/user-2026-12-06-liste3/`.
+
+- **Rettet:**
+  - hull i armmerket (ermet presses 0,8 mm inn under merket; merkelåsen er urørt)
+  - borrelåsfliken bak på hetta har ytterstoffet utvendig
+  - rett snitt i brystlommens glidelås
+  - lengdene er fjernet fra sluttekstene
+  - tettere mansjett
+  - ringene ved «Dra ned» følger hempenes midtpunkt
+  - de grå mansjettringene er fjernet
+  - det oransje båndet er glattere og følger glidelåsen stivt
+- **Delvis rettet:** de trappete kantene. Kroppens åpningskant og nederkant er glattet i konstruksjonen i alle formnøklene: 7,3 → 1,8 mm og 9,2 → 1,5 mm avvik fra jevn linje.
+- **De svarte strekene i åpen front (3.8):** dette var min egen feil fra r8d. Figurens skjulte hud bak armhulen var fjernet for langt fram, så man så gjennom brystet til innsiden av ryggen. Nå fjernes bare hud som ikke kan ses gjennom åpningen forfra. Mens venstre hånd krysser kroppen i oppjustert (404–436), følger ermet armen fullt, så glipen ved armhulen ikke åpner seg. Merket ligger ca. 20° bakover mens hånden holder låsen, og vrir seg bakover bare kort mens hånden krysser kroppen. [Bilde](bilder/r8e-streker-borte.jpg)
+- **Kontroller:**
+  - synlig figur: grunnmodellen 0–6 piksler per bilde (15 i alt; bilde 90 er nå 0 mot 354), gangfilen 0–4 (15 i alt)
+  - gange: standfoten glir 1,8 og 1,3 mm
+  - merkelåsen holder
+  - glTF: 0 feil og 0 advarsler, 232 116 trekanter
+  - 38 + 55 tester og bygget består, og nettleseren viser 0 konsollfeil
+- [Før (øverst) og etter, del 1](bilder/r8e-for-etter-1.jpg) · [del 2](bilder/r8e-for-etter-2.jpg)

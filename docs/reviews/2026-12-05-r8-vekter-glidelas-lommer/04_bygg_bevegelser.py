@@ -41,6 +41,31 @@ product = list(bpy.data.collections['TechDown | product geometry'].objects)
 body = bpy.data.objects['01 | continuous quilted body']
 rig = bpy.data.objects['Mannekeng | skjelett']
 report = {}
+# r8e (prosjekteier 6. desember): «grå og smal sirkulær gjenstand» – kantringene på mansjettene i navy sømtråd
+# mot den svarte mansjetten. Mansjetten har ingen slik kant; ringene tas ut.
+_gone = [o for o in product if o.name.startswith('Cuff edge')]
+report['removed_cuff_edges'] = sorted(o.name for o in _gone)
+for _o in _gone:
+    bpy.data.objects.remove(_o, do_unlink=True)      # data uten brukere forsvinner ved lagring
+product = list(bpy.data.collections['TechDown | product geometry'].objects)
+# r8e: borrelåsfliken bak på hetta er bare svart på selve borrelåsflaten (mot hetta). Utsiden har ytterstoffet.
+_tab = bpy.data.objects['Hood rear adjustment tab']
+_cloth = bpy.data.materials['Havdyp | reference-derived body cloth PBR']
+if _cloth.name not in [m_.name for m_ in _tab.data.materials if m_]:
+    _tab.data.materials.append(_cloth)
+_ci = [m_.name if m_ else None for m_ in _tab.data.materials].index(_cloth.name)
+_hood_c = np.mean([(_ob.matrix_world @ v.co)[:] for _ob in [bpy.data.objects['04 | hood outer shell']] for v in _ob.data.vertices], 0)
+_M3 = _tab.matrix_world.to_3x3()
+_score = []
+for f_ in _tab.data.polygons:
+    fc = np.array(_tab.matrix_world @ f_.center)
+    nw = np.array((_M3 @ f_.normal).normalized())
+    _score.append(float(nw @ (_hood_c - fc)))
+_velcro = int(np.argmax(_score))
+for i_, f_ in enumerate(_tab.data.polygons):
+    if i_ != _velcro:
+        f_.material_index = _ci
+report['hood_tab_velcro_face'] = _velcro
 
 def _seam_z(name):
     o = bpy.data.objects[name]
@@ -743,6 +768,80 @@ product = list(prod_coll.objects)
 fig = bpy.data.objects['Mannekeng']
 F0 = np.array([fig.matrix_world @ v.co for v in fig.data.vertices])
 fgi = {g.index: g.name for g in fig.vertex_groups}
+# r8e (prosjekteier 6. desember): «markant luft mellom mansjett og hånd … skal være tett». Mansjettens ytterste
+# 5 cm trekkes inn mot hånden (høyst 1 cm): innsiden (tykkelsen går innover) ligger 3 mm fra hånden i hver retning rundt
+# underarmens akse, aldri lenger ut enn før. Bare innover, så mansjetten aldri blir videre.
+_cuff_fit = {}
+for _s, _nm in (('l', '03 | Left | badge arm cuff with thumb opening'), ('r', '03 | Right cuff with thumb opening')):
+    _cf = bpy.data.objects[_nm]
+    _th = sum(m_.thickness for m_ in _cf.modifiers if m_.type == 'SOLIDIFY' and m_.offset < 0)
+    _a0 = np.array(rig.matrix_world @ rig.data.bones[f'lowerarm_{_s}'].head_local)
+    _a1 = np.array(rig.matrix_world @ rig.data.bones[f'hand_{_s}'].head_local)
+    _ax = (_a1 - _a0) / np.linalg.norm(_a1 - _a0)
+    _ref = np.cross(_ax, [0.0, 0.0, 1.0]) if abs(_ax[2]) < 0.9 else np.cross(_ax, [1.0, 0.0, 0.0])
+    _ref /= np.linalg.norm(_ref)
+    _ref2 = np.cross(_ax, _ref)
+    _hand = np.array([any(fgi[g.group] in (f'hand_{_s}', f'lowerarm_{_s}') and g.weight > 0.3 for g in v.groups)
+                      for v in fig.data.vertices]) | np.array([any(fgi[g.group].endswith('_' + _s) and fgi[g.group].startswith(
+                          ('thumb', 'index', 'middle', 'ring', 'pinky')) for g in v.groups) for v in fig.data.vertices])
+    H = F0[_hand]
+    def _cyl(P):
+        d = P - _a0
+        t = d @ _ax
+        q = d - np.outer(t, _ax)
+        return t, np.hypot(q @ _ref, q @ _ref2), np.arctan2(q @ _ref2, q @ _ref)
+    Mc = np.array(_cf.matrix_world)
+    co = np.empty(len(_cf.data.vertices) * 3, np.float32)
+    _cf.data.vertices.foreach_get('co', co)
+    C = co.reshape(-1, 3).astype(float) @ Mc[:3, :3].T + Mc[:3, 3]
+    tc, rc, ac = _cyl(C)
+    th_, rh, ah = _cyl(H)
+    t_end = tc.max()
+    w = smoothstep(t_end - 0.05, t_end - 0.02, tc)
+    NA_ = 48
+    newr = rc.copy()
+    for i_ in np.nonzero(w > 0)[0]:
+        sel = np.abs(th_ - tc[i_]) < 0.012
+        if not sel.any():
+            continue
+        da = np.abs((ah[sel] - ac[i_] + np.pi) % (2 * np.pi) - np.pi)
+        near = da < math.radians(25)
+        if not near.any():
+            continue
+        target = max(float(rh[sel][near].max()) + 0.003 + _th, rc[i_] - 0.010)   # høyst 1 cm inn: ellers bretter kanten seg
+        if target < rc[i_]:
+            newr[i_] = rc[i_] + (target - rc[i_]) * w[i_]
+    k_ = np.where(rc > 1e-6, newr / np.maximum(rc, 1e-9), 1.0)
+    base = _a0 + np.outer(tc, _ax)
+    Cn = base + (C - base) * k_[:, None]
+    Ln = (Cn - Mc[:3, 3]) @ np.linalg.inv(Mc[:3, :3]).T
+    _cf.data.vertices.foreach_set('co', Ln.astype(np.float32).ravel())
+    _cf.data.update()
+    _cuff_fit[_nm] = {'moved_vertices': int((np.abs(newr - rc) > 1e-5).sum()), 'max_in_mm': round(float((rc - newr).max()) * 1000, 1)}
+report['cuff_fit_to_hand'] = _cuff_fit
+# r8e (prosjekteier 6. desember: «hull nede i logo»): ett–to punkter av ermet sto opptil 0,18 mm over merkets flate
+# i enkelte bilder og skinte gjennom nederst. Merket er låst (form og plassering), så ermet under merket presses
+# 0,8 mm inn langs merkets normal, med myk overgang 4 mm utenfor kanten.
+_bdg = bpy.data.objects['07 | oval sleeve badge | ORIGINAL logo and wordmark']
+_Mb_ = np.array(_bdg.matrix_world)
+_BB = np.array([v.co[:] for v in _bdg.data.vertices]) @ _Mb_[:3, :3].T + _Mb_[:3, 3]
+_bn = np.array((_bdg.matrix_world.to_3x3() @ Vector(np.mean([p_.normal[:] for p_ in _bdg.data.polygons], 0))).normalized())
+_bc = _BB.mean(0)
+_bR = float(np.linalg.norm((_BB - _bc) - np.outer((_BB - _bc) @ _bn, _bn), axis=1).max())
+_slv = bpy.data.objects['02 | Left | badge arm quilted sleeve']
+_Ms = np.array(_slv.matrix_world)
+_co = np.empty(len(_slv.data.vertices) * 3, np.float32)
+_slv.data.vertices.foreach_get('co', _co)
+_S = _co.reshape(-1, 3).astype(float) @ _Ms[:3, :3].T + _Ms[:3, 3]
+_d = _S - _bc
+_h = _d @ _bn
+_rad = np.linalg.norm(_d - np.outer(_h, _bn), axis=1)
+_w = (1 - smoothstep(_bR, _bR + 0.004, _rad)) * (np.abs(_h) < 0.01)
+_S2 = _S - np.outer(_w * 0.0008, _bn)
+_L2 = (_S2 - _Ms[:3, 3]) @ np.linalg.inv(_Ms[:3, :3]).T
+_slv.data.vertices.foreach_set('co', _L2.astype(np.float32).ravel())
+_slv.data.update()
+report['sleeve_under_badge_pushed'] = {'vertices': int((_w > 0).sum()), 'mm': 0.8}
 # mannekengen får også høyst fire påvirkninger per punkt, som i glTF og three.js
 limited = 0
 for v in fig.data.vertices:
@@ -901,10 +1000,27 @@ for side in ('-1', '1'):
             dep = 1.6 if s_ <= 0 else 1.6 + s_ * math.sin(_RIB_A)
             out.append(E + u * lat / 1000 - n * dep / 1000)
         return np.stack(out, 1).reshape(-1, 3)           # rad for rad, len(_RIB_S) punkter per rad
+    # r8e (prosjekteier 6. desember: båndet slo buer i parkas): formen lages én gang i grunnformen, og hver rad
+    # følger sitt stykke av glidelåsbåndet med en stiv tilpasning (Kabsch) i hver formnøkkel.
+    R_base = ribbon(kbs[0].name)
+    m_r = len(_RIB_S)
+
+    def ribbon_follow(name):
+        P0, P1 = K[kbs[0].name], K[name]
+        out = R_base.copy()
+        for r_, row in enumerate(rows):
+            A, Bk = P0[row[2]], P1[row[2]]
+            ca, cb = A.mean(0), Bk.mean(0)
+            U_, _, Vt_ = np.linalg.svd((A - ca).T @ (Bk - cb))
+            Dg = np.diag([1.0, 1.0, np.sign(np.linalg.det(Vt_.T @ U_.T))])
+            Rm = Vt_.T @ Dg @ U_.T
+            sl = slice(r_ * m_r, (r_ + 1) * m_r)
+            out[sl] = (R_base[sl] - ca) @ Rm.T + cb
+        return out
     bm = bmesh.new()
     bm.from_mesh(me)
     bmesh.ops.delete(bm, geom=list(bm.verts), context='VERTS')
-    R0 = ribbon(kbs[0].name)
+    R0 = R_base
     vs = [bm.verts.new(p) for p in R0]
     bm.verts.ensure_lookup_table()
     m_ = len(_RIB_S)
@@ -914,9 +1030,11 @@ for side in ('-1', '1'):
             bm.faces.new((vs[a], vs[b], vs[b + m_], vs[a + m_]))
     for kb in kbs:
         lay = bm.verts.layers.shape.get(kb.name)
-        Rk = ribbon(kb.name)
+        Rk = ribbon_follow(kb.name)
         for v, p in zip(vs, Rk):
             v[lay] = p
+    for f_ in bm.faces:
+        f_.smooth = True
     bm.normal_update()
     bm.to_mesh(me)
     bm.free()
@@ -1050,7 +1168,9 @@ for _s in 'lr':
         _d.target, _d.subtarget, _d.head_tail, _d.track_axis = rig, f'upperarm_{_s}', 1.0, 'TRACK_Y'
         # I oppjustert krysser venstre arm kroppen til snorlåsen. Dempet vridning åpner da en glipe bak i
         # armhulen; figurens skjulte side der tas ut (under), så glipen viser plaggets fôr, ikke hud.
-        for _fr, _v in ((1, _f), (399, _f), (404, TWIST_RAISED[_tag]), (512, TWIST_RAISED[_tag]), (520, _f)):
+        # mens hånden krysser kroppen (404–436) følger ermet armen fullt; glipen åpnet seg ellers i bilde 424–430
+        for _fr, _v in ((1, _f), (399, _f), (404, 1.0), (436, 1.0), (446, TWIST_RAISED[_tag]), (500, TWIST_RAISED[_tag]),
+                        (512, 1.0), (520, _f)):
             _c.influence = _v
             _c.keyframe_insert('influence', frame=_fr)
 TWIST_BONES = [f'upperarm_twist_{t}_{s}' for s in 'lr' for t, _ in TWIST]
@@ -1922,7 +2042,7 @@ for v in fig.data.vertices:
     # Siden bak armhulen er alltid dekket av plagget. Når armen krysser kroppen (oppjustert), kan den synes i
     # glipen mellom ermet og kroppen; den tas ut, så glipen viser plaggets innside.
     p_ = F0[v.index]
-    if 0.06 < abs(p_[0]) < 0.25 and 1.34 < p_[2] < 1.64 and p_[1] > -0.05:
+    if 1.34 < p_[2] < 1.64 and ((0.10 < abs(p_[0]) < 0.25 and p_[1] > -0.05) or (0.06 < abs(p_[0]) <= 0.10 and p_[1] > 0.02)):   # ikke synlig gjennom åpningen forfra
         hidden.add(v.index)
 bm = bmesh.new()
 bm.from_mesh(fig.data)

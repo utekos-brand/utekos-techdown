@@ -39,7 +39,7 @@ SHORTEN = float(P.get('shorten', 0.121))     # hvor mye ermet forkortes (m)
 BULGE = float(P.get('bulge', 0.007))         # hvor mye fyldigere hvert kammer blir på det meste (m)
 PIVOT_BELOW_BADGE = float(P.get('pivot_below_badge', 0.018))   # forkortelsen starter så langt under merkekanten (m)
 SOURCE = ROOT / 'source/studies/techdown-parkas-liten-konstruksjon-r8.blend'
-SOURCE_SHA256 = P.get('source_sha256', 'f911e42ae4d4eedfa1e8e71b0f8309e128a6be2d4999cf77022f87b615859203')
+SOURCE_SHA256 = P.get('source_sha256', 'e376ec7e192b59921adf7ec6882c1bdb6dea715e6f5a48339c6ecd90a3a74e45')
 if Path(bpy.data.filepath).resolve() != SOURCE.resolve():
     raise RuntimeError('Åpne techdown-parkas-liten-konstruksjon-r8.blend før bygging')
 if hashlib.sha256(SOURCE.read_bytes()).hexdigest() != SOURCE_SHA256:

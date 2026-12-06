@@ -277,8 +277,8 @@
   "top_z": 1.9529179334640503,
   "neck_radius_m": 0.06854447501696032,
   "removed_vertices": 3954,
-  "egg_moved_inside_collar_max_cm": 0.87,
-  "collar_top_z": 1.7920000553131104
+  "egg_moved_inside_collar_max_cm": 0.85,
+  "collar_top_z": 1.792001485824585
  },
  "bones": 53
 }

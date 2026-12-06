@@ -60,28 +60,28 @@
    "open_front": false,
    "forbidden_views": {
     "330,35": {
-     "pixels": 3,
+     "pixels": 4,
      "z_range": [
-      1.528,
+      1.525,
       1.531
      ]
     }
    },
-   "forbidden_pixels": 3
+   "forbidden_pixels": 4
   },
   "424": {
    "garment_lowest_z": 0.393,
    "open_front": false,
    "forbidden_views": {
     "330,35": {
-     "pixels": 3,
+     "pixels": 2,
      "z_range": [
-      1.533,
+      1.536,
       1.539
      ]
     }
    },
-   "forbidden_pixels": 3
+   "forbidden_pixels": 2
   },
   "428": {
    "garment_lowest_z": 0.406,
@@ -274,16 +274,8 @@
   "557": {
    "garment_lowest_z": 0.604,
    "open_front": false,
-   "forbidden_views": {
-    "330,5": {
-     "pixels": 1,
-     "z_range": [
-      1.276,
-      1.276
-     ]
-    }
-   },
-   "forbidden_pixels": 1
+   "forbidden_views": {},
+   "forbidden_pixels": 0
   },
   "563": {
    "garment_lowest_z": 0.594,
@@ -361,5 +353,5 @@
   "pinky"
  ],
  "requirement": "0 forbidden pixels",
- "forbidden_pixels_total": 16
+ "forbidden_pixels_total": 15
 }

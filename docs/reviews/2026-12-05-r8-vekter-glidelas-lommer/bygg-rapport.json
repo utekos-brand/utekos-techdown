@@ -612,9 +612,9 @@
    "length_before_cm": 12.4,
    "length_after_cm": 7.6,
    "removed_vertices": {
-    "Chest pocket -1 | closed staggered polymer teeth": 234,
-    "Chest pocket -1 | narrow sewn fabric welts": 102,
-    "Chest pocket -1 | woven zipper tapes": 136
+    "Chest pocket -1 | closed staggered polymer teeth": 246,
+    "Chest pocket -1 | narrow sewn fabric welts": 0,
+    "Chest pocket -1 | woven zipper tapes": 0
    }
   },
   "1": {
@@ -622,10 +622,27 @@
    "length_before_cm": 12.3,
    "length_after_cm": 8.2,
    "removed_vertices": {
-    "Chest pocket 1 | closed staggered polymer teeth": 204,
-    "Chest pocket 1 | narrow sewn fabric welts": 88,
-    "Chest pocket 1 | woven zipper tapes": 120
+    "Chest pocket 1 | closed staggered polymer teeth": 210,
+    "Chest pocket 1 | narrow sewn fabric welts": 0,
+    "Chest pocket 1 | woven zipper tapes": 0
    }
+  }
+ },
+ "edges_relaxed": {
+  "01 | continuous quilted body": {
+   "loops": 2,
+   "keys": 40,
+   "max_move_mm": 4.63
+  },
+  "Neck inner facing": {
+   "loops": 2,
+   "keys": 17,
+   "max_move_mm": 3.8
+  },
+  "10 | rear pocket | inner mouth facing": {
+   "loops": 1,
+   "keys": 22,
+   "max_move_mm": 3.08
   }
  }
 }

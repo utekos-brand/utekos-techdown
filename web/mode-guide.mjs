@@ -9,11 +9,11 @@ const tighten = {part:'bottom',direction:'down',text:'Snoren vises gjennom stoff
 const side = {part:'waist',direction:'left',text:'Dra sidesnoren ut mot venstre og se livet trekke seg sammen.'};
 const clip = (action,from,to,extra={})=>({...action,from,to,...extra});
 export const transitions = [
-  {name:'Langform → parkas',result:'Parkas · 103 cm',steps:[
+  {name:'Langform → parkas',result:'Parkas',steps:[
     clip(open,1,49),clip(lift,61,157),clip(tighten,169,205),clip(close,217,273)]},
-  {name:'Parkas → jakke',result:'Jakke · 80 cm',steps:[
+  {name:'Parkas → jakke',result:'Jakke',steps:[
     clip(open,265,217),clip({...lift,part:'fold'},273,345,{front:[1,1]}),clip(close,345,345,{front:[1,0]})]},
-  {name:'Jakke → langform',result:'Langform · 152 cm',steps:[
+  {name:'Jakke → langform',result:'Langform',steps:[
     clip(open,345,345,{front:[0,1]}),clip({part:'fold',direction:'down',text:'Trekk nederkanten ned til parkaslengde.'},345,273,{front:[1,1]}),
     clip({part:'bottom',direction:'up',text:'Snoren vises gjennom stoffet. Før løkken tilbake mot låsen for å gi slakk.'},205,169),
     clip({part:'hem',direction:'down',text:'Trekk den innvendige nederkanten ned til full lengde.'},157,61),clip(close,49,0)]},
@@ -22,8 +22,8 @@ export const transitions = [
     clip({part:'raise',direction:'up',text:'Hold snorlåsen med hånden lengst unna, og løft nederdelen med den andre, så den ikke subber i bakken.'},400,452),
     clip({part:'cord',direction:'left',text:'Press låsen inn mot plagget og trekk snoren ut, så stillingen holder.'},452,520)]},
   {name:'Stram livet i langform',result:'Livssnoren er stram',steps:[clip(side,0,0)]},
-  {name:'Parkas → langform',result:'Langform · 152 cm',steps:[]},
-  {name:'Oppjustert → langform',result:'Langform · 152 cm',steps:[
+  {name:'Parkas → langform',result:'Langform',steps:[]},
+  {name:'Oppjustert → langform',result:'Langform',steps:[
     clip({part:'cord',direction:'right',text:'Trykk på snorlåsen og slakk snoren.'},520,452),
     clip({part:'raise',direction:'down',text:'Senk nederdelen til full lengde.'},452,400)]}
 ];

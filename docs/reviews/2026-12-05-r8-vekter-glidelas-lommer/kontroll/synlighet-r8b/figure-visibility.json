@@ -20,72 +20,43 @@
    "forbidden_pixels": 0
   },
   "90": {
-   "garment_lowest_z": 0.283,
+   "garment_lowest_z": 0.313,
    "open_front": true,
-   "forbidden_views": {
-    "120,-15": {
-     "pixels": 120,
-     "z_range": [
-      0.355,
-      0.373
-     ]
-    },
-    "150,-15": {
-     "pixels": 29,
-     "z_range": [
-      0.355,
-      0.361
-     ]
-    },
-    "210,-15": {
-     "pixels": 22,
-     "z_range": [
-      0.352,
-      0.361
-     ]
-    },
-    "240,-15": {
-     "pixels": 183,
-     "z_range": [
-      0.355,
-      0.379
-     ]
-    }
-   },
-   "forbidden_pixels": 354
+   "forbidden_views": {},
+   "forbidden_pixels": 0
   },
   "157": {
-   "garment_lowest_z": 0.696,
+   "garment_lowest_z": 0.701,
    "open_front": true,
    "forbidden_views": {},
    "forbidden_pixels": 0
   },
   "205": {
-   "garment_lowest_z": 0.696,
+   "garment_lowest_z": 0.701,
    "open_front": true,
    "forbidden_views": {},
    "forbidden_pixels": 0
   },
   "273": {
-   "garment_lowest_z": 0.697,
+   "garment_lowest_z": 0.703,
    "open_front": false,
    "forbidden_views": {},
    "forbidden_pixels": 0
   },
   "297": {
-   "garment_lowest_z": 0.697,
+   "garment_lowest_z": 0.703,
    "open_front": true,
    "forbidden_views": {},
    "forbidden_pixels": 0
   },
   "313": {
-   "garment_lowest_z": 0.811,
+   "garment_lowest_z": 0.815,
    "open_front": true,
    "forbidden_views": {},
    "forbidden_pixels": 0
   },
   "345": {
-   "garment_lowest_z": 0.943,
+   "garment_lowest_z": 0.945,
    "open_front": false,
    "forbidden_views": {},
    "forbidden_pixels": 0
@@ -95,21 +66,21 @@
    "open_front": false,
    "forbidden_views": {
     "270,35": {
-     "pixels": 5,
+     "pixels": 4,
      "z_range": [
       1.464,
       1.471
      ]
     },
     "330,35": {
-     "pixels": 2,
+     "pixels": 1,
      "z_range": [
-      1.567,
+      1.57,
       1.57
      ]
     }
    },
-   "forbidden_pixels": 7
+   "forbidden_pixels": 5
   },
   "378": {
    "garment_lowest_z": 0.225,
@@ -123,14 +94,14 @@
      ]
     },
     "330,35": {
-     "pixels": 3,
+     "pixels": 2,
      "z_range": [
       1.526,
       1.558
      ]
     }
    },
-   "forbidden_pixels": 7
+   "forbidden_pixels": 6
   },
   "412": {
    "garment_lowest_z": 0.225,
@@ -149,16 +120,8 @@
   "430": {
    "garment_lowest_z": 0.309,
    "open_front": false,
-   "forbidden_views": {
-    "330,35": {
-     "pixels": 1,
-     "z_range": [
-      1.535,
-      1.535
-     ]
-    }
-   },
-   "forbidden_pixels": 1
+   "forbidden_views": {},
+   "forbidden_pixels": 0
   },
   "452": {
    "garment_lowest_z": 0.475,
@@ -183,8 +146,16 @@
   "488": {
    "garment_lowest_z": 0.475,
    "open_front": false,
-   "forbidden_views": {},
-   "forbidden_pixels": 0
+   "forbidden_views": {
+    "120,35": {
+     "pixels": 1,
+     "z_range": [
+      1.461,
+      1.461
+     ]
+    }
+   },
+   "forbidden_pixels": 1
   },
   "520": {
    "garment_lowest_z": 0.475,
@@ -214,5 +185,5 @@
   "pinky"
  ],
  "requirement": "0 forbidden pixels",
- "forbidden_pixels_total": 372
+ "forbidden_pixels_total": 15
 }
