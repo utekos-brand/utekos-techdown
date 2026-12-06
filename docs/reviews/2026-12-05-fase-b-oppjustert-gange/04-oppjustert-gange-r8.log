@@ -1,4 +1,4 @@
-00:01.128  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r8-omvrenging.blend"
+00:00.342  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r8-omvrenging.blend"
 /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/docs/reviews/2026-12-05-fase-b-oppjustert-gange/04_bygg_bevegelser.py:834: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   orange_mat.use_nodes = True
 Info: Saved copy as "techdown-parkas-liten-r8-oppjustert-gange.blend"

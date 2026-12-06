@@ -1040,7 +1040,9 @@ def base_weights(name, v, s=None):
 # mindre enn armen inni. To hjelpeben per arm følger overarmens retning fullt, men bare 25 % og 60 % av
 # vridningen (Copy Rotation med del-påvirkning, så Damped Track mot albuen). Øvre del av ermet og merket
 # følger det første, overgangen mot albuen det andre, og nederst følger ermet overarmen helt (mot underarmen).
-TWIST = (('a', 0.25), ('b', 0.60))
+TWIST = (('c', 0.25), ('a', 0.25), ('b', 0.60))
+# I oppjustert (404–512): skulderbåndet (c) følger armen fullt; merket (a) 40 %, overgangen (b) 70 %.
+TWIST_RAISED = {'c': 1.0, 'a': 0.40, 'b': 0.70}
 bpy.context.view_layer.objects.active = rig
 rig.select_set(True)
 bpy.ops.object.mode_set(mode='EDIT')
@@ -1060,9 +1062,9 @@ for _s in 'lr':
         _c.mix_mode, _c.influence = 'REPLACE', _f
         _d = _pb.constraints.new('DAMPED_TRACK')
         _d.target, _d.subtarget, _d.head_tail, _d.track_axis = rig, f'upperarm_{_s}', 1.0, 'TRACK_Y'
-        # I oppjustert krysser venstre arm kroppen til snorlåsen. Med dempet vridning åpnet det seg da en glipe
-        # bak i armhulen (opptil 1567 piksler i bilde 430). Der følger ermet armen fullt, som i r8b.
-        for _fr, _v in ((1, _f), (399, _f), (404, 1.0), (512, 1.0), (520, _f)):
+        # I oppjustert krysser venstre arm kroppen til snorlåsen. Dempet vridning åpner da en glipe bak i
+        # armhulen; figurens skjulte side der tas ut (under), så glipen viser plaggets fôr, ikke hud.
+        for _fr, _v in ((1, _f), (399, _f), (404, TWIST_RAISED[_tag]), (512, TWIST_RAISED[_tag]), (520, _f)):
             _c.influence = _v
             _c.keyframe_insert('influence', frame=_fr)
 TWIST_BONES = [f'upperarm_twist_{t}_{s}' for s in 'lr' for t, _ in TWIST]
@@ -1076,15 +1078,18 @@ def twist_split(W, P):
     W = np.array(W, dtype=float, copy=True)
     P = np.atleast_2d(P)
     for s in 'lr':
-        iu, ia, ib = BI[f'upperarm_{s}'], BI[f'upperarm_twist_a_{s}'], BI[f'upperarm_twist_b_{s}']
+        iu, ia, ib, ic = (BI[f'upperarm_{s}'], BI[f'upperarm_twist_a_{s}'], BI[f'upperarm_twist_b_{s}'],
+                          BI[f'upperarm_twist_c_{s}'])
         a_ = _EL[s] - _SH[s]
         t = np.clip(((P - _SH[s]) @ a_) / float(a_ @ a_), 0.0, 1.0)
-        ha = 1 - smoothstep(0.50, 0.72, t)
+        hc = 1 - smoothstep(0.10, 0.34, t)
+        ha = (1 - smoothstep(0.50, 0.72, t)) * (1 - hc)
         hb = smoothstep(0.50, 0.72, t) * (1 - smoothstep(0.80, 0.98, t))
         x = W[:, iu].copy()
         W[:, ia] += x * ha
         W[:, ib] += x * hb
-        W[:, iu] = x * (1 - ha - hb)
+        W[:, ic] += x * hc
+        W[:, iu] = x * (1 - ha - hb - hc)
     return W
 BI = {n: i for i, n in enumerate(BONESET)}
 # Små harde deler (avfasede beslag og glidelåshemper) bøyer seg ikke. De følger kroppen stivt med
@@ -2031,6 +2036,11 @@ for v in fig.data.vertices:
     ws = {fgi[g.group]: g.weight for g in v.groups if fgi[g.group] in rig.data.bones}
     dom = max(ws, key=ws.get) if ws else ''
     if dom[:-2] in ('upperarm', 'lowerarm') and F0[v.index][2] > cuff_top[dom[-1]] + 0.03:
+        hidden.add(v.index)
+    # Siden bak armhulen er alltid dekket av plagget. Når armen krysser kroppen (oppjustert), kan den synes i
+    # glipen mellom ermet og kroppen; den tas ut, så glipen viser plaggets innside.
+    p_ = F0[v.index]
+    if 0.06 < abs(p_[0]) < 0.25 and 1.34 < p_[2] < 1.64 and p_[1] > -0.05:
         hidden.add(v.index)
 bm = bmesh.new()
 bm.from_mesh(fig.data)

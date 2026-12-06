@@ -187,3 +187,35 @@ Prosjekteier, 6. desember: oransje på innsiden av glidelåsen, logoplasseringen
 - [Oransje bånd: r8 (øverst) og r8c, bilde 49, 90 og 157](bilder/r8c-oransje-baand-for-etter.jpg). Workbench viser båndet grått; fargen i modellfilen er #e35205.
 - [Armmerket: r8 (øverst) og r8c, bakfra og fra siden](bilder/r8c-armmerke-for-etter.jpg)
 - [Lukket glidelås og åpen krage: r8 (venstre) og r8c](bilder/r8c-lukket-og-krage-for-etter.jpg)
+
+### Etter publisering: merket i oppjustert (forsøk, ikke tatt i bruk)
+
+6. desember, Claude. Målt mens venstre hånd holder snorlåsen (bilde 452–488):
+
+| Forsøk | Merket bakover | Synlig figur (bilde 430–488) |
+| --- | --- | --- |
+| Publisert: ermet følger armen fullt | 66° | 0–3 px |
+| Albueretning (fire varianter) | 54–84° | 0–115 px |
+| Dempet vridning 85 % / 95 % | 55° | 11–16 px |
+| Dempet vridning 70 % / 85 % | 43° | 57–331 px |
+| Dempet vridning 40 % + fullt skulderbånd | 20° | 158–1172 px |
+
+Glipen er figurens hud bak overarmen, mellom ermet og kroppen. Merket kan ikke dempes uten at glipen åpner seg. Neste mulige grep er å fjerne figurens skjulte overarmshud, så glipen viser mørkt fôr. Det er ikke prøvd ferdig: figurens grunnform og skjelett ligger ikke på samme sted, så utvalget må lages på nytt. Skriptene og kildefilene er tilbakestilt til den publiserte versjonen (`d293e2a`).
+
+## r8d: merket på utsiden også i oppjustert
+
+6. desember 2026, Claude, etter prosjekteiers «Ja, prøv det». Status: **Publisert, til vurdering.**
+
+- **Ermet i oppjustert** (bilde 404–512): skulderbåndet følger armen fullt, så armhulen holder seg lukket. Merket følger 40 % av vridningen og overgangen mot albuen 70 %. I omstillingen er alt som i r8c (25 %).
+- **Figuren:** siden bak armhulen er alltid dekket av plagget og er tatt ut av mannekengen. Glipen mellom ermet og kroppen viser da plaggets innside, ikke hud. Åpen front (bilde 49 og 90) er kontrollert uten hull i figuren.
+- **Merkets vinkel bakover fra armens utside:**
+  - omstillingen: høyst 31°
+  - oppjustert: høyst 43° mens hånden er på vei til låsen (bilde 409), 20–28° mens den holder (430–488)
+  - før r8d var det 66° mens hånden holder, og opptil 122°
+- **Synlig figur:**
+  - grunnmodellen i oppjustert: 0–2 piksler
+  - gangfilen: 0–3 piksler, 16 i alt
+  - bilde 90, 358 og 378 er som før
+- **Gange:** standfoten glir 1,8 og 1,3 mm.
+- **Eksport og tester:** glTF 0/0, trekantgrensen holder, merkelåsen holder. 38 + 54 tester og bygget består, og nettleseren viser 0 konsollfeil.
+- [Bilder: glipen i bilde 430 og 474, åpen front i bilde 49 og 90, merket i bilde 461](bilder/r8d-merke-oppjustert-og-glipe.jpg)
