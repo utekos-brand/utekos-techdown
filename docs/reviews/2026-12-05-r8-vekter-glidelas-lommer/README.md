@@ -245,7 +245,7 @@ Status: **Publisert, til vurdering** (etter «Vent til strekene er fikset»). Pu
 
 ## r8f: føttene og baklommen (6. desember)
 
-Status: **Rettet lokalt, ikke publisert.** Prosjekteier, etter å ha sett 3D-seksjonen for forsiden: «Igjen: tyter føtter gjennom plagget nederst; skal ikke se sånn ut.» Punktene står som 4.1 og 4.2 i [docs/tilbakemeldinger.md](../../tilbakemeldinger.md). Forrige bygg (r8e, publisert) ligger i `source/studies/.r8e-2026-12-06/`.
+Status: **Publisert, til vurdering** (prosjekteier 6. desember: «Ja, publiser»). Prosjekteier, etter å ha sett 3D-seksjonen for forsiden: «Igjen: tyter føtter gjennom plagget nederst; skal ikke se sånn ut.» Punktene står som 4.1 og 4.2 i [docs/tilbakemeldinger.md](../../tilbakemeldinger.md). Forrige bygg (r8e, publisert) ligger i `source/studies/.r8e-2026-12-06/`.
 
 - **Føttene (4.1), `02_figur_tilpass.py`:**
   - **Årsak:** foten er 22,8 cm og rommet i nederdelen 32,6 cm, men ankelen sto 1 cm bak midten. Tærne nådde 1,8 cm forbi forsiden, og r7 løste det ved å skyve stoffet 2,9 cm ut over dem. Det ga to buler forfra og en kul fra siden.
@@ -266,5 +266,6 @@ Kontroller:
 - **Gange:** standfoten glir 1,7 og 1,4 mm, og ingenting går under gulvet.
 - **Merkelåsen holder.** glTF 0 feil og 0 advarsler for begge filene, 232 116 trekanter, 62,7 MB og 47,5 MB.
 - 38 Python- og 55 JavaScript-tester består, og ruff er uten funn.
-- **Ikke gjort:** publisering til blender.utekos.no, Safari og fysisk telefon, og prosjekteiers visuelle godkjenning.
+- **Nettsiden:** bygget med `liten-0c272f88a70f.bin` og `oppjustert-gange-3e5ca8e9765f.bin`. Lastet lokalt på 1440 × 900 og 375 × 812 uten konsollfeil.
+- **Ikke gjort:** Safari og fysisk telefon, og prosjekteiers visuelle godkjenning.
 

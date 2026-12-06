@@ -72,7 +72,7 @@ VS Code har også oppgaver for miljøkontroll, modellkontroll, kontrollbilder, f
 3. `scripts/webp_textures.mjs` gjør om teksturene til WebP (`EXT_texture_webp`). Merket kodes alltid tapsfritt, så det er piksellikt.
 4. glTF-validatoren skal gi 0 feil og 0 advarsler.
 
-Resultatet 6. desember 2026 (r8f, bygget fra den lokale modellen `liten-0c272f88a70f.bin`, som ikke er publisert ennå) var 1 578 788 byte (mot 30,7 MB for hele modellen) med hash `872c9fe04f81`. Første utgave, fra publisert r8e, var 1 580 528 byte med hash `24980579805c`. Kjøringen er deterministisk. `first-view/manifest.json` registrerer kildefilens SHA-256. Når hele modellen publiseres på nytt, må førstevisningen og stillbildet i utekos-v2 lages på nytt.
+Resultatet 6. desember 2026 (r8f, bygget fra `liten-0c272f88a70f.bin`, publisert samme dag) var 1 578 788 byte (mot 30,7 MB for hele modellen) med hash `872c9fe04f81`. Første utgave, fra publisert r8e, var 1 580 528 byte med hash `24980579805c`. Kjøringen er deterministisk. `first-view/manifest.json` registrerer kildefilens SHA-256. Når hele modellen publiseres på nytt, må førstevisningen og stillbildet i utekos-v2 lages på nytt.
 
 ## Filer og leveranser
 
