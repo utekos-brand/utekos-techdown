@@ -63,6 +63,17 @@ Visningsserveren lytter bare på `127.0.0.1:8766`. Åpne `http://127.0.0.1:8766/
 
 VS Code har også oppgaver for miljøkontroll, modellkontroll, kontrollbilder, forhåndsvisning, tester og lint. Python, Pylance og Ruff er installert lokalt. Ingen debuggerport eller bakgrunnsautomasjon er nødvendig for normal bruk.
 
+### Lett førstevisning for landingssider
+
+`npm run first-view` lager `first-view/techdown-liten-forstevisning-<hash>.glb` fra den publiserte `site/liten-*.bin`. Filen viser bilde 1 (langform) uten formnøkler og animasjon. Den brukes av 3D-seksjonen i utekos-v2 (`public/3d/`), der hele visningen er for tung som seksjon på en side.
+
+1. `scripts/build_first_view.mjs` baker bilde 1 med samme matematikk som three.js (morf, hud, første nøkkel). Gjennomsnittlig avvik mot hele modellen er 0,001–0,003 av 255 i fem vinkler.
+2. `gltfpack -cc -vp 16 -vn 10` komprimerer med meshopt og kvantisering. 16-bit posisjoner gir under 0,05 % kantpiksler med avvik over 16/255; 14-bit gav 0,1 %.
+3. `scripts/webp_textures.mjs` gjør om teksturene til WebP (`EXT_texture_webp`). Merket kodes alltid tapsfritt, så det er piksellikt.
+4. glTF-validatoren skal gi 0 feil og 0 advarsler.
+
+Resultatet 6. desember 2026 var 1 580 528 byte (mot 30,9 MB for hele modellen) med hash `24980579805c`. Kjøringen er deterministisk. `first-view/manifest.json` registrerer kildefilens SHA-256. Når hele modellen publiseres på nytt, må førstevisningen og stillbildet i utekos-v2 lages på nytt.
+
 ## Filer og leveranser
 
 | Fil/mappe | Rolle |

@@ -7,7 +7,8 @@
     "test": "uv run --locked python -m unittest discover -s tests -v && node --test tests/*.mjs",
     "build": "uv run --locked python scripts/project.py build",
     "doctor": "uv run --locked python scripts/project.py doctor",
-    "preview": "uv run --locked python scripts/project.py serve"
+    "preview": "uv run --locked python scripts/project.py serve",
+    "first-view": "node scripts/first_view.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
@@ -15,6 +16,7 @@
   "devDependencies": {
     "esbuild": "0.25.11",
     "gltf-validator": "2.0.0-dev.3.10",
+    "gltfpack": "1.3.0",
     "meshoptimizer": "0.25.0"
   }
 }
