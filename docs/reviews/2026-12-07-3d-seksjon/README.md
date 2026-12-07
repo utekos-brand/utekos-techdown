@@ -1,0 +1,61 @@
+# 3D-seksjonen på forsiden: modusvelger, lys scene og vilkår
+
+7. desember 2026, Claude. Status: **bygget lokalt på grenen `feature/techdown-3d-section` i utekos-v2, ikke pushet.** Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
+
+Bilder: [skrivebord, full lengde](seksjon-skrivebord-full-lengde.png) · [oppjustert](seksjon-skrivebord-oppjustert.png) · [parkas](seksjon-skrivebord-parkas.png) · [mobil](seksjon-mobil.png) · [scenen i de tre modusene](scenen-tre-moduser.jpg)
+
+## Hva som er endret
+
+| Grep | Hensikt (prosjekteiers begreper) |
+| --- | --- |
+| Modusvelger med bilde, navn og bruk for Full lengde, Oppjustert og Parkas. Modellen bytter stilling. | Gjøre produktet enklere å forstå, Mental Simulation, Perceived Control |
+| Lys scene (FrostedChampagne) med gulvskygge. Det mørke plagget står tydelig mot bakgrunnen. | Cognitive Fluency, Perceived Image |
+| Piler på scenen (45° per trykk), fire vinkelknapper, «Dra for å snu» og én liten dreiing når scenen kommer til syne. | Perceived Control, Psychological Ownership |
+| Én setning per modus med en kjent situasjon (terrassen, kaffen, turen med hunden). | Øke emosjonell relevans, Self-Congruity |
+| Vilkårene ordrett fra butikkens vilkårsoversikt: frakt, 14 dagers angrerett og gratis størrelsesbytte. | Perceived Risk Reduction, Ambiguity Aversion |
+| Vurdering fra butikkens egne data (4,9 av 5, 21 anmeldelser) med lenke til anmeldelsene. | Social Proof, Decision Confidence |
+| Én hovedknapp, «Se pris og størrelser». Ingen tidspress, ingen knapphet. | Decision Confidence, unngå Psychological Reactance |
+| Større tekst og trykkflater: brødtekst 17–19 px, knapper minst 44 px, de fleste 48–52 px. | Lesbarhet for målgruppen |
+
+Gradientene: UtekosGradient er seksjonens bakgrunn. FrostedChampagne er scenen, andre linje i overskriften og markeringen av valgt modus. QuietLuxury er kontrollene på scenen og fargeprøven for Havdyp. MidnightSilver og UtekosChristmas er ikke brukt.
+
+## Grunnlag
+
+**Fakta fra butikken (utekos-v2):**
+
+- De tre modusene og bruken av dem: `src/app/handlehjelp/funksjonalitet/components/FunctionalityPageThreeModesSection.tsx`. Tekstene i seksjonen er korte omskrivinger av den teksten og er ny tekst som bør leses av en person.
+- Vilkårene: komponenten `ShippingReturnsSummary` brukes direkte, så teksten er den samme som på `/frakt-og-retur`.
+- Vurderingen: `techDownReviewBundle` (4,93 av 5, 21 anmeldelser).
+- Fargenavnet Havdyp: `src/lib/products/variantColorSheets.ts`.
+- Målgruppe, farger, knapper og tekstbredde: `DESIGN.md`.
+
+**Forskning og bransjekilder (kontrollert at kildene finnes; funnene er ikke målt hos Utekos):**
+
+- Schlosser (2003), Journal of Consumer Research 30(2): å kunne dreie og betjene et produkt på skjerm ga tydeligere forestillinger om bruk og høyere kjøpsintensjon enn passiv visning. [doi:10.1086/376807](https://doi.org/10.1086/376807)
+- Brasel og Gips (2014), Journal of Consumer Psychology: berøring av produktet på skjerm økte opplevd eierskap. [doi:10.1016/j.jcps.2013.10.003](https://doi.org/10.1016/j.jcps.2013.10.003)
+- Nielsen Norman Group om eldre brukere: for liten tekst, lav kontrast og små, tette trykkflater er de vanligste hindrene. [nngroup.com](https://www.nngroup.com/articles/usability-for-senior-citizens/)
+- Utekos' evidenskorpus: én tydelig situasjon per budskap, én hovedoppgave per flate, og tilgjengelighet skal ikke svekkes for oppmerksomhetens skyld.
+
+Prosjekteiers øvrige begreper (Socioemotional Selectivity, Perceived Risk, Decision Confidence m.fl.) er brukt som rammeverk. Jeg har ikke hentet egne kilder for hvert av dem.
+
+## Teknisk
+
+- Tre lette modeller (ca. 1,6 MB hver) fra den publiserte modellen: bilde 1, 520 og 273. Bare full lengde hentes av seg selv; de to andre hentes når de velges.
+- 3D-koden starter først når besøkende har begynt å rulle og scenen er innen én skjermhøyde. Med Datasparing venter den på et trykk. Uten 3D bytter modusvelgeren mellom stillbilder.
+- Modusvelgeren er ekte radioknapper (tastatur og skjermleser), og teksten for valgt modus leses opp.
+
+## Kontroller
+
+- Lighthouse mobil, produksjonsbygg lokalt, fem kjøringer: ytelse 96 (median), FCP 1,96 s, LCP 2,48 s, TBT 10 ms, CLS 0, ingen 3D-forespørsler i første last. Forrige versjon av grenen: 93, 1,96 s, 2,49 s, 67 ms, 0.
+- Nettleser på 1440 × 900, 1280 × 720, 820 × 1180 og 375 × 812: ingen konsollfeil, ingen sideveis rulling, alle trykkflater minst 44 px.
+- Modusbytte med mus, berøring og tastatur; piler, vinkelknapper og dra; Datasparing; modell som ikke kan hentes; redusert bevegelse.
+- Typesjekk, ESLint på de endrede filene, budsjettsjekk og produksjonsbygg består. Klientøya er 2,8 KB komprimert (før 1,3 KB), three.js 168 KB som før.
+
+## Ikke gjort, og hva som er antakelser
+
+- **Effekten på kjøp er ikke målt.** Grepene er hypoteser. For å måle trengs en delt test med «kjøp fra førstegangsbesøkende som så forsiden» som mål, og LCP og TBT som vaktmål. Sporing er ikke endret.
+- Safari og fysisk telefon er ikke kontrollert.
+- Parkas og oppjustert bruker stillingene fra hele 3D-visningen, som fortsatt er til vurdering hos prosjekteier.
+- Bakfra er plagget mørkere enn forfra. Lyset er det samme som i hele 3D-visningen og er ikke endret.
+- Pris vises ikke i seksjonen. Den må hentes fra Shopify ved visning og er holdt utenfor.
+- Lenken «Åpne den fulle 3D-visningen» går fortsatt til blender.utekos.no.

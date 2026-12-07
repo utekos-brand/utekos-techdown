@@ -63,16 +63,22 @@ Visningsserveren lytter bare på `127.0.0.1:8766`. Åpne `http://127.0.0.1:8766/
 
 VS Code har også oppgaver for miljøkontroll, modellkontroll, kontrollbilder, forhåndsvisning, tester og lint. Python, Pylance og Ruff er installert lokalt. Ingen debuggerport eller bakgrunnsautomasjon er nødvendig for normal bruk.
 
-### Lett førstevisning for landingssider
+### Lette modeller for landingssider
 
-`npm run first-view` lager `first-view/techdown-liten-forstevisning-<hash>.glb` fra den publiserte `site/liten-*.bin`. En annen modellfil kan gis som argument: `node scripts/first_view.mjs sti/til/liten-<hash>.bin`. Filen viser bilde 1 (langform) uten formnøkler og animasjon. Den brukes av 3D-seksjonen i utekos-v2 (`public/3d/`), der hele visningen er for tung som seksjon på en side.
+`npm run first-view` lager tre modeller i `first-view/` fra den publiserte `site/liten-*.bin`, én per modus slik butikken beskriver dem. Hver viser én stilling uten formnøkler og animasjon. De brukes av 3D-seksjonen i utekos-v2 (`public/3d/`), der hele visningen er for tung som seksjon på en side. En annen modellfil kan gis som argument: `node scripts/first_view.mjs sti/til/liten-<hash>.bin`.
 
-1. `scripts/build_first_view.mjs` baker bilde 1 med samme matematikk som three.js (morf, hud, første nøkkel). Gjennomsnittlig avvik mot hele modellen er 0,001–0,003 av 255 i fem vinkler.
+| Modus | Bilde | Fil |
+| --- | --- | --- |
+| Full lengde (førstevisningen) | 1 | `techdown-liten-forstevisning-<hash>.glb` |
+| Oppjustert | 520 | `techdown-liten-oppjustert-<hash>.glb` |
+| Parkas | 273 | `techdown-liten-parkas-<hash>.glb` |
+
+1. `scripts/build_first_view.mjs <kilde> <ut> [bilde]` baker bildet med samme matematikk som three.js (morf, hud og interpolasjon mellom nøkler: lineær, og slerp for rotasjon). For bilde 1 er gjennomsnittlig avvik mot hele modellen 0,001–0,003 av 255 i fem vinkler.
 2. `gltfpack -cc -vp 16 -vn 10` komprimerer med meshopt og kvantisering. 16-bit posisjoner gir under 0,05 % kantpiksler med avvik over 16/255; 14-bit gav 0,1 %.
 3. `scripts/webp_textures.mjs` gjør om teksturene til WebP (`EXT_texture_webp`). Merket kodes alltid tapsfritt, så det er piksellikt.
-4. glTF-validatoren skal gi 0 feil og 0 advarsler.
+4. glTF-validatoren skal gi 0 feil og 0 advarsler for hver fil; ellers stopper kjøringen.
 
-Resultatet 6. desember 2026 (r8f, bygget fra `liten-0c272f88a70f.bin`, publisert samme dag) var 1 578 788 byte (mot 30,7 MB for hele modellen) med hash `872c9fe04f81`. Første utgave, fra publisert r8e, var 1 580 528 byte med hash `24980579805c`. Kjøringen er deterministisk. `first-view/manifest.json` registrerer kildefilens SHA-256. Når hele modellen publiseres på nytt, må førstevisningen og stillbildet i utekos-v2 lages på nytt.
+Resultatet 7. desember 2026, fra publisert `liten-0c272f88a70f.bin` (r8f): 1 578 788, 1 600 676 og 1 598 144 byte (mot 30,7 MB for hele modellen), med hashene `872c9fe04f81`, `8205bd779ae0` og `f95a1692f277`. Kjøringen er deterministisk; bilde 1 gir samme fil som før bildevalget kom inn. `first-view/manifest.json` registrerer kildefilens SHA-256 og hver modell. Når hele modellen publiseres på nytt, må modellene og stillbildene i utekos-v2 lages på nytt.
 
 ## Filer og leveranser
 

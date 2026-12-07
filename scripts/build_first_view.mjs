@@ -4,16 +4,19 @@
 //   posisjon = Σ w_j · J_j · IBM_j · (base + Σ v_i · mål_i)       (skinnet; nodens egen transform ignoreres)
 //   normal   = Σ w_j · (J_j · IBM_j)₃ₓ₃ · (base + Σ v_i · mål_i)  (normaliseres etterpå)
 //   tangent  = Σ w_j · (J_j · IBM_j)₃ₓ₃ · tangent                   (three.js morfer ikke tangenter)
-// Animasjonen klampes til første nøkkel ved t = 0, slik AnimationMixer gjør.
-// Bruk: node scripts/build_first_view.mjs <liten-*.bin|.glb> <ut.glb>
+// Animasjonen evalueres i det oppgitte bildet (standard 1), slik AnimationMixer gjør.
+// Bruk: node scripts/build_first_view.mjs <liten-*.bin|.glb> <ut.glb> [bilde]
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import assert from 'node:assert/strict';
 import {Matrix4, Quaternion, Vector3} from 'three';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
-const [input, output] = process.argv.slice(2);
+const [input, output, frameArg = '1'] = process.argv.slice(2);
 assert(input && output && input !== output, 'Oppgi kildemodell og utfil');
+const FRAME = Number(frameArg);
+assert(Number.isFinite(FRAME) && FRAME >= 1, 'Bildet må være et tall fra 1');
+const TIME = FRAME / 24;      // Blender eksporterer bilde f som tid f/24 (web/motions.mjs)
 await MeshoptDecoder.ready;
 
 let raw = fs.readFileSync(input);
@@ -82,16 +85,31 @@ function accessor(index, {asFloat = true} = {}) {
   return f;
 }
 
-// Tidslinjen i 0: hver kanal tar sin første nøkkel (three.js klamper før første nøkkel).
+// Tidslinjen i TIME. Før første og etter siste nøkkel klampes verdien, slik three.js gjør. Mellom to nøkler
+// brukes samme interpolasjon som three.js: lineær for posisjon, skala og formvekter, slerp for rotasjon.
 const animated = new Map();
 for (const animation of doc.animations ?? []) for (const channel of animation.channels) {
   const sampler = animation.samplers[channel.sampler];
   assert(sampler.interpolation === 'LINEAR' || sampler.interpolation === 'STEP', 'CUBICSPLINE støttes ikke her');
   const out = accessor(sampler.output);
-  const keys = doc.accessors[sampler.input].count;
+  const times = accessor(sampler.input);
+  const keys = times.length;
   const width = out.length / keys;
+  const at = k => Array.from(out.subarray(k * width, (k + 1) * width));
+  let value;
+  if (TIME <= times[0]) value = at(0);
+  else if (TIME >= times[keys - 1]) value = at(keys - 1);
+  else {
+    let k = 0;
+    while (times[k + 1] <= TIME) k++;
+    const u = (TIME - times[k]) / (times[k + 1] - times[k]);
+    if (sampler.interpolation === 'STEP' || u === 0) value = at(k);
+    else if (channel.target.path === 'rotation') {
+      value = new Quaternion().fromArray(at(k)).slerp(new Quaternion().fromArray(at(k + 1)), u).toArray();
+    } else { const a0 = at(k), a1 = at(k + 1); value = a0.map((v, i) => v + (a1[i] - v) * u); }
+  }
   const state = animated.get(channel.target.node) ?? {};
-  state[channel.target.path] = Array.from(out.subarray(0, width));
+  state[channel.target.path] = value;
   animated.set(channel.target.node, state);
 }
 
@@ -231,7 +249,7 @@ const result = {
   extensionsUsed: [...used],
   ...(doc.extensionsRequired ? {extensionsRequired: doc.extensionsRequired.filter(x => x !== MESHOPT)} : {}),
   scene: 0,
-  scenes: [{name: 'Førstevisning', nodes: outNodes.map((_, i) => i), extras: {first_view: {source: input.split('/').pop(), frame: 1}}}],
+  scenes: [{name: 'Førstevisning', nodes: outNodes.map((_, i) => i), extras: {first_view: {source: input.split('/').pop(), frame: FRAME}}}],
   nodes: outNodes, meshes: outMeshes, materials: doc.materials, textures: doc.textures, samplers: doc.samplers, images: outImages,
   accessors: outAccessors, bufferViews: outViews, buffers: [{byteLength: offset}],
 };
