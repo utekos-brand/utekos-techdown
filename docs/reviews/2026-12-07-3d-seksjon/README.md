@@ -1,8 +1,8 @@
 # 3D-seksjonen på forsiden: modusvelger, lys scene og vilkår
 
-7. desember 2026, Claude. Status: **bygget lokalt på grenen `feature/techdown-3d-section` i utekos-v2, ikke pushet.** Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
+7. desember 2026, Claude. Status: **bygget lokalt på grenen `feature/techdown-3d-section` i utekos-v2 (commit `aebd2d9`), ikke pushet.** Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
 
-Bilder: [skrivebord, full lengde](seksjon-skrivebord-full-lengde.png) · [oppjustert](seksjon-skrivebord-oppjustert.png) · [parkas](seksjon-skrivebord-parkas.png) · [mobil](seksjon-mobil.png) · [scenen i de tre modusene](scenen-tre-moduser.jpg)
+Bilder: [skrivebord, full lengde](seksjon-skrivebord-full-lengde.png) · [oppjustert](seksjon-skrivebord-oppjustert.png) · [parkas](seksjon-skrivebord-parkas.png) · [mobil 375 px](seksjon-mobil.png) · [mobil 360 px](seksjon-mobil-360.png) · [scenen i de tre modusene](scenen-tre-moduser.jpg)
 
 ## Hva som er endret
 
@@ -15,7 +15,7 @@ Bilder: [skrivebord, full lengde](seksjon-skrivebord-full-lengde.png) · [oppjus
 | Vilkårene ordrett fra butikkens vilkårsoversikt: frakt, 14 dagers angrerett og gratis størrelsesbytte. | Perceived Risk Reduction, Ambiguity Aversion |
 | Vurdering fra butikkens egne data (4,9 av 5, 21 anmeldelser) med lenke til anmeldelsene. | Social Proof, Decision Confidence |
 | Én hovedknapp, «Se pris og størrelser». Ingen tidspress, ingen knapphet. | Decision Confidence, unngå Psychological Reactance |
-| Større tekst og trykkflater: brødtekst 17–19 px, knapper minst 44 px, de fleste 48–52 px. | Lesbarhet for målgruppen |
+| Større tekst og trykkflater: brødtekst 17–19 px, ingen tekst under 15 px, knapper minst 44 px og de fleste 48–52 px. | Lesbarhet for målgruppen |
 
 Gradientene: UtekosGradient er seksjonens bakgrunn. FrostedChampagne er scenen, andre linje i overskriften og markeringen av valgt modus. QuietLuxury er kontrollene på scenen og fargeprøven for Havdyp. MidnightSilver og UtekosChristmas er ikke brukt.
 
@@ -47,7 +47,7 @@ Prosjekteiers øvrige begreper (Socioemotional Selectivity, Perceived Risk, Deci
 ## Kontroller
 
 - Lighthouse mobil, produksjonsbygg lokalt, fem kjøringer: ytelse 96 (median), FCP 1,96 s, LCP 2,48 s, TBT 10 ms, CLS 0, ingen 3D-forespørsler i første last. Forrige versjon av grenen: 93, 1,96 s, 2,49 s, 67 ms, 0.
-- Nettleser på 1440 × 900, 1280 × 720, 820 × 1180 og 375 × 812: ingen konsollfeil, ingen sideveis rulling, alle trykkflater minst 44 px.
+- Nettleser på 1440 × 900, 1280 × 720, 820 × 1180, 375 × 812, 360 × 780 og 320 × 640: ingen konsollfeil, ingen sideveis rulling, alle trykkflater minst 44 px. Under 375 px vises ikke «Dra for å snu» (pilene står igjen), og kortene i modusvelgeren viser bare bilde og navn.
 - Modusbytte med mus, berøring og tastatur; piler, vinkelknapper og dra; Datasparing; modell som ikke kan hentes; redusert bevegelse.
 - Typesjekk, ESLint på de endrede filene, budsjettsjekk og produksjonsbygg består. Klientøya er 2,8 KB komprimert (før 1,3 KB), three.js 168 KB som før.
 
