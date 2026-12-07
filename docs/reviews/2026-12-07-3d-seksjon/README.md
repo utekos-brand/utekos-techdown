@@ -1,6 +1,6 @@
 # 3D-seksjonen på forsiden: modusvelger, lys scene og vilkår
 
-7. desember 2026, Claude. Status: **bygget lokalt på grenen `feature/techdown-3d-section` i utekos-v2 (commit `aebd2d9`), ikke pushet.** Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
+7. desember 2026, Claude. Status: **på preview.utekos.no** (prosjekteier: «Ja, push til preview»). De tre commitene er lagt oppå `preview` som `56ae934`, `64fc7ce` og `e380ec8`; Vercel-utrullingen for `e380ec8` er klar og koblet til domenet. Grenen `feature/techdown-3d-section` (fra `main`) er ikke pushet, og ingenting er på utekos.no. Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
 
 Bilder: [skrivebord, full lengde](seksjon-skrivebord-full-lengde.png) · [oppjustert](seksjon-skrivebord-oppjustert.png) · [parkas](seksjon-skrivebord-parkas.png) · [mobil 375 px](seksjon-mobil.png) · [mobil 360 px](seksjon-mobil-360.png) · [scenen i de tre modusene](scenen-tre-moduser.jpg)
 
@@ -55,6 +55,7 @@ Prosjekteiers øvrige begreper (Socioemotional Selectivity, Perceived Risk, Deci
 
 - **Effekten på kjøp er ikke målt.** Grepene er hypoteser. For å måle trengs en delt test med «kjøp fra førstegangsbesøkende som så forsiden» som mål, og LCP og TBT som vaktmål. Sporing er ikke endret.
 - Safari og fysisk telefon er ikke kontrollert.
+- Innholdet på preview.utekos.no er ikke kontrollert av meg: domenet krever Vercel-innlogging. Det samme gjelder om Vercel komprimerer `.glb`-filene. Fullt bygg på preview-basen besto lokalt før push.
 - Parkas og oppjustert bruker stillingene fra hele 3D-visningen, som fortsatt er til vurdering hos prosjekteier.
 - Bakfra er plagget mørkere enn forfra. Lyset er det samme som i hele 3D-visningen og er ikke endret.
 - Pris vises ikke i seksjonen. Den må hentes fra Shopify ved visning og er holdt utenfor.
