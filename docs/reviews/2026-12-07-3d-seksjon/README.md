@@ -1,6 +1,6 @@
 # 3D-seksjonen på forsiden: modusvelger, lys scene og vilkår
 
-7. desember 2026, Claude. Status: **på preview.utekos.no** (prosjekteier: «Ja, push til preview»). De tre commitene er lagt oppå `preview` som `56ae934`, `64fc7ce` og `e380ec8`; Vercel-utrullingen for `e380ec8` er klar og koblet til domenet. Grenen `feature/techdown-3d-section` (fra `main`) er ikke pushet, og ingenting er på utekos.no. Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
+7. desember 2026, Claude. Status: **på preview.utekos.no** (prosjekteier: «Ja, push til preview»). Commitene er lagt oppå `preview` som `56ae934`, `64fc7ce`, `e380ec8` og rettingen `1a7af2c`. Grenen `feature/techdown-3d-section` (fra `main`) er ikke pushet, og ingenting er på utekos.no. Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
 
 Bilder: [skrivebord, full lengde](seksjon-skrivebord-full-lengde.png) · [oppjustert](seksjon-skrivebord-oppjustert.png) · [parkas](seksjon-skrivebord-parkas.png) · [mobil 375 px](seksjon-mobil.png) · [mobil 360 px](seksjon-mobil-360.png) · [scenen i de tre modusene](scenen-tre-moduser.jpg)
 
@@ -55,7 +55,8 @@ Prosjekteiers øvrige begreper (Socioemotional Selectivity, Perceived Risk, Deci
 
 - **Effekten på kjøp er ikke målt.** Grepene er hypoteser. For å måle trengs en delt test med «kjøp fra førstegangsbesøkende som så forsiden» som mål, og LCP og TBT som vaktmål. Sporing er ikke endret.
 - Safari og fysisk telefon er ikke kontrollert.
-- Innholdet på preview.utekos.no er ikke kontrollert av meg: domenet krever Vercel-innlogging. Det samme gjelder om Vercel komprimerer `.glb`-filene. Fullt bygg på preview-basen besto lokalt før push.
+- Kontrollert på preview.utekos.no via midlertidig delingslenke (prosjekteier: «Ja, lag delingslenke»): forsiden svarer 200 med seksjonen, og de tre modellfilene leveres som `model/gltf-binary` med Brotli og `public, max-age=31536000, immutable`. Lokalt regnet gir Brotli ca. 1,0–1,1 MB per modell (rå 1,6 MB).
+- **Feil jeg innførte og rettet på `preview`:** cache-regelen gjaldt hele `/3d/`, og på `preview` finnes også `/3d/techdown/viser.html` (størrelsesguiden) med fast navn. Den fikk dermed uforanderlig cache i ett år. Regelen gjelder nå bare `techdown-liten-<modus>-<hash>.glb` (`1a7af2c`). Kontrollert på domenet etter utrullingen: `viser.html` har igjen `public, max-age=0, must-revalidate`, og modellfilene er fortsatt uforanderlige.
 - Parkas og oppjustert bruker stillingene fra hele 3D-visningen, som fortsatt er til vurdering hos prosjekteier.
 - Bakfra er plagget mørkere enn forfra. Lyset er det samme som i hele 3D-visningen og er ikke endret.
 - Pris vises ikke i seksjonen. Den må hentes fra Shopify ved visning og er holdt utenfor.
