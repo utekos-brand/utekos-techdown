@@ -51,6 +51,22 @@ Prosjekteiers øvrige begreper (Socioemotional Selectivity, Perceived Risk, Deci
 - Modusbytte med mus, berøring og tastatur; piler, vinkelknapper og dra; Datasparing; modell som ikke kan hentes; redusert bevegelse.
 - Typesjekk, ESLint på de endrede filene, budsjettsjekk og produksjonsbygg består. Klientøya er 2,8 KB komprimert (før 1,3 KB), three.js 168 KB som før.
 
+## Mot prosjekteiers prinsipper for 3D på mobil (7. desember)
+
+Prosjekteier la ved et sammendrag fra egne kilder (Baymard, Dopple, GSMArena/Binkies 3D og Bemeir). Jeg har ikke lest kildene selv; vurderingen under er mot sammendraget.
+
+| Prinsipp | Seksjonen | Status |
+| --- | --- | --- |
+| Første bilde er et vanlig, raskt bilde; 3D lastes på intensjon | Stillbildet står i HTML-en. 3D starter når besøkende har begynt å rulle; med Datasparing først ved trykk. | Oppfylt |
+| Lav filstørrelse | 1,0–1,1 MB per modus med Brotli, WebP-teksturer, og bare én modus hentes av seg selv. | Oppfylt |
+| Vannrett sveip dreier, loddrett ruller siden; ingen låst rulling | Slik virker det. Testet med berøring: loddrett sveip over modellen rullet siden 237 px uten å dreie modellen. | Oppfylt |
+| Entydige gester, ingen utilsiktet skalering | Modellen kan bare dreies om én akse. Den har ingen egen zoom eller panorering som kan forveksles. | Oppfylt |
+| Vanlig klyp-zoom skal virke som forventet | **Var sperret over modellen** (`touch-action: pan-y`). Rettet til `pan-y pinch-zoom`, som i produktkarusellen. En finger til avslutter dreiingen. Testet: siden zoomet, modellen sto stille. | Rettet |
+| Tydelige kontroller for å dra og tilbakestille | Piler, fire navngitte vinkler («Skrått» er startvinkelen) og «Dra for å snu» fra 375 px. | Oppfylt; ingen egen tilbakestill-knapp |
+| Feste til faste vinkler når man slipper | Pilene går i steg på 45° og vinkelknappene til faste vinkler. Fri dra fester seg ikke. | Ikke gjort, bevisst |
+| Fullskjerm med ugjennomsiktig bakgrunn | Finnes ikke i seksjonen. «Åpne den fulle 3D-visningen» fører til hele visningen. | Ikke gjort |
+| Tilgang i bildegalleriet, ikke i faner, med ikon og kort tekst | Gjelder produktsiden. Seksjonen står på forsiden og har ikke noe galleri. | Gjelder ikke her |
+
 ## Ikke gjort, og hva som er antakelser
 
 - **Effekten på kjøp er ikke målt.** Grepene er hypoteser. For å måle trengs en delt test med «kjøp fra førstegangsbesøkende som så forsiden» som mål, og LCP og TBT som vaktmål. Sporing er ikke endret.
