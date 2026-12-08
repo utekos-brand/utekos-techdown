@@ -1,0 +1,140 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechDown – prøverom (prototype)</title>
+<style>
+html,body{margin:0;height:100%;background:#15181a;color:#eee;font:14px/1.4 system-ui}
+body{display:flex}
+#stage{position:relative;flex:1;min-width:0}
+#c{width:100%;height:100%;display:block}
+#panel{width:300px;flex:none;overflow:auto;background:#1f2427;border-right:1px solid #333;padding:16px;box-sizing:border-box}
+@media (max-width:700px){body{flex-direction:column}#panel{width:auto;border-right:0;border-bottom:1px solid #333;max-height:45vh}#stage{flex:1}}
+#panel h1{font-size:16px;margin:0 0 10px}
+label{display:block;margin:10px 0 4px;color:#aaa;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#2c3135;color:#eee;border:1px solid #444;border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit}
+button.on{border-color:#e35205;background:#3a2a22}
+input[type=number]{width:70px;background:#111;color:#eee;border:1px solid #444;border-radius:6px;padding:5px;font:inherit}
+input[type=range]{width:100%}
+#out{margin-top:12px;border-top:1px solid #333;padding-top:10px}
+#out table{width:100%;border-collapse:collapse;font-size:13px}
+#out td,#out th{padding:3px 4px;text-align:left}#out th{color:#aaa;font-weight:500}
+#out tr.sel td{color:#ffb38a}
+.note{color:#999;font-size:12px;margin-top:8px}
+#hint{position:absolute;bottom:12px;right:12px;opacity:.6;font-size:12px}
+.tag{position:absolute;transform:translate(-50%,-100%);background:#000a;padding:2px 6px;border-radius:4px;font-size:12px;white-space:nowrap;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script></head>
+<body>
+<div id="panel">
+ <h1>TechDown™ prøverom · prototype</h1>
+ <label for="h">Din høyde</label>
+ <div class="row" style="align-items:center"><input id="h" type="number" min="145" max="205" step="1" value="175"> cm</div>
+ <input id="hr" type="range" min="145" max="205" step="1" value="175" aria-label="Høyde">
+ <label>Størrelse</label><div class="row" id="sizes"></div>
+ <label>Modus</label><div class="row" id="modes"></div>
+ <label>Visning</label><div class="row"><button id="cmp">Sammenlign alle fire</button></div>
+ <div id="out"></div>
+ <div class="note">Prototype. Middels, Stor og Større er gradert fra Liten-modellen etter plaggmålene (rygglengde, brystvidde, armlengde, hettehøyde, bunnvidde). Figuren skaleres bare i høyden. Nettbutikkens høydeguide vises som veiledning; dette er ikke en personlig anbefaling.</div>
+</div>
+<div id="stage"><canvas id="c"></canvas><div id="tags"></div><div id="hint">Dra: roter · Rull: zoom · Høyreklikk-dra: flytt</div></div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+// Måleregister: utekos-fit-studio-discovery/engine/src/registry.ts, versjon 2026-12-02-sheet-3 (E-PHYS-018: nyeste mål gjelder).
+// Høydeguide: utekos-v2 origin/main src/lib/products/techDownSizes.ts.
+const SIZES=[
+ {name:'Liten',  chest:54, arm:83, full:152, parka:103, guide:[155,165], guideText:'155–165 cm'},
+ {name:'Middels',chest:56, arm:89, full:160, parka:114, guide:[165,175], guideText:'165–175 cm'},
+ {name:'Stor',   chest:58, arm:92, full:162, parka:116, guide:[175,185], guideText:'175–185 cm'},
+ {name:'Større', chest:64, arm:96, full:170, parka:118, guide:[185,Infinity], guideText:'185 cm og høyere'},
+];
+const MODES={parka:{label:'Parkas',file:'techdown-liten-lens-parkas-t768-2378bdb7ac42.glb'},full:{label:'Langform',file:'techdown-liten-lens-forstevisning-t768-8f641a9e7a6e.glb'}};
+// Geometri målt i eksporten: figuren 0,3801–1,9589 m, hettesømmen midt bak 1,745 m (utviklingsplanen 28. nov.), nederkant langform 0,225 m.
+const GRADED={"middels": {"full": "techdown-middels-gradert-full-14f44853e4ab.glb", "parka": "techdown-middels-gradert-parka-c7755744638f.glb"}, "stor": {"full": "techdown-stor-gradert-full-a765e97a6bae.glb", "parka": "techdown-stor-gradert-parka-922d316d0676.glb"}, "storre": {"full": "techdown-storre-gradert-full-495d6aef123d.glb", "parka": "techdown-storre-gradert-parka-2167b42267b3.glb"}};
+const FLOOR=0.3801, FIG_H=1.9589-0.3801, ANCHOR=1.745;
+const ARM_MATS=/^(Havdyp \| reference-derived sleeve cloth|Stretch cuffs)/, FIG_MAT=/^Mannekeng\b/;
+
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(devicePixelRatio);renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x15181a);
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(30,1,0.01,50);
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.zoomToCursor=true;
+const grid=new THREE.GridHelper(6,60,0x3a4044,0x262b2e);scene.add(grid);
+
+const loader=new GLTFLoader();
+async function loadParts(file){
+ const g=await loader.loadAsync('../lens-studio/'+file);g.scene.updateMatrixWorld(true);
+ const parts={figure:[],body:[],arm:[]};const meshes=[];g.scene.traverse(o=>{if(o.isMesh)meshes.push(o);});
+ for(const m of meshes){m.geometry=m.geometry.clone();m.geometry.applyMatrix4(m.matrixWorld);m.geometry.translate(0,-FLOOR,0);
+  m.removeFromParent();m.position.set(0,0,0);m.rotation.set(0,0,0);m.scale.set(1,1,1);
+  const k=m.material.name;(FIG_MAT.test(k)?parts.figure:ARM_MATS.test(k)?parts.arm:parts.body).push(m);}
+ return parts;
+}
+const parts={};for(const k of Object.keys(MODES))parts[k]=await loadParts(MODES[k].file);
+const SIZE_ID=['liten','middels','stor','storre'];
+const garmentCache={};
+async function garment(sizeIdx,mode){
+ const key=sizeIdx+mode;if(garmentCache[key])return garmentCache[key];
+ if(sizeIdx===0)return garmentCache[key]=[...parts[mode].body,...parts[mode].arm];
+ const p=await loadParts('storrelser/'+GRADED[SIZE_ID[sizeIdx]][mode]);
+ return garmentCache[key]=[...p.body,...p.arm];
+}
+const state={h:175,size:2,mode:'parka',compare:false};
+let rigs=[];
+const anchor0=ANCHOR-FLOOR; // hettesøm over fotsålene, Liten-figuren
+// Plaggene er ferdig graderte modeller (scripts/grade_sizes.py); hettesømmen ligger fast på 1,745 m.
+async function makeRig(sizeIdx,mode,h){
+ const s=SIZES[sizeIdx],p=parts[mode],g=await garment(sizeIdx,mode);
+ const sf=(h/100)/FIG_H;
+ const rig=new THREE.Group();
+ const fig=new THREE.Group();for(const m of p.figure)fig.add(m.clone());fig.scale.set(1,sf,1);rig.add(fig);
+ const a=anchor0*sf;
+ const gg=new THREE.Group();for(const m of g)gg.add(m.clone());gg.position.y=a-anchor0;rig.add(gg);
+ const hem=a-s[mode]/100;
+ const line=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.003,0.003),new THREE.MeshBasicMaterial({color:0xe35205}));line.position.set(0,hem,0.13);rig.add(line);
+ rig.userData={hem,size:s,h};return rig;
+}
+const tags=document.getElementById('tags');
+function guideSize(h){return SIZES.findIndex(s=>h>=s.guide[0]&&h<s.guide[1]);}
+function fmtHem(cm,mode){return cm>=0?`${Math.round(cm)} cm over gulvet`:`${Math.round(-cm)} cm forbi fotsålene`;}
+let buildSeq=0;
+async function build(){
+ const seq=++buildSeq;
+ const idx=state.compare?[0,1,2,3]:[state.size];
+ const next=await Promise.all(idx.map(i=>makeRig(i,state.mode,state.h)));
+ if(seq!==buildSeq)return;
+ for(const r of rigs)scene.remove(r);rigs=next;tags.innerHTML='';
+ next.forEach((r,n)=>{r.position.x=state.compare?(n-1.5)*0.8:0;scene.add(r);});
+ render();
+ const gi=guideSize(state.h);
+ let html=`<div>Høydeguiden i nettbutikken: <b>${gi>=0?SIZES[gi].name+' ('+SIZES[gi].guideText+')':'ingen størrelse for '+state.h+' cm'}</b></div>`;
+ html+=`<table><tr><th>Str.</th><th>${MODES[state.mode].label}</th><th>Nederkant ved ${state.h} cm</th></tr>`;
+ const sf=(state.h/100)/FIG_H;
+ SIZES.forEach((s,i)=>{const hem=(anchor0*sf-s[state.mode]/100)*100;html+=`<tr class="${(state.compare||i===state.size)?'sel':''}"><td>${s.name}</td><td>${s[state.mode]} cm</td><td>${fmtHem(hem)}</td></tr>`;});
+ html+='</table>';
+ if(state.mode==='full')html+='<div class="note">Langformen er laget for å sitte i, og for å heises opp med livssnoren. Stående rekker den forbi føttene.</div>';
+ document.getElementById('out').innerHTML=html;
+ document.querySelectorAll('#sizes button').forEach((b,i)=>b.classList.toggle('on',!state.compare&&i===state.size));
+ document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===state.mode));
+ document.getElementById('cmp').classList.toggle('on',state.compare);
+ frame();
+}
+function frame(){const top=(state.h/100)*1.08,bot=Math.min(0,...rigs.map(r=>r.userData.hem))-0.05,hh=top-bot,w=state.compare?3.4:0.9,t=Math.tan(THREE.MathUtils.degToRad(15));const d=Math.max(hh/(2*t),w/(2*t*camera.aspect))*1.1;controls.target.set(0,bot+hh/2,0);camera.position.set(0,bot+hh/2,d);controls.update();}
+function render(){}
+const sizesEl=document.getElementById('sizes');SIZES.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>{state.size=i;state.compare=false;build();};sizesEl.append(b);});
+const modesEl=document.getElementById('modes');for(const [k,m] of Object.entries(MODES)){const b=document.createElement('button');b.textContent=m.label;b.dataset.m=k;b.onclick=()=>{state.mode=k;build();};modesEl.append(b);}
+document.getElementById('cmp').onclick=()=>{state.compare=!state.compare;build();};
+const hIn=document.getElementById('h'),hR=document.getElementById('hr');
+function setH(v,fromUser){v=Math.max(145,Math.min(205,Math.round(+v||175)));state.h=v;hIn.value=v;hR.value=v;if(fromUser&&!state.compare){const gi=guideSize(v);if(gi>=0)state.size=gi;}build();}
+hIn.onchange=()=>setH(hIn.value,true);hR.oninput=()=>setH(hR.value,true);
+const q=new URLSearchParams(location.search);if(q.get('mode')in MODES)state.mode=q.get('mode');if(q.has('compare'))state.compare=true;
+function updateTags(){if(!state.compare){tags.innerHTML='';return;}tags.innerHTML='';for(const r of rigs){const p=new THREE.Vector3(r.position.x,(state.h/100)*1.02,0).project(camera);const el=document.createElement('div');el.className='tag';el.style.left=((p.x+1)/2*stage.clientWidth)+'px';el.style.top=((1-p.y)/2*stage.clientHeight)+'px';el.textContent=r.userData.size.name;tags.append(el);}}
+const stage=document.getElementById('stage');function resize(){const W=stage.clientWidth,H=stage.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();}addEventListener('resize',()=>{resize();frame();});resize();
+setH(q.get('h')||175,true);
+window.__ready=()=>rigs.length>0;
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);updateTags();});
+
+</script></body></html>

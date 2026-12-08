@@ -1,0 +1,87 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechDown™ – lagene i stoffet (prototype)</title>
+<style>
+:root{--bg:#f3f1ec;--ink:#1d2024;--muted:#5d6268;--shell:#27293D;--lining:#1f2a44;--fill:#ece6da;--accent:#b94700}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}
+main{max-width:1040px;margin:0 auto;padding:32px 20px}
+h1{font-size:28px;margin:0 0 4px}p.lead{color:var(--muted);margin:0 0 24px}
+.wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block;background:#fff;border-radius:14px;box-shadow:0 1px 3px #0001}
+.layer{cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.layer.dim{opacity:.35}
+.ctl{display:flex;align-items:center;gap:12px;margin:14px 0 0}
+.ctl input{flex:1;accent-color:var(--accent)}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+li button{width:100%;text-align:left;font:inherit;background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px 14px;cursor:pointer;color:inherit}
+li button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+li button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.name{font-weight:700}.sub{color:var(--muted);font-size:14px}
+dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}dt{color:var(--muted)}dd{margin:0}
+.note{color:var(--muted);font-size:13px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.layer{transition:none}}
+</style></head><body><main>
+<h1>Tre lag mellom deg og kulden</h1>
+<p class="lead">Snitt gjennom TechDown™ 3-i-1. Trekk lagene fra hverandre, og velg et lag for å se hva det er laget av.</p>
+<div class="wrap">
+<div>
+<svg id="svg" viewBox="0 40 900 340" role="img" aria-labelledby="svgt"><title id="svgt">Snitt gjennom stoffet: ytterstoff øverst, fyll i kamre i midten, fôr nederst.</title>
+<defs>
+ <pattern id="rip" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#27293D"/><path d="M0 .5H14M.5 0V14" stroke="#3a3e58" stroke-width="1"/></pattern>
+ <clipPath id="fillclip"><path id="fillshape"/></clipPath>
+</defs>
+<g id="gFill" class="layer" data-l="fill"></g>
+<g id="gLining" class="layer" data-l="lining"></g>
+<g id="gShell" class="layer" data-l="shell"></g>
+<g id="gLabels" font-size="22" font-weight="600" fill="#1d2024"></g>
+</svg>
+<div class="ctl"><label for="ex">Samlet</label><input id="ex" type="range" min="0" max="1" step="0.01" value="0.6"><span>Fra hverandre</span></div>
+</div>
+<ul id="list"></ul>
+</div>
+<p class="note">Prototype. Verdiene er oppgitt av Utekos 8. desember 2026. Fyllmengden er oppgitt for Middels (600 g). Fyllets tykkelse og hvordan kamrene er sydd er ikke oppgitt, så snittet er en skjematisk tegning og sier ingenting om temperaturområde. Kamrene er tegnet med skillelinjer uten å vise sømtype.</p>
+</main>
+<script>
+const LAYERS={
+ shell:{name:'Ytterstoff · Luméa™',sub:'Mot vær og vind',rows:[['Stoff','20D 400T ripstop nylon'],['Vekt','ca. 40 g/m²'],['Behandling','Vannavstøtende']]},
+ fill:{name:'Fyll · CloudWeave™',sub:'Isolasjonen',rows:[['Type','Syntetisk dunimitasjon (dunlignende fiber)'],['Plassering','I kamre mellom ytterstoff og fôr'],['Fyllmengde','600 g i størrelse Middels']]},
+ lining:{name:'Fôr',sub:'Mot kroppen',rows:[['Stoff','20D 380T nylon'],['Vekt','ca. 39 g/m²']]},
+};
+const NS='http://www.w3.org/2000/svg',el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const X0=110,X1=830,N=3,W=(X1-X0)/N,BASE=250,PUFF=95,SAG=14;
+// Ytterkurve (puffet) og fôrkurve (svakt buet) per kammer
+function topPath(){let d=`M${X0} ${BASE}`;for(let i=0;i<N;i++){const a=X0+i*W,b=a+W;d+=` C${a+W*.15} ${BASE-PUFF} ${b-W*.15} ${BASE-PUFF} ${b} ${BASE}`;}return d;}
+function botPath(rev){let pts=[];for(let i=0;i<N;i++){const a=X0+i*W,b=a+W;pts.push([a,b]);}
+ if(!rev){let d=`M${X0} ${BASE}`;for(const [a,b] of pts)d+=` Q${(a+b)/2} ${BASE+SAG*2} ${b} ${BASE}`;return d;}
+ let d='';for(const [a,b] of pts.reverse())d+=` Q${(a+b)/2} ${BASE+SAG*2} ${a} ${BASE}`;return d;}
+const T=9; // stofftykkelse i tegningen
+// Ytterstoff som tykk linje
+const gS=document.getElementById('gShell'),gF=document.getElementById('gFill'),gL=document.getElementById('gLining'),gT=document.getElementById('gLabels');
+gS.append(el('path',{d:topPath(),fill:'none',stroke:'url(#rip)','stroke-width':T,'stroke-linecap':'round'}));
+gS.append(el('path',{d:topPath(),fill:'none',stroke:'#27293D','stroke-width':T,'stroke-opacity':.55,'stroke-linecap':'round'}));
+// Vanndråper som perler seg (vannavstøtende)
+for(const [cx,r] of [[X0+W*.45,9],[X0+W*1.55,7],[X0+W*2.4,10]]){const cy=BASE-PUFF*0.75-T/2-r*0.75;gS.append(el('ellipse',{cx,cy,rx:r,ry:r*0.82,fill:'#9cc8e8','fill-opacity':.85,stroke:'#5f9cc6','stroke-width':1}));gS.append(el('ellipse',{cx:cx-r*.3,cy:cy-r*.3,rx:r*.25,ry:r*.18,fill:'#fff','fill-opacity':.9}));}
+gL.append(el('path',{d:botPath(false),fill:'none',stroke:'#1f2a44','stroke-width':T,'stroke-linecap':'round'}));
+// Fyll: klippes til kammerformen
+document.getElementById('fillshape').setAttribute('d',topPath()+botPath(true)+' Z');
+const fg=el('g',{'clip-path':'url(#fillclip)'});gF.append(fg);
+fg.append(el('path',{d:topPath()+botPath(true)+' Z',fill:'#ece6da'}));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let k=0;k<420;k++){const x=X0+rnd()*(X1-X0),y=BASE-PUFF+rnd()*(PUFF+SAG*2),r=4+rnd()*9;fg.append(el('circle',{cx:x,cy:y,r,fill:'none',stroke:'#cfc6b4','stroke-width':1,'stroke-opacity':.7}));}
+for(let i=1;i<N;i++){const x=X0+i*W;gF.append(el('line',{x1:x,y1:BASE-12,x2:x,y2:BASE+12,stroke:'#8a8276','stroke-dasharray':'3 3'}));}
+// Etiketter
+function labels(t){gT.innerHTML='';const off={shell:-90*t,fill:0,lining:80*t};const y={shell:BASE-PUFF*.75,fill:BASE-PUFF*.35,lining:BASE+SAG};
+ const names={shell:'Ytterstoff',fill:'Fyll',lining:'Fôr'};
+ if(t<0.25)return;for(const k in names){const tx=el('text',{x:8,y:y[k]+off[k]+5,'text-anchor':'start',opacity:Math.min(1,(t-.25)*3)});tx.textContent=names[k];gT.append(tx);}}
+const ex=document.getElementById('ex');
+function setEx(t){gS.style.transform=`translateY(${-90*t}px)`;gL.style.transform=`translateY(${80*t}px)`;labels(t);}
+ex.oninput=()=>setEx(+ex.value);
+// Liste og valg
+const list=document.getElementById('list');let sel=null;
+for(const k of ['shell','fill','lining']){const L=LAYERS[k],li=document.createElement('li'),b=document.createElement('button');b.setAttribute('aria-pressed','false');b.dataset.l=k;
+ b.innerHTML=`<div class="name">${L.name}</div><div class="sub">${L.sub}</div><dl>${L.rows.map(([a,v])=>`<dt>${a}</dt><dd>${v}</dd>`).join('')}</dl>`;
+ b.onclick=()=>select(sel===k?null:k);li.append(b);list.append(li);}
+function select(k){sel=k;document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k));document.querySelectorAll('.layer').forEach(g=>g.classList.toggle('dim',!!k&&g.dataset.l!==k));if(k&&+ex.value<.5){ex.value=.8;setEx(.8);}}
+document.querySelectorAll('.layer').forEach(g=>g.onclick=()=>select(sel===g.dataset.l?null:g.dataset.l));
+setEx(+ex.value);
+</script></body></html>

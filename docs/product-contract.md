@@ -15,6 +15,21 @@ SVG-filen «Design uten navn (23)» inneholder bildeelementer, ikke vektorbaner 
 
 Fargemål, geometri, materiale og presentasjon må kontrolleres separat. Maskinelle kontroller beviser ikke fotografisk likhet eller fysisk passform.
 
+## Stoffspesifikasjon fra prosjekteier 8. desember 2026
+
+Oppgitt av prosjekteier i chat 2026-12-08 («Har ikke så mye mer enn det ifm specs»). Leverandørens eget spesifikasjonsark er ikke sett.
+
+| Lag | Stoff | Vekt | Behandling |
+|---|---|---|---|
+| Ytterstoff | 20D 400T ripstop nylon | ca. 40 g/m² | vannavstøtende |
+| Fôr | 20D 380T nylon | ca. 39 g/m² | ikke oppgitt |
+| Fyll | «down cotton (imitated down fiber)», syntetisk dunimitasjon; nettbutikken kaller isolasjonen CloudWeave™ | 600 g totalt i Middels; øvrige størrelser gradert, tall ikke oppgitt | – |
+
+- Konstruksjon, prosjekteier 2026-12-08: «To lag stoff innvendig i fôret – samme konstruksjon som mange dunjakker bruker». Lest som at fyllet ligger i kamre mellom to stofflag (ytterstoff og fôr). Om kamrene er gjennomsydd eller har innvendige vegger er ikke oppgitt.
+- Prosjekteier 2026-12-08: «Middels har 600g som fyllvekt. Alle størrelser, både i mål og innhold, har en logisk og gradvis justering.» Ikke regn ut fyllvekt for andre størrelser før tallene er oppgitt.
+- Ikke oppgitt: fiberinnhold utover nylon, om den vannavstøtende behandlingen er PFC-fri, vannsøyle, vindtetthet, fyllvekt for Liten, Stor og Større, fyll per sone, fyllets tykkelse, isolasjonsverdi for plagget.
+- Ikke bruk «ca.»-vektene som eksakte tall i kundetekst. Ikke utled varmeevne eller temperaturområde fra stoffdataene.
+
 ## Bindende farge- og logoport fra 6. november 2026
 
 Prosjekteiers avvisning av fargetap og slurvete armlogo går foran videre animasjon. Originalgrafikk, alfaform, oppløsning, UV-er, plassering og merkematerialer er beskyttet. `references/identity-lock.json` låser native armlogo/badge til den uendrede historiske modellen; dette er vern av eksisterende identitet, ikke en ny visuell godkjenning. Bygg skal feile ved avvik. Ikke oppdater låsen for å omgå en feil. Ny identitetsendring krever konkret bestilling og dokumentert ny sammenligning.
