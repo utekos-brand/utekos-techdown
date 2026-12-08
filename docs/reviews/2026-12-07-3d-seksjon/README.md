@@ -1,6 +1,6 @@
 # 3D-seksjonen på forsiden: modusvelger, lys scene og vilkår
 
-7. desember 2026, Claude. Status: **på preview.utekos.no** (prosjekteier: «Ja, push til preview»). Commitene er lagt oppå `preview` som `56ae934`, `64fc7ce`, `e380ec8` og rettingen `1a7af2c`. Grenen `feature/techdown-3d-section` (fra `main`) er ikke pushet, og ingenting er på utekos.no. Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
+7. desember 2026, Claude. Status: **på preview.utekos.no** (prosjekteier: «Ja, push til preview»). Commitene er lagt oppå `preview` som `56ae934`, `64fc7ce`, `e380ec8`, rettingen av cache-regelen `1a7af2c` og klyp-zoom-rettingen `67dd96e` (prosjekteier: «Ja, push»). En annen økt har siden brukt seksjonen også på `/kampanje/julegaver` (`120f544`), med valg for vurdering uten lenke og uten standardvilkårene. Grenen `feature/techdown-3d-section` (fra `main`) er ikke pushet, og ingenting er på utekos.no. Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
 
 Bilder: [skrivebord, full lengde](seksjon-skrivebord-full-lengde.png) · [oppjustert](seksjon-skrivebord-oppjustert.png) · [parkas](seksjon-skrivebord-parkas.png) · [mobil 375 px](seksjon-mobil.png) · [mobil 360 px](seksjon-mobil-360.png) · [scenen i de tre modusene](scenen-tre-moduser.jpg)
 
@@ -61,7 +61,7 @@ Prosjekteier la ved et sammendrag fra egne kilder (Baymard, Dopple, GSMArena/Bin
 | Lav filstørrelse | 1,0–1,1 MB per modus med Brotli, WebP-teksturer, og bare én modus hentes av seg selv. | Oppfylt |
 | Vannrett sveip dreier, loddrett ruller siden; ingen låst rulling | Slik virker det. Testet med berøring: loddrett sveip over modellen rullet siden 237 px uten å dreie modellen. | Oppfylt |
 | Entydige gester, ingen utilsiktet skalering | Modellen kan bare dreies om én akse. Den har ingen egen zoom eller panorering som kan forveksles. | Oppfylt |
-| Vanlig klyp-zoom skal virke som forventet | **Var sperret over modellen** (`touch-action: pan-y`). Rettet til `pan-y pinch-zoom`, som i produktkarusellen. En finger til avslutter dreiingen. Testet: siden zoomet, modellen sto stille. | Rettet |
+| Vanlig klyp-zoom skal virke som forventet | **Var sperret over modellen** (`touch-action: pan-y`). Rettet til `pan-y pinch-zoom`, som i produktkarusellen. En finger til avslutter dreiingen. Testet: siden zoomet, modellen sto stille. | Rettet, på preview |
 | Tydelige kontroller for å dra og tilbakestille | Piler, fire navngitte vinkler («Skrått» er startvinkelen) og «Dra for å snu» fra 375 px. | Oppfylt; ingen egen tilbakestill-knapp |
 | Feste til faste vinkler når man slipper | Pilene går i steg på 45° og vinkelknappene til faste vinkler. Fri dra fester seg ikke. | Ikke gjort, bevisst |
 | Fullskjerm med ugjennomsiktig bakgrunn | Finnes ikke i seksjonen. «Åpne den fulle 3D-visningen» fører til hele visningen. | Ikke gjort |
