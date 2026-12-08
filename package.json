@@ -8,7 +8,8 @@
     "build": "uv run --locked python scripts/project.py build",
     "doctor": "uv run --locked python scripts/project.py doctor",
     "preview": "uv run --locked python scripts/project.py serve",
-    "first-view": "node scripts/first_view.mjs"
+    "first-view": "node scripts/first_view.mjs",
+    "lens-studio": "node scripts/lens_studio.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

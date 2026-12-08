@@ -43,6 +43,20 @@ Siste produktretting 5. november: [to brystlommer med originale hemper og symbol
 
 Å flytte visningen påvirker ikke selve produktets plassering. I nettleseren roterer du med vanlig dra, flytter visningen med høyreklikk og dra og zoomer med rulling. I Blender flytter **Shift + midtre museknapp** visningen. På Mac-styreflate brukes Blenders bevegelser; se [navigasjonsmanualen](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/navigation.html) for oppsettet ditt.
 
+## Modeller for Snapchat Lens Studio
+
+`npm run lens-studio` lager de tre stillingene fra førstevisningen (full lengde, oppjustert og parkas) i `lens-studio/`, som Lens Studio kan importere. Lens Studio leser bare glTF-utvidelsene `KHR_draco_mesh_compression`, `KHR_materials_clearcoat`, `KHR_materials_transmission`, `KHR_materials_sheen`, `KHR_materials_unlit` og `KHR_texture_transform` ([Lens Studio: glTF-import](https://docs.lensstudio.com/develop/foundation/lens-studio-workflow/assets-pipeline/gltf-import)). Nettmodellenes meshopt, kvantisering og WebP er derfor fjernet; teksturene er PNG. Skriptet stopper hvis en fil krever en annen utvidelse.
+
+`node scripts/lens_studio.mjs site/liten-*.bin lens-studio 0.5` lager i tillegg en forenklet variant med omtrent halvparten av trekantene, for svakere telefoner. Lens-prosjektet bruker den forenklede varianten (sammenlignet visuelt 8. desember 2026).
+
+Med `--no-mannequin` fjernes mannekengen (hode og hender, materialet «Mannekeng | …») før pakking (`scripts/lens_strip.py`), slik at bare plagget vises. Filnavnene får `-nm`. Skriptet stopper hvis ingen mannekengdel finnes. Lens-prosjektet bruker denne varianten (2,74 MB).
+
+Teksturene skaleres til største side 768 piksler (`scripts/lens_textures.py`, endres med `--max-side=N`). Utekos-merket beholder eksakt merkefarge: bare alfakanalen skaleres. Normalkart normaliseres etter skalering. Filnavnene får `-t768`.
+
+I Lens Studio: importer filen med **Convert meters to centimeters** på, og sett Draco-komprimering for meshene (pakkeinnstilling `mesh: Draco Compression`, PNG beholder Performance Compression). Les Lens-størrelsen der: Snap avviser Lenser over 8 MB og anbefaler under 2 MB ([innsendingskrav](https://developers.snap.com/lens-studio/publishing/submitting/submission-guidelines)).
+
+Lens Studio-prosjektet ligger i `~/Documents/utekos-techdown-lens` (utenfor dette repoet): forenklet førstevisning uten mannekeng (2,74 MB), Device Tracking i Surface-modus med Native AR, bakkamera ved oppstart og Manipulate (flytt, roter, skaler 0,5–1,5×) på `TechDown Anchor`.
+
 ## Miljø og kommandoer
 
 Blender 5.2.3 LTS er kontrollert lokalt. Python 3.13 brukes til vertsverktøy; Blender kjører modellskriptene med sin egen Python. `uv.lock` og `package-lock.json` låser avhengighetene. Blender MCP er allerede tilkoblet, og Utekos-panelet er installert og aktivert på denne Mac-en.
