@@ -1,8 +1,8 @@
 # 3D-seksjonen på forsiden: modusvelger, lys scene og vilkår
 
-7. desember 2026, Claude. Status: **på preview.utekos.no** (prosjekteier: «Ja, push til preview»). Commitene er lagt oppå `preview` som `56ae934`, `64fc7ce`, `e380ec8`, rettingen av cache-regelen `1a7af2c` og klyp-zoom-rettingen `67dd96e` (prosjekteier: «Ja, push»). En annen økt har siden brukt seksjonen også på `/kampanje/julegaver` (`120f544`), med valg for vurdering uten lenke og uten standardvilkårene. Grenen `feature/techdown-3d-section` (fra `main`) er ikke pushet, og ingenting er på utekos.no. Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
+7. desember 2026, Claude. Status: **i produksjon på utekos.no fra 8. desember** (prosjekteier: «få feature/techdown-3d-section til preview eller direkte til prod avhengig av hva som er gunstig»). Lagt på `main` gjennom [PR #47](https://github.com/Team-Kelc-AS/utekos-v2/pull/47), flettet som `4763da8`. På `preview` siden 7. desember. Prosjekteier: seksjonen er «ensfarget, forenklet og ensformet»; ba om et betydelig løft i UI og UX for førstegangsbesøkende på 50–65 år, med de vedlagte gradientene der de passer.
 
-Bilder: [skrivebord, full lengde](seksjon-skrivebord-full-lengde.png) · [oppjustert](seksjon-skrivebord-oppjustert.png) · [parkas](seksjon-skrivebord-parkas.png) · [mobil 375 px](seksjon-mobil.png) · [mobil 360 px](seksjon-mobil-360.png) · [scenen i de tre modusene](scenen-tre-moduser.jpg)
+Bilder fra produksjon: [skrivebord](produksjon-skrivebord.png) · [mobil](produksjon-mobil.png). Lokalt: [skrivebord, full lengde](seksjon-skrivebord-full-lengde.png) · [oppjustert](seksjon-skrivebord-oppjustert.png) · [parkas](seksjon-skrivebord-parkas.png) · [mobil 375 px](seksjon-mobil.png) · [mobil 360 px](seksjon-mobil-360.png) · [scenen i de tre modusene](scenen-tre-moduser.jpg)
 
 ## Hva som er endret
 
@@ -66,6 +66,14 @@ Prosjekteier la ved et sammendrag fra egne kilder (Baymard, Dopple, GSMArena/Bin
 | Feste til faste vinkler når man slipper | Pilene går i steg på 45° og vinkelknappene til faste vinkler. Fri dra fester seg ikke. | Ikke gjort, bevisst |
 | Fullskjerm med ugjennomsiktig bakgrunn | Finnes ikke i seksjonen. «Åpne den fulle 3D-visningen» fører til hele visningen. | Ikke gjort |
 | Tilgang i bildegalleriet, ikke i faner, med ikon og kort tekst | Gjelder produktsiden. Seksjonen står på forsiden og har ikke noe galleri. | Gjelder ikke her |
+
+## Produksjon (8. desember)
+
+- **Hvorfor produksjon nå:** seksjonen hadde ligget på preview siden 7. desember; første last er målt lik `main` uten seksjonen; uten 3D står stillbildene igjen; utrullingen kan rulles tilbake i Vercel; og julesalget pågår.
+- **Før fletting:** grenen ble lagt oppå `main` (nå på Next.js 16.5.1), og komponenten er gjort lik den på `preview`, inkludert valgene kampanjesiden bruker. Kampanjesiden på `main` er ikke endret. Fullt bygg og typesjekk besto.
+- **Lighthouse mobil, lokalt produksjonsbygg, tre kjøringer hver:** `main` uten seksjonen 96 / LCP 2,48 s / TBT 10 ms / CLS 0; med seksjonen 96 / 2,48 s / 11 ms / 0. En første måling med TBT 97 ms skyldtes at en annen test kjørte samtidig.
+- **På utekos.no etter fletting:** forsiden viser seksjonen; ingen 3D-forespørsler før man ruller; modusbytte virker på skrivebord og mobil uten konsollfeil; modellfilene leveres med Brotli og uforanderlig cache.
+- **Ikke kontrollert:** Safari og fysisk iPhone (ingen iPhone tilkoblet).
 
 ## Ikke gjort, og hva som er antakelser
 
