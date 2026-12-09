@@ -75,8 +75,9 @@ FLOOR = floor_height()
 graphite = bpy.data.materials.new('Annonse | mannekeng grafitt')
 graphite.use_nodes = True
 bsdf = graphite.node_tree.nodes['Principled BSDF']
-bsdf.inputs['Base Color'].default_value = (0.016, 0.017, 0.020, 1)
-bsdf.inputs['Roughness'].default_value = 0.78
+bsdf.inputs['Base Color'].default_value = (0.010, 0.011, 0.013, 1)
+bsdf.inputs['Roughness'].default_value = 0.85
+bsdf.inputs['Specular IOR Level'].default_value = 0.2
 for obj in mannequins:
     for slot in obj.material_slots:
         slot.link = 'OBJECT'
@@ -131,7 +132,8 @@ def light(name, kind, energy, location, target, size=(1, 1), color=(1, 1, 1), pr
 
 
 receivers = bpy.data.collections.new('Annonse | lysmottakere')
-for obj in [*product_objects, *mannequins]:
+# The figure is left out: under the key its legs read light grey and pull the eye down.
+for obj in product_objects:
     if obj.name not in receivers.objects:
         receivers.objects.link(obj)
 
@@ -142,6 +144,9 @@ LIGHTS = [
     ('Annonse | fyll', 'RECTANGLE', 22, (3.2, -3.6, FLOOR + 1.3), centre, (2.0, 2.0), (0.92, 0.95, 1.0), False),
     ('Annonse | kant venstre', 'RECTANGLE', 420, (-2.3, 2.3, FLOOR + 2.0), centre, (0.35, 2.4), (0.9, 0.95, 1.0), True),
     ('Annonse | kant høyre', 'RECTANGLE', 500, (2.4, 2.1, FLOOR + 2.2), centre, (0.35, 2.4), (0.9, 0.95, 1.0), True),
+    # A large, weak top light on the set only: a soft contact shadow under the garment and feet,
+    # and a floor that falls off into the dark instead of a hard horizon.
+    ('Annonse | topplys gulv', 'RECTANGLE', 90, (0, -0.6, FLOOR + 4.5), (0, -0.6, FLOOR), (3.5, 3.5), (0.92, 0.95, 1.0), False),
     ('Annonse | bakgrunnsglød', 'DISK', 70, (0, 2.0, FLOOR + 0.4), (0, 4.2, FLOOR + 2.4), (2.4, 2.4), (0.85, 0.9, 1.0), False),
 ]
 for spec in LIGHTS:
