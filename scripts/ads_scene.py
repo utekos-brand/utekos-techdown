@@ -111,29 +111,38 @@ def backdrop():
     return obj
 
 
-def light(name, kind, energy, location, target, size=(1, 1), color=(1, 1, 1), spread=180):
+def light(name, kind, energy, location, target, size=(1, 1), color=(1, 1, 1), product_only=False):
     data = bpy.data.lights.new(name, 'AREA')
     data.shape = kind
     data.size, data.size_y = size
     data.energy = energy
     data.color = color
-    data.spread = math.radians(spread)  # a gridded softbox: light on the garment, little spill on the set
     obj = bpy.data.objects.new(name, data)
     studio.objects.link(obj)
     obj.location = location
     obj.rotation_euler = (Vector(target) - Vector(location)).to_track_quat('-Z', 'Y').to_euler()
     obj.visible_camera = False
+    if product_only:
+        # Light linking (Cycles): the key and rims light only the garment and the figure, like a flagged
+        # softbox, so the floor under them never burns out. A narrow spread does the opposite: it
+        # concentrates the same energy in a smaller cone.
+        obj.light_linking.receiver_collection = receivers
     return obj
 
+
+receivers = bpy.data.collections.new('Annonse | lysmottakere')
+for obj in [*product_objects, *mannequins]:
+    if obj.name not in receivers.objects:
+        receivers.objects.link(obj)
 
 backdrop()
 centre = (0, 0, FLOOR + 1.05)
 LIGHTS = [
-    ('Annonse | hovedlys', 'RECTANGLE', 230, (-3.0, -3.3, FLOOR + 3.2), centre, (1.6, 2.2), (1.0, 0.97, 0.93), 40),
-    ('Annonse | fyll', 'RECTANGLE', 22, (3.2, -3.6, FLOOR + 1.3), centre, (2.0, 2.0), (0.92, 0.95, 1.0), 60),
-    ('Annonse | kant venstre', 'RECTANGLE', 420, (-2.3, 2.3, FLOOR + 2.0), centre, (0.35, 2.4), (0.9, 0.95, 1.0), 35),
-    ('Annonse | kant høyre', 'RECTANGLE', 500, (2.4, 2.1, FLOOR + 2.2), centre, (0.35, 2.4), (0.9, 0.95, 1.0), 35),
-    ('Annonse | bakgrunnsglød', 'DISK', 70, (0, 2.0, FLOOR + 0.4), (0, 4.2, FLOOR + 2.4), (2.4, 2.4), (0.85, 0.9, 1.0), 90),
+    ('Annonse | hovedlys', 'RECTANGLE', 230, (-3.0, -3.3, FLOOR + 3.2), centre, (1.6, 2.2), (1.0, 0.97, 0.93), True),
+    ('Annonse | fyll', 'RECTANGLE', 22, (3.2, -3.6, FLOOR + 1.3), centre, (2.0, 2.0), (0.92, 0.95, 1.0), False),
+    ('Annonse | kant venstre', 'RECTANGLE', 420, (-2.3, 2.3, FLOOR + 2.0), centre, (0.35, 2.4), (0.9, 0.95, 1.0), True),
+    ('Annonse | kant høyre', 'RECTANGLE', 500, (2.4, 2.1, FLOOR + 2.2), centre, (0.35, 2.4), (0.9, 0.95, 1.0), True),
+    ('Annonse | bakgrunnsglød', 'DISK', 70, (0, 2.0, FLOOR + 0.4), (0, 4.2, FLOOR + 2.4), (2.4, 2.4), (0.85, 0.9, 1.0), False),
 ]
 for spec in LIGHTS:
     light(*spec)
