@@ -1,0 +1,114 @@
+{
+  "techdown-1-oppjustert-9x16.mp4": {
+    "stream": {
+      "codec_name": "h264",
+      "profile": "High",
+      "width": 720,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "iec61966-2-1",
+      "color_primaries": "bt709",
+      "field_order": "progressive",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "135"
+    },
+    "format": {
+      "duration": "4.500000",
+      "size": "1711410"
+    },
+    "checks": {
+      "h264": true,
+      "progressive": true,
+      "fixed_30fps": true,
+      "frames": true,
+      "yuv420p": true,
+      "size": false
+    }
+  },
+  "techdown-2-parkas-9x16.mp4": {
+    "stream": {
+      "codec_name": "h264",
+      "profile": "High",
+      "width": 720,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "iec61966-2-1",
+      "color_primaries": "bt709",
+      "field_order": "progressive",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "150"
+    },
+    "format": {
+      "duration": "5.000000",
+      "size": "1955086"
+    },
+    "checks": {
+      "h264": true,
+      "progressive": true,
+      "fixed_30fps": true,
+      "frames": true,
+      "yuv420p": true,
+      "size": false
+    }
+  },
+  "techdown-3-glidelaaser-9x16.mp4": {
+    "stream": {
+      "codec_name": "h264",
+      "profile": "High",
+      "width": 720,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "iec61966-2-1",
+      "color_primaries": "bt709",
+      "field_order": "progressive",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "120"
+    },
+    "format": {
+      "duration": "4.000000",
+      "size": "2571403"
+    },
+    "checks": {
+      "h264": true,
+      "progressive": true,
+      "fixed_30fps": true,
+      "frames": true,
+      "yuv420p": true,
+      "size": false
+    }
+  },
+  "techdown-4-tre-konfigurasjoner-9x16.mp4": {
+    "stream": {
+      "codec_name": "h264",
+      "profile": "High",
+      "width": 720,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "iec61966-2-1",
+      "color_primaries": "bt709",
+      "field_order": "progressive",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "150"
+    },
+    "format": {
+      "duration": "5.000000",
+      "size": "1524005"
+    },
+    "checks": {
+      "h264": true,
+      "progressive": true,
+      "fixed_30fps": true,
+      "frames": true,
+      "yuv420p": true,
+      "size": false
+    }
+  }
+}
