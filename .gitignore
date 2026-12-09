@@ -18,3 +18,5 @@ __pycache__/
 /.tools/
 /first-view/
 /lens-studio/
+/ads/out/
+/ads/scenes/

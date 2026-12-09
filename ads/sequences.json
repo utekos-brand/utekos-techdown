@@ -1,0 +1,53 @@
+{
+  "source": "source/studies/techdown-parkas-liten-r8-bevegelser.blend",
+  "source_note": "r8f, published as site/liten-0c272f88a70f.bin. Animation at 24 fps: 1-273 full length to parka with hands (front zippers 14-56), 400-520 full length to raised.",
+  "source_frame_range": [1, 520],
+  "fps": 30,
+  "formats": {
+    "9x16": {"width": 1440, "height": 2560},
+    "4x5": {"width": 1440, "height": 1800}
+  },
+  "sequences": {
+    "1-oppjustert": {
+      "title": "Full lengde til oppjustert",
+      "duration": 4.5,
+      "segments": [{"start": 0, "end": 4.5, "source": [[0, 404], [4.0, 520], [4.5, 520]]}],
+      "camera": [
+        {"t": 0, "azimuth": -28, "elevation": 4, "distance": 5.9, "target_z": 1.12, "focal": 85},
+        {"t": 4.5, "azimuth": -18, "elevation": 3, "distance": 5.2, "target_z": 1.18, "focal": 85}
+      ],
+      "formats": {"4x5": {"distance_scale": 1.0}}
+    },
+    "2-parkas": {
+      "title": "Transformasjon til parkas",
+      "duration": 5.0,
+      "segments": [{"start": 0, "end": 5.0, "source": [[0, 14], [1.0, 48], [3.7, 240], [4.4, 273], [5.0, 273]]}],
+      "camera": [
+        {"t": 0, "azimuth": -30, "elevation": 4, "distance": 5.9, "target_z": 1.12, "focal": 85},
+        {"t": 5.0, "azimuth": -12, "elevation": 3, "distance": 5.3, "target_z": 1.2, "focal": 85}
+      ]
+    },
+    "3-glidelaaser": {
+      "title": "Det doble glidelåssystemet",
+      "duration": 4.0,
+      "segments": [{"start": 0, "end": 4.0, "source": [[0, 10], [3.3, 56], [4.0, 56]]}],
+      "camera": [
+        {"t": 0, "azimuth": -18, "elevation": 3, "distance": 3.0, "target_z": 1.52, "focal": 85},
+        {"t": 4.0, "azimuth": -10, "elevation": 1, "distance": 2.55, "target_z": 1.42, "focal": 85}
+      ]
+    },
+    "4-tre-konfigurasjoner": {
+      "title": "Alle tre brukskonfigurasjoner",
+      "duration": 5.0,
+      "segments": [
+        {"start": 0, "end": 1.6, "source": [[0, 1]]},
+        {"start": 1.6, "end": 3.3, "source": [[1.6, 520]]},
+        {"start": 3.3, "end": 5.0, "source": [[3.3, 273]]}
+      ],
+      "camera": [
+        {"t": 0, "azimuth": -40, "elevation": 4, "distance": 6.0, "target_z": 1.13, "focal": 85},
+        {"t": 5.0, "azimuth": 0, "elevation": 3, "distance": 5.6, "target_z": 1.17, "focal": 85}
+      ]
+    }
+  }
+}
