@@ -24,6 +24,7 @@ FPS = CONFIG['fps']
 times = ads_timing.output_times(SEQ, FPS)
 first, last = (int(args[5]), int(args[6])) if len(args) >= 7 else (0, len(times) - 1)
 STEP = int(args[7]) if len(args) >= 8 else 1  # >1 renders every Nth frame, for look checks
+ENGINE = args[8] if len(args) >= 9 else 'cycles'  # 'eevee' for a fast draft
 out = Path(OUTDIR)
 out.mkdir(parents=True, exist_ok=True)
 
@@ -46,6 +47,17 @@ for kind in ('METAL', 'OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
         break
 else:
     scene.cycles.device = 'CPU'
+
+if ENGINE == 'eevee':
+    # Fast draft: Blender's real-time engine. Same scene, lights and camera; approximated shadows and
+    # reflections. The enum is BLENDER_EEVEE in Blender 5, BLENDER_EEVEE_NEXT in 4.2-4.x.
+    engines = {e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items}
+    scene.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in engines else 'BLENDER_EEVEE_NEXT'
+    scene.eevee.taa_render_samples = int(SAMPLES)
+    if hasattr(scene.eevee, 'use_raytracing'):
+        scene.eevee.use_raytracing = True
+else:
+    scene.render.use_persistent_data = True
 
 size = CONFIG['formats'][FMT]
 scene.render.resolution_x = round(size['width'] * float(SCALE) / 2) * 2
@@ -80,6 +92,6 @@ for i in range(first, last + 1, STEP):
 
 (out / f'frames-{first:04d}-{last:04d}.json').write_text(json.dumps({
     'sequence': SEQUENCE, 'format': FMT, 'scale': float(SCALE), 'samples': int(SAMPLES), 'fps': FPS,
-    'resolution': [scene.render.resolution_x, scene.render.resolution_y], 'device': scene.cycles.device,
+    'resolution': [scene.render.resolution_x, scene.render.resolution_y], 'device': scene.cycles.device, 'engine': scene.render.engine,
     'blender': bpy.app.version_string, 'frames': log}, indent=1) + '\n')
 print('AD_RENDER_OK', SEQUENCE, FMT, first, last)

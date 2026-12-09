@@ -76,7 +76,7 @@ def scenes(selected):
     print('Source unchanged:', before)
 
 
-def render(selected, scale, samples, label, formats, step=1):
+def render(selected, scale, samples, label, formats, step=1, engine='cycles'):
     check()
     for name in names(selected):
         scene = SCENES / f'techdown-annonse-{name}.blend'
@@ -87,7 +87,7 @@ def render(selected, scale, samples, label, formats, step=1):
             subprocess.run([blender(), '-b', str(scene), '--python-exit-code', '1', '-P',
                             str(ROOT / 'scripts' / 'ads_render.py'), '--', name, fmt, str(target),
                             str(scale), str(samples), '0', str(ads_timing.frame_count(CONFIG['sequences'][name], CONFIG['fps']) - 1),
-                            str(step)], check=True)
+                            str(step), engine], check=True)
 
 
 def encode(render_dir, selected, crf):
@@ -173,12 +173,13 @@ def sheet(render_dir):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('command', choices=['check', 'scenes', 'preview', 'final', 'encode', 'verify', 'sheet'])
+    p.add_argument('command', choices=['check', 'scenes', 'preview', 'draft', 'final', 'encode', 'verify', 'sheet'])
     p.add_argument('args', nargs='*')
     p.add_argument('--scale', type=float)
     p.add_argument('--samples', type=int)
     p.add_argument('--format', choices=[*CONFIG['formats'], 'all'], default='all')
     p.add_argument('--crf', type=int, default=14)
+    p.add_argument('--engine', choices=['cycles', 'eevee'], default='cycles')
     p.add_argument('--step', type=int, default=1, help='render every Nth frame (look checks only; encode needs all)')
     a = p.parse_args()
     formats = list(CONFIG['formats']) if a.format == 'all' else [a.format]
@@ -188,6 +189,8 @@ def main():
         scenes(a.args)
     elif a.command == 'preview':
         render(a.args, a.scale or 0.25, a.samples or 24, 'preview' if a.step == 1 else f'look-{a.step}', formats, a.step)
+    elif a.command == 'draft':
+        render(a.args, a.scale or 0.5, a.samples or 32, 'draft', formats, a.step, 'eevee')
     elif a.command == 'final':
         render(a.args, a.scale or 1.0, a.samples or 256, 'final', formats)
     elif a.command == 'encode':
