@@ -105,17 +105,19 @@ def backdrop():
     mat.use_nodes = True
     p = mat.node_tree.nodes['Principled BSDF']
     p.inputs['Base Color'].default_value = (0.010, 0.011, 0.014, 1)
-    p.inputs['Roughness'].default_value = 0.42
+    p.inputs['Roughness'].default_value = 0.78
+    p.inputs['Specular IOR Level'].default_value = 0.25
     mesh.materials.append(mat)
     return obj
 
 
-def light(name, kind, energy, location, target, size=(1, 1), color=(1, 1, 1)):
+def light(name, kind, energy, location, target, size=(1, 1), color=(1, 1, 1), spread=180):
     data = bpy.data.lights.new(name, 'AREA')
     data.shape = kind
     data.size, data.size_y = size
     data.energy = energy
     data.color = color
+    data.spread = math.radians(spread)  # a gridded softbox: light on the garment, little spill on the set
     obj = bpy.data.objects.new(name, data)
     studio.objects.link(obj)
     obj.location = location
@@ -126,11 +128,15 @@ def light(name, kind, energy, location, target, size=(1, 1), color=(1, 1, 1)):
 
 backdrop()
 centre = (0, 0, FLOOR + 1.05)
-light('Annonse | hovedlys', 'RECTANGLE', 420, (-3.0, -3.3, FLOOR + 3.2), centre, (1.6, 2.2), (1.0, 0.97, 0.93))
-light('Annonse | fyll', 'RECTANGLE', 35, (3.2, -3.6, FLOOR + 1.3), centre, (2.0, 2.0), (0.92, 0.95, 1.0))
-light('Annonse | kant venstre', 'RECTANGLE', 520, (-2.3, 2.3, FLOOR + 2.0), centre, (0.35, 2.4), (0.9, 0.95, 1.0))
-light('Annonse | kant høyre', 'RECTANGLE', 620, (2.4, 2.1, FLOOR + 2.2), centre, (0.35, 2.4), (0.9, 0.95, 1.0))
-light('Annonse | bakgrunnsglød', 'DISK', 260, (0, 2.0, FLOOR + 0.4), (0, 4.2, FLOOR + 2.4), (2.4, 2.4), (0.85, 0.9, 1.0))
+LIGHTS = [
+    ('Annonse | hovedlys', 'RECTANGLE', 230, (-3.0, -3.3, FLOOR + 3.2), centre, (1.6, 2.2), (1.0, 0.97, 0.93), 40),
+    ('Annonse | fyll', 'RECTANGLE', 22, (3.2, -3.6, FLOOR + 1.3), centre, (2.0, 2.0), (0.92, 0.95, 1.0), 60),
+    ('Annonse | kant venstre', 'RECTANGLE', 420, (-2.3, 2.3, FLOOR + 2.0), centre, (0.35, 2.4), (0.9, 0.95, 1.0), 35),
+    ('Annonse | kant høyre', 'RECTANGLE', 500, (2.4, 2.1, FLOOR + 2.2), centre, (0.35, 2.4), (0.9, 0.95, 1.0), 35),
+    ('Annonse | bakgrunnsglød', 'DISK', 70, (0, 2.0, FLOOR + 0.4), (0, 4.2, FLOOR + 2.4), (2.4, 2.4), (0.85, 0.9, 1.0), 90),
+]
+for spec in LIGHTS:
+    light(*spec)
 
 world = bpy.data.worlds.new('Annonse | verden')
 world.use_nodes = True

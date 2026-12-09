@@ -23,6 +23,7 @@ SEQ = CONFIG['sequences'][SEQUENCE]
 FPS = CONFIG['fps']
 times = ads_timing.output_times(SEQ, FPS)
 first, last = (int(args[5]), int(args[6])) if len(args) >= 7 else (0, len(times) - 1)
+STEP = int(args[7]) if len(args) >= 8 else 1  # >1 renders every Nth frame, for look checks
 out = Path(OUTDIR)
 out.mkdir(parents=True, exist_ok=True)
 
@@ -60,7 +61,7 @@ camera = bpy.data.objects[f'Annonse | kamera {FMT}']
 scene.camera = camera
 
 log = []
-for i in range(first, last + 1):
+for i in range(first, last + 1, STEP):
     path = out / f'frame_{i:04d}.png'
     t = times[i]
     src = ads_timing.source_frame(SEQ, t)

@@ -76,7 +76,7 @@ def scenes(selected):
     print('Source unchanged:', before)
 
 
-def render(selected, scale, samples, label, formats):
+def render(selected, scale, samples, label, formats, step=1):
     check()
     for name in names(selected):
         scene = SCENES / f'techdown-annonse-{name}.blend'
@@ -86,7 +86,8 @@ def render(selected, scale, samples, label, formats):
             target = OUT / label / name / fmt
             subprocess.run([blender(), '-b', str(scene), '--python-exit-code', '1', '-P',
                             str(ROOT / 'scripts' / 'ads_render.py'), '--', name, fmt, str(target),
-                            str(scale), str(samples)], check=True)
+                            str(scale), str(samples), '0', str(ads_timing.frame_count(CONFIG['sequences'][name], CONFIG['fps']) - 1),
+                            str(step)], check=True)
 
 
 def encode(render_dir, selected, crf):
@@ -159,9 +160,13 @@ def sheet(render_dir):
         if not (frames / 'frame_0000.png').exists():
             continue
         target = render_dir / f'sheet-{frames.parent.name}-{frames.name}.jpg'
+        # A look check (--step) leaves gaps, so read whatever frames exist and tile them all.
+        count = len(list(frames.glob('frame_*.png')))
+        contiguous = (frames / f'frame_{count - 1:04d}.png').exists()
+        pick = "select='not(mod(n\\,6))'," if contiguous else ''
         subprocess.run([ffmpeg(), '-y', '-hide_banner', '-loglevel', 'error', '-framerate', '30',
-                        '-i', str(frames / 'frame_%04d.png'),
-                        '-vf', f"select='not(mod(n\\,6))',scale=240:-2{label},tile=7x4",
+                        '-pattern_type', 'glob', '-i', str(frames / 'frame_*.png'),
+                        '-vf', f"{pick}scale=240:-2{label},tile=7x4",
                         '-frames:v', '1', '-update', '1', str(target)], check=True)
         print('Sheet', target)
 
@@ -174,6 +179,7 @@ def main():
     p.add_argument('--samples', type=int)
     p.add_argument('--format', choices=[*CONFIG['formats'], 'all'], default='all')
     p.add_argument('--crf', type=int, default=14)
+    p.add_argument('--step', type=int, default=1, help='render every Nth frame (look checks only; encode needs all)')
     a = p.parse_args()
     formats = list(CONFIG['formats']) if a.format == 'all' else [a.format]
     if a.command == 'check':
@@ -181,7 +187,7 @@ def main():
     elif a.command == 'scenes':
         scenes(a.args)
     elif a.command == 'preview':
-        render(a.args, a.scale or 0.25, a.samples or 24, 'preview', formats)
+        render(a.args, a.scale or 0.25, a.samples or 24, 'preview' if a.step == 1 else f'look-{a.step}', formats, a.step)
     elif a.command == 'final':
         render(a.args, a.scale or 1.0, a.samples or 256, 'final', formats)
     elif a.command == 'encode':
