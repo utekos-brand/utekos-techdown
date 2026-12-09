@@ -151,13 +151,17 @@ def verify(video_dir):
 def sheet(render_dir):
     """One contact sheet per sequence and format: every 6th frame, labelled with its number."""
     render_dir = Path(render_dir)
+    # Frame numbers need drawtext (ffmpeg built with freetype); without it the sheet is unlabelled,
+    # read row by row: tile k is output frame 6 * k.
+    filters = subprocess.run([ffmpeg(), '-hide_banner', '-filters'], capture_output=True, text=True).stdout
+    label = ",drawtext=text='%{n}':x=6:y=6:fontsize=14:fontcolor=white" if ' drawtext ' in filters else ''
     for frames in sorted(render_dir.glob('*/*/')):
         if not (frames / 'frame_0000.png').exists():
             continue
         target = render_dir / f'sheet-{frames.parent.name}-{frames.name}.jpg'
         subprocess.run([ffmpeg(), '-y', '-hide_banner', '-loglevel', 'error', '-framerate', '30',
                         '-i', str(frames / 'frame_%04d.png'),
-                        '-vf', "select='not(mod(n\\,6))',scale=240:-2,drawtext=text='%{n}':x=6:y=6:fontsize=14:fontcolor=white,tile=7x4",
+                        '-vf', f"select='not(mod(n\\,6))',scale=240:-2{label},tile=7x4",
                         '-frames:v', '1', '-update', '1', str(target)], check=True)
         print('Sheet', target)
 
