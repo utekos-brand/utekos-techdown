@@ -60,7 +60,7 @@
       ],
       "formats": {
         "4x5": {
-          "distance_scale": 0.86,
+          "distance_scale": 0.93,
           "target_z_offset": -0.02
         }
       }
@@ -157,8 +157,8 @@
           "t": 4.0,
           "azimuth": -10,
           "elevation": 1,
-          "distance": 2.55,
-          "target_z": 1.42,
+          "distance": 2.8,
+          "target_z": 1.45,
           "focal": 85
         }
       ]
