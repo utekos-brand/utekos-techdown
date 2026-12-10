@@ -112,7 +112,9 @@ function renderAt(t) {
   const aimY=framing==='whole'?.99:framing==='upper'?1.63-ground:1.89-ground;
   const aimX=framing==='whole'?0:mount.position.x;
   const aimZ=framing==='whole'?0:mount.position.z;
-  const distance=({whole:4.85,upper:2.47,detail:1.26}[framing])*+$('distance').value/100;
+  // Keep both elbows inside the portrait frame during the two-handed hood lift.
+  const upperDistance=Math.max(2.47,.94/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*camera.aspect));
+  const distance=({whole:4.85,upper:upperDistance,detail:1.26}[framing])*+$('distance').value/100;
   const orbit=T.MathUtils.degToRad(+$('orbit').value);
   camera.position.set(aimX+distance*Math.sin(orbit),aimY+.07,aimZ+distance*Math.cos(orbit));
   camera.lookAt(aimX,aimY,aimZ);
