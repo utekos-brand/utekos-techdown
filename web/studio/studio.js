@@ -6,13 +6,19 @@ import {ProductTimeline} from '../timeline.mjs';
 import {createStudioLights} from './lights.js';
 import {winterPavilion} from './winter.js';
 import {createSetting} from './deck.js';
+import {installFloorContact} from './floor-contact.js';
 import {createFloor} from '../motions.mjs';
 import {createHoodPerformance} from './hood.js';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
-for (const id of ['environment','look','shot','format','framing','figure']) {
+for (const id of ['environment','look','shot','format','framing','figure','duration']) {
   if ([...$(id).options].some(o=>o.value===query.get(id))) $(id).value=query.get(id);
+}
+$('spin').checked=query.get('spin')==='1';
+$('uhd').checked=query.get('uhd')==='1';
+for(const id of ['period','angle','orbit','distance','place','depth']){
+  if(query.has(id) && Number.isFinite(Number(query.get(id)))) $(id).value=query.get(id);
 }
 const canvas=$('c'), status=$('status');
 let renderer;
@@ -63,10 +69,36 @@ const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
 const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
-const duration=6;
+let duration=+$('duration').value, ground;
+let spinAngle=0, spinTime=0, spinRate=0;
+function advanceSpin(now) {
+  const elapsed=Math.max(0,now-spinTime);
+  if(spinTime)spinAngle=(spinAngle+elapsed*spinRate)%360;
+  spinTime=Math.max(spinTime,now);
+}
+function syncSpin(){
+  advanceSpin(performance.now());
+  spinRate=$('spin').checked?360/(1000*+$('period').value):0;
+  $('period-value').value=$('period').value+' s';
+}
+function schedule(){
+  if(!raf && (spinRate || start!==null))raf=requestAnimationFrame(tick);
+}
 let timeline,hood,contact,time=0,start=null,raf=0,recorder,downloadUrl;
 async function setScene() {
-  const [width,height]=dimensions[$('format').value];
+  const scale=$('uhd').checked?2:1;
+  const [width,height]=dimensions[$('format').value].map(n=>n*scale);
+  for(const option of $('format').options){
+    const size=dimensions[option.value].map(n=>n*scale).join(' × ');
+    const label=option.text.split(' · ')[0]+' · '+size;
+    if(option.text!==label)option.text=label;
+  }
+  if(duration!==+$('duration').value){
+    endPlayback();time=time/duration*+$('duration').value;
+    duration=+$('duration').value;
+  }
+  window.TOTAL=duration;$('time').max=duration;
+  syncSpin();
   if(canvas.width!==width || canvas.height!==height) renderer.setSize(width,height,false);
   camera.aspect=width/height;camera.updateProjectionMatrix();
   const id=$('environment').value;
@@ -83,28 +115,24 @@ async function setScene() {
   }
   setFigure();
   if(!pendingSetting){
-    renderAt(time);canvas.parentElement.dataset.ready='true';
+    renderAt(time,spinAngle);schedule();canvas.parentElement.dataset.ready='true';
   }
 }
 function supportsRecording(){return typeof MediaRecorder!=='undefined' && typeof canvas.captureStream==='function';}
 function readyText(){return supportsRecording()?'Klar for opptak.':'Bruk skjermopptak i denne nettleseren.';}
-function renderAt(t) {
+function renderAt(t,rotation=spinRate*t*1000) {
   time=T.MathUtils.clamp(t,0,duration);
   const p=time/duration, progress=smooth((p-.08)/.84);
   const shot=$('shot').value;
-  const angle=T.MathUtils.degToRad(+$('angle').value+(shot==='turn'?48*(progress-.5):0));
+  const angle=T.MathUtils.degToRad(+$('angle').value+rotation+(shot==='turn' && !$('spin').checked?48*(progress-.5):0));
   // Solve hand targets in the master's original coordinate system before placing it on set.
   mount.position.set(0,0,0);mount.rotation.y=0;mount.updateMatrixWorld(true);
   hood.reset();
   if(frames[shot]){
     hood.clearCloth();
     const [a,b]=frames[shot];timeline.seek(T.MathUtils.lerp(a,b,progress)/24);
-  }else hood.seek(shot,time);
+  }else hood.seek(shot,p*6);
   mount.updateMatrixWorld(true);
-  let ground=Infinity;
-  for(const [mesh,indices] of groundSamples){
-    for(const i of indices) ground=Math.min(ground,mesh.getVertexPosition(i,vertex).applyMatrix4(mesh.matrixWorld).y);
-  }
   mount.position.set(+$('place').value/100*camera.aspect,-ground,+$('depth').value/100);
   contact.position.set(mount.position.x,.002,mount.position.z);
   mount.rotation.y=angle;
@@ -135,27 +163,28 @@ function setFigure() {
   }
   lastFinish=selected;
 }
-const groundSamples=[];
-const vertex=new T.Vector3();
 function endPlayback(){
-  cancelAnimationFrame(raf); start=null;$('play').textContent='Spill av';
+  start=null;$('play').textContent='Spill av';
   if(recorder?.state==='recording') recorder.stop();
 }
 function tick(now){
-  if(start===null) return;
-  renderAt((now-start)/1000);
-  if(time>=duration) endPlayback(); else raf=requestAnimationFrame(tick);
+  raf=0;advanceSpin(now);
+  if(!pendingSetting){
+    renderAt(start===null?time:(now-start)/1000,spinAngle);
+    if(start!==null && time>=duration)endPlayback();
+  }
+  schedule();
 }
 function playback(from){
-  start=performance.now()-from*1000;$('play').textContent='Pause';raf=requestAnimationFrame(tick);
+  start=performance.now()-from*1000;$('play').textContent='Pause';schedule();
 }
 function record(){
-  endPlayback(); renderAt(0);
+  endPlayback(); renderAt(0,spinAngle);
   let stream;
   try{
     stream=canvas.captureStream(30);
     const mime=['video/mp4;codecs=avc1.42001E','video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'].find(type=>MediaRecorder.isTypeSupported(type));
-    recorder=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:12000000});
+    recorder=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:$('uhd').checked?50000000:16000000});
     const chunks=[],filename='techdown-'+$('environment').value+'-'+$('shot').value;
     recorder.ondataavailable=e=>{if(e.data.size) chunks.push(e.data);};
     recorder.onstop=()=>{
@@ -169,7 +198,7 @@ function record(){
       link.hidden=false;status.textContent='Klippet er klart.';
     };
     recorder.start();$('settings').disabled=$('clips').disabled=true;
-    status.textContent='Tar opp seks sekunder …';playback(0);
+    status.textContent='Tar opp '+duration+' sekunder …';playback(0);
   }catch(e){stream?.getTracks().forEach(t=>t.stop());status.textContent='Opptak kunne ikke starte. '+e.message;}
 }
 window.TOTAL=duration;
@@ -188,25 +217,15 @@ window.ready=(async()=>{
     }
   });
   const bounds=new T.Box3().setFromObject(model,true);
-  model.traverse(mesh=>{
-    if(!mesh.isMesh) return;
-    const indices=[];
-    const count=mesh.geometry.attributes.position.count;
-    for(let i=0;i<count;i+=Math.max(1,Math.floor(count/360))){
-      mesh.getVertexPosition(i,vertex).applyMatrix4(mesh.matrixWorld);
-      if(vertex.y<bounds.min.y+.4) indices.push(i);
-    }
-    if(indices.length) groundSamples.push([mesh,indices]);
-  });
-  if(!groundSamples.length) throw new Error('Fant ingen kontaktflate på modellen.');
+  ground=installFloorContact(model);
   contact=createFloor(0,bounds);contact.scale.set(.56,.48,1);scene.add(contact);
   hood=createHoodPerformance(model,timeline);
   await setScene();window.renderAt=renderAt;
   $('settings').disabled=false;
   $('settings').oninput=setScene;
-  $('reset-light').onclick=()=>{lights.reset();renderAt(time);};
-  $('shot').onchange=()=>{endPlayback();renderAt(0);};
-  $('time').oninput=e=>{endPlayback();renderAt(+e.target.value);};
+  $('reset-light').onclick=()=>{lights.reset();renderAt(time,spinAngle);};
+  $('shot').onchange=()=>{endPlayback();renderAt(0,spinAngle);};
+  $('time').oninput=e=>{endPlayback();renderAt(+e.target.value,spinAngle);};
   $('play').onclick=()=>start===null?playback(time>=duration?0:time):endPlayback();
   $('record').onclick=record;
   $('record').disabled=!supportsRecording();

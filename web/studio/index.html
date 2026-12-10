@@ -19,10 +19,14 @@
 <button type="button" id="reset-light">Tilbakestill dette lysoppsettet</button>
 </details>
 <label>Format<select id="format"><option value="wide">16:9 · 1920 × 1080</option><option value="tall">9:16 · 1080 × 1920</option><option value="square">1:1 · 1080 × 1080</option></select></label>
+<label>4K-opptak<input id="uhd" type="checkbox"></label>
+<label>Klipplengde<select id="duration"><option value="6">6 sekunder</option><option value="8">8 sekunder</option><option value="10">10 sekunder</option><option value="12">12 sekunder</option><option value="14">14 sekunder</option><option value="16">16 sekunder</option><option value="30">30 sekunder</option><option value="64">64 sekunder</option></select></label>
 <label>Utsnitt<select id="framing"><option value="whole">Hel figur</option><option value="upper">Hette og overkropp</option><option value="detail">Nærbilde av hetta</option></select></label>
 <label>Kameravinkel<input type="range" id="orbit" min="-18" max="18" value="0"></label>
 <label>Plassering<input type="range" id="place" min="-85" max="85" value="0"></label>
 <label>Dybde i scenen<input type="range" id="depth" min="-160" max="50" value="0"></label>
 <label>Kameraavstand<input type="range" id="distance" min="70" max="155" value="100"></label>
-<label>Drei modell<input type="range" id="angle" min="-180" max="180" value="-12"></label></fieldset>
+<label>Kontinuerlig 360°<input id="spin" type="checkbox"></label>
+<label class="dimmer">Tid per runde<input type="range" id="period" min="4" max="60" value="14"><output for="period" id="period-value">14 s</output></label>
+<label>Startvinkel<input type="range" id="angle" min="-180" max="180" value="-12"></label></fieldset>
 <small id="credit" hidden></small></aside></main><script type="module" src="./studio.js"></script></body></html>
