@@ -57,6 +57,8 @@ def build(source, output, *, mode_review=False, standalone=False, motions=()):
             back_link, back_label = 'designskisse.html', 'Designskissen'
             model_url = 'data:application/octet-stream;base64,' + base64.b64encode(compressed).decode()
             html = html.replace('<script>window.MODEL_BASE64', '<script>window.START_MODE_GUIDE=true;window.MODEL_BASE64')
+        if standalone:
+            html = html.replace('</header>', '<a class="return-link" href="/studio/">Filmstudio →</a></header>', 1)
         if not standalone:
             html = html.replace('<header>', f'<header><a class="return-link" href="{back_link}">← {back_label}</a>')
         for token, value in {
@@ -77,6 +79,8 @@ def build(source, output, *, mode_review=False, standalone=False, motions=()):
                 (output / motion_name).write_bytes(motion_bytes)
                 print(f'{motion_name}: {len(motion_bytes):,} bytes')
             (output / ('index.html' if standalone else 'viser.html')).write_text(html)
+        if standalone:
+            subprocess.run(['node', ROOT / 'scripts/build_studio.mjs', output], check=True)
         print(f'{name}: {len(compressed):,} bytes')
 
 
