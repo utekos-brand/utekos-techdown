@@ -9,6 +9,10 @@ const file=fs.readFileSync(path.join(site,'index.html'),'utf8').match(/liten-[0-
 if(!file || !fs.existsSync(path.join(site,file))) throw new Error('Bygg produktvisningen først.');
 const out=path.join(site,'studio');
 fs.mkdirSync(out,{recursive:true});
-fs.copyFileSync(path.join(root,'web/studio/index.html'),path.join(out,'index.html'));
-fs.copyFileSync(path.join(root,'assets/backgrounds/camping-fjord-bobil.webp'),path.join(out,'camping.webp'));
+for(const file of ['index.html','console.css']) fs.copyFileSync(path.join(root,'web/studio',file),path.join(out,file));
+const assets=path.join(root,'assets/studio');
+fs.mkdirSync(path.join(out,'assets'),{recursive:true});
+for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr)$/.test(file))) {
+  fs.copyFileSync(path.join(assets,file),path.join(out,'assets',file));
+}
 await build({entryPoints:[path.join(root,'web/studio/studio.js')],bundle:true,minify:true,target:'es2022',outfile:path.join(out,'studio.js'),define:{MODEL_FILE:JSON.stringify(file)}});

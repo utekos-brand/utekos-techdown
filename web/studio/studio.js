@@ -3,75 +3,103 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {ProductTimeline} from '../timeline.mjs';
-import {createDeck} from './deck.js';
+import {createStudioLights} from './lights.js';
+import {winterPavilion} from './winter.js';
+import {createSetting} from './deck.js';
 import {createFloor} from '../motions.mjs';
-import {createHood,createGrip} from './hood.js';
+import {createHoodPerformance} from './hood.js';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
-for (const id of ['environment','look','shot','format']) {
+for (const id of ['environment','look','shot','format','framing','figure']) {
   if ([...$(id).options].some(o=>o.value===query.get(id))) $(id).value=query.get(id);
 }
 const canvas=$('c'), status=$('status');
-const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+let renderer;
+try { renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true}); }
+catch(error) { status.textContent='3D-visningen krever WebGL 2. Åpne produktvisningen eller bruk en nettleser med maskinvareakselerasjon.'; throw error; }
 renderer.toneMapping=T.AgXToneMapping;
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=T.PCFSoftShadowMap;
-const scene=new T.Scene(), camera=new T.PerspectiveCamera(29,1,.05,70);
+const scene=new T.Scene(), camera=new T.PerspectiveCamera(29,1,.05,150);
 const generator=new T.PMREMGenerator(renderer), room=new RoomEnvironment();
 scene.environment=generator.fromScene(room,.04).texture;
 room.dispose(); generator.dispose();
-scene.environmentIntensity=.4;
-function light(color,power,x,y,z) {
-  const lamp=new T.DirectionalLight(color,power);
-  lamp.position.set(x,y,z);scene.add(lamp);return lamp;
+const studioReflection=scene.environment;
+const lights=createStudioLights(scene,renderer);
+const sets=new Map();
+let activeSet, settingRevision=0, pendingSetting=false, settingId;
+async function setEnvironment(id) {
+  const revision=++settingRevision;
+  settingId=id;
+  if(activeSet) activeSet.visible=false;
+  activeSet=null;
+  scene.environment=studioReflection;
+  scene.background=new T.Color({studio:'#000000',camp:'#98b5c8',lodge:'#322c24',winter:'#9eafbf'}[id]);
+  contact.visible=id!=='studio';
+  const credit=$('credit');
+  credit.hidden=!['winter','camp'].includes(id);
+  credit.innerHTML=id==='winter'?'Skogfoto og terrassedekke fra <a href="https://polyhaven.com/a/snowy_forest_path_01">Poly Haven</a>.':id==='camp'?'Terreng © Kartverket via Mapzen · bearbeidet · <a href="https://creativecommons.org/licenses/by/4.0/deed.no">CC BY 4.0</a>.':'';
+  if(id!=='studio'){
+    if(!sets.has(id)){
+      const result=id==='winter'?winterPavilion(renderer):createSetting(id);
+      sets.set(id,Promise.resolve(result).then(group=>{
+        group.visible=false;scene.add(group);return group;
+      }));
+    }
+    try{
+      const group=await sets.get(id);
+      if(revision!==settingRevision)return;
+      activeSet=group;group.visible=true;
+      scene.environment=group.userData.environment || studioReflection;
+    }catch(error){
+      sets.delete(id);
+      if(revision!==settingRevision)return;
+      throw error;
+    }
+  }
 }
-const key=light('white',4,-3,4,3), rim=light('white',3,2,3,-2), fill=light('white',1,2,1,3);
-key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.normalBias=.012;
-Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,far:16});key.shadow.camera.updateProjectionMatrix();
-const floorMaterial=new T.MeshStandardMaterial({color:'#484541',roughness:.93});
-const shadowMaterial=new T.ShadowMaterial({opacity:.24});
-const floor=new T.Mesh(new T.PlaneGeometry(80,80),floorMaterial);
-floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-const deck=createDeck();scene.add(deck);
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
-const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400]};
+const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
 const duration=6;
-let timeline,hood,grip,camp,contact,time=0,start=null,raf=0,recorder,downloadUrl;
-function setScene() {
+let timeline,hood,contact,time=0,start=null,raf=0,recorder,downloadUrl;
+async function setScene() {
   const [width,height]=dimensions[$('format').value];
-  renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
-  const outdoors=$('environment').value==='camp';
-  deck.visible=outdoors;
-  scene.background=outdoors?camp:new T.Color('#38393a');
-  scene.fog=outdoors?null:new T.FogExp2('#38393a',.135);
-  if(outdoors){
-    const ratio=camp.image.width/camp.image.height/camera.aspect;
-    camp.repeat.set(Math.min(1,1/ratio),Math.min(1,ratio));
-    camp.offset.set((1-camp.repeat.x)*.31,(1-camp.repeat.y)/2);
+  if(canvas.width!==width || canvas.height!==height) renderer.setSize(width,height,false);
+  camera.aspect=width/height;camera.updateProjectionMatrix();
+  const id=$('environment').value;
+  if(settingId!==id){
+    endPlayback();pendingSetting=true;$('clips').disabled=true;
+    status.textContent='Klargjør miljø …';
+    try{await setEnvironment(id);}
+    catch(e){
+      status.textContent='Miljøet kunne ikke åpnes. Velg et annet miljø. '+e.message;
+      settingId=null;pendingSetting=false;return;
+    }
+    if(settingId!==id)return;
+    pendingSetting=false;$('clips').disabled=false;status.textContent=readyText();
   }
-  floor.material=outdoors?shadowMaterial:floorMaterial;
-  renderAt(time);
+  setFigure();
+  if(!pendingSetting){
+    renderAt(time);canvas.parentElement.dataset.ready='true';
+  }
 }
+function supportsRecording(){return typeof MediaRecorder!=='undefined' && typeof canvas.captureStream==='function';}
+function readyText(){return supportsRecording()?'Klar for opptak.':'Bruk skjermopptak i denne nettleseren.';}
 function renderAt(t) {
   time=T.MathUtils.clamp(t,0,duration);
   const p=time/duration, progress=smooth((p-.08)/.84);
   const shot=$('shot').value;
-  const angle=T.MathUtils.degToRad(+$('angle').value);
+  const angle=T.MathUtils.degToRad(+$('angle').value+(shot==='turn'?48*(progress-.5):0));
   // Solve hand targets in the master's original coordinate system before placing it on set.
   mount.position.set(0,0,0);mount.rotation.y=0;mount.updateMatrixWorld(true);
-  grip.reset();
+  hood.reset();
   if(frames[shot]){
-    const [a,b]=frames[shot];timeline.seek(T.MathUtils.lerp(a,b,progress)/24);hood(0);
-  }else{
-    const hold=smooth(p/.22)*smooth((1-p)/.22);
-    timeline.seek(14*hold/24);
-    const fold=smooth((p-.22)/.56);
-    const amount=shot==='off'?fold:1-fold;
-    hood(amount);grip.apply(amount,hold);
-  }
+    hood.clearCloth();
+    const [a,b]=frames[shot];timeline.seek(T.MathUtils.lerp(a,b,progress)/24);
+  }else hood.seek(shot,time);
   mount.updateMatrixWorld(true);
   let ground=Infinity;
   for(const [mesh,indices] of groundSamples){
@@ -80,17 +108,30 @@ function renderAt(t) {
   mount.position.set(+$('place').value/100*camera.aspect,-ground,+$('depth').value/100);
   contact.position.set(mount.position.x,.002,mount.position.z);
   mount.rotation.y=angle;
-  const distance=4.85*+$('distance').value/100;
-  camera.position.set(0,1.05,distance);camera.lookAt(0,.99,0);
-  const look=$('look').value;
-  key.position.x=look==='sweep'?-4+8*p:-3;
-  key.color.set(look==='sunset'?'#ffbf85':'#ffffff');
-  key.intensity=look==='rim'?1.15:4.4;rim.intensity=look==='rim'?7:3.3;
-  fill.intensity=look==='rim'?.45:1.05;
-  rim.color.set(look==='sunset'?'#b3cdff':'#ffffff');
-  renderer.toneMappingExposure=.5*+$('power').value/100;
+  const framing=$('framing').value;
+  const aimY=framing==='whole'?.99:framing==='upper'?1.63-ground:1.89-ground;
+  const aimX=framing==='whole'?0:mount.position.x;
+  const aimZ=framing==='whole'?0:mount.position.z;
+  const distance=({whole:4.85,upper:2.47,detail:1.26}[framing])*+$('distance').value/100;
+  const orbit=T.MathUtils.degToRad(+$('orbit').value);
+  camera.position.set(aimX+distance*Math.sin(orbit),aimY+.07,aimZ+distance*Math.cos(orbit));
+  camera.lookAt(aimX,aimY,aimZ);
+  lights.update({environment:$('environment').value,progress:p,x:mount.position.x,z:mount.position.z});
+  activeSet?.userData.setTime?.(time);
   renderer.render(scene,camera);
   $('time').value=time;
+}
+const mannequinMaterials=new Map();
+const graphite=new T.Color('#535358');
+let lastFinish;
+function setFigure() {
+  const selected=$('figure').value;
+  if(selected===lastFinish)return;
+  for(const [mat,rest] of mannequinMaterials){
+    mat.color.copy(selected==='original'?rest.color:graphite);
+    mat.roughness=selected==='original'?rest.roughness:.85;
+  }
+  lastFinish=selected;
 }
 const groundSamples=[];
 const vertex=new T.Vector3();
@@ -131,13 +172,19 @@ function record(){
 }
 window.TOTAL=duration;
 window.ready=(async()=>{
-  const [response,background]=await Promise.all([fetch('../'+MODEL_FILE),new T.TextureLoader().loadAsync('./camping.webp')]);
+  const response=await fetch('../'+MODEL_FILE);
   if(!response.ok) throw new Error('Modellen svarte med HTTP '+response.status);
-  camp=background;camp.colorSpace=T.SRGBColorSpace;
+
   const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const {scene:model,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,'');
   mount.add(model);timeline=new ProductTimeline(model,animations);
-  model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;}});
+  model.traverse(m=>{
+    if(!m.isMesh)return;
+    m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;
+    if(m.material.name?.startsWith('Mannekeng') && !mannequinMaterials.has(m.material)){
+      mannequinMaterials.set(m.material,{color:m.material.color.clone(),roughness:m.material.roughness});
+    }
+  });
   const bounds=new T.Box3().setFromObject(model,true);
   model.traverse(mesh=>{
     if(!mesh.isMesh) return;
@@ -151,15 +198,14 @@ window.ready=(async()=>{
   });
   if(!groundSamples.length) throw new Error('Fant ingen kontaktflate på modellen.');
   contact=createFloor(0,bounds);contact.scale.set(.56,.48,1);scene.add(contact);
-  hood=createHood(model);grip=createGrip(model);
-  setScene();window.renderAt=renderAt;
-  $('settings').disabled=$('clips').disabled=false;
+  hood=createHoodPerformance(model,timeline);
+  await setScene();window.renderAt=renderAt;
+  $('settings').disabled=false;
   $('settings').oninput=setScene;
+  $('reset-light').onclick=()=>{lights.reset();renderAt(time);};
   $('shot').onchange=()=>{endPlayback();renderAt(0);};
   $('time').oninput=e=>{endPlayback();renderAt(+e.target.value);};
   $('play').onclick=()=>start===null?playback(time>=duration?0:time):endPlayback();
   $('record').onclick=record;
-  const supported=typeof MediaRecorder!=='undefined' && typeof canvas.captureStream==='function';
-  $('record').disabled=!supported;
-  status.textContent=supported?'Klar for opptak.':'Bruk skjermopptak i denne nettleseren.';
+  $('record').disabled=!supportsRecording();
 })().catch(e=>{status.textContent='Studioet kunne ikke åpnes. '+e.message;throw e;});

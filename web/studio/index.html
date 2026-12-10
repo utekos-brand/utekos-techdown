@@ -1,17 +1,28 @@
-<!doctype html><html lang="nb"><head><meta charset="utf-8"><base href="/studio/"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>TechDown filmstudio · Utekos</title>
-<style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#151719;color:#f5f2eb;font:15px/1.4 system-ui,sans-serif}header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #393c3d;padding:16px 4vw}h1{font-size:clamp(20px,3vw,32px);letter-spacing:-.045em;margin:0}a{color:#ffd1a1}main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px 4vw}.stage{display:grid;place-items:center;background:#090a0b;min-height:360px;border-radius:8px;overflow:hidden}canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;touch-action:none}aside{display:grid;align-content:start;gap:14px}fieldset{margin:0;padding:0;border:0;display:grid;gap:9px}legend{font-weight:700;margin-bottom:7px}label{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:8px;color:#d3d2cd;font-size:14px}select,button{font:inherit;padding:8px;border:1px solid #56595b;border-radius:5px;background:#242729;color:#fff;min-width:0}input{accent-color:#ffb576;width:100%;margin:0}button{cursor:pointer}button:disabled{opacity:.45}#record{background:#ffd2a4;color:#181714;font-weight:700}p{margin:0;color:#d3d2cd;font-size:14px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}#download{display:block}#download[hidden]{display:none}@media(max-width:760px){main{grid-template-columns:1fr;padding:12px;gap:14px}.stage{min-height:0}canvas{max-height:50svh}aside{padding:0 8px 16px}}
-</style></head><body><header><h1>TechDown filmstudio</h1><a href="/">Produktvisning</a></header><main><section class="stage" aria-label="Kamerabilde"><canvas id="c"></canvas></section><aside>
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><base href="/studio/"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="./console.css"><title>TechDown filmstudio · Utekos</title>
+</head><body><header><h1>TechDown filmstudio</h1><a href="/">Produktvisning</a></header><main><div class="monitor"><section class="stage" aria-label="Kamerabilde"><img class="poster" src="./assets/studio-preview.webp" alt="TechDown med hetten på i produktstudioet" width="1000" height="562"><canvas id="c" aria-label="Modell i valgt scene">3D-visningen krever WebGL 2.</canvas></section><fieldset id="clips" disabled><legend>Klipp</legend>
+<label>Bevegelse<select id="shot"><option value="parka">Fullengde → parkas</option><option value="full">Parkas → fullengde</option><option value="raised">Fullengde → oppjustert</option><option value="lower">Oppjustert → fullengde</option><option value="off">Hette av</option><option value="on">Hette på</option><option value="hold">Stillestående modell</option><option value="turn">Langsom dreining</option></select></label>
+<label>Tidslinje<input type="range" id="time" min="0" max="6" step=".01" value="0"></label><div class="actions"><button id="play">Spill av</button><button id="record">Ta opp klipp</button></div></fieldset>
+<p role="status" id="status">Laster mastermodellen …</p><a id="download" hidden>Last ned siste opptak</a></div><aside>
 <fieldset id="settings" disabled><legend>Scene og kamera</legend>
-<label>Miljø<select id="environment"><option value="studio">Produktstudio</option><option value="camp">Camping ved fjorden</option></select></label>
-<label>Lys<select id="look"><option value="soft">Mykt frontlys</option><option value="rim">Kantlys</option><option value="sunset">Kveldssol</option><option value="sweep">Vandrende lys</option></select></label>
-<label>Lysstyrke<input type="range" id="power" min="50" max="180" value="100"></label>
+<label>Miljø<select id="environment"><option value="studio">Produktstudio</option><option value="camp">Glamping ved fjorden</option><option value="lodge">Fjellstue · peissalong</option><option value="winter">Vinterpaviljong · snøskog</option></select></label>
+<label>Figur<select id="figure"><option value="graphite">Matt grafitt</option><option value="original">Original grå</option></select></label>
+<label>Lysoppsett<select id="look"><option value="editorial">Svart produktstudio</option><option value="rim">Ren kontur</option><option value="sweep">Vandrende glans</option><option value="graze">Streiflys på stoff</option><option value="soft">Mykt frontlys</option><option value="sunset">Kveldssol</option></select></label>
+<label class="dimmer">Samlet lys<input type="range" id="power" min="0" max="150" value="100"><output for="power">100 %</output></label>
+<details class="lamps"><summary>Juster hvert lys</summary>
+<label class="dimmer">Hovedlys<input type="range" id="lamp-key" min="0" max="150" value="27"><output for="lamp-key">27 %</output></label>
+<label class="dimmer">Fylllys<input type="range" id="lamp-fill" min="0" max="150" value="8"><output for="lamp-fill">8 %</output></label>
+<label class="dimmer">Kant venstre<input type="range" id="lamp-left" min="0" max="150" value="85"><output for="lamp-left">85 %</output></label>
+<label class="dimmer">Kant høyre<input type="range" id="lamp-right" min="0" max="150" value="65"><output for="lamp-right">65 %</output></label>
+<label class="dimmer">Topplys<input type="range" id="lamp-top" min="0" max="150" value="45"><output for="lamp-top">45 %</output></label>
+<label class="dimmer">Streiflys<input type="range" id="lamp-graze" min="0" max="150" value="10"><output for="lamp-graze">10 %</output></label>
+<label class="dimmer">Miljørefleks<input type="range" id="lamp-bounce" min="0" max="150" value="7"><output for="lamp-bounce">7 %</output></label>
+<button type="button" id="reset-light">Tilbakestill dette lysoppsettet</button>
+</details>
 <label>Format<select id="format"><option value="wide">16:9 · 1920 × 1080</option><option value="tall">9:16 · 1080 × 1920</option><option value="square">1:1 · 1080 × 1080</option></select></label>
+<label>Utsnitt<select id="framing"><option value="whole">Hel figur</option><option value="upper">Hette og overkropp</option><option value="detail">Nærbilde av hetta</option></select></label>
+<label>Kameravinkel<input type="range" id="orbit" min="-18" max="18" value="0"></label>
 <label>Plassering<input type="range" id="place" min="-85" max="85" value="0"></label>
 <label>Dybde i scenen<input type="range" id="depth" min="-160" max="50" value="0"></label>
 <label>Kameraavstand<input type="range" id="distance" min="70" max="155" value="100"></label>
 <label>Drei modell<input type="range" id="angle" min="-180" max="180" value="-12"></label></fieldset>
-<fieldset id="clips" disabled><legend>Opptak</legend>
-<label>Bevegelse<select id="shot"><option value="parka">Fullengde → parkas</option><option value="full">Parkas → fullengde</option><option value="raised">Fullengde → oppjustert</option><option value="lower">Oppjustert → fullengde</option><option value="off">Hette av</option><option value="on">Hette på</option></select></label>
-<label>Tidslinje<input type="range" id="time" min="0" max="6" step=".01" value="0"></label><div class="actions"><button id="play">Spill av</button><button id="record">Ta opp klipp</button></div></fieldset>
-<p role="status" id="status">Laster mastermodellen …</p><a id="download" hidden>Last ned siste opptak</a></aside></main><script type="module" src="./studio.js"></script></body></html>
+<small id="credit" hidden></small></aside></main><script type="module" src="./studio.js"></script></body></html>
