@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {ProductTimeline} from '../timeline.mjs';
+import {createDeck} from './deck.js';
 import {createFloor} from '../motions.mjs';
 import {createHood,createGrip} from './hood.js';
 
@@ -32,6 +33,7 @@ const floorMaterial=new T.MeshStandardMaterial({color:'#484541',roughness:.93});
 const shadowMaterial=new T.ShadowMaterial({opacity:.24});
 const floor=new T.Mesh(new T.PlaneGeometry(80,80),floorMaterial);
 floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const deck=createDeck();scene.add(deck);
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
 const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400]};
@@ -42,12 +44,13 @@ function setScene() {
   const [width,height]=dimensions[$('format').value];
   renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
   const outdoors=$('environment').value==='camp';
+  deck.visible=outdoors;
   scene.background=outdoors?camp:new T.Color('#38393a');
   scene.fog=outdoors?null:new T.FogExp2('#38393a',.135);
   if(outdoors){
     const ratio=camp.image.width/camp.image.height/camera.aspect;
     camp.repeat.set(Math.min(1,1/ratio),Math.min(1,ratio));
-    camp.offset.set((1-camp.repeat.x)/2,(1-camp.repeat.y)/2);
+    camp.offset.set((1-camp.repeat.x)*.31,(1-camp.repeat.y)/2);
   }
   floor.material=outdoors?shadowMaterial:floorMaterial;
   renderAt(time);
@@ -69,7 +72,12 @@ function renderAt(t) {
     const amount=shot==='off'?fold:1-fold;
     hood(amount);grip.apply(amount,hold);
   }
-  mount.position.set(+$('place').value/100*camera.aspect,-floorLevel,+$('depth').value/100);
+  mount.updateMatrixWorld(true);
+  let ground=Infinity;
+  for(const [mesh,indices] of groundSamples){
+    for(const i of indices) ground=Math.min(ground,mesh.getVertexPosition(i,vertex).applyMatrix4(mesh.matrixWorld).y);
+  }
+  mount.position.set(+$('place').value/100*camera.aspect,-ground,+$('depth').value/100);
   contact.position.set(mount.position.x,.002,mount.position.z);
   mount.rotation.y=angle;
   const distance=4.85*+$('distance').value/100;
@@ -84,7 +92,8 @@ function renderAt(t) {
   renderer.render(scene,camera);
   $('time').value=time;
 }
-let floorLevel=0;
+const groundSamples=[];
+const vertex=new T.Vector3();
 function endPlayback(){
   cancelAnimationFrame(raf); start=null;$('play').textContent='Spill av';
   if(recorder?.state==='recording') recorder.stop();
@@ -130,7 +139,17 @@ window.ready=(async()=>{
   mount.add(model);timeline=new ProductTimeline(model,animations);
   model.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;}});
   const bounds=new T.Box3().setFromObject(model,true);
-  floorLevel=bounds.min.y;
+  model.traverse(mesh=>{
+    if(!mesh.isMesh) return;
+    const indices=[];
+    const count=mesh.geometry.attributes.position.count;
+    for(let i=0;i<count;i+=Math.max(1,Math.floor(count/360))){
+      mesh.getVertexPosition(i,vertex).applyMatrix4(mesh.matrixWorld);
+      if(vertex.y<bounds.min.y+.4) indices.push(i);
+    }
+    if(indices.length) groundSamples.push([mesh,indices]);
+  });
+  if(!groundSamples.length) throw new Error('Fant ingen kontaktflate på modellen.');
   contact=createFloor(0,bounds);contact.scale.set(.56,.48,1);scene.add(contact);
   hood=createHood(model);grip=createGrip(model);
   setScene();window.renderAt=renderAt;
