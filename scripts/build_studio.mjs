@@ -10,6 +10,8 @@ if(!file || !fs.existsSync(path.join(site,file))) throw new Error('Bygg produktv
 const out=path.join(site,'studio');
 fs.mkdirSync(out,{recursive:true});
 for(const file of ['index.html','console.css']) fs.copyFileSync(path.join(root,'web/studio',file),path.join(out,file));
+fs.mkdirSync(path.join(out,'filmer'),{recursive:true});
+fs.copyFileSync(path.join(root,'web/studio/filmer/index.html'),path.join(out,'filmer/index.html'));
 const assets=path.join(root,'assets/studio');
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr)$/.test(file))) {
