@@ -26,7 +26,7 @@ function timberWall(group){
     }
   }
 }
-export function addLodge(group){
+export function addLodge(group,{pendants=true,sideTable=true}={}){
   const oak=finish('oak'),stone=finish('travertine'),basalt=finish('slate');
   const bronze=material('#826444',{metalness:.8,roughness:.3}),brass=material('#d0a06a',{metalness:.85,roughness:.27});
   const burnt=material('#191a19'),silk=finish('cloth');
@@ -67,18 +67,20 @@ export function addLodge(group){
     cushion.rotation.x=-.12;
   }
   // The pendant's canopy and suspension are visible when the camera pulls back.
-  for(const [x,y,r] of [[-.95,1.62,.13],[-1.26,1.94,.16]]){
+  if(pendants)for(const [x,y,r] of [[-.95,1.62,.13],[-1.26,1.94,.16]]){
     beam(group,[x,y,-2.44],[x,3.53,-2.44],.0045,bronze,7);
     mesh(group,new T.CylinderGeometry(.031,.045,.10,18),brass,x,y+r,-2.44);
     const globe=mesh(group,new T.SphereGeometry(r,32,20),amber,x,y,-2.44);globe.castShadow=false;
   }
   // Travertine side table: thick turned base, bevelled lip, two stitched books.
   const tx=-1.16,tz=-1.42;
+  if(sideTable){
   mesh(group,new T.CylinderGeometry(.122,.162,.40,40),stone,tx,.2,tz);
   mesh(group,new T.CylinderGeometry(.32,.305,.046,52),stone,tx,.423,tz);
   for(let i=0;i<2;i++){
     const g=new T.Group();g.position.set(tx-.02,.455+i*.031,tz);g.rotation.y=.18+i*.25;group.add(g);
     box(g,0,0,0,.23,.006,.16,book);box(g,0,.013,0,.22,.020,.15,paper);box(g,0,.026,0,.23,.005,.16,book);
+  }
   }
   box(group,0,3.53,-.9,13,.2,7.6,oak);
 }

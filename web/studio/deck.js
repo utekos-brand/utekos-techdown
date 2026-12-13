@@ -2,6 +2,7 @@ import * as T from 'three';
 import {finish,box,batch} from './set-materials.js';
 import {addFjord} from './fjord.js';
 import {addLodge} from './lodge.js';
+import {addChristmas} from './christmas.js';
 
 // Foreground in camera space is real geometry so the model, decking and lantern share the light rig.
 export function createDeck() {
@@ -41,6 +42,9 @@ export function createSetting(name){
   }
   if(name==='lodge'){
     const group=new T.Group();addLodge(group);return batch(group);
+  }
+  if(name==='jul'){
+    const group=new T.Group();addLodge(group,{pendants:false,sideTable:false});addChristmas(group);return batch(group);
   }
   throw new Error('Ukjent studiomiljø: '+name);
 }

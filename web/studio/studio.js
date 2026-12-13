@@ -41,7 +41,7 @@ async function setEnvironment(id) {
   if(activeSet) activeSet.visible=false;
   activeSet=null;
   scene.environment=studioReflection;
-  scene.background=new T.Color({studio:'#000000',camp:'#98b5c8',lodge:'#322c24',winter:'#9eafbf'}[id]);
+  scene.background=new T.Color({studio:'#000000',camp:'#98b5c8',lodge:'#322c24',jul:'#2a2219',winter:'#9eafbf'}[id]);
   contact.visible=id!=='studio';
   const credit=$('credit');
   credit.hidden=!['winter','camp'].includes(id);
@@ -66,7 +66,7 @@ async function setEnvironment(id) {
   }
 }
 const mount=new T.Group();scene.add(mount);
-const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
+const dimensions={wide:[1920,1080],tall:[1080,1920],portrait:[1080,1350],square:[1080,1080]};
 const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
 let duration=+$('duration').value, ground;

@@ -4,7 +4,7 @@
 <label>Tidslinje<input type="range" id="time" min="0" max="6" step=".01" value="0"></label><div class="actions"><button id="play">Spill av</button><button id="record">Ta opp klipp</button></div></fieldset>
 <p role="status" id="status">Laster mastermodellen …</p><a id="download" hidden>Last ned siste opptak</a></div><aside>
 <fieldset id="settings" disabled><legend>Scene og kamera</legend>
-<label>Miljø<select id="environment"><option value="studio">Produktstudio</option><option value="camp">Glamping ved fjorden</option><option value="lodge">Fjellstue · peissalong</option><option value="winter">Vinterpaviljong · snøskog</option></select></label>
+<label>Miljø<select id="environment"><option value="studio">Produktstudio</option><option value="camp">Glamping ved fjorden</option><option value="lodge">Fjellstue · peissalong</option><option value="jul">Julestue · peis og juletre</option><option value="winter">Vinterpaviljong · snøskog</option></select></label>
 <label>Figur<select id="figure"><option value="graphite">Matt grafitt</option><option value="original">Original grå</option></select></label>
 <label>Lysoppsett<select id="look"><option value="editorial">Svart produktstudio</option><option value="rim">Ren kontur</option><option value="sweep">Vandrende glans</option><option value="graze">Streiflys på stoff</option><option value="soft">Mykt frontlys</option><option value="sunset">Kveldssol</option></select></label>
 <label class="dimmer">Samlet lys<input type="range" id="power" min="0" max="150" value="100"><output for="power">100 %</output></label>
@@ -18,7 +18,7 @@
 <label class="dimmer">Miljørefleks<input type="range" id="lamp-bounce" min="0" max="150" value="7"><output for="lamp-bounce">7 %</output></label>
 <button type="button" id="reset-light">Tilbakestill dette lysoppsettet</button>
 </details>
-<label>Format<select id="format"><option value="wide">16:9 · 1920 × 1080</option><option value="tall">9:16 · 1080 × 1920</option><option value="square">1:1 · 1080 × 1080</option></select></label>
+<label>Format<select id="format"><option value="wide">16:9 · 1920 × 1080</option><option value="tall">9:16 · 1080 × 1920</option><option value="portrait">4:5 · 1080 × 1350</option><option value="square">1:1 · 1080 × 1080</option></select></label>
 <label>4K-opptak<input id="uhd" type="checkbox"></label>
 <label>Klipplengde<select id="duration"><option value="6">6 sekunder</option><option value="8">8 sekunder</option><option value="10">10 sekunder</option><option value="12">12 sekunder</option><option value="14">14 sekunder</option><option value="16">16 sekunder</option><option value="30">30 sekunder</option><option value="64">64 sekunder</option></select></label>
 <label>Utsnitt<select id="framing"><option value="whole">Hel figur</option><option value="upper">Hette og overkropp</option><option value="detail">Nærbilde av hetta</option></select></label>
