@@ -153,12 +153,17 @@ function bounds(p) {
   return {min, max};
 }
 
+// Deler som eier har bedt om å fjerne fra nettbutikkens modeller (14. desember 2026): den løse sidesnoren med
+// stopper som henger ved leggen. Besøksmodellen (blender.utekos.no) og Blender-masteren er urørt.
+const LEAVE_OUT = ['Side hem drawcord', 'Side drawcord toggle'];
+
 const outNodes = [], outMeshes = [];
-const report = {skinned: 0, rigid: 0, primitives: 0, vertices: 0, triangles: 0, morphed: 0, maxMorphShift: 0};
+const report = {skinned: 0, rigid: 0, primitives: 0, vertices: 0, triangles: 0, morphed: 0, maxMorphShift: 0, leftOut: []};
 const m = new Matrix4(), skin = new Matrix4();
 const e = skin.elements;
 doc.nodes.forEach((node, ni) => {
   if (node.mesh === undefined) return;
+  if (LEAVE_OUT.some(prefix => (node.name ?? '').startsWith(prefix))) { report.leftOut.push(node.name); return; }
   const mesh = doc.meshes[node.mesh];
   const weights = animated.get(ni)?.weights ?? mesh.weights ?? [];
   let jointMatrices = null;
