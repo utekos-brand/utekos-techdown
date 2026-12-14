@@ -26,9 +26,26 @@ function spruceTexture(seed){
   }
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex;
 }
-export function addSpruces(group){
+export function addSpruces(group,waterfront=false){
   const sites=[[3.45,-4.05,3.24],[4.61,-4.98,4.03],[3.25,-6.54,2.54],[2.19,-6.64,2.8],
     [2.55,-5.94,1.78],[2.92,-6.08,2.13],[5.32,-6.56,4.95],[-4.18,-6.57,4.25],[-3.52,-7.5,3.22]];
+  // Inland treeline wraps around the pitches when the visitor orbits the garment.
+  if(waterfront){
+    sites.length=0;
+    for(let i=0;i<180;i++){
+      const angle=-.15+3.47*hash(i,74),r=12+hash(i,75)*15;
+      sites.push([Math.cos(angle)*r,Math.sin(angle)*r,5+hash(i,76)*9]);
+    }
+    for(let i=0;i<42;i++){
+      const side=i%2?-1:1;
+      sites.push([side*(7.1+hash(i,40)*7),-6.2+hash(i,41)*10,4+hash(i,42)*6]);
+    }
+  }
+  for(let i=0;i<74;i++){
+    const angle=-.52+4.12*hash(i,31);
+    const radius=13+12*hash(i,43);
+    if(!waterfront||Math.sin(angle)*radius>-3)sites.push([Math.cos(angle)*radius,Math.sin(angle)*radius,3.6+5.7*hash(i,51)]);
+  }
   for(let seed=0;seed<2;seed++){
     const map=spruceTexture(seed+12),mat=new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:.32,toneMapped:false});
     const local=sites.filter((_,i)=>i%2===seed);

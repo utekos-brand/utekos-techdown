@@ -1,4 +1,4 @@
-import {Vector3, Quaternion, Float32BufferAttribute, MathUtils, Matrix4} from 'three';
+import {Vector3, Quaternion, Float32BufferAttribute, MathUtils, Matrix4, Object3D} from 'three';
 import {prepareShoulders} from './shoulder.js';
 
 function foldPoint(v,amount,angle=amount*1.67) {
@@ -13,10 +13,23 @@ function foldPoint(v,amount,angle=amount*1.67) {
   const crown=MathUtils.smoothstep(height,.12,.31);
   v.y-=amount*.036*crown;
   v.z+=amount*.052*crown;
+  // The hands lift the rim over the crown before pulling it back (IMG_1373).
+  // Maintain clearance around the head through the middle of the gesture.
+  v.y+=.058*Math.sin(Math.PI*amount)*crown;
   // As the load leaves the crown, the rear panel settles onto the upper back.
   const rear=MathUtils.smoothstep(-v.z,.095,.25)*amount;
   v.z+=.076*rear;
   v.y-=.060*rear;
+  if(amount>0 && weight>0){
+    const x=v.x/.089,y=(v.y-1.862)/.166,z=(v.z-.018)/.105;
+    const r=Math.hypot(x,y,z);
+    if(r>0 && r<1){
+      const lift=(1/r-1)*weight*MathUtils.smoothstep(amount,0,.10);
+      v.x+=lift*v.x;
+      v.y+=lift*(v.y-1.862);
+      v.z+=lift*(v.z-.018);
+    }
+  }
   return v;
 }
 
@@ -84,12 +97,21 @@ function basis(axis,across) {
 
 function armFor(model,side) {
   const bone = name => model.getObjectByName(name+'_'+side);
+  function digit(name){
+    const joints=['01','02','03'].map(n=>bone(name+'_'+n));
+    const tip=new Object3D();
+    const end=point(joints[2]);
+    const lastLink=end.clone().sub(point(joints[1])).multiplyScalar(.68);
+    tip.position.copy(joints[2].worldToLocal(end.add(lastLink)));
+    joints[2].add(tip);
+    return {joints,tip};
+  }
   return {
     upper:bone('upperarm'), lower:bone('lowerarm'), hand:bone('hand'), twists:['a','b','c'].map(k=>bone('upperarm_twist_'+k)),
     index:bone('index_01'), middle:bone('middle_01'), little:bone('pinky_01'),
     fingers:['index','middle','ring','pinky'].flatMap(name=>['01','02'].map(k=>bone(name+'_'+k))),
     thumbBase:bone('thumb_01'), thumbTip:bone('thumb_03'), indexMiddle:bone('index_02'),
-    badge:[], sign:side==='l'?1:-1
+    pinch:[digit('index'),digit('thumb')], badge:[], sign:side==='l'?1:-1
   };
 }
 
@@ -107,7 +129,8 @@ function solveArm(arm,goal,direction,weight) {
   const a=restElbow.distanceTo(shoulder), b=restElbow.distanceTo(restWrist);
   const d=clamp(line.length(),Math.abs(a-b)+.001,a+b-.001);
   // Elbows spread laterally and stay below the wrists, as in the front take.
-  const pole=new Vector3(sign*.31,-.30,.14);
+  const reachHeight=ramp(1.5,1.96,wrist.y);
+  const pole=new Vector3(sign*(.21+.06*reachHeight),-.39+.14*reachHeight,.18);
   pole.addScaledVector(axis,-pole.dot(axis)).normalize();
   const reach=(a*a-b*b+d*d)/(2*d);
   const elbow=shoulder.clone().addScaledVector(axis,reach).addScaledVector(pole,Math.sqrt(Math.max(0,a*a-reach*reach)));
@@ -144,13 +167,39 @@ function solveArm(arm,goal,direction,weight) {
 
 // Local measurements from IMG_1373: side take 1:57–2:01, front 5:09–5:12, removal 5:32–5:35.
 // Wrist targets lie below the grip point, leaving room for the palm and fingers.
-function wristPath(sign,fold,direction) {
-  const rim=foldPoint(new Vector3(sign*.096,1.996,.101),fold);
-  rim.x+=sign*.019;
-  return rim.addScaledVector(direction,-.113);
+function rimAnchor(model,sign) {
+  const target=new Vector3(sign*.096,1.996,.101), v=new Vector3();
+  let best=Infinity, selected, vertex;
+  model.traverse(mesh=>{
+    if(!mesh.isMesh)return;
+    let node=mesh;
+    while(node && !node.userData.source_object)node=node.parent;
+    if(node?.userData.source_object!=='Hood opening | bound fabric edge')return;
+    for(let i=0;i<mesh.geometry.attributes.position.count;i++){
+      mesh.getVertexPosition(i,v).applyMatrix4(mesh.matrixWorld);
+      const distance=v.distanceToSquared(target);
+      if(distance<best){best=distance;selected=mesh;vertex=i;}
+    }
+  });
+  if(!selected)throw Error('Mangler den sydde hettekanten for håndgrepet.');
+  return ()=>selected.getVertexPosition(vertex,new Vector3()).applyMatrix4(selected.matrixWorld);
+}
+
+function pinchRim(arm,rim,amount){
+  if(amount<=0)return;
+  for(const [i,{joints,tip}] of arm.pinch.entries()){
+    const onCloth=rim.clone();
+    onCloth.x+=(i===0?1:-1)*arm.sign*.0035;
+    const goal=point(tip).lerp(onCloth,amount);
+    for(let pass=0;pass<6 && point(tip).distanceToSquared(goal)>1e-6;pass++){
+      for(const joint of [...joints].reverse())aim(joint,tip,goal);
+    }
+  }
 }
 
 export function createHoodPerformance(model,timeline) {
+  model.updateWorldMatrix(true,true);
+  const rims=[rimAnchor(model,1),rimAnchor(model,-1)];
   const hood=createHood(model);
   const shoulders=prepareShoulders(model);
   const arms=['l','r'].map(side=>armFor(model,side));
@@ -194,9 +243,11 @@ export function createHoodPerformance(model,timeline) {
       const bow=(removing?.08:.135)*Math.sin(Math.PI*ramp(1.30,4.35,t));
       save(head);head.rotateX(bow);head.updateWorldMatrix(false,true);
       for(const arm of arms) {
-        for(const node of [arm.upper,arm.lower,arm.hand,arm.thumbBase,...arm.twists,...arm.badge,...arm.fingers]) save(node);
+        for(const node of [arm.upper,arm.lower,arm.hand,arm.thumbBase,...arm.twists,...arm.badge,...arm.fingers,...arm.pinch.flatMap(d=>d.joints)]) save(node);
         const direction=new Vector3(-arm.sign*.50,.84,-.18+phase*.36).normalize();
-        const target=wristPath(arm.sign,phase,direction);
+        const rim=rims[arm.sign>0?0:1]();
+        const target=rim.clone().addScaledVector(direction,-.102);
+        target.x+=arm.sign*.010;
         let weight;
         if(removing && arm.sign<0){
           // Right hand steadies the front; the left sweeps the rim behind the head.
@@ -207,6 +258,7 @@ export function createHoodPerformance(model,timeline) {
           weight=ramp(.5+offset,1.85+offset,t)*(1-ramp(removing?3.86:3.52,removing?4.95:4.52,t));
         }
         solveArm(arm,target,direction,weight);
+        if(!removing || arm.sign>0)pinchRim(arm,rim,ramp(.72,.99,weight));
       }
     }
   };

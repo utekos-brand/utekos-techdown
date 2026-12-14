@@ -9,15 +9,21 @@ import {createSetting} from './deck.js';
 import {installFloorContact} from './floor-contact.js';
 import {createFloor} from '../motions.mjs';
 import {createHoodPerformance} from './hood.js';
+import {createZipperMacro} from './zipper-macro.js';
+import {createZipperCallout} from './zipper-callout.js';
+import {createClipVoice} from './clip-voice.js';
+import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
+import {installZipperClearance} from '../zipper-clearance.mjs';
+import {finishGarment} from '../garment-trim.mjs';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 for (const id of ['environment','look','shot','format','framing','figure','duration']) {
-  if ([...$(id).options].some(o=>o.value===query.get(id))) $(id).value=query.get(id);
+  if ([...$(id).options].some(o=>!o.disabled && o.value===query.get(id))) $(id).value=query.get(id);
 }
 $('spin').checked=query.get('spin')==='1';
 $('uhd').checked=query.get('uhd')==='1';
-for(const id of ['period','angle','orbit','distance','place','depth']){
+for(const id of ['period','angle','orbit','distance','place','depth','aim-height']){
   if(query.has(id) && Number.isFinite(Number(query.get(id)))) $(id).value=query.get(id);
 }
 const canvas=$('c'), status=$('status');
@@ -41,7 +47,7 @@ async function setEnvironment(id) {
   if(activeSet) activeSet.visible=false;
   activeSet=null;
   scene.environment=studioReflection;
-  scene.background=new T.Color({studio:'#000000',camp:'#98b5c8',lodge:'#322c24',winter:'#9eafbf'}[id]);
+  scene.background=new T.Color({studio:'#000000',camp:'#98b5c8',lodge:'#322c24',winter:'#9eafbf',julestue:'#07110c'}[id]);
   contact.visible=id!=='studio';
   const credit=$('credit');
   credit.hidden=!['winter','camp'].includes(id);
@@ -67,9 +73,19 @@ async function setEnvironment(id) {
 }
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
-const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0]};
+const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
-let duration=+$('duration').value, ground;
+// Timed to the opening, inside lift, cord pull and closing of the real garment.
+// Hermite interpolation keeps the hands moving across the joins in both directions.
+const parkaBeats=[[0,0],[.055,0],[.235,61],[.52,157],[.75,217],[.955,273],[1,273]];
+function parkaFrame(p){
+  const slope=i=>(parkaBeats[i+1][1]-parkaBeats[i][1])/(parkaBeats[i+1][0]-parkaBeats[i][0]);
+  const tangent=i=>i===0 || i===parkaBeats.length-1 || !slope(i-1) || !slope(i)?0:2/(1/slope(i-1)+1/slope(i));
+  const i=parkaBeats.findIndex(([end],index)=>index>0 && p<=end)-1;
+  const [a,from]=parkaBeats[i], [b,to]=parkaBeats[i+1], t=(p-a)/(b-a);
+  return T.MathUtils.lerp(from,to,smooth(t))+(b-a)*t*(1-t)*((1-t)*tangent(i)-t*tangent(i+1));
+}
+let duration=+$('duration').value, ground, hemContact;
 let spinAngle=0, spinTime=0, spinRate=0;
 function advanceSpin(now) {
   const elapsed=Math.max(0,now-spinTime);
@@ -85,7 +101,25 @@ function schedule(){
   if(!raf && (spinRate || start!==null))raf=requestAnimationFrame(tick);
 }
 let timeline,hood,contact,time=0,start=null,raf=0,recorder,downloadUrl;
+let macro, callout, alignZippers, savedControls, playRequest=0;
+const voice=createClipVoice('./assets/dual-v-zip-nb.wav');
+const isDetailShot=()=>$('shot').value==='zipper';
+const detailSettings={environment:'studio',look:'macro',duration:String(106/30),framing:'macro',angle:'0',orbit:'0',distance:'100','aim-height':'0',place:'0',depth:'0',spin:false};
+function syncDetailControls(){
+  const active=isDetailShot();
+  if(active===Boolean(savedControls))return;
+  if(active)savedControls={};
+  for(const [id,value] of Object.entries(detailSettings)){
+    const control=$(id), key=control.type==='checkbox'?'checked':'value';
+    if(active)savedControls[id]=control[key];
+    control[key]=active?value:savedControls[id];
+    control.disabled=active;
+  }
+  for(const control of document.querySelectorAll('.lamps input,.lamps button,#period')) control.disabled=active;
+  if(!active)savedControls=null;
+}
 async function setScene() {
+  syncDetailControls();
   const scale=$('uhd').checked?2:1;
   const [width,height]=dimensions[$('format').value].map(n=>n*scale);
   for(const option of $('format').options){
@@ -120,32 +154,63 @@ async function setScene() {
 }
 function supportsRecording(){return typeof MediaRecorder!=='undefined' && typeof canvas.captureStream==='function';}
 function readyText(){return supportsRecording()?'Klar for opptak.':'Bruk skjermopptak i denne nettleseren.';}
-function renderAt(t,rotation=spinRate*t*1000) {
+function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   time=T.MathUtils.clamp(t,0,duration);
   const p=time/duration, progress=smooth((p-.08)/.84);
   const shot=$('shot').value;
+  const detail=shot==='zipper';
   const angle=T.MathUtils.degToRad(+$('angle').value+rotation+(shot==='turn' && !$('spin').checked?48*(progress-.5):0));
   // Solve hand targets in the master's original coordinate system before placing it on set.
   mount.position.set(0,0,0);mount.rotation.y=0;mount.updateMatrixWorld(true);
   hood.reset();
   if(frames[shot]){
     hood.clearCloth();
-    const [a,b]=frames[shot];timeline.seek(T.MathUtils.lerp(a,b,progress)/24);
+    const [a,b]=frames[shot];
+    const frame=shot==='parka'?parkaFrame(p):shot==='full'?parkaFrame(1-p):T.MathUtils.lerp(a,b,progress);
+    timeline.seek(frame/24);
   }else hood.seek(shot,p*6);
+  alignZippers();
   mount.updateMatrixWorld(true);
+  hemContact.update();
   mount.position.set(+$('place').value/100*camera.aspect,-ground,+$('depth').value/100);
   contact.position.set(mount.position.x,.002,mount.position.z);
   mount.rotation.y=angle;
+  lights.setVisible(!detail);
+  macro.setActive(detail);
+  if(detail){
+    mount.updateMatrixWorld(true);
+    scene.environmentIntensity=0;
+    renderer.toneMappingExposure=.42;
+    const {tip}=macro.update(camera,p,camera.aspect,$('power').valueAsNumber/100);
+    document.querySelector('output[for="power"]').value=$('power').value+' %';
+    renderer.render(scene,camera);
+    callout.draw(camera,tip,p);
+    $('time').value=time;
+    return;
+  }
   const framing=$('framing').value;
-  const aimY=framing==='whole'?.99:framing==='upper'?1.63-ground:1.89-ground;
-  const aimX=framing==='whole'?0:mount.position.x;
-  const aimZ=framing==='whole'?0:mount.position.z;
+  const phase=shot==='full'?1-p:p;
+  const grip=followCord && (shot==='parka' || shot==='full')
+    ? smooth((phase-.38)/.15)*smooth((.86-phase)/.12) : 0;
+  const aimY=(framing==='whole'?.99:framing==='upper'?1.63-ground:1.89-ground)+$('aim-height').valueAsNumber/100;
+  const follow=framing==='whole'?1-T.MathUtils.smoothstep($('distance').valueAsNumber,35,70):1;
+  const aimX=follow*mount.position.x, aimZ=follow*mount.position.z;
   // Keep both elbows inside the portrait frame during the two-handed hood lift.
   const upperDistance=Math.max(2.47,.94/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*camera.aspect));
-  const distance=({whole:4.85,upper:upperDistance,detail:1.26}[framing])*+$('distance').value/100;
+  const distance=Math.max(.28,({whole:4.85,upper:upperDistance,detail:1.26}[framing])*$('distance').valueAsNumber/100);
   const orbit=T.MathUtils.degToRad(+$('orbit').value);
-  camera.position.set(aimX+distance*Math.sin(orbit),aimY+.07,aimZ+distance*Math.cos(orbit));
-  camera.lookAt(aimX,aimY,aimZ);
+  const target=new T.Vector3(aimX,aimY,aimZ);
+  const offset=new T.Vector3(distance*Math.sin(orbit),.07,distance*Math.cos(orbit));
+  if(grip>0){
+    // Approach the fold from above the open front so the hands do not hide one another.
+    const focus=new T.Vector3(-.075,1.24,.17).applyQuaternion(mount.quaternion).add(mount.position);
+    const closeDistance=camera.aspect<1?2.16:1.05;
+    const close=new T.Vector3(.46,.44,1).normalize().multiplyScalar(closeDistance).applyQuaternion(mount.quaternion);
+    target.lerp(focus,grip);
+    offset.lerp(close,grip);
+  }
+  camera.position.copy(target).add(offset);
+  camera.lookAt(target);
   lights.update({environment:$('environment').value,progress:p,x:mount.position.x,z:mount.position.z});
   activeSet?.userData.setTime?.(time);
   renderer.render(scene,camera);
@@ -164,6 +229,8 @@ function setFigure() {
   lastFinish=selected;
 }
 function endPlayback(){
+  playRequest++;
+  voice.stop();
   start=null;$('play').textContent='Spill av';
   if(recorder?.state==='recording') recorder.stop();
 }
@@ -178,12 +245,31 @@ function tick(now){
 function playback(from){
   start=performance.now()-from*1000;$('play').textContent='Pause';schedule();
 }
-function record(){
+async function playOrPause(){
+  if(start!==null){endPlayback();return;}
+  const from=time>=duration?0:time, request=++playRequest;
+  try{
+    if(isDetailShot()){
+      await voice.prepare();
+      if(request!==playRequest)return;
+      voice.play(from);
+    }
+    playback(from);
+  }catch(e){status.textContent='Avspilling kunne ikke starte. '+e.message;}
+}
+async function record(){
   endPlayback(); renderAt(0,spinAngle);
+  const narrated=isDetailShot(), request=playRequest;
   let stream;
   try{
+    if(narrated){
+      await voice.prepare();
+      if(request!==playRequest)return;
+    }
     stream=canvas.captureStream(30);
-    const mime=['video/mp4;codecs=avc1.42001E','video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'].find(type=>MediaRecorder.isTypeSupported(type));
+    if(narrated)voice.play(0,{stream});
+    const types=narrated?['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/mp4']:['video/mp4;codecs=avc1.42001E','video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'];
+    const mime=types.find(type=>MediaRecorder.isTypeSupported(type));
     recorder=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:$('uhd').checked?50000000:16000000});
     const chunks=[],filename='techdown-'+$('environment').value+'-'+$('shot').value;
     recorder.ondataavailable=e=>{if(e.data.size) chunks.push(e.data);};
@@ -199,7 +285,7 @@ function record(){
     };
     recorder.start();$('settings').disabled=$('clips').disabled=true;
     status.textContent='Tar opp '+duration+' sekunder …';playback(0);
-  }catch(e){stream?.getTracks().forEach(t=>t.stop());status.textContent='Opptak kunne ikke starte. '+e.message;}
+  }catch(e){voice.stop();stream?.getTracks().forEach(t=>t.stop());status.textContent='Opptak kunne ikke starte. '+e.message;}
 }
 window.TOTAL=duration;
 window.ready=(async()=>{
@@ -208,6 +294,7 @@ window.ready=(async()=>{
 
   const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const {scene:model,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,'');
+  applyStudioClothFinish(model);
   mount.add(model);timeline=new ProductTimeline(model,animations);
   model.traverse(m=>{
     if(!m.isMesh)return;
@@ -217,16 +304,22 @@ window.ready=(async()=>{
     }
   });
   const bounds=new T.Box3().setFromObject(model,true);
-  ground=installFloorContact(model);
+  hemContact=installFloorContact(model);
+  ground=hemContact.height;
+  applyClothCreases(model);
   contact=createFloor(0,bounds);contact.scale.set(.56,.48,1);scene.add(contact);
+  finishGarment(model);
   hood=createHoodPerformance(model,timeline);
+  alignZippers=installZipperClearance(model);
+  macro=createZipperMacro(model,scene);
+  callout=createZipperCallout(renderer);
   await setScene();window.renderAt=renderAt;
   $('settings').disabled=false;
   $('settings').oninput=setScene;
   $('reset-light').onclick=()=>{lights.reset();renderAt(time,spinAngle);};
-  $('shot').onchange=()=>{endPlayback();renderAt(0,spinAngle);};
+  $('shot').onchange=()=>{endPlayback();time=0;setScene();};
   $('time').oninput=e=>{endPlayback();renderAt(+e.target.value,spinAngle);};
-  $('play').onclick=()=>start===null?playback(time>=duration?0:time):endPlayback();
+  $('play').onclick=playOrPause;
   $('record').onclick=record;
   $('record').disabled=!supportsRecording();
 })().catch(e=>{status.textContent='Studioet kunne ikke åpnes. '+e.message;throw e;});

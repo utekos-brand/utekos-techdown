@@ -1,11 +1,12 @@
 import * as T from 'three';
 import {addSpruces} from './spruce.js';
+import {dusk} from './evening.js';
 import {heights} from './aurlandsfjord.js';
 import {hash,noise,material,finish,mesh,beam,box} from './set-materials.js';
 
 // Camera looks north from the inner Aurlandsfjord. Mapped distances and elevation use the same
 // scale; only the entire landscape is set back to clear the deck and tent in the foreground.
-function terrain(group,y){
+function terrain(group,y,waterfront){
   const nx=265,nz=205;
   const altitude=Uint8Array.from(atob(heights),c=>c.charCodeAt(0));
   const g=new T.PlaneGeometry(1,1,nx-1,nz-1),pos=g.attributes.position;
@@ -13,7 +14,9 @@ function terrain(group,y){
   const trees=new T.Color('#283b32'),rock=new T.Color('#5c5d5c'),snow=new T.Color('#d8dedf'),haze=new T.Color('#99a6ae');
   for(let r=0;r<nz;r++)for(let c=0;c<nx;c++){
     const i=r*nx+c,h=8*altitude[i],x=(c/(nx-1)-.5)*16800*.0045,z=-9-r/(nz-1)*14200*.0045;
-    pos.setXYZ(i,x,y+(h===0?-.24:h*.0045),z);
+    // Taper the cut edge of the DEM below water when seen from the dock.
+    const edge=waterfront?T.MathUtils.smoothstep(r,0,10):1;
+    pos.setXYZ(i,x,y+(h===0?-.24:h*.0045)*edge-.24*(1-edge),z);
   }
   g.computeVertexNormals();
   for(let r=0;r<nz;r++)for(let c=0;c<nx;c++){
@@ -34,6 +37,7 @@ function terrain(group,y){
   }
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
   const landMat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,toneMapped:false});
+  if(waterfront)landMat.color.setRGB(.63,.62,.78);
   // Small exposed seams and vegetation introduce local contrast between the elevation samples.
   landMat.onBeforeCompile=shader=>{
     shader.vertexShader='varying vec3 landscapePos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n landscapePos=position;');
@@ -78,8 +82,8 @@ function water(group,y){
     }`});
   const surface=mesh(group,plane,mat,0,y,-23);surface.rotation.x=-Math.PI/2;surface.castShadow=false;
 }
-function tent(group){
-  const tent=new T.Group();tent.position.set(-2.45,-.16,-3.05);tent.rotation.y=.22;group.add(tent);
+function tent(group,pitch){
+  const tent=new T.Group();tent.position.set(pitch.x,-.16,pitch.z);tent.rotation.y=.22;group.add(tent);
   const fabric=finish('cloth').clone();fabric.side=T.DoubleSide;
   const post=material('#513f2e'),cord=material('#a59578');
   // Segmented fabric panels sag along the ridge and form shallow folds between tie points.
@@ -143,7 +147,15 @@ function shore(group){
   }
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.computeVertexNormals();mesh(group,geo,grass);
 }
-export function addFjord(group){
-  sky(group);terrain(group,-.83);
-  water(group,-.81);tent(group);shore(group);addSpruces(group);
+export function addFjord(group,pitch,waterfront=false){
+  if(waterfront)dusk(group);
+  else {sky(group);water(group,-.81);}
+  terrain(group,-.83,waterfront);
+  tent(group,pitch);shore(group);addSpruces(group,waterfront);
+}
+// Distant fjord horizon (day sky + mirrored terrain) for settings that bring
+// their own closer water, such as the boat at the pier.
+export function fjordHorizon(group){
+  sky(group);
+  terrain(group,-.83,false);
 }

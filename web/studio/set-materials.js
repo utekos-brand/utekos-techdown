@@ -31,7 +31,7 @@ export function finish(kind){
   const ctx=canvas.getContext('2d');
   const tile=ctx.createImageData(512,512);
   const wood=kind==='oak' || kind==='cedar';
-  const colors={oak:[143,102,68],cedar:[139,114,88],slate:[80,79,76],travertine:[169,148,122],cloth:[196,174,138]};
+  const colors={oak:[143,102,68],cedar:[139,114,88],slate:[80,79,76],travertine:[169,148,122],cloth:[196,174,138],earth:[238,238,229]};
   const base=colors[kind];
   for(let y=0;y<512;y++)for(let x=0;x<512;x++){
     const u=x/512,v=y/512;
@@ -40,6 +40,8 @@ export function finish(kind){
       const warp=noise(u*3.2,v*6)*3+noise(u*7,v*3)*1.6;
       const grain=noise(u*4,v*110+warp*3),pores=Math.pow(noise(u*17,v*210+warp),3);
       shade=.77+.29*grain+.18*noise(u*2,v*12+warp)-.17*pores+.034*Math.sin((v*58+warp)*Math.PI*2);
+    }else if(kind==='earth'){
+      shade=.48+.20*noise(u*7,v*7)+.20*noise(u*43,v*43)+.25*hash(x,y);
     }else if(kind==='cloth'){
       shade=.86+.065*Math.sin(x*.9)*Math.sin(y*.94)+.1*noise(u*65,v*65);
     }else{

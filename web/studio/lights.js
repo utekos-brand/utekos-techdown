@@ -8,6 +8,7 @@ const presets = {
   sweep:     {key:84, fill:3, left:75, right:60, top:32, graze:0, bounce:3},
   graze:     {key:8, fill:1, left:33, right:55, top:20, graze:90, bounce:2},
   soft:      {key:82, fill:54, left:50, right:48, top:46, graze:0, bounce:57},
+  daylight:  {key:72, fill:72, left:34, right:31, top:34, graze:8, bounce:59},
   sunset:    {key:92, fill:45, left:40, right:54, top:24, graze:14, bounce:46},
 };
 
@@ -95,8 +96,9 @@ export function createStudioLights(scene, renderer) {
     const fade=moving?MathUtils.smoothstep(progress,0,.14)*(1-MathUtils.smoothstep(progress,.78,1)):1;
     group.position.set(x,0,z);
     positionFromAngles(key,angle,tilt,3.2,center.y);
-    key.color.setHex(sun?0xffbc87:0xffffff);
-    fill.color.setHex(sun?0xb6cfff:0xffffff);
+    const daylight=lastPreset==='daylight';
+    key.color.setHex(sun?0xffbc87:daylight?0xbfe7ff:0xffffff);
+    fill.color.setHex(sun?0xb6cfff:daylight?0x93cfe6:0xffffff);
     key.intensity=90*level.key*scale*fade;
     fill.intensity=26*level.fill*scale;
     left.intensity=80*level.left*scale;
@@ -104,7 +106,7 @@ export function createStudioLights(scene, renderer) {
     top.intensity=28*level.top*scale;
     graze.intensity=115*level.graze*scale;
     scene.environmentIntensity=.55*level.bounce*scale;
-    renderer.toneMappingExposure=space==='studio'?.42:.61;
+    renderer.toneMappingExposure=daylight?(space==='studio'?.53:.61):space==='studio'?.42:.61;
   }
-  return {update,reset(){applyLevels(presets[select.value]);}};
+  return {update,setVisible(visible){group.visible=visible;},reset(){applyLevels(presets[select.value]);}};
 }
