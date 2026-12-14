@@ -1,0 +1,8 @@
+00:00.356  blend            | Read blend: "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r13-hemper.blend"
+SUMMARY {"frames_with_inside": {"1": 111, "-1": 96}, "worst": {"1": {"frame": 40, "inside_points": 352, "inside_max_mm": 8.1, "nearest_sleeve_mm": 45.8}, "-1": {"frame": 353, "inside_points": 1407, "inside_max_mm": 12.0, "nearest_sleeve_mm": null}}}
+STATE {"frame": 1, "1": {"inside_points": 0, "inside_max_mm": 0.0, "nearest_sleeve_mm": null}, "-1": {"inside_points": 0, "inside_max_mm": 0.0, "nearest_sleeve_mm": null}}
+STATE {"frame": 273, "1": {"inside_points": 0, "inside_max_mm": 0.0, "nearest_sleeve_mm": null}, "-1": {"inside_points": 0, "inside_max_mm": 0.0, "nearest_sleeve_mm": null}}
+STATE {"frame": 520, "1": {"inside_points": 0, "inside_max_mm": 0.0, "nearest_sleeve_mm": null}, "-1": {"inside_points": 0, "inside_max_mm": 0.0, "nearest_sleeve_mm": null}}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

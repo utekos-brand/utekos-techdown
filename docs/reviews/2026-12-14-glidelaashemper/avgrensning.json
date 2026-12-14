@@ -1,0 +1,55 @@
+{
+ "r12": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r12-sidegrep.blend",
+ "r13": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r13-hemper.blend",
+ "materials_changed": [],
+ "frames": {
+  "1": {
+   "objects": 160,
+   "changed": [
+    "Orange zipper pull cord -1",
+    "Rubber zipper pull -1",
+    "Orange zipper pull cord 1",
+    "Rubber zipper pull 1",
+    "Zipper pull -1 | original Utekos symbol",
+    "Zipper pull 1 | original Utekos symbol"
+   ]
+  },
+  "120": {
+   "objects": 160,
+   "changed": []
+  },
+  "273": {
+   "objects": 160,
+   "changed": [
+    "Orange zipper pull cord -1",
+    "Rubber zipper pull -1",
+    "Orange zipper pull cord 1",
+    "Rubber zipper pull 1",
+    "Zipper pull -1 | original Utekos symbol",
+    "Zipper pull 1 | original Utekos symbol"
+   ]
+  },
+  "400": {
+   "objects": 160,
+   "changed": [
+    "Orange zipper pull cord -1",
+    "Rubber zipper pull -1",
+    "Orange zipper pull cord 1",
+    "Rubber zipper pull 1",
+    "Zipper pull -1 | original Utekos symbol",
+    "Zipper pull 1 | original Utekos symbol"
+   ]
+  },
+  "520": {
+   "objects": 160,
+   "changed": [
+    "Orange zipper pull cord -1",
+    "Rubber zipper pull -1",
+    "Orange zipper pull cord 1",
+    "Rubber zipper pull 1",
+    "Zipper pull -1 | original Utekos symbol",
+    "Zipper pull 1 | original Utekos symbol"
+   ]
+  }
+ }
+}

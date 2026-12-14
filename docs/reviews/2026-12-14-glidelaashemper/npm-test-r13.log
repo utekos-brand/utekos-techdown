@@ -1,0 +1,187 @@
+
+> utekos-techdown@0.1.0 test
+> uv run --locked python -m unittest discover -s tests -v && node --test tests/*.mjs
+
+test_changed_alpha_mode_fails (test_colors.ColorGateTests.test_changed_alpha_mode_fails) ... ok
+test_correct_color_with_changed_silhouette_fails (test_colors.ColorGateTests.test_correct_color_with_changed_silhouette_fails) ... ok
+test_correct_embedded_colors_pass (test_colors.ColorGateTests.test_correct_embedded_colors_pass) ... ok
+test_erased_wordmark_pixel_fails (test_colors.ColorGateTests.test_erased_wordmark_pixel_fails) ... ok
+test_low_resolution_logo_replacement_fails (test_colors.ColorGateTests.test_low_resolution_logo_replacement_fails) ... ok
+test_nonwhite_multiplier_fails (test_colors.ColorGateTests.test_nonwhite_multiplier_fails) ... ok
+test_one_wrong_opaque_logo_pixel_fails (test_colors.ColorGateTests.test_one_wrong_opaque_logo_pixel_fails) ... ok
+test_wrong_cloth_median_fails (test_colors.ColorGateTests.test_wrong_cloth_median_fails) ... ok
+test_back_length_hits_target_for_every_size_and_mode (test_grade_sizes.GradeSizes.test_back_length_hits_target_for_every_size_and_mode) ... ok
+test_deformation_is_continuous_at_the_knots (test_grade_sizes.GradeSizes.test_deformation_is_continuous_at_the_knots) ... ok
+test_liten_is_not_a_target_and_widths_follow_chest (test_grade_sizes.GradeSizes.test_liten_is_not_a_target_and_widths_follow_chest) ... ok
+test_liten_muff_seam_height_is_separate_from_depth (test_grade_sizes.GradeSizes.test_liten_muff_seam_height_is_separate_from_depth) ... ok
+test_mannequin_removed_and_normals_unit_length (test_grade_sizes.GradeSizes.test_mannequin_removed_and_normals_unit_length) ... ok
+test_owner_targets_are_consistent_across_modes (test_grade_sizes.GradeSizes.test_owner_targets_are_consistent_across_modes) ... ok
+test_fails_when_no_mannequin_material_exists (test_lens_strip.LensStrip.test_fails_when_no_mannequin_material_exists) ... ok
+test_removes_only_mannequin_primitives_and_detaches_empty_mesh (test_lens_strip.LensStrip.test_removes_only_mannequin_primitives_and_detaches_empty_mesh) ... ok
+test_geometry_bytes_and_layout_survive (test_lens_textures.LensTextureBudget.test_geometry_bytes_and_layout_survive) ... ok
+test_largest_side_is_capped_and_aspect_kept (test_lens_textures.LensTextureBudget.test_largest_side_is_capped_and_aspect_kept) ... ok
+test_logo_keeps_exact_brand_color (test_lens_textures.LensTextureBudget.test_logo_keeps_exact_brand_color) ... ok
+test_logo_with_two_colors_is_rejected (test_lens_textures.LensTextureBudget.test_logo_with_two_colors_is_rejected) ... ok
+test_normals_are_unit_length (test_lens_textures.LensTextureBudget.test_normals_are_unit_length) ... ok
+test_labels_are_safe_ids_for_the_viewer (test_motion_delivery.MotionDeliveryTest.test_labels_are_safe_ids_for_the_viewer) ... ok
+test_unknown_motion_is_refused (test_motion_delivery.MotionDeliveryTest.test_unknown_motion_is_refused) ... ok
+test_unverified_delivery_is_refused (test_motion_delivery.MotionDeliveryTest.test_unverified_delivery_is_refused) ... ok
+test_cancellation_after_switch_keeps_complete_published_generation (test_project.DeliveryTests.test_cancellation_after_switch_keeps_complete_published_generation) ... ok
+test_doctor_failure_does_not_start_or_migrate_delivery (test_project.DeliveryTests.test_doctor_failure_does_not_start_or_migrate_delivery) ... ok
+test_existing_directory_migrates_with_every_previous_file_retained (test_project.DeliveryTests.test_existing_directory_migrates_with_every_previous_file_retained) ... ok
+test_failed_migration_restores_original_directory (test_project.DeliveryTests.test_failed_migration_restores_original_directory) ... ok
+test_failed_switch_after_migration_keeps_complete_previous_delivery (test_project.DeliveryTests.test_failed_switch_after_migration_keeps_complete_previous_delivery) ... ok
+test_failed_switch_preserves_previous_delivery_and_cleans_candidate (test_project.DeliveryTests.test_failed_switch_preserves_previous_delivery_and_cleans_candidate) ... ok
+test_first_build_failure_leaves_no_public_or_partial_delivery (test_project.DeliveryTests.test_first_build_failure_leaves_no_public_or_partial_delivery) ... ok
+test_prepublication_failures_preserve_original_directory (test_project.DeliveryTests.test_prepublication_failures_preserve_original_directory) ... ok
+test_success_switches_all_files_and_checksums_together (test_project.DeliveryTests.test_success_switches_all_files_and_checksums_together) ... ok
+test_main_lock_is_unchanged (test_project.IdentityLockTests.test_main_lock_is_unchanged) ... ok
+test_r7_variant_does_not_replace_earlier_lock (test_project.IdentityLockTests.test_r7_variant_does_not_replace_earlier_lock) ... ok
+test_variants_have_unique_scene_properties (test_project.IdentityLockTests.test_variants_have_unique_scene_properties) ... ok
+test_variants_lock_the_same_parts (test_project.IdentityLockTests.test_variants_lock_the_same_parts) ... ok
+test_animation_command_forwards_explicit_source (test_project.SourceTests.test_animation_command_forwards_explicit_source) ... ok
+test_default_source_is_real (test_project.SourceTests.test_default_source_is_real) ... ok
+test_doctor_command_forwards_source (test_project.SourceTests.test_doctor_command_forwards_source) ... ok
+test_doctor_validates_explicit_source_with_missing_default (test_project.SourceTests.test_doctor_validates_explicit_source_with_missing_default) ... ok
+test_missing_source_fails (test_project.SourceTests.test_missing_source_fails) ... ok
+test_non_blend_source_fails (test_project.SourceTests.test_non_blend_source_fails) ... ok
+test_explicit_animation_profile_preserves_targets_and_sampler_bytes (test_sanitize.SanitizeTests.test_explicit_animation_profile_preserves_targets_and_sampler_bytes) ... ok
+test_sparse_morph_encoding_preserves_exact_nonzero_values (test_sanitize.SanitizeTests.test_sparse_morph_encoding_preserves_exact_nonzero_values) ... ok
+test_static_profile_rejects_animation_without_mutation (test_sanitize.SanitizeTests.test_static_profile_rejects_animation_without_mutation) ... ok
+test_explicit_gzip_refusal_overrides_wildcard (test_transport.TransportTests.test_explicit_gzip_refusal_overrides_wildcard) ... ok
+test_gzip_get_roundtrips_to_original_bytes (test_transport.TransportTests.test_gzip_get_roundtrips_to_original_bytes) ... ok
+test_head_has_same_encoded_length_without_body (test_transport.TransportTests.test_head_has_same_encoded_length_without_body) ... ok
+test_invalid_quality_does_not_enable_gzip (test_transport.TransportTests.test_invalid_quality_does_not_enable_gzip) ... ok
+test_stale_sidecar_is_reported_instead_of_served (test_transport.TransportTests.test_stale_sidecar_is_reported_instead_of_served) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 7.615s
+
+OK
+Encoded material colors: PASS
+Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html
+Verified delivery: build/techdown.blend, build/techdown.glb, build/preview.html
+✔ Every preset completes a full orbit and retains its distance on resize (3.872667ms)
+✔ Zoom changes framing monotonically and tilt never takes the camera below ground (0.522084ms)
+(node:15940) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/kristofferohnstadhjelmeland/blender/utekos-techdown/web/studio/floor-contact.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the garment lifts from the animated hem and returns to the same floor contact on rewind (2.441ms)
+✔ Preserve the four named TechDown variants and their physical measurements (1.378875ms)
+✔ Height guidance keeps both sizes at the boundaries and abstains below the guide (5.302167ms)
+✔ Only compare like-for-like flat chest width and reject out-of-range measurements (34.926208ms)
+✔ Flat jacket comparison keeps tied widths and rejects partial or invalid input (0.480584ms)
+✔ Anchor neck, cuffs and hem together in full and parka, including the Liten parka correction (0.507167ms)
+✔ All three badge meshes and four separate zipper assemblies have rigid attachment points (1.040792ms)
+✔ Two full garments keep a common scale and leave space for their labels (1.749166ms)
+✔ Camera crops follow height without modifying model dimensions (1.026833ms)
+✔ Pointer rotation wraps continuously and light presets fit their controls (0.939459ms)
+(node:15943) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/kristofferohnstadhjelmeland/blender/utekos-techdown/web/studio/cloth-finish.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Profiles change frontal depth at a fixed measurement for both adults and all sizes (4.550417ms)
+✔ R12 places each circumference at the same height as the avatar, above the slack cord (2.6025ms)
+✔ Only the edited zone changes its horizontal fit. Slack decreases as circumference increases (7.769209ms)
+✔ Same wearer has different clearance, folds and drape across sizes (0.36525ms)
+✔ Extreme valid proportions keep shoulder, side and hem movement bounded (1.15625ms)
+✔ Badge assembly follows the sleeve stitch, cancelling independent drift (1.360833ms)
+(node:15944) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/kristofferohnstadhjelmeland/blender/utekos-techdown/web/studio/cloth-finish.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ R12 sizing keeps every projection finite from long form to parka (3.068209ms)
+✔ Personal dimensions determine separate closed cross sections in metres (1.383334ms)
+(node:15945) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/kristofferohnstadhjelmeland/blender/utekos-techdown/web/studio/cloth-finish.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ hair is pressed in behind the head and left alone at the fringe (1.38225ms)
+✔ only the hidden shoulder slope behind the collar seam is narrowed (0.310041ms)
+✔ the rear hood tab follows the shell it is sewn to (11.65675ms)
+✔ a quantised master is moved in its own units (1.490333ms)
+✔ the wait names its progress and preloading respects data saving (0.3995ms)
+(node:15946) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/kristofferohnstadhjelmeland/blender/utekos-techdown/web/studio/cloth-finish.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ All R12 routes play in both directions and only switch clips in long form (45.575875ms)
+✔ Pulls, pauses, scrubbing and mode changes stay local to each actor (0.555ms)
+✔ Jacket fold is finite and shortens each size continuously below parka (9.341417ms)
+(node:15947) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/kristofferohnstadhjelmeland/blender/utekos-techdown/web/studio/hood.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ The hood keeps its edge binding, and the binding moves with the hood (2353.27675ms)
+✔ The waist cord lies against the side and every visible sleeve thread lies on its sleeve (2226.9805ms)
+✔ the full drag covers only the held loop and reverses from the same point (10.495459ms)
+✔ the visitor controls the opening, lift, drawcord and closure in order (0.789167ms)
+✔ raised mode: one hand holds the cord lock while the other lifts and pulls the cord, and it reverses back to long form (0.434709ms)
+✔ raised routes are offered only when the model carries frames 400–520 (0.318333ms)
+✔ with the mannequin model the waist is tightened by real animation, otherwise illustrated at rest (0.228791ms)
+✔ deeper folding preserves an open panel and restores native animation when released (4.14325ms)
+✔ a model with the mannequin opens, folds and closes natively from parka to jacket (0.241916ms)
+✔ every guide step has a short callout text for its dashed line (0.312958ms)
+✔ callout line leaves the garment toward the side with room, and gives up when nothing fits (0.310708ms)
+✔ the route picker groups every available route with a title and a summary for the accordion (0.871125ms)
+✔ on a narrow stage the callout falls back to a short line beside the grip (18.3485ms)
+✔ route results name the mode without lengths in centimetres (0.226417ms)
+✔ shared morph views retain exact float32 values, signed zero and CPU bounds (16.252084ms)
+✔ context restoration can repack already interleaved morphs without changing values (0.427375ms)
+✔ unsupported normalized attributes fail before replacing source storage (0.704875ms)
+✔ motion manifest accepts the built entry and copies it (32.9685ms)
+✔ motion manifest rejects unsafe or inconsistent entries (0.662916ms)
+✔ step labels follow exported frame times (frame f at f/24 s) (0.177917ms)
+✔ bounds cover the whole walk and leave the playhead where it was (1.924667ms)
+✔ floor lies flat at the soles, centred under the walk and wider than it (0.756875ms)
+✔ scrubbing drives actual Three.js morphs after reaching either endpoint (4.342209ms)
+✔ forward, reverse, stop and repeated playback remain deterministic (0.813167ms)
+✔ invalid animation and times fail explicitly (0.708167ms)
+✔ a mode button stops exactly at the selected mode when approached from either side (0.298125ms)
+✔ zipper slider stays within the stationary long and parka lengths (0.73575ms)
+✔ raised mode has its own labels and leaves the transformation labels unchanged (0.305417ms)
+✔ playback to an end time past the float32 clip duration still stops (0.749417ms)
+✔ waist tightening in long form has its own segment between the transformation and raised mode (0.162ms)
+✔ the hands reach the zipper pulls before the zippers open, then go inside (0.174542ms)
+✔ pose bounds include rigid geometry replaced after tracking starts (16.234958ms)
+✔ front and back fill the viewport in both jacket and long form (4.417417ms)
+✔ reset remains fixed after rotation inertia (18.125583ms)
+✔ reset remains fixed after pan inertia (2.22275ms)
+✔ reset remains fixed after rotation and pan inertia (1.665458ms)
+✔ reset preserves disabled damping (0.954833ms)
+✔ front remains fixed after rotation inertia (0.648333ms)
+✔ front remains fixed after pan inertia (0.6055ms)
+✔ front remains fixed after rotation and pan inertia (0.467833ms)
+✔ front preserves disabled damping (0.458375ms)
+✔ back remains fixed after rotation inertia (0.697416ms)
+✔ back remains fixed after pan inertia (0.76225ms)
+✔ back remains fixed after rotation and pan inertia (0.402792ms)
+✔ back preserves disabled damping (0.280417ms)
+✔ pocket remains fixed after rotation inertia (0.208875ms)
+✔ pocket remains fixed after pan inertia (0.499458ms)
+✔ pocket remains fixed after rotation and pan inertia (0.328708ms)
+✔ pocket preserves disabled damping (0.272083ms)
+✔ shoulder remains fixed after rotation inertia (0.430959ms)
+✔ shoulder remains fixed after pan inertia (0.25375ms)
+✔ shoulder remains fixed after rotation and pan inertia (1.40075ms)
+✔ shoulder preserves disabled damping (0.336166ms)
+✔ badge remains fixed after rotation inertia (0.315709ms)
+✔ badge remains fixed after pan inertia (0.27775ms)
+✔ badge remains fixed after rotation and pan inertia (0.260875ms)
+✔ badge preserves disabled damping (0.214041ms)
+✔ waist contraction leaves the hem fixed and reverses the lock and free loop (5.411458ms)
+✔ raising the back and tightening the side cord can be undone independently (0.87975ms)
+✔ R9 front and pocket sliders follow the raised tape and return to identical poses after seeking (2022.8055ms)
+✔ closing the right front zipper clears the outer cloth at frame 254 (1513.642542ms)
+✔ every zipper fob rests on the cloth or hangs plumb, and never enters it (3830.272625ms)
+✔ the pull follows the zipper without jumping between film frames (5131.139667ms)
+ℹ tests 91
+ℹ suites 0
+ℹ pass 91
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9344.000958
+exit 0

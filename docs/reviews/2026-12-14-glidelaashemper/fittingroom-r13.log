@@ -1,0 +1,16 @@
+parka glTF: 0 errors, 0 warnings
+full glTF: 0 errors, 0 warnings
+(node:15582) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/kristofferohnstadhjelmeland/blender/utekos-techdown/web/studio/cloth-finish.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/kristofferohnstadhjelmeland/blender/utekos-techdown/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Liten parka 103.00 14.00 19
+Middels parka 114.00 14.00 19
+Stor parka 116.00 15.00 19
+Større parka 118.00 15.00 19
+Liten full 152.00 14.00 19
+Middels full 160.00 14.00 19
+Stor full 162.00 15.00 19
+Større full 170.00 15.00 19
+/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/site/fittingroom
+camp-2ONSJDHS.js
