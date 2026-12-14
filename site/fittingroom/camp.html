@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camping ved Aurlandsfjorden · Utekos</title>
+<style>
+:root{--signature-copper:linear-gradient(90deg,#4a1c00,#732c00,#963900,#b94700,#df661a,#b94700,#963900,#732c00,#4a1c00)}
+@font-face{font-family:Sans;src:url(./sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:white;font:600 15px/1.2 Sans,sans-serif}
+canvas{display:block;width:100vw;height:100dvh;touch-action:pan-y;cursor:grab;opacity:0}
+canvas:active{cursor:grabbing}
+body.ready canvas{opacity:1}
+main{isolation:isolate}
+main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#00181722,transparent 16%,transparent 68%,#00181785)}
+#tools,nav,.zoom,#try,button{display:flex;align-items:center;justify-content:center}
+#tools,#try,#status,aside{position:absolute;z-index:1}
+#tools,nav,.zoom{gap:8px}
+#tools{bottom:38px;left:50%;transform:translateX(-50%)}
+nav,.zoom,#try,#status{border-radius:40px;box-shadow:0 4px 22px #00181733}
+nav,.zoom{background:#fff;padding:4px;gap:0}
+button,a{color:inherit;font:inherit;white-space:nowrap;touch-action:manipulation}
+button{background:none;border:0;min-height:44px;min-width:44px;border-radius:30px;padding:0 16px;color:#001a18;cursor:pointer}
+button:hover{background:#e9edea}
+button[aria-pressed=true],#try,#status{background:#001a18ed;color:white}
+button:disabled{opacity:.32;cursor:default}
+.zoom button{padding:0}
+.zoom button:last-child{margin-left:3px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #ec8439;outline-offset:-3px}
+aside{bottom:9px;right:12px;font-size:11px;text-shadow:0 1px 3px #000}
+#status{top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;padding:14px 23px;width:max-content;max-width:90vw}
+#try{left:clamp(12px,2vw,28px);top:clamp(12px,2vw,28px);min-height:44px;padding:0 16px;text-decoration:none;gap:9px}
+#try svg{width:16px;height:16px}
+#hint{position:absolute;bottom:100%;padding-bottom:14px;text-shadow:0 1px 5px #000;color:white;white-space:nowrap;pointer-events:none;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:550px){
+  nav button{padding:0 12px;font-size:14px}
+  #tools{width:100%;bottom:36px}
+  .zoom{position:absolute;right:12px;bottom:74px;flex-direction:column;border-radius:28px}
+  .zoom button:last-child{margin:0}
+  #try{font-size:14px;padding:0 13px}
+  #hint{font-size:13px}
+}
+@media(max-height:480px){
+  #tools{bottom:22px}#hint{display:none}
+  #try{top:10px}aside{bottom:3px}
+}
+.zipPull{position:absolute;z-index:1;transform:translate(-50%,-50%);width:54px;height:46px;min-height:0;padding:0;touch-action:none;cursor:ns-resize;border:0;background:transparent!important;display:grid;place-items:center}
+.zipPull svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;padding:3px;background:#072522c9;border:1px solid #fffd;border-radius:50%;box-shadow:0 2px 8px #001a1855}
+.zipPull:hover svg,.zipPull:focus-visible svg{background:var(--signature-copper)}
+.zipPull:active svg{background:var(--signature-copper);transform:scale(1.14)}
+.zipPull.busy::after{content:"";position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;border:2px solid #fff5;border-top-color:#fff;animation:zipWait .8s linear infinite;pointer-events:none}
+@keyframes zipWait{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.zipPull.busy::after{animation:none}}
+#adjust{background:#002623;color:white;box-shadow:0 3px 12px #0018174d;min-height:50px;gap:9px}
+#adjust:hover{background:#18443f}
+#wardrobe{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:min(560px,96%);border-radius:24px;background:#fffffff5;box-shadow:0 6px 28px #00181738;color:#001a18;z-index:2;padding:8px 12px 11px}
+#wardrobe>div,#wardrobe label{display:flex;align-items:center;gap:4px}
+#wardrobe button{font-size:14px;min-height:40px;padding:0 12px}
+#wardrobe .person{background:#e9efed}
+#wardrobe [aria-pressed=true]{background:#002623;color:white}
+#adjustClose{margin-left:auto}
+#garments{margin:5px 0;flex-wrap:wrap;justify-content:center}
+#garments button{flex:auto;border:1px solid #d0d9d5}
+#wardrobe label{font-size:14px;padding:0 7px;gap:10px}
+#campZip{accent-color:#b24b14;flex:1;min-width:40px;height:36px;cursor:pointer}
+#campValue{min-width:83px;text-align:right}
+#campStep{font-size:13px;flex:1;padding-left:6px}
+#transport button{color:#903a09;padding:0 8px}
+.adjusting canvas{touch-action:none}
+.adjusting #tools{bottom:194px;right:14px;left:auto;width:auto;transform:none}
+.adjusting nav,.adjusting #hint,.adjusting #adjust{display:none}
+.adjusting .zoom{position:static;flex-direction:column}
+.adjusting .zoom button{margin:0}
+@media(max-width:665px){
+  #adjust{position:absolute;bottom:65px;min-height:44px}
+  #hint{bottom:112px}
+  .zoom{position:absolute;right:12px;bottom:65px;flex-direction:column}
+  #tools{width:100%}
+  #wardrobe{padding:7px 8px}
+  #wardrobe button{font-size:13px;padding:0 9px}
+  #garments{display:grid!important;grid-template-columns:repeat(6,1fr)}
+  #garments button{grid-column:span 2;padding:0}
+  #garments button:nth-child(n+4){grid-column:span 3}
+  .adjusting #tools{bottom:233px}
+}
+@media(max-height:480px){
+  .adjusting #wardrobe{left:8px;transform:none;width:min(310px,47vw);bottom:22px;max-height:calc(100dvh - 80px);overflow:auto}
+  .adjusting #tools{bottom:25px}
+  #garments{display:flex!important}
+}
+</style>
+</head>
+<body>
+<main>
+<canvas tabindex="0" aria-label="Campingplass ved fjorden. Dra sidelengs eller bruk piltastene for å rotere. Zoom med to fingre eller pluss og minus."></canvas>
+<div id="status" role="status">Laster campingplassen …</div>
+<div id="tools" hidden>
+  <span id="hint">↔  Dra for å se deg rundt</span>
+  <button id="adjust" aria-expanded="false" aria-controls="wardrobe"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Juster plagg</button>
+  <nav aria-label="Kameravinkel">
+    <button aria-pressed="true">Leirplassen</button><button aria-pressed="false">Fjorden</button><button aria-pressed="false">TechDown</button>
+  </nav>
+  <div class="zoom" role="group" aria-label="Zoom og kamera">
+    <button id="in" title="Zoom inn" aria-label="Zoom inn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+    <button id="out" title="Zoom ut" aria-label="Zoom ut"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+    <button id="reset" title="Tilbakestill visning" aria-label="Tilbakestill visning"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3.2 11a9 9 0 1 1 2 7"/></svg></button>
+  </div>
+</div>
+<section id="wardrobe" aria-label="Juster TechDown" hidden>
+  <div><button class="person" aria-pressed="true">Eira</button><button class="person" aria-pressed="false">Ask</button>
+    <button id="adjustClose">Ferdig</button></div>
+  <div id="garments" role="group" aria-label="Plaggmodus"></div>
+  <label id="zipRow">Glidelås <input id="campZip" type="range" min="0" max="100" value="0"><output id="campValue" for="campZip">Lukket</output></label>
+  <div id="transport" hidden><span id="campStep" role="status"></span><button id="stopMotion">Pause</button><button id="endMotion">Til slutt</button></div>
+</section>
+<a id="try" href="/fittingroom/" target="_top">Prøv TechDown <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<aside>Terreng © Kartverket via <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen</a> · bearbeidet · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></aside>
+</main>
+<script type="module" src="./camp-N4PY7ZMI.js"></script>
+</body>
+</html>

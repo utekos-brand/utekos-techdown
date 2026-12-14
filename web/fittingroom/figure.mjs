@@ -1,0 +1,109 @@
+import * as THREE from 'three';
+import {characters} from './body.mjs';
+
+// Closed horizontal profiles around the mannequin. Coordinates are metres relative to the sole.
+export function profile(rings,material,segments=48,ribs=0) {
+  const positions=[],indices=[];
+  rings.forEach(([height,width,front,back,center=0],row)=>{
+    for(let i=0;i<segments;i++){
+      const angle=2*Math.PI*i/segments;
+      const rib=ribs&&i%2?ribs:0;
+      const depth=(front-back)/2;
+      positions.push(center+(width+rib)*Math.sin(angle),height,(front+back)/2+(depth+rib)*Math.cos(angle));
+      const a=row*segments+i,b=row*segments+(i+1)%segments;
+      if(row)indices.push(a-segments,b-segments,a,a,b-segments,b);
+    }
+  });
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return new THREE.Mesh(geo,material);
+}
+// Retain the original crown vertices as animation anchors.
+export function trimHead(geo){
+  const p=geo.attributes.position;
+  const idx=geo.index?.array??Uint32Array.from({length:p.count},(_,i)=>i);
+  const keep=[];
+  for(let i=0;i<idx.length;i+=3){
+    const a=idx[i],b=idx[i+1],c=idx[i+2];
+    if(Math.max(p.getY(a),p.getY(b),p.getY(c))<1.77)keep.push(a,b,c);
+  }
+  geo.setIndex(keep);
+}
+// The portraits carry their full hairstyle. Under the raised hood the lining
+// presses the back and sides flat, so pull those vertices towards the skull
+// on a private copy and leave the fringe and the shared portrait untouched.
+export function tuckHair(geometry,back=.23,side=.14){
+  const p=geometry.attributes.position;
+  for(let i=0;i<p.count;i++){
+    const z=p.getZ(i),tuck=THREE.MathUtils.smoothstep(-z,.008,.085);
+    p.setZ(i,z*(1-back*tuck));
+    p.setX(i,p.getX(i)*(1-side*tuck));
+  }
+  p.needsUpdate=true;
+  geometry.computeVertexNormals();
+  return geometry;
+}
+// The portrait skin continues into the shoulders. Behind the collar seam the
+// garment owns that silhouette, so narrow the hidden slope towards the neck.
+export function slimNeck(geometry,seam,amount=.3){
+  const p=geometry.attributes.position,{smoothstep}=THREE.MathUtils;
+  for(let i=0;i<p.count;i++){
+    const z=p.getZ(i);
+    const f=1-amount*smoothstep(seam+.035-p.getY(i),0,.05)*smoothstep(-z,-.03,.03);
+    p.setX(i,p.getX(i)*f);
+    p.setZ(i,z*f);
+  }
+  p.needsUpdate=true;
+  geometry.computeVertexNormals();
+  return geometry;
+}
+const cloth=color=>new THREE.MeshStandardMaterial({color,roughness:.86});
+export function accessories(){
+  const boots=new THREE.Group(),cap=new THREE.Group();
+  const upper=cloth('#423930'),sole=cloth('#1a1a18');
+  const boot=new THREE.Group();
+  boot.add(profile([[0,.001,.02,.019],[.002,.057,.142,-.105],[.014,.061,.153,-.11],
+    [.025,.06,.153,-.11],[.027,.058,.149,-.107]],sole));
+  boot.add(profile([[.024,.059,.15,-.108],[.043,.058,.146,-.108],[.065,.057,.123,-.105],
+    [.072,.055,.079,-.103],[.098,.053,.029,-.097],[.144,.05,.012,-.095],
+    [.15,.049,.012,-.094],[.15,.042,.006,-.089],[.13,.042,.004,-.09]],upper));
+  boot.add(profile([[.126,.05,.012,-.095],[.129,.053,.015,-.098],[.145,.053,.015,-.098],
+    [.15,.05,.012,-.095]],sole,72,.0008));
+  const other=boot.clone();
+  boots.add(boot,other);
+  let attached,skin,hair,neck;
+  function dressHead({portrait,tone,gender}){
+    if(!portrait)return;
+    if(attached!==portrait){
+      skin?.dispose();hair?.dispose();neck?.dispose();
+      cap.clear();
+      const head=portrait.clone();
+      for(const name of ['Outfit','Hands','Boots'])head.getObjectByName(name).removeFromParent();
+      head.position.y=-characters[gender].height/100;
+      head.position.z=-.014;
+      head.position.y+=.008;
+      const face=head.getObjectByName('Skin');
+      skin=face.material=face.material.clone();
+      neck=face.geometry=slimNeck(face.geometry.clone(),characters[gender].height/100-.266);
+      const locks=head.getObjectByName('Hair');
+      hair=locks.geometry=tuckHair(locks.geometry.clone());
+      cap.add(head);attached=portrait;
+    }
+    skin.color.set(tone).multiply(new THREE.Color(1.55,2.25,3.25));
+  }
+  return {cap,boots,dressHead,place(height,shape,ratio,underHem){
+    cap.position.y=height;
+    boots.visible=underHem>.045;
+    boots.children.forEach((shoe,i)=>{
+      const side=i?1:-1;
+      shoe.position.x=side*.106*shape;
+      shoe.rotation.y=side*.11;
+      shoe.scale.set(shape,ratio,shape);
+    });
+  },dispose(){
+    boot.children.forEach(m=>m.geometry.dispose());
+    skin?.dispose();hair?.dispose();neck?.dispose();sole.dispose();upper.dispose();
+  }};
+}

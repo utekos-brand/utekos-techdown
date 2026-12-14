@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <title>Utekos Fittingroom · Utekos TechDown™</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preload" href="/fittingroom/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fittingroom/style.css">
+  <link rel="icon" href="/fittingroom/wordmark.svg" type="image/svg+xml">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M7 3 3 7l4 4M3 7h16M17 21l4-4-4-4m4 4H5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M10 6.5C5.2 7 2 9.2 2 12c0 3 4.6 5.5 10 5.5S22 15 22 12c0-2-1.7-3.6-4.5-4.6M7 3.5l3.5 3-3 3.5"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
+    <symbol id="ruler" viewBox="0 0 24 24"><path d="m2 15 13-13 7 7-13 13zM6 12l3 3m1-7 3 3m1-7 3 3"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="images" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="/fittingroom/wordmark.svg" width="100" height="24" alt="Utekos"><span>Fittingroom</span></div>
+    <button id="help" aria-haspopup="dialog"><svg><use href="#info"/></svg>Slik fungerer det</button>
+  </header>
+  <main>
+    <section class="studio" aria-label="Prøv plagget">
+      <button id="galleryOpen" aria-haspopup="dialog" aria-label="Se produktbilder"><svg><use href="#images"/></svg><span>Bilder</span></button>
+      <button id="playMotion" hidden aria-label="Spill av omstillingen"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg><span>Spill av</span></button>
+      <div id="motionBar" hidden>
+        <button id="pauseMotion">Pause</button>
+        <div><span id="step"></span><input type="range" id="progress" min="1" max="273" value="273" aria-label="Fra langform til parkas"></div>
+        <button id="skipMotion">Hopp til slutt</button>
+      </div>
+      <div id="motionNote" role="status" hidden></div>
+      <div class="modes" role="group" aria-label="Lengde på plagget">
+        <button data-mode="parka" aria-pressed="true">Parkas</button>
+        <button data-mode="full" aria-pressed="false">Langform</button>
+      </div>
+      <div id="stage" aria-busy="true">
+        <canvas id="model" tabindex="0" aria-label="3D-visning av Utekos TechDown. Dra eller bruk piltastene for å rotere og vippe. Bruk to fingre, musehjulet eller pluss og minus for å zoome."></canvas>
+        <div id="scale" hidden><span id="readout"></span><i></i></div>
+        <div id="labels" hidden><span></span><span></span></div>
+        <div id="load" role="status">Henter 3D-modellen …</div>
+        <figure id="fallback" hidden><img src="/fittingroom/techdown.webp" loading="lazy" alt="Utekos TechDown i Havdyp, produktfoto">
+         <figcaption>3D er utilgjengelig. Du kan fortsatt sammenligne målene. <button id="retry">Prøv igjen</button></figcaption>
+        </figure>
+      </div>
+      <div class="tools">
+        <button id="openStudio" aria-controls="controls" aria-expanded="false" hidden><svg><use href="#camera"/></svg>Kamera og lys</button>
+        <span id="drag"><svg><use href="#rotate"/></svg>Dra for å rotere</span>
+        <div class="actions">
+          <button id="magnify" title="Forstørr" aria-label="Forstørr" aria-pressed="false"><svg><use href="#zoom"/></svg></button>
+          <button id="home" title="Tilbakestill visning" aria-label="Tilbakestill visning"><svg><use href="#reset"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="controls" aria-labelledby="studioTitle" hidden>
+      <div class="row">
+        <h2 id="studioTitle">Kamera og lys</h2>
+        <button id="closeStudio">Til størrelser<svg><use href="#close"/></svg></button>
+      </div>
+      <div class="switch" role="group" aria-label="Velg verktøy">
+        <button aria-controls="cameraPanel" aria-pressed="true">Kamera</button>
+        <button aria-controls="lightPanel" aria-pressed="false">Lys</button>
+      </div>
+      <div id="cameraPanel">
+        <div class="row"><label for="frame">Utsnitt</label>
+          <select id="frame">
+            <option value="whole">Hel figur</option><option value="upper">Overkropp</option>
+            <option value="hood">Hette</option><option value="sleeve">Erme og merke</option>
+            <option value="zip">Glidelås</option><option value="manual" disabled>Eget utsnitt</option>
+          </select>
+        </div>
+        <div id="cameraSliders"></div>
+        <button id="spin" aria-pressed="false"><svg><use href="#rotate"/></svg>Automatisk rotasjon</button>
+        <div id="speed" hidden></div>
+        <p>Dra for å snu og vippe. Zoom med to fingre eller musehjulet. Ved sammenligning følger begge plaggene samme kamera.</p>
+      </div>
+      <div id="lightPanel" hidden>
+        <div class="row"><label for="look">Lysoppsett</label>
+          <select id="look">
+            <option value="room">Prøverom</option><option value="soft">Mykt frontlys</option>
+            <option value="daylight">Dagslys</option><option value="sunset">Kveldssol</option>
+            <option value="rim">Konturlys</option><option value="graze">Streiflys</option>
+          </select>
+        </div>
+        <div id="master"></div>
+        <h3>Juster hvert lys</h3>
+        <div id="lamps"></div>
+        <button id="resetLight">Tilbakestill lysoppsettet</button>
+      </div>
+      <button id="resetStudio"><svg><use href="#reset"/></svg>Tilbakestill kamera og lys</button>
+    </section>
+    <section class="panel" id="sizing" aria-label="Størrelsesvalg">
+      <div class="intro"><div class="row"><span>Utekos TechDown™</span><span class="color"><i></i>Havdyp</span></div><h1>Finn din størrelse</h1></div>
+      <div class="row height">
+        <label for="height">Din høyde</label>
+        <div class="cm"><input id="height" type="number" required min="145" max="210" inputmode="numeric" value="172" aria-describedby="h-error"> cm</div>
+      </div>
+      <p id="h-error" class="error" role="alert" hidden>Bruk et heltall fra 145 til 210 cm.</p>
+      <input type="range" min="145" max="210" value="172" id="slide" aria-label="Juster høyden din">
+      <div class="ends"><span>145 cm</span><span>210 cm</span></div>
+      <section id="garmentModes" aria-label="Juster plagg" hidden>
+        <div role="group" aria-label="Flere plaggmoduser">
+          <button data-mode="jacket" aria-pressed="false">Jakke</button>
+          <button data-mode="waist" aria-pressed="false">Stram livet</button>
+          <button data-mode="raised" aria-pressed="false">Oppjustert</button>
+        </div>
+        <label id="zipRow">Glidelås <input id="zip" type="range" min="0" max="100" value="0"><output id="zipValue" for="zip">Lukket</output></label>
+        <p id="baseLength" hidden>Plaggmål og passform gjelder langform uten stramming.</p>
+      </section>
+      <details id="personal">
+        <summary><svg><use href="#tune"/></svg>Lag din egen figur <svg class="chev"><use href="#down"/></svg></summary>
+        <div class="switch" role="group" aria-label="Vis figuren">
+          <button id="bodyOnly" aria-pressed="false">Min figur</button>
+          <button id="dressed" aria-pressed="true">Med TechDown</button>
+        </div>
+        <div class="row"><span>Kjønn</span><div id="gender" role="group" aria-label="Kjønn">
+          <button data-gender="woman" aria-pressed="true">Kvinne</button>
+          <button data-gender="man" aria-pressed="false">Mann</button>
+        </div></div>
+        <p>Mål rundt brystet, midjen og den bredeste delen av hoftene.</p>
+        <div class="row"><span>Startform</span><div id="build" role="group" aria-label="Startform">
+          <button data-shape="0.88" aria-pressed="false">Smal</button>
+          <button data-shape="1" aria-pressed="true">Middels</button>
+          <button data-shape="1.12" aria-pressed="false">Bred</button></div></div>
+        <div id="bodyMeasures"></div>
+        <div class="adjust" id="projectionRow">
+          <label for="projection">Bryststørrelse</label><output id="profileValue" for="projection"></output>
+          <input type="range" id="projection" min="0" max="10" step="1" aria-describedby="profileInfo">
+          <div class="ends"><span>Flatere</span><span>Fyldigere</span></div>
+          <p id="profileInfo">Juster hvor mye brystet bygger foran. Brystomkretsen er den samme.</p>
+        </div>
+        <p id="fitLimit" role="status" hidden></p>
+        <div class="row"><span>Hudtone</span><div id="tones" role="group" aria-label="Hudtone"></div></div>
+        <p>Velg «Med TechDown» for å se passformen mens du justerer. Målene blir bare i denne fanen.</p>
+        <div class="row"><button id="resetBody">Nullstill figur</button><button id="tryOn">Prøv plagget<svg><use href="#arrow"/></svg></button></div>
+      </details>
+      <div class="row sizes">
+        <h2>Størrelse</h2>
+        <button id="compare" aria-pressed="false"><svg><use href="#swap"/></svg><span>Sammenlign</span></button>
+      </div>
+      <div id="choices" role="group" aria-label="Størrelse og veiledende høyde i cm"></div>
+      <div id="compareRow" class="row" hidden><label for="other">Sammenlign med</label><select id="other"></select></div>
+      <section id="fit" aria-label="Anslått passform" aria-live="polite">
+        <table>
+          <thead><tr id="fitSizes"><th scope="col">Anslått passform</th></tr></thead>
+          <tbody id="fitRows"></tbody>
+        </table>
+        <p id="fitNote"></p>
+      </section>
+      <p id="guide" aria-live="polite"></p>
+      <div class="measure">
+        <table><caption>Plaggmål i centimeter</caption>
+          <thead><tr><th scope="col">Plaggmål</th><th scope="col" id="first"></th><th scope="col" id="second"></th></tr></thead>
+          <tbody id="numbers"></tbody>
+        </table>
+        <details id="jacket">
+          <summary><svg><use href="#ruler"/></svg>Sammenlign med din egen jakke<svg class="chev"><use href="#down"/></svg></summary>
+          <p id="jacketGuide">Lukk en jakke som passer deg og legg den flatt. Mål rett over fra armhule til armhule. Bruk jakkens bredde, ikke kroppens omkrets.</p>
+          <div class="row"><label for="width">Brystbredde</label>
+            <div class="cm"><input id="width" type="number" min="25" max="120" step="0.5" inputmode="decimal" placeholder="56" aria-describedby="jacketGuide"> cm</div>
+          </div>
+          <p id="widthDiff" aria-live="polite"></p>
+          <div id="nearby" hidden></div>
+        </details>
+      </div>
+      <a id="shop" href="https://utekos.no/produkter/utekos-techdown"><span>Kjøp TechDown</span><svg><use href="#arrow"/></svg></a>
+      <p class="fine">3D-visningen er veiledende. Passformen avhenger også av kroppsform og klær under.</p>
+      <noscript>Slå på JavaScript for å prøve plagget i 3D, eller se størrelsene på produktsiden.</noscript>
+    </section>
+  </main>
+  <dialog id="guideDialog" aria-labelledby="helpTitle">
+    <form method="dialog"><button aria-label="Lukk"><svg><use href="#close"/></svg></button></form>
+    <h2 id="helpTitle">Slik bruker du prøverommet</h2>
+    <p>Still inn høyden din. Ved grensen mellom to størrelser kan du sammenligne dem på samme figur. Se på rygglengden og mål gjerne en jakke du allerede trives i.</p>
+    <h3>Hvordan måler vi?</h3>
+    <p>Vi måler ryggen fra hettesømmen midt bak til nederkanten, og ermet fra samme søm over skulderen til mansjetten. Brystbredden måles flatt fra armhule til armhule.</p>
+    <h3>Din figur og omstilling</h3>
+    <p>Velg «Lag din egen figur» for å se kroppen i basisplagg. Trykk på «Med TechDown» og juster målene for å se hvordan stoffet faller. Velg «Sammenlign» for å prøve to størrelser samtidig.</p>
+    <h3>Hvordan anslås passformen?</h3>
+    <p>Vi bruker høyden din til å finne hvor bryst, midje og hofter treffer plagget. Vi anslår omkretsen der ut fra flat brystbredde og omkrets ved slakk sidesnor. Vi mangler egne innvendige mål for midje og hofter.</p>
+    <p>Med mindre plass glattes foldene ut og plagget følger kroppen tettere. Når kroppsmålet når anslått plaggvidde, slutter modellen å utvide plagget. Det kan da være vanskelig å få det på.</p>
+    <p>Dra i pilene ved halsen eller bruk glidebryteren for å åpne fronten i langform, parkas og jakke. Velg «Stram livet» eller «Oppjustert» for å se hvordan snoren brukes i langform. Du kan pause eller dra i tidslinjen.</p>
+    <h3>Kamera og lys</h3>
+    <p>Velg et utsnitt eller juster kameraet selv. Kamerahøyden angir hvor høyt over gulvet bildet er sentrert. Positiv vinkel viser plagget ovenfra. Velg Lys for å justere lampene. Tilbakestill med pilen ved siden av lupen.</p>
+    <h3>Hva viser 3D-modellen?</h3>
+    <p>De større plaggene er tilpasset fra Liten etter interne målinger. Fyllets tykkelse, stofftrykk og klær under gjør anslaget usikkert. Langformen vises utstrakt og kan gå forbi føttene.</p>
+    <h3>Dine mål</h3><p>Prøverommet behandler målene på enheten din. Bare størrelsen du velger følger med til produktsiden.</p>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="photoTitle">
+    <div class="row"><h2 id="photoTitle">Utekos TechDown™</h2>
+    <form method="dialog"><button aria-label="Lukk bilder"><svg><use href="#close"/></svg></button></form></div>
+    <figure><img id="photo" alt=""><figcaption id="caption" aria-live="polite"></figcaption></figure>
+    <div id="thumbnails" role="group" aria-label="Velg produktbilde"></div>
+  </dialog>
+  <script type="module" src="/fittingroom/app-QAFDNTIA.js"></script>
+</body>
+</html>
