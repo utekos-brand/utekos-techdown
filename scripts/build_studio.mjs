@@ -15,7 +15,7 @@ fs.mkdirSync(path.join(out,'filmer'),{recursive:true});
 fs.copyFileSync(path.join(root,'web/studio/filmer/index.html'),path.join(out,'filmer/index.html'));
 const assets=path.join(root,'assets/studio');
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
-for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr|wav)$/.test(file))) {
+for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr|wav|glb)$/.test(file))) {
   fs.copyFileSync(path.join(assets,file),path.join(out,'assets',file));
 }
 await build({entryPoints:[path.join(root,'web/studio/studio.js')],bundle:true,minify:true,target:'es2022',plugins:[verifiedMorphStorage()],outfile:path.join(out,'studio.js'),define:{MODEL_FILE:JSON.stringify(file)}});
