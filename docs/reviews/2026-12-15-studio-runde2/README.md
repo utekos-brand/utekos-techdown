@@ -24,3 +24,10 @@ Tester: `npm test` 55/55, ruff grønn.
 - `hette-av-v2.jpg` og `hette-paa-v2.jpg`: forfra (øverst) og fra siden (nederst) gjennom bevegelsen.
 - `hette-av-bakfra-v2.jpg`: hetta nede sett bakfra. Ytterstoffet vender ut; foret er ikke lenger synlig.
 - Grense: siden hetta ikke har tøysimulering, glir den over fra vippet bakover til sammenfalt bylt i andre halvdel av bevegelsen.
+
+## Sofa-sekvens, steg 6–11 (etter eiers videoer IMG_3340–3342)
+
+- Nytt klipp «Sofaen» (`web/studio/sofa.js`): figuren går med korte skritt i oppfestet modus til sofaen, snur seg, setter seg, løsner snoren til fullengde, tar på hetta med begge hender, lener seg bakover og legger hendene i muffen.
+- Plagget følger nå lår og legger når figuren sitter. Nedre del av kroppen er vektet om fra bekken til venstre og høyre lår og legg mens klippet spilles, oppå skuldervektene i `shoulder.js`. Før dette sto plagget som et skjørt og beina stakk ut.
+- `sofa-sekvens.jpg`: bilde 0,40 til 1,0 av klippet (rad for rad).
+- Grense: dagens bakte Julestue har ingen sofa ennå, så figuren sitter i luften til Julestuen er bakt på nytt med Daphne-sofaen (Blender-skriptene ligger i `~/blender/scene-upgrades-20261215/julestue-studio/`). Setet leses fra `punkter.sete` i `julestue.json` og finnes først etter ny baking.

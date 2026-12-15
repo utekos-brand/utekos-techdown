@@ -190,6 +190,8 @@ export async function loadJulestue(){
   const snow=new T.Points(snowGeo,new T.PointsMaterial({color:'#9fb0cc',size:.018,transparent:true,opacity:.8,depthWrite:false}));
   group.add(snow);
 
+  // Setet i sofaen (fra bakingen) for sofasekvensen; mangler i eldre bakinger uten sofa.
+  if(meta.punkter.sete) group.userData.seat=meta.punkter.sete;
   group.userData.setTime=t=>{
     flames.forEach((f,i)=>{f.scale.y=2.2*(1+.10*Math.sin(t*11+i*1.7)+.05*Math.sin(t*23+i*2.3));});
     snow.position.y=-.45*((t*.3)%1);

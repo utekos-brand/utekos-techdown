@@ -99,7 +99,7 @@ function basis(axis,across) {
   return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x,y,z));
 }
 
-function armFor(model,side) {
+export function armFor(model,side) {
   const bone = name => model.getObjectByName(name+'_'+side);
   function digit(name){
     const joints=['01','02','03'].map(n=>bone(name+'_'+n));
@@ -119,7 +119,7 @@ function armFor(model,side) {
   };
 }
 
-function solveArm(arm,goal,direction,weight) {
+export function solveArm(arm,goal,direction,weight) {
   if(weight<=0) return;
   const {upper,lower,hand,sign}=arm;
   const shoulder=point(upper), restElbow=point(lower), restWrist=point(hand);
@@ -223,12 +223,14 @@ export function createHoodPerformance(model,timeline) {
       // Only rewind cloth on leaving a hood shot; consecutive hood samples are rest-space evaluations.
     },
     clearCloth(){hood(0);shoulders(false);},
-    seek(shot,t) {
+    // Bare stoffet: hetta nede (1) eller oppe (0), uten armbevegelse. Brukes av sofasekvensen.
+    cloth(amount){hood(amount);shoulders(amount>0);},
+    seek(shot,t,{frame=273}={}) {
       // Begge hender griper hettekanten ved kinnene, fører den opp over issen og bak, og slipper.
       // Glidelåsen foran står lukket hele tiden (parkas, bilde 273).
       const removing=shot==='off';
       shoulders(true);
-      timeline.seek(273/24);
+      timeline.seek(frame/24);
       model.updateWorldMatrix(true,true);
       const phase=removing?ramp(1.75,3.75,t):1-ramp(1.85,3.85,t);
       hood(phase);

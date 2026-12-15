@@ -9,6 +9,7 @@ import {createSetting} from './deck.js';
 import {installFloorContact} from './floor-contact.js';
 import {createFloor} from '../motions.mjs';
 import {createHoodPerformance} from './hood.js';
+import {createSofaPerformance} from './sofa.js';
 import {createZipperMacro} from './zipper-macro.js';
 import {createZipperCallout} from './zipper-callout.js';
 import {createClipVoice} from './clip-voice.js';
@@ -77,7 +78,7 @@ async function setEnvironment(id) {
 }
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
-const frames={sequence:[0,520],parka:[0,273],full:[273,0],jacket:[273,345],unjacket:[345,273],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
+const frames={sofa:[520,520],sequence:[0,520],parka:[0,273],full:[273,0],jacket:[273,345],unjacket:[345,273],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
 // Timed to the opening, inside lift, cord pull and closing of the real garment.
 // Hermite interpolation keeps the hands moving across the joins in both directions.
@@ -121,7 +122,7 @@ function syncSpin(){
 function schedule(){
   if(!raf && (spinRate || start!==null))raf=requestAnimationFrame(tick);
 }
-let timeline,hood,contact,time=0,start=null,raf=0,recorder,downloadUrl;
+let timeline,hood,sofa,contact,time=0,start=null,raf=0,recorder,downloadUrl;
 let macro, callout, alignZippers, savedControls, playRequest=0;
 const bus=createAudioBus();
 const voice=createClipVoice('./assets/dual-v-zip-nb.wav',{bus});
@@ -195,19 +196,26 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   const angle=T.MathUtils.degToRad(+$('angle').value+rotation+(shot==='turn' && !$('spin').checked?48*(progress-.5):0));
   // Solve hand targets in the master's original coordinate system before placing it on set.
   mount.position.set(0,0,0);mount.rotation.y=0;mount.updateMatrixWorld(true);
-  hood.reset();
-  if(frames[shot]){
+  hood.reset();sofa?.reset();
+  const seat=shot==='sofa'?activeSet?.userData.seat:null;
+  let sofaPlace=null;
+  if(seat){
+    hood.clearCloth();
+    sofaPlace=sofa.seek(p,{seat,start:{x:0,z:0,yaw:T.MathUtils.degToRad(+$('angle').value)}});
+  }else if(frames[shot]){
+    sofa?.off();
     hood.clearCloth();
     const [a,b]=frames[shot];
     const frame=shot==='parka'?parkaFrame(p):shot==='full'?parkaFrame(1-p):shot==='sequence'?sequenceFrame(p):T.MathUtils.lerp(a,b,progress);
     timeline.seek(frame/24);
-  }else hood.seek(shot,p*6);
+  }else{sofa?.off();hood.seek(shot,p*6);}
   alignZippers();
   mount.updateMatrixWorld(true);
   hemContact.update();
   mount.position.set(+$('place').value/100*camera.aspect,-ground,+$('depth').value/100);
-  contact.position.set(mount.position.x,.002,mount.position.z);
   mount.rotation.y=angle;
+  if(sofaPlace){mount.position.set(sofaPlace.x,-ground-sofaPlace.drop,sofaPlace.z);mount.rotation.y=sofaPlace.yaw;}
+  contact.position.set(mount.position.x,.002,mount.position.z);
   lights.setVisible(!detail);
   macro.setActive(detail);
   if(detail){
@@ -347,6 +355,7 @@ window.ready=(async()=>{
   contact=createFloor(0,bounds);contact.scale.set(.56,.48,1);scene.add(contact);
   finishGarment(model);
   hood=createHoodPerformance(model,timeline);
+  sofa=createSofaPerformance(model,timeline,hood);
   alignZippers=installZipperClearance(model);
   macro=createZipperMacro(model,scene);
   callout=createZipperCallout(renderer);

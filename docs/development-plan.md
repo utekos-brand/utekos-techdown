@@ -400,6 +400,11 @@ Tidligere resultater fra 5.–8. november finnes i daterte reviewer og endringsl
 
 ## Endringslogg
 
+### 2026-12-15 · Sofa-sekvens i filmstudioet · Claude
+- Nytt klipp «Sofaen» (steg 6–11 i eiers sammenhengende klipp): gå til sofaen, sette seg, løsne snoren til fullengde, hette på, lene seg tilbake, hender i muffen. Kode i `web/studio/sofa.js`.
+- Plagget vektes om til lår og legg mens figuren sitter, slik at det følger beina.
+- Setet kommer fra `punkter.sete` i Julestuens bakte data. Julestuen må bakes på nytt med sofaen før klippet vises riktig. Review: `docs/reviews/2026-12-15-studio-runde2/`.
+
 | Dato | Beslutning/endring | Grunnlag og evidens |
 | --- | --- | --- |
 | 14. desember 2026 | Codex · Camping fra start i full bredde, zoom og rotasjon. | [Visuell kontroll og målt høyde](reviews/2026-12-14-karakterer/camping-360.md) i preview 306ba76. |
