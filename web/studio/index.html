@@ -26,8 +26,17 @@
 <label>Plassering<input type="range" id="place" min="-85" max="85" value="0"></label>
 <label>Dybde i scenen<input type="range" id="depth" min="-160" max="50" value="0"></label>
 <label>Kameraavstand<input type="range" id="distance" min="15" max="155" value="100"></label>
+<label>Zoomnivå<select id="zoom-preset"><option value="custom" hidden disabled>Egendefinert</option><option value="135">Vid · setter figuren i rommet</option><option value="100" selected>Normal</option><option value="70">Nær</option><option value="45">Tett</option><option value="28">Detalj</option></select></label>
+<label>Zoom i klippet<select id="zoom-move"><option value="none">Ingen · fast avstand</option><option value="in">Zoom inn</option><option value="out">Zoom ut</option><option value="in-out">Inn og tilbake</option><option value="out-in">Ut og tilbake</option></select></label>
+<label>Zoomstyrke<select id="zoom-amount"><option value="20">Rolig</option><option value="40" selected>Middels</option><option value="60">Kraftig</option></select></label>
+<label>Skarphet<select id="blur"><option value="off">Knivskarp · ingen uskarphet</option><option value="soft">Myk bakgrunn</option><option value="portrait">Uskarp bakgrunn · portrett</option><option value="dream">Drømmende · sterk uskarphet</option><option value="pull-in">Fokusskifte · uskarp til skarp</option><option value="pull-out">Fokusskifte · skarp til uskarp</option></select></label>
+<label class="dimmer">Uskarphetsstyrke<input type="range" id="blur-power" min="0" max="150" value="100"><output for="blur-power">100 %</output></label>
 <label>Juster siktepunkt i høyden<input type="range" id="aim-height" min="-120" max="100" value="0" aria-label="Juster siktepunkt i høyden (cm)"></label>
 <label>Kontinuerlig 360°<input id="spin" type="checkbox"></label>
 <label class="dimmer">Tid per runde<input type="range" id="period" min="4" max="60" value="14"><output for="period" id="period-value">14 s</output></label>
 <label>Startvinkel<input type="range" id="angle" min="-180" max="180" value="-12"></label></fieldset>
+<fieldset id="audio"><legend>Lyd</legend>
+<label class="file">Legg til lydfiler<input type="file" id="audio-files" accept="audio/*" multiple></label>
+<p id="audio-hint">Velg flere lydfiler samtidig. De spilles av og tas opp sammen med klippet.</p>
+<ul id="audio-list" aria-live="polite"></ul></fieldset>
 <small id="credit" hidden></small></aside></main><script type="module" src="./studio.js"></script></body></html>
