@@ -75,6 +75,15 @@ async function setEnvironment(id) {
       throw error;
     }
   }
+  syncSeatShot();
+}
+// Sofaklippet krever et sete i miljøet (Julestuen får det ved neste baking).
+function syncSeatShot(){
+  const option=$('shot').querySelector('option[value="sofa"]');
+  if(!option) return;
+  option.disabled=!activeSet?.userData.seat;
+  option.title=option.disabled?'Krever et miljø med sete. Julestuen får sofaen ved neste baking.':'';
+  if(option.disabled && $('shot').value==='sofa') $('shot').value='hold';
 }
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
