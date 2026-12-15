@@ -178,6 +178,14 @@ quad_mesh("EX_Vegg", [(WALL[0], 0, WX0, 3.5), (WX1, 0, WALL[2], 3.5), (WX0, 0, W
 quad_mesh("EX_Gulv", [FLOOR], ("z", 0.0007), FLOOR, tile=tuple(tiles["parkett"]))
 quad_mesh("EX_Teppe", [RUG], ("z", RZ + 0.0006), RUG)
 
+# Dekor (Utekos-papir, Stapper, bilder): egen uv med fargekart og lyskart, så mønster og trykk holder seg skarpe
+dekor = None
+if (RAA / "dekor.npz").exists():
+    dekor = np.load(RAA / "dekor.npz")
+    g.mesh("EX_Dekor", dekor["V"], dekor["F"], N=dekor["N"], UV=dekor["UV"])   # samme uv-retning som lyskartene
+    mats["EX_Dekor"] = dict(kind="lightmap")
+    report["EX_Dekor"] = int(len(dekor["F"]))
+
 # Utsikten: kvadrat i dybden bak vinduet, sett fra studiokameraet
 ute = json.loads((RAA / "ute.json").read_text())
 cx, cy, cz = ute["center"]
@@ -308,6 +316,9 @@ for name in ("parkett", "teppe", "vegg"):
 # Normalkartet for parketten utelates: tapsfri WebP ble for stor og tapsfull forvrenger normalene.
 webp("parkett-ruhet.webp", np.load(RAA / "flis_parkett_ruhet.npy"), quality=86)
 webp("ute.webp", encode(np.load(RAA / "ute.npy"), K_OUT), quality=88)
+if dekor is not None:
+    webp("dekor-farge.webp", srgb(np.clip(dekor["farge"].astype(np.float32), 0, 1)), quality=86)
+    webp("dekor-lys.webp", encode(dekor["lys"].astype(np.float32), K_LIGHT), quality=92)
 env = np.load(RAA / "miljo_rom.npy")
 env = env.reshape(env.shape[0] // 2, 2, env.shape[1] // 2, 2, 3).mean((1, 3))     # 512×256 holder for refleksjoner
 # Lysflatene (nøkkellyset er 1,9 m bredt) kappes: uten parallakse ville de lagt seg over hele gulvet

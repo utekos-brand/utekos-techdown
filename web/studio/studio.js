@@ -15,6 +15,7 @@ import {createClipVoice} from './clip-voice.js';
 import {createAudioBus} from './audio-bus.js';
 import {createAudioTracks} from './audio-tracks.js';
 import {createDepthOfField, zoomFactor} from './lens.js';
+import {attachDrag} from './drag.js';
 import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
 import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
@@ -76,7 +77,7 @@ async function setEnvironment(id) {
 }
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
-const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
+const frames={parka:[0,273],full:[273,0],jacket:[273,345],unjacket:[345,273],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
 // Timed to the opening, inside lift, cord pull and closing of the real garment.
 // Hermite interpolation keeps the hands moving across the joins in both directions.
@@ -335,6 +336,7 @@ window.ready=(async()=>{
   await setScene();window.renderAt=renderAt;
   $('settings').disabled=false;
   $('settings').oninput=setScene;
+  attachDrag(canvas,$,{enabled:()=>!$('settings').disabled && !isDetailShot()});
   $('reset-light').onclick=()=>{lights.reset();renderAt(time,spinAngle);};
   $('shot').onchange=()=>{endPlayback();time=0;setScene();};
   $('time').oninput=e=>{endPlayback();renderAt(+e.target.value,spinAngle);};

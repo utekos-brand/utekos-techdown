@@ -1,34 +1,39 @@
 import {Vector3, Quaternion, Float32BufferAttribute, MathUtils, Matrix4, Object3D} from 'three';
 import {prepareShoulders} from './shoulder.js';
 
-function foldPoint(v,amount,angle=amount*1.67) {
-  const height = v.y - 1.745;
-  const depth = v.z + .092;
-  const weight = MathUtils.smoothstep(height,-.014,.108);
-  const y = height * Math.cos(angle) + depth * Math.sin(angle);
-  const z = depth * Math.cos(angle) - height * Math.sin(angle);
-  v.y += weight * (y * (1-.42*amount) - height - .012*Math.sin(Math.PI*amount) + .022*amount);
-  v.z += weight * (z * (1-.54*amount) - depth);
-  v.x *= 1 + .22*amount*weight;
-  const crown=MathUtils.smoothstep(height,.12,.31);
-  v.y-=amount*.036*crown;
-  v.z+=amount*.052*crown;
-  // The hands lift the rim over the crown before pulling it back (IMG_1373).
-  // Maintain clearance around the head through the middle of the gesture.
-  v.y+=.058*Math.sin(Math.PI*amount)*crown;
-  // As the load leaves the crown, the rear panel settles onto the upper back.
-  const rear=MathUtils.smoothstep(-v.z,.095,.25)*amount;
-  v.z+=.076*rear;
-  v.y-=.060*rear;
-  if(amount>0 && weight>0){
-    const x=v.x/.089,y=(v.y-1.862)/.166,z=(v.z-.018)/.105;
-    const r=Math.hypot(x,y,z);
-    if(r>0 && r<1){
-      const lift=(1/r-1)*weight*MathUtils.smoothstep(amount,0,.10);
-      v.x+=lift*v.x;
-      v.y+=lift*(v.y-1.862);
-      v.z+=lift*(v.z-.018);
-    }
+// Hetta av: hetta rulles bakover rundt en hengsel ved bakre kragesøm, over issen og ned på ryggen.
+// Uten hode i seg faller den sammen til et flatt dobbelt lag som ligger på øvre del av ryggen.
+const HINGE_Y=1.705, HINGE_Z=-.105, FOLD=2.45;
+const HEAD={y:1.862,z:.018,rx:.089,ry:.166,rz:.105};
+function foldPoint(v,amount) {
+  if(amount<=0)return v;
+  const height=v.y-HINGE_Y;
+  const weight=MathUtils.smoothstep(height,-.012,.11);
+  if(weight<=0)return v;
+  const front=MathUtils.clamp((v.z-HINGE_Z)/.30,0,1);          // 0 = bakpanelet, 1 = åpningen foran
+  // Tomt for hode: åpningen faller mot bakpanelet og bredden legger seg litt ut.
+  const flat=1-.62*amount*MathUtils.smoothstep(amount,.35,1);
+  let depth=(v.z-HINGE_Z)*(1-(1-flat)*weight);
+  v.x*=1+.10*amount*weight;
+  // Rulles mer jo lenger opp mot issen punktet ligger, så stoffet bøyer seg i en bue i stedet for å knekke.
+  const theta=amount*FOLD*weight*(.82+.18*MathUtils.smoothstep(height,.05,.32));
+  // Løft fra hodet midt i bevegelsen (hendene holder kanten ut og opp).
+  const reach=1+.20*Math.sin(Math.PI*amount)*weight;
+  const h=height*reach, d=depth*reach;
+  v.y=HINGE_Y+h*Math.cos(theta)+d*Math.sin(theta);
+  v.z=HINGE_Z+d*Math.cos(theta)-h*Math.sin(theta);
+  // Hold stoffet utenfor hodet hele veien.
+  const x=v.x/HEAD.rx,y=(v.y-HEAD.y)/HEAD.ry,z=(v.z-HEAD.z)/HEAD.rz,r=Math.hypot(x,y,z);
+  if(r>0 && r<1.08){
+    const push=(1.08/r-1)*weight;
+    v.x+=push*v.x;v.y+=push*(v.y-HEAD.y);v.z+=push*(v.z-HEAD.z);
+  }
+  // Når hetta er nede, ligger den flatt på ryggen: bakpanelet mot jakka, åpningen ytterst.
+  if(amount>.45){
+    const below=HINGE_Y-v.y;
+    const back=-.118-.040*MathUtils.smoothstep(below,0,.32);
+    const lie=MathUtils.smoothstep(amount,.45,1)*weight;
+    v.z+=(back-.010-.030*front-v.z)*lie;
   }
   return v;
 }
@@ -59,11 +64,10 @@ function createHood(model) {
   return amount => {
     if (previous === amount) return;
     previous = amount;
-    const angle = amount * 1.67;
     for (const {geometry,positions,rest,matrix,inverse,normals} of parts) {
       for (let i=0; i<rest.length; i++) {
         v.copy(rest[i]).applyMatrix4(matrix);
-        foldPoint(v,amount,angle);
+        foldPoint(v,amount);
         v.applyMatrix4(inverse);
         positions.setXYZ(i,v.x,v.y,v.z);
       }
@@ -207,16 +211,6 @@ export function createHoodPerformance(model,timeline) {
     const source=node.userData.source_object;
     if(source && /^(07 \||Badge sewn edge)/.test(source)) arms[0].badge.push(node);
   });
-  // Sample the relaxed parkas stance once. During opening, keep the garment tracks
-  // from the parkas zipper segment and perform the reference hand gesture independently.
-  const poseTime=timeline.time;
-  timeline.seek(273/24);
-  const stance=[];
-  const badges=new Set(arms[0].badge);
-  model.traverse(node=>{
-    if(node.isBone || badges.has(node)) stance.push([node,node.position.clone(),node.quaternion.clone(),node.scale.clone()]);
-  });
-  timeline.seek(poseTime);
   const head=model.getObjectByName('head');
   const saved=new Map();
   function save(node) {
@@ -230,35 +224,30 @@ export function createHoodPerformance(model,timeline) {
     },
     clearCloth(){hood(0);shoulders(false);},
     seek(shot,t) {
+      // Begge hender griper hettekanten ved kinnene, fører den opp over issen og bak, og slipper.
+      // Glidelåsen foran står lukket hele tiden (parkas, bilde 273).
       const removing=shot==='off';
       shoulders(true);
-      const unzip=removing?ramp(1.65,2.9,t):0;
-      timeline.seek((273-56*unzip)/24);
-      if(unzip) for(const [node,p,q,s] of stance){
-        save(node);node.position.copy(p);node.quaternion.copy(q);node.scale.copy(s);
-      }
+      timeline.seek(273/24);
       model.updateWorldMatrix(true,true);
-      const phase=removing?ramp(2.25,3.8,t):1-ramp(2,3.45,t);
+      const phase=removing?ramp(1.75,3.75,t):1-ramp(1.85,3.85,t);
       hood(phase);
-      const bow=(removing?.08:.135)*Math.sin(Math.PI*ramp(1.30,4.35,t));
+      const bow=.09*Math.sin(Math.PI*ramp(1.2,4.4,t));
       save(head);head.rotateX(bow);head.updateWorldMatrix(false,true);
       for(const arm of arms) {
         for(const node of [arm.upper,arm.lower,arm.hand,arm.thumbBase,...arm.twists,...arm.badge,...arm.fingers,...arm.pinch.flatMap(d=>d.joints)]) save(node);
-        const direction=new Vector3(-arm.sign*.50,.84,-.18+phase*.36).normalize();
+        // Håndflaten peker inn mot hodet og følger kanten bakover.
+        const direction=new Vector3(-arm.sign*.50,.84,-.18+(removing?phase:1-phase)*.30).normalize();
         const rim=rims[arm.sign>0?0:1]();
         const target=rim.clone().addScaledVector(direction,-.102);
         target.x+=arm.sign*.010;
-        let weight;
-        if(removing && arm.sign<0){
-          // Right hand steadies the front; the left sweeps the rim behind the head.
-          target.set(.060-.015*unzip,1.72-.35*unzip,.17+.028*unzip);
-          weight=ramp(.45,1.55,t)*(1-ramp(2.75,3.72,t));
-        }else{
-          const offset=arm.sign>0?.06:0;
-          weight=ramp(.5+offset,1.85+offset,t)*(1-ramp(removing?3.86:3.52,removing?4.95:4.52,t));
-        }
+        const offset=arm.sign>0?.05:0;
+        // Slipp før kanten er helt bak nakken, slik en person gjør.
+        const weight=removing
+          ? ramp(.45+offset,1.6+offset,t)*(1-ramp(3.15,4.35,t))
+          : ramp(.40+offset,1.50+offset,t)*(1-ramp(3.55,4.75,t));
         solveArm(arm,target,direction,weight);
-        if(!removing || arm.sign>0)pinchRim(arm,rim,ramp(.72,.99,weight));
+        pinchRim(arm,rim,ramp(.72,.99,weight));
       }
     }
   };
