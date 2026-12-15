@@ -46,7 +46,9 @@ function createHood(model) {
     const geometry = mesh.geometry.clone();
     mesh.geometry = geometry;
     // Den sammenfalte bylten er speilvendt, så begge sider av stoffet må tegnes.
-    mesh.material = Array.isArray(mesh.material) ? mesh.material.map(m=>{const c=m.clone();c.side=DoubleSide;return c;}) : Object.assign(mesh.material.clone(),{side:DoubleSide});
+    // clone() tar ikke med shader-hookene (stoffrynker, gulvkontakt), så de kopieres over.
+    const twoSided=m=>Object.assign(m.clone(),{side:DoubleSide,onBeforeCompile:m.onBeforeCompile,customProgramCacheKey:m.customProgramCacheKey});
+    mesh.material = Array.isArray(mesh.material) ? mesh.material.map(twoSided) : twoSided(mesh.material);
     const attribute = geometry.attributes.position;
     const rest = Array.from({length:attribute.count}, (_, i) => new Vector3().fromBufferAttribute(attribute,i));
     const matrix = mesh.matrixWorld.clone();
