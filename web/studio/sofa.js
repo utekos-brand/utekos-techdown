@@ -160,14 +160,14 @@ export function createSofaPerformance(model, timeline, hood) {
   const save = node => { if (!saved.has(node)) saved.set(node, [node.position.clone(), node.quaternion.clone(), node.scale.clone()]); };
 
   // Gangen: korte skritt, slik plagget tillater i oppfestet modus (IMG_3341–3342).
-  const STEP = .30;
+  const STEP = .16;
   function walkLegs(phase, amount, side) {
     for (const leg of legs) {
       const swing = Math.sin(phase + (leg.sign > 0 ? 0 : Math.PI));
       const forwardSwing = Math.max(0, Math.cos(phase + (leg.sign > 0 ? 0 : Math.PI)));
       save(leg.thigh); save(leg.calf);
-      rotateWorld(leg.thigh, side, -MathUtils.degToRad(17) * swing * amount);
-      rotateWorld(leg.calf, side, MathUtils.degToRad(30) * forwardSwing * amount);
+      rotateWorld(leg.thigh, side, -MathUtils.degToRad(7) * swing * amount);
+      rotateWorld(leg.calf, side, MathUtils.degToRad(12) * forwardSwing * amount);
     }
   }
 
@@ -192,7 +192,8 @@ export function createSofaPerformance(model, timeline, hood) {
       const hoodOn = p >= HOOD && p < HOOD_END + .02;
       if (hoodOn) hood.seek('on', ramp(HOOD, HOOD_END, p) * 6, {frame: 400});
       else hood.cloth(p < HOOD ? 1 : 0);
-      legSkin.apply(true);
+      // Lår og legg overtar plagget først når gangen er over; under gangen henger det rett fra hoftene.
+      legSkin.apply(p >= TURN);
       model.updateWorldMatrix(true, true);
 
       const ankles = legs.reduce((v, leg) => v.add(point(leg.foot)), new Vector3()).multiplyScalar(.5);

@@ -217,6 +217,8 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     const [a,b]=frames[shot];
     const frame=shot==='parka'?parkaFrame(p):shot==='full'?parkaFrame(1-p):shot==='sequence'?sequenceFrame(p):T.MathUtils.lerp(a,b,progress);
     timeline.seek(frame/24);
+    // Det sammenhengende klippet har hetta nede, slik sofaklippet (steg 6–11) begynner.
+    if(shot==='sequence'){mount.updateMatrixWorld(true);hood.cloth(1);}
   }else{sofa?.off();hood.seek(shot,p*6);}
   alignZippers();
   mount.updateMatrixWorld(true);
