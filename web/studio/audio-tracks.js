@@ -24,6 +24,7 @@ export function createAudioTracks({bus, onStatus = () => {}, onChange = () => {}
       remove.textContent = 'Fjern';
       remove.setAttribute('aria-label', 'Fjern ' + track.name);
       remove.onclick = () => {
+        silence(track);
         tracks.splice(tracks.indexOf(track), 1);
         render();
         onChange();
@@ -87,13 +88,15 @@ export function createAudioTracks({bus, onStatus = () => {}, onChange = () => {}
     add(event.dataTransfer.files);
   });
 
+  function silence(track) {
+    if (!live.delete(track)) return;
+    try { track.source.stop(); } catch { /* already ended */ }
+    track.source.disconnect(); track.gain.disconnect();
+    track.source = track.gain = undefined;
+  }
+
   function stop() {
-    for (const track of live) {
-      try { track.source.stop(); } catch { /* already ended */ }
-      track.source.disconnect(); track.gain.disconnect();
-      track.source = track.gain = undefined;
-    }
-    live.clear();
+    for (const track of [...live]) silence(track);
   }
 
   function play(fromSeconds = 0, {monitor = true, stream = null} = {}) {
