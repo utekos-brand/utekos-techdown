@@ -34,7 +34,7 @@ Bilder: [før](for-julestue-16x9.webp) · [etter 16:9](etter-julestue-16x9.webp)
 
 `web/studio/studio.js` på `main` importerte `web/zipper-clearance.mjs` og `web/garment-trim.mjs`, og den publiserte bunten var bygget med `scripts/morph_storage_plugin.mjs`. Ingen av dem lå i Git, bare på eiers Mac, så studioet kunne ikke bygges fra repoet. Filene er hentet uendret fra Macen (lesetilgang) sammen med `zipper-contact.mjs`, `zipper-pull.mjs`, `hood-eyelets.mjs`, `scripts/visitor_source.mjs` og tre tester. Med dem gir `node scripts/build_studio.mjs` fra `main` sine kilder nøyaktig den publiserte bunten (sha256 `5936dd5cf063…`, 1 080 182 byte).
 
-Gjenstår: `assets/studio/film-*.webp` i Git er eldre enn de publiserte i `site/studio/assets/`. Byggeskriptet kopierer dem over, så de fire filene må tilbakestilles med `git checkout -- site/studio/assets/film-*.webp` etter bygging. Macens arbeidskopi har flere upubliserte endringer (blant annet et båtmiljø) som ikke er rørt her.
+Filmplakatene: `assets/studio/film-*.webp` i Git var eldre (11. des) enn de publiserte i `site/studio/assets/` (12. des), og byggeskriptet kopierer dem over. Etter at #3 ble bygget og slått sammen 15. des viste filmsiden derfor de gamle plakatene. Her er de publiserte plakatene fra 12. des lagt inn i `assets/studio/`, så bygging ikke lenger bytter dem ut. Macens arbeidskopi har flere upubliserte endringer (blant annet et båtmiljø) som ikke er rørt her.
 
 ## Begrensninger
 
