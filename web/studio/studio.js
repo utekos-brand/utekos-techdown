@@ -77,7 +77,7 @@ async function setEnvironment(id) {
 }
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
-const frames={parka:[0,273],full:[273,0],jacket:[273,345],unjacket:[345,273],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
+const frames={sequence:[0,520],parka:[0,273],full:[273,0],jacket:[273,345],unjacket:[345,273],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
 // Timed to the opening, inside lift, cord pull and closing of the real garment.
 // Hermite interpolation keeps the hands moving across the joins in both directions.
@@ -88,6 +88,23 @@ function parkaFrame(p){
   const i=parkaBeats.findIndex(([end],index)=>index>0 && p<=end)-1;
   const [a,from]=parkaBeats[i], [b,to]=parkaBeats[i+1], t=(p-a)/(b-a);
   return T.MathUtils.lerp(from,to,smooth(t))+(b-a)*t*(1-t)*((1-t)*tangent(i)-t*tangent(i+1));
+}
+// Sammenhengende klipp (eiers steg 1–5): fullengde → jakke → parkas → fullengde → oppfestet.
+// [fra, til, andel av klippet]; korte pauser mellom stegene så hver modus rekker å synes.
+const sequence=[[0,0,.03],[0,273,.26],[273,345,.10],[345,345,.03],[345,273,.10],[273,273,.03],[273,0,.22],[0,0,.03],[400,520,.17],[520,520,.03]];
+function sequenceFrame(p){
+  const total=sequence.reduce((s,[, ,w])=>s+w,0);let at=0;
+  for(const [a,b,w] of sequence){
+    const end=at+w/total;
+    if(p<=end || w===sequence.at(-1)[2]&&a===sequence.at(-1)[0]){
+      const q=T.MathUtils.clamp((p-at)/(end-at||1),0,1);
+      if(a===0 && b===273)return parkaFrame(q);
+      if(a===273 && b===0)return parkaFrame(1-q);
+      return T.MathUtils.lerp(a,b,smooth(q));
+    }
+    at=end;
+  }
+  return 520;
 }
 let duration=+$('duration').value, ground, hemContact;
 let spinAngle=0, spinTime=0, spinRate=0;
@@ -182,7 +199,7 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   if(frames[shot]){
     hood.clearCloth();
     const [a,b]=frames[shot];
-    const frame=shot==='parka'?parkaFrame(p):shot==='full'?parkaFrame(1-p):T.MathUtils.lerp(a,b,progress);
+    const frame=shot==='parka'?parkaFrame(p):shot==='full'?parkaFrame(1-p):shot==='sequence'?sequenceFrame(p):T.MathUtils.lerp(a,b,progress);
     timeline.seek(frame/24);
   }else hood.seek(shot,p*6);
   alignZippers();
