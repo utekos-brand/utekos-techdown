@@ -1,0 +1,61 @@
+# Hytteterrasse · siste kveldssol (15. desember 2026, Claude)
+
+Nytt, selvstendig miljø i filmstudioet etter regiprompten «Vi tar den siste koppen ute». Kun lokalt. Ikke publisert, ingen endringer i nettbutikken.
+
+## Lokale lenker (lagrede innstillinger)
+
+Kjør `node scripts/build_studio.mjs` og `python3 -m http.server 8765` fra `site/`.
+
+| Format | Lenke |
+| --- | --- |
+| 16:9, 1920×1080 | `http://localhost:8765/studio/?environment=hytteterrasse&format=wide&look=daylight&shot=hold&orbit=-6&angle=-28&distance=100` |
+| 9:16, 1080×1920 | `http://localhost:8765/studio/?environment=hytteterrasse&format=tall&look=daylight&shot=hold&orbit=-2&angle=-26&distance=135&aim-height=-30` |
+| 1:1, 1080×1080 | `http://localhost:8765/studio/?environment=hytteterrasse&format=square&look=daylight&shot=hold&orbit=-4&angle=-30&distance=110&aim-height=-6` |
+| 8 s klipp 9:16 | som 9:16, med `shot=full&duration=8` |
+
+Møbelplasseringen og settforskyvningen per format ligger i `LAYOUT` i `web/studio/hytteterrasse.js` og velges automatisk ut fra sideforholdet.
+
+## Leveranse
+
+Faktiske renderinger fra nettleseren (SwiftShader, Chromium):
+
+- [16:9](hytteterrasse-16x9.jpg) · [9:16](hytteterrasse-9x16.jpg) · [1:1](hytteterrasse-1x1.jpg)
+- [8 s «Parkas → fullengde», 9:16, 30 fps](hytteterrasse-parkas-fullengde-9x16.mp4) og [kontaktark 0–8 s](hytteterrasse-kontaktark-9x16.jpg)
+- Gråmodeller fra andreplassen: [A](gramodell-a.jpg) (valgt, vann til høyre, merket synlig) og [B](gramodell-b.jpg). `?gramodell=1` gir gråmodellen.
+- [Testark](tester.jpg): hette av/på, overkropp, nær, 360°, bytte til Julestue og Produktstudio og tilbake.
+
+Ingen bilder er planlagte eller manipulerte i etterkant; alt er rå canvas-utdata.
+
+## Hva som ble endret etter visuell gjennomgang
+
+- Varmt lys fra døra flommet over fronten. Døråpningen ble flyttet, kilden trukket inn i rommet og styrken senket, så lyset bare streifer én side, en kopp og et armlen.
+- Innendørs punktlys lekket gjennom veggen og ga oransje stikk på plagget. Rekkevidden ble kortet ned.
+- Fjellet var en flat flekk. Kammen fikk støy, raviner og et lyst bånd som nå ligger bak skuldrene.
+- Svaberget så ut som asfalt. Lysere stein med sprekker.
+- Terrenget steg over dekket. Det er nå klemt under dekkets fotavtrykk.
+- Koppene hadde stoffmønster i bump. Fjernet.
+- Møblene samles tettere i 9:16 og 1:1, og hele settet forskyves sideveis per format.
+- Møblene slås sammen per materiale: 488 → 388 tegnekall.
+
+## Tester
+
+- Skrubbing: samme tid gir samme bilde (t = 4 s mot bilde 120 i klippet: snittavvik 0,4 av 255, JPEG-nivå).
+- Miljøbytte Hytteterrasse → Julestue → Produktstudio → Hytteterrasse: identiske piksler før og etter. Produktstudio etter bytte bruker studioets egen lyspreset, slik `lights.js` alltid gjør.
+- Hette av/på, overkropp, nær og 360°-dreining rendres uten feil. Ingen konsollfeil.
+- `npm test`: 61 av 61.
+- Ytelse (SwiftShader, ikke GPU): lasting med miljø ca. 27–28 s (Julestue 22 s), rendertid ca. 13 ms per bilde (Julestue 12 ms), 388 tegnekall inkl. skyggepass (Julestue 254).
+- Opptak (Ta opp-knappen) er ikke kjørt med MediaRecorder i hodeløs nettleser; klippet er laget ved å trinne `renderAt` og kode med ffmpeg.
+
+## Opphav og rettigheter
+
+All geometri, alle teksturer og himmelen er generert prosedyralt i `hytteterrasse.js` (canvas og three.js). Ingen eksterne ressurser, fotografier, tekst eller logoer. Det finnes ingen Blender-kilde; JS-modulen er den redigerbare kilden. Produktmaster, rigg, UV-er og materialer er urørt.
+
+## Avvik og åpne punkter
+
+- Merket på venstre overarm krever at figuren vender skjermvenstre (mot døra). Det strider mot «lett vendt mot vannet». Merket er prioritert.
+- Stående figur er beholdt. `seat.js` finnes, men sittestillingen er ikke verifisert.
+- Furuene er fortsatt noe stiliserte (skjermkort med tekstur).
+- Damp fra kaffen er ikke laget.
+- Armlenet i forgrunnen vises bare i noen utsnitt; 1:1 er minst finjustert.
+- Klippet ble rendret før møblene ble slått sammen. Sammenslåingen endrer ikke utseendet (kontrollert i stillbilder).
+- Ikke kontrollert på fysisk mobil, Safari eller ekte GPU.

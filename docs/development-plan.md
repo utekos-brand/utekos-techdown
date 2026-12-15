@@ -350,6 +350,8 @@ Av-/påkledning krever egen prøve med kropp, hender, tykk polstring og kollisjo
 
 ## Gjeldende status og neste handling
 
+- 15. desember · Claude · Filmmiljø «Hytteterrasse · siste kveldssol» er laget lokalt på grenen `claude/project-thread-vgwvio` etter eiers regiprompt. Eiers prompt overstyrer rekkefølgen (Julestue først). Ikke publisert. Neste handling er eiers visuelle vurdering av [tre hovedbilder, klipp og kontaktark](reviews/2026-12-15-hytteterrasse/README.md), og valg mellom merket synlig og figuren vendt mot vannet.
+
 - 14. desember · Codex · Kontroller 360°-miljøet på fysiske telefoner og vurder lastetid og utsnitt før eventuell produksjon.
 
 - 14. desember · Codex · Vurder figurene og campingmiljøet på preview. Ingen produksjonsendring i denne leveransen. Avklar separat lokal Blender-kilde med 336 988 trekanter før neste native produktbygg. Ikke endre grensen på 237 000 som del av figurarbeidet.
@@ -396,6 +398,7 @@ Tidligere resultater fra 5.–8. november finnes i daterte reviewer og endringsl
 
 | Dato | Beslutning/endring | Grunnlag og evidens |
 | --- | --- | --- |
+| 15. desember 2026 | Claude · Nytt filmmiljø Hytteterrasse i studioet, med tre formater og 8 s klipp. Til vurdering, ikke publisert. | [Bilder, tester, ytelse, opphav og avvik](reviews/2026-12-15-hytteterrasse/README.md). `npm test` 61/61. |
 | 14. desember 2026 | Codex · Camping fra start i full bredde, zoom og rotasjon. | [Visuell kontroll og målt høyde](reviews/2026-12-14-karakterer/camping-360.md) i preview 306ba76. |
 | 14. desember 2026 | Codex · To gjenbrukbare karakterer, brystprofil og 3D-valg på campingkategorien. | [Preview, nettlesertester, kilder og separat byggavvik](reviews/2026-12-14-karakterer/README.md). |
 | 14. desember 2026 | Codex · «Kjøp TechDown» med valgt størrelse. | Preview 39dab68 og produksjon e833fa4 bekreftet READY. [Mobilvisning](reviews/2026-12-13-fittingroom/knapp-storre.png). Begge 3D-filene og R12 har uendret kontrollsum. |
