@@ -31,3 +31,9 @@ Tester: `npm test` 55/55, ruff grønn.
 - Plagget følger nå lår og legger når figuren sitter. Nedre del av kroppen er vektet om fra bekken til venstre og høyre lår og legg mens klippet spilles, oppå skuldervektene i `shoulder.js`. Før dette sto plagget som et skjørt og beina stakk ut.
 - `sofa-sekvens.jpg`: bilde 0,40 til 1,0 av klippet (rad for rad).
 - Grense: dagens bakte Julestue har ingen sofa ennå, så figuren sitter i luften til Julestuen er bakt på nytt med Daphne-sofaen (Blender-skriptene ligger i `~/blender/scene-upgrades-20261215/julestue-studio/`). Setet leses fra `punkter.sete` i `julestue.json` og finnes først etter ny baking.
+
+## Julestuen bakt på nytt med sofa (runde 3)
+
+- `julestue-runde3.jpg`: start og slutt på klippet «Sofaen». Daphne-sofaen, begge bildene på veggen, gaver i Utekos-papir og Stapper er med i den bakte dekoren.
+- Dekorens fargekart ble feil i første baking (treflate over alt): i Blender 5.2 forsvant UV-atlaset når det ble laget i redigeringsmodus. Rettet i eksportskriptet; skriptet stopper nå hvis atlaset mangler. Dekoren er bakt på nytt med 256 samples.
+- Setet (`punkter.sete`) er lagt inn, og klippet «Sofaen» er aktivt i Julestuen.
