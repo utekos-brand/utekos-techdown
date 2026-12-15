@@ -12,7 +12,8 @@ import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {hash,noise,material,mesh,box,batch} from './set-materials.js';
-import {addInterior,addJettyAndBoat,addVan,ROOM,PAD,INSIDE_X} from './hytte-detaljer.js';
+import {addJettyAndBoat,addVan,ROOM,PAD,INSIDE} from './hytte-detaljer.js';
+import {addStue} from './hytte-stue.js';
 
 export const WALL=-1.52;        // hytteveggens ytterflate
 export const EDGE=1.92;         // terrassens ytterkant mot høyre
@@ -259,7 +260,7 @@ function addCabin(group,mats,lights){
   box(group,W-.1,-.35,(CORNER+BACK)/2,.3,.6,BACK-CORNER,mats.concrete);
 
   // ---- takutstikk: synlig tykkelse, vindski og underside med panel
-  const roofT=.26,roofX0=W-.4,roofX1=W+OVERHANG;
+  const roofT=.26,roofX0=W-.26,roofX1=W+OVERHANG;
   box(group,(roofX0+roofX1)/2,EAVE+.03+roofT/2,(CORNER-.42+BACK)/2,roofX1-roofX0,roofT,BACK-CORNER+.42,mats.roofCore);
   const soffit=[];
   for(let i=0;i*0.098<roofX1-W;i++){
@@ -853,6 +854,17 @@ function makeMaterials(){
 }
 
 // ---------------------------------------------------------------- samlet miljø
+// Setepunkt i studioets koordinater (figuren står i origo): x, z på gulvet, yaw i radianer rundt y,
+// height = setehøyde. Oppdateres når format eller «Gå inn i hytta» endres; les verdiene når klippet starter.
+export const SEAT={x:1.25,y:0,z:-.3,yaw:deg(112),height:.42};
+
+// Som hytteterrasse(), men venter til den bakte stua er hentet.
+export async function loadHytteterrasse(renderer){
+  const group=hytteterrasse(renderer);
+  await group.userData.ready;
+  return group;
+}
+
 export function hytteterrasse(renderer){
   const group=new T.Group();
   group.name='Hytteterrasse · siste kveldssol';
@@ -881,7 +893,7 @@ export function hytteterrasse(renderer){
   }
   addLand(group,mats);
   const ctx={T,WALL,EDGE,FRONT,BACK,CORNER,EAVE,DOOR,LAKE,EYE,chair,sideTable,cup,thermos,compress,terrainHeight,woodUV,tint,deg};
-  const interior=addInterior(group,mats,ctx);
+  const interior=addStue(group,renderer);interior.group.removeFromParent();
   addJettyAndBoat(group,mats,ctx);
   addVan(group,mats,ctx);
   const sky=new T.Mesh(new T.SphereGeometry(146,64,32),skyMaterial());
@@ -904,9 +916,11 @@ export function hytteterrasse(renderer){
 
 
   if(renderer)group.userData.environment=environmentMap(renderer);
+  const outside=group.userData.environment;
   // Hvert format har egne plasseringsverdier: hele settet forskyves sideveis (figuren står fast i
   // studioets origo) og møblene samles tettere i de smalere formatene. Verdiene er i settets meter.
   // [settforskyvning x, ledig stol x,z,rot, vår stol x,z,rot, bord x,z]
+  const WARM_SKY=new T.Color('#ffc890'),WARM_GROUND=new T.Color('#7a5236');
   const LAYOUT={
     wide:  {set:0,  free:[1.25,-.3,112], ours:[1.5,2.65,195],  table:[1.3,1.5]},
     tall:  {set:.9, free:[-.08,-.62,112],ours:[.05,3.0,190],   table:[-.2,.62]},
@@ -928,11 +942,22 @@ export function hytteterrasse(renderer){
     const e=insideAt(t);
     if(e!==lastInside || key!==lastLayout){
       lastInside=e;
-      group.position.x=T.MathUtils.lerp(LAYOUT[key].set,INSIDE_X,e);
+      // Først rett inn gjennom døra, deretter litt lenger inn i rommet (mot kameraet).
+      group.position.x=T.MathUtils.lerp(LAYOUT[key].set,-INSIDE[key],e);
+      group.position.z=-INSIDE.z*T.MathUtils.smoothstep(e,.55,1);
       lights.leaf.position.z=(1.16-DOOR.open)*T.MathUtils.smoothstep(e,0,.3);
       interior.setInside(e);
       lights.spill.intensity=26*(1-.6*e);
-      skyLight.intensity=1.35*(1-.5*e);dusk.intensity=.55*(1-.8*e);
+      skyLight.intensity=1.35*(1-.6*e);dusk.intensity=.55*(1-.95*e);
+      // Inne er lyset varmt (ovn, lampe og spotter), ute kjølig himmellys.
+      skyLight.color.set('#a7b8d6').lerp(WARM_SKY,e);skyLight.groundColor.set('#4a4038').lerp(WARM_GROUND,e);
+      // Inne speiler plagget stua, ute himmelen og terrassen.
+      const env=e>.5 && interior.environment?interior.environment:outside;
+      if(env){group.userData.environment=env;if(group.parent?.isScene && group.visible && group.parent.environment!==env)group.parent.environment=env;}
+      // Setepunkt for klipp der figuren setter seg: den ledige stolen ute, sofaen inne.
+      const sofa=interior.meta?.punkter.sofa;
+      if(e>.5 && sofa)Object.assign(SEAT,{x:sofa.x+group.position.x,y:0,z:sofa.z+group.position.z,yaw:sofa.yaw,height:sofa.y});
+      else{const f=LAYOUT[key].free;Object.assign(SEAT,{x:f[0]+group.position.x,y:0,z:f[1]+group.position.z,yaw:deg(f[2]),height:.42});}
       group.updateMatrixWorld(true);
     }
     if(key===lastLayout)return;lastLayout=key;
@@ -944,6 +969,8 @@ export function hytteterrasse(renderer){
   }
   group.userData.layout=LAYOUT;
   group.userData.setTime=t=>{applyLayout(t);interior.setTime(t);mats.water.uniforms.moment.value=t;};
+  // Stua hentes ved siden av; terrassen virker også om filene skulle mangle.
+  group.userData.ready=interior.ready.then(()=>{lastInside=-1;applyLayout();},error=>console.warn('Hytteterrasse: stua kunne ikke hentes',error));
   // Gråmodell for komposisjonsvalg: ?gramodell=1 bytter alle flater til nøytral grå.
   if(new URLSearchParams(location.search).get('gramodell')==='1'){
     const grey=new T.MeshStandardMaterial({color:'#9a9a9a',roughness:.9});
@@ -953,8 +980,8 @@ export function hytteterrasse(renderer){
   group.traverse(o=>{if(o.isMesh && o.material.vertexColors && !o.geometry.attributes.color)tint(o.geometry,new T.Color(1,1,1));});
   lights.leaf.removeFromParent();
   batch(group);
-  // Møblene og skyvefløyen holdes utenfor sammenslåingen slik at de kan flyttes.
-  group.add(props,lights.leaf);
+  // Møblene, skyvefløyen og den bakte stua holdes utenfor sammenslåingen.
+  group.add(props,lights.leaf,interior.group);
   if(new URLSearchParams(location.search).get('gramodell')==='1'){
     const grey=new T.MeshStandardMaterial({color:'#9a9a9a',roughness:.9});
     props.traverse(o=>{if(o.isMesh && !o.material.transparent)o.material=grey;});

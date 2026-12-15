@@ -18,4 +18,6 @@ fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr|wav)$/.test(file))) {
   fs.copyFileSync(path.join(assets,file),path.join(out,'assets',file));
 }
+// Hytteterrassens stue: bygget og bakt i Blender med scripts/hytte/stue.py og bake.py
+if(fs.existsSync(path.join(assets,'hytte'))) fs.cpSync(path.join(assets,'hytte'),path.join(out,'assets','hytte'),{recursive:true});
 await build({entryPoints:[path.join(root,'web/studio/studio.js')],bundle:true,minify:true,target:'es2022',plugins:[verifiedMorphStorage()],outfile:path.join(out,'studio.js'),define:{MODEL_FILE:JSON.stringify(file)}});

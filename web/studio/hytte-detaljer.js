@@ -1,132 +1,18 @@
-// Hytteterrassens utvidelser: stua innenfor skyvedøra, holmen med naust, brygge og båt, og bobilen
-// på grusplassen nedenfor terrassen. Alt er prosedyrisk med faste frø. Mål i meter, i settets
+// Hytteterrassens utvidelser: holmen med naust, brygge og båt, og bobilen på grusplassen nedenfor
+// terrassen. Stua innenfor skyvedøra ligger i hytte-stue.js (bygget og bakt i Blender). Alt er prosedyrisk med faste frø. Mål i meter, i settets
 // koordinater (hytteveggen i x = -1,52, figuren i origo når den står ute).
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {hash,material,mesh,box} from './set-materials.js';
 
-// Stua: innvendige mål. Panoramavinduet i gavlen (win) vender mot vannet.
-export const ROOM={x0:-6.6,x1:-1.78,z0:-2.5,z1:7.3,h:2.5,win:{x0:-6.0,x1:-2.3,y0:.3,y1:2.28}};
-// Settets sideforskyvning når figuren står inne i stua.
-export const INSIDE_X=4.0;
+// Stua: innvendige mål (samme som i scripts/hytte/stue.py). Gavlen mot vannet er glass fra gulv til tak.
+export const ROOM={x0:-6.6,x1:-1.78,z0:-2.5,z1:7.3,h:2.75,win:{x0:-6.48,x1:-1.9,y0:0,y1:2.6}};
+// Der figuren står inne i stua, per format (settets x), og hvor langt inn i rommet (settets z).
+export const INSIDE={wide:-3.4,tall:-3.15,square:-3.5,z:.9};
 // Oppbygd grusplass for bobilen.
 export const PAD={x0:4.4,x1:11.6,z0:-21.6,z1:-16.2,y:-2.6};
 
 const sm=T.MathUtils.smoothstep;
-
-// ---------------------------------------------------------------- stua
-export function addInterior(group,mats,c){
-  const {DOOR,chair,sideTable,cup,woodUV,deg}=c;
-  const R=ROOM,inside=new T.Group();inside.name='Stue';group.add(inside);
-  const M={
-    plaster:material('#d9d2c6',{roughness:.95}),
-    stone:new T.MeshStandardMaterial({color:'#8d8f8c',roughness:.55,metalness:.05}),
-    soot:material('#141210',{roughness:1}),
-    beam:new T.MeshStandardMaterial({map:mats.oak.map,color:'#5a4634',roughness:.7}),
-    frame:material('#1b1917',{roughness:.5}),
-    ember:new T.MeshBasicMaterial({color:'#ff7a2a'}),
-    flame:new T.MeshBasicMaterial({color:'#ffb45a',transparent:true,opacity:.85,blending:T.AdditiveBlending,depthWrite:false}),
-    flameCore:new T.MeshBasicMaterial({color:'#fff1c4',transparent:true,opacity:.9,blending:T.AdditiveBlending,depthWrite:false}),
-    ceramic:new T.MeshPhysicalMaterial({color:'#b9b2a4',roughness:.45,clearcoat:.5,clearcoatRoughness:.3}),
-    ceramicDark:new T.MeshPhysicalMaterial({color:'#2e3531',roughness:.4,clearcoat:.6}),
-    linen:new T.MeshStandardMaterial({map:mats.fabric.map,color:'#d8cfbf',roughness:1,bumpMap:mats.fabric.bumpMap,bumpScale:.5}),
-    rug:new T.MeshStandardMaterial({map:mats.fabric.map,color:'#b9ab95',roughness:1,bumpMap:mats.fabric.bumpMap,bumpScale:1.2}),
-  };
-  const wallMat=new T.MeshStandardMaterial({map:mats.pine.map,color:'#a99a88',roughness:.8});
-  const floorMat=new T.MeshStandardMaterial({map:mats.oak.map,color:'#9c8166',roughness:.7,bumpMap:mats.oak.bumpMap,bumpScale:.2});
-  const plane=(w,h,along,scale=1/1.2,off=[.1,.3])=>{const g=new T.PlaneGeometry(w,h);woodUV(g,along,scale,off);return g;};
-  // Gulv i bred eik, tak i lys furu med mørke bjelker.
-  {const g=plane(R.x1-R.x0,R.z1-R.z0,'x');g.rotateX(-Math.PI/2);woodUV(g,'z',1/1.2,[.2,.6]);
-    mesh(inside,g,floorMat,(R.x0+R.x1)/2,.03,(R.z0+R.z1)/2).castShadow=false;}
-  {const g=new T.PlaneGeometry(R.x1-R.x0,R.z1-R.z0);g.rotateX(Math.PI/2);woodUV(g,'z',1/1.2,[.4,.1]);
-    mesh(inside,g,wallMat,(R.x0+R.x1)/2,R.h,(R.z0+R.z1)/2).castShadow=false;}
-  for(let z=R.z0+.7;z<R.z1;z+=1.45)box(inside,(R.x0+R.x1)/2,R.h-.09,z,R.x1-R.x0,.18,.13,M.beam);
-  // Vegger: venstre og bak i furupanel.
-  {const g=plane(R.z1-R.z0,R.h,'y');g.rotateY(Math.PI/2);mesh(inside,g,wallMat,R.x0,R.h/2,(R.z0+R.z1)/2);}
-  {const g=plane(R.x1-R.x0,R.h,'y');g.rotateY(Math.PI);mesh(inside,g,wallMat,(R.x0+R.x1)/2,R.h/2,R.z1);}
-  // Veggen mot terrassen, med åpningen for skyvedøra.
-  const wallX=(z0,z1,y0,y1)=>{const g=plane(z1-z0,y1-y0,'y',1/1.2,[hash(z0,3),.2]);g.rotateY(-Math.PI/2);mesh(inside,g,wallMat,R.x1,(y0+y1)/2,(z0+z1)/2);};
-  wallX(R.z0,DOOR.z0-.08,0,R.h);wallX(DOOR.z1+.08,R.z1,0,R.h);wallX(DOOR.z0-.08,DOOR.z1+.08,DOOR.h+.08,R.h);
-  // Gavlen med panoramavinduet: panel rundt, mørk karm, to slanke sprosser, glass og eikebenk.
-  const w=R.win,wallZ=(x0,x1,y0,y1)=>{if(x1-x0<.01||y1-y0<.01)return;const g=plane(x1-x0,y1-y0,'y',1/1.2,[hash(x0,5),.6]);mesh(inside,g,wallMat,(x0+x1)/2,(y0+y1)/2,R.z0);};
-  wallZ(R.x0,w.x0,0,R.h);wallZ(w.x1,R.x1,0,R.h);wallZ(w.x0,w.x1,0,w.y0);wallZ(w.x0,w.x1,w.y1,R.h);
-  const wc=(w.x0+w.x1)/2,wy=(w.y0+w.y1)/2;
-  box(inside,wc,w.y1+.03,R.z0-.08,w.x1-w.x0+.12,.06,.2,M.frame);
-  box(inside,wc,w.y0-.02,R.z0-.08,w.x1-w.x0+.12,.04,.2,M.frame);
-  for(const x of [w.x0-.03,w.x1+.03])box(inside,x,wy,R.z0-.08,.06,w.y1-w.y0+.12,.2,M.frame);
-  for(const k of [1,2])box(inside,w.x0+(w.x1-w.x0)*k/3,wy,R.z0-.1,.035,w.y1-w.y0,.07,M.frame);
-  const glass=mesh(inside,new T.PlaneGeometry(w.x1-w.x0,w.y1-w.y0),mats.glass,wc,wy,R.z0-.1);glass.castShadow=glass.receiveShadow=false;
-  {const g=new RoundedBoxGeometry(w.x1-w.x0+.1,.05,.42,2,.012);woodUV(g,'x',1/1.1,[.3,.2]);mesh(inside,g,mats.oak,wc,w.y0+.005,R.z0+.2);}
-
-  // Hjørnepeis: pusset murkropp med klebersteinsbenk og åpent ildsted, vendt inn mot rommet.
-  const hearth=new T.Group();hearth.position.set(R.x0+.62,0,R.z0+.62);hearth.rotation.y=deg(45);inside.add(hearth);
-  // Lokalt: +z peker inn i rommet. Murkroppen er 1,25 bred og 0,7 dyp.
-  box(hearth,0,R.h/2,-.42,1.25,R.h,.7,M.plaster);
-  mesh(hearth,new RoundedBoxGeometry(1.7,.34,1.05,3,.03),M.stone,0,.17,-.12);
-  box(hearth,0,.74,-.2,.82,.72,.3,M.soot);                      // ildstedets nisje
-  for(const x of [-.47,.47])box(hearth,x,.74,.06,.12,.8,.26,M.stone);
-  box(hearth,0,1.17,.06,1.06,.1,.26,M.stone);
-  // Ved i ildstedet og glør under.
-  for(let i=0;i<4;i++){const l=mesh(hearth,new T.CylinderGeometry(.045,.05,.5,10),mats.pineLog,(i-1.5)*.1,.42+.05*(i%2),.06);l.rotation.set(Math.PI/2,0,deg(70+hash(i,90)*40));}
-  mesh(hearth,new T.BoxGeometry(.5,.02,.2),M.ember,0,.385,.06);
-  const flames=[];
-  for(let i=0;i<7;i++){
-    const f=new T.Mesh(new T.ConeGeometry(.07+.04*hash(i,91),.34+.2*hash(i,92),7,1,true),i%3?M.flame:M.flameCore);
-    f.position.set((hash(i,93)-.5)*.42,.58+.08*hash(i,94),.06+.06*(hash(i,95)-.5));f.userData={y:f.position.y,p:hash(i,96)*6.28,s:.8+.5*hash(i,97)};
-    hearth.add(f);flames.push(f);
-  }
-  const fire=new T.PointLight('#ff9448',0,7.5,1.5);fire.position.set(0,.75,.25);hearth.add(fire);
-  // Vedstabel i nisje ved siden av peisen: bjørk med never, endeved mot rommet.
-  for(let r=0;r<5;r++)for(let k=0;k<4;k++){
-    const rad=.05+.012*hash(r,k+100);
-    const l=mesh(inside,new T.CylinderGeometry(rad,rad,.34,10),mats.birch,R.x0+.19,.1+r*.105,R.z0+1.75+k*.115+(r%2)*.05);l.rotation.z=Math.PI/2;
-    const e=mesh(inside,new T.CircleGeometry(rad,10),mats.endgrain,R.x0+.361,.1+r*.105,R.z0+1.75+k*.115+(r%2)*.05);e.rotation.y=Math.PI/2;e.castShadow=false;
-  }
-  for(const z of [R.z0+1.66,R.z0+2.24])box(inside,R.x0+.2,.33,z,.4,.66,.03,M.frame);
-  box(inside,R.x0+.2,.66,R.z0+1.95,.4,.03,.61,M.frame);
-
-  // Sittegruppe: to lenestoler i samme formspråk som ute, bord med kopper, stort ullteppe.
-  box(inside,-4.25,.038,-.55,3.5,.016,2.7,M.rug).castShadow=false;
-  const a=chair(mats,{seed:5});a.position.set(-5.25,0,-.35);a.rotation.y=deg(70);inside.add(a);
-  const b=chair(mats,{seed:6});b.position.set(-2.95,0,-1.45);b.rotation.y=deg(-28);inside.add(b);
-  const t=sideTable(mats);t.group.position.set(-4.15,0,-1.5);inside.add(t.group);
-  const c1=cup(mats,{height:.086,radius:.039,belly:0,seed:7});c1.position.set(.09,t.top,.05);c1.rotation.y=deg(40);
-  const c2=cup(mats,{height:.078,radius:.042,belly:.06,seed:9});c2.position.set(-.08,t.top,-.06);c2.rotation.y=deg(200);
-  t.group.add(c1,c2);
-  // Pledd over armlenet og en liten stabel bøker på vindusbenken.
-  mesh(inside,new RoundedBoxGeometry(.5,.05,.36,3,.02),M.linen,-3.02,.66,-1.12).rotation.y=deg(-28);
-  for(let i=0;i<3;i++)mesh(inside,new RoundedBoxGeometry(.24-.02*i,.028,.17,2,.004),i%2?M.ceramicDark:M.linen,-2.75,w.y0+.045+i*.03,R.z0+.2).rotation.y=deg(8*i-6);
-  // Skjenk i eik ved terrasseveggen med to dreide vaser og en bordlampe.
-  {const g=new RoundedBoxGeometry(.42,.62,1.5,3,.02);woodUV(g,'z',1/1.1,[.6,.1]);mesh(inside,g,mats.oak,R.x1-.24,.36,-1.55);}
-  box(inside,R.x1-.24,.03,-1.55,.36,.06,1.4,M.frame);
-  const vase=(x,z,h,r,m)=>{const pts=[];for(let i=0;i<=14;i++){const v=i/14;pts.push(new T.Vector2(r*(.55+.6*Math.sin(v*2.6))*(1-.5*sm(v,.7,1)),h*v));}mesh(inside,new T.LatheGeometry(pts,28),m,x,.67,z);};
-  vase(R.x1-.24,-2.05,.34,.085,M.ceramic);vase(R.x1-.26,-1.83,.2,.07,M.ceramicDark);
-  mesh(inside,new T.CylinderGeometry(.05,.07,.2,16),mats.brass,R.x1-.24,.77,-1.1);
-  const shade=mesh(inside,new T.CylinderGeometry(.11,.15,.2,24,1,true),mats.lampShade,R.x1-.24,.97,-1.1);shade.castShadow=false;
-  const table=new T.PointLight('#ffb36b',5,1.8,1.2);table.position.set(R.x1-.3,1.0,-1.1);inside.add(table);
-  // Stålampe bak stolen ved vinduet.
-  mesh(inside,new T.CylinderGeometry(.012,.014,1.45,10),mats.brass,-2.45,.73,-2.05).castShadow=false;
-  mesh(inside,new T.CylinderGeometry(.15,.15,.02,20),mats.brass,-2.45,.04,-2.05);
-  mesh(inside,new T.CylinderGeometry(.15,.21,.26,28,1,true),mats.lampShade,-2.45,1.5,-2.05).castShadow=false;
-  const floor=new T.PointLight('#ffb36b',0,5,1.3);floor.position.set(-2.5,1.42,-1.95);inside.add(floor);
-  // Romlys: holdes kort og svakt når figuren står ute, slik at det ikke farger plagget gjennom veggen.
-  const room=new T.PointLight('#ffa860',6,2.4,1.1);room.position.set(-4.1,1.95,-.6);inside.add(room);
-
-  let level=0;
-  return {
-    setInside(e){
-      level=sm(e,.25,.85);
-      room.intensity=T.MathUtils.lerp(6,13,level);room.distance=T.MathUtils.lerp(2.4,9,level);
-      floor.intensity=9*level;table.distance=T.MathUtils.lerp(1.8,4,level);
-    },
-    // Ilden følger tidslinjen: samme tidspunkt gir samme flamme.
-    setTime(time){
-      const flick=.82+.1*Math.sin(time*9.1)+.08*Math.sin(time*14.7+1.3);
-      fire.intensity=(1.2+15*level)*flick;
-      for(const f of flames){const u=f.userData,k=.75+.35*Math.sin(time*7*u.s+u.p);f.scale.set(1,k,1);f.position.y=u.y+.08*k;f.rotation.y=time*u.s;}
-    },
-  };
-}
 
 // ---------------------------------------------------------------- holme med naust, brygge og båt
 export function addJettyAndBoat(group,mats,c){
