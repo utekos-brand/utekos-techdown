@@ -12,18 +12,21 @@ import {createHoodPerformance} from './hood.js';
 import {createZipperMacro} from './zipper-macro.js';
 import {createZipperCallout} from './zipper-callout.js';
 import {createClipVoice} from './clip-voice.js';
+import {createAudioBus} from './audio-bus.js';
+import {createAudioTracks} from './audio-tracks.js';
+import {createDepthOfField, zoomFactor} from './lens.js';
 import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
 import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
-for (const id of ['environment','look','shot','format','framing','figure','duration']) {
+for (const id of ['environment','look','shot','format','framing','figure','duration','zoom-move','zoom-amount','blur']) {
   if ([...$(id).options].some(o=>!o.disabled && o.value===query.get(id))) $(id).value=query.get(id);
 }
 $('spin').checked=query.get('spin')==='1';
 $('uhd').checked=query.get('uhd')==='1';
-for(const id of ['period','angle','orbit','distance','place','depth','aim-height']){
+for(const id of ['period','angle','orbit','distance','place','depth','aim-height','blur-power']){
   if(query.has(id) && Number.isFinite(Number(query.get(id)))) $(id).value=query.get(id);
 }
 const canvas=$('c'), status=$('status');
@@ -102,9 +105,17 @@ function schedule(){
 }
 let timeline,hood,contact,time=0,start=null,raf=0,recorder,downloadUrl;
 let macro, callout, alignZippers, savedControls, playRequest=0;
-const voice=createClipVoice('./assets/dual-v-zip-nb.wav');
+const bus=createAudioBus();
+const voice=createClipVoice('./assets/dual-v-zip-nb.wav',{bus});
+const tracks=createAudioTracks({bus,onStatus:text=>{status.textContent=text;}});
+const dof=createDepthOfField(renderer,scene,camera);
+function syncZoomPreset(){
+  const preset=$('zoom-preset'), match=[...preset.options].find(o=>!o.disabled && o.value===$('distance').value);
+  preset.value=match?match.value:'custom';
+}
+$('zoom-preset').addEventListener('input',e=>{if(e.target.value!=='custom')$('distance').value=e.target.value;});
 const isDetailShot=()=>$('shot').value==='zipper';
-const detailSettings={environment:'studio',look:'macro',duration:String(106/30),framing:'macro',angle:'0',orbit:'0',distance:'100','aim-height':'0',place:'0',depth:'0',spin:false};
+const detailSettings={environment:'studio',look:'macro',duration:String(106/30),framing:'macro',angle:'0',orbit:'0',distance:'100','aim-height':'0',place:'0',depth:'0',spin:false,'zoom-preset':'100','zoom-move':'none',blur:'off','blur-power':'100'};
 function syncDetailControls(){
   const active=isDetailShot();
   if(active===Boolean(savedControls))return;
@@ -120,6 +131,9 @@ function syncDetailControls(){
 }
 async function setScene() {
   syncDetailControls();
+  syncZoomPreset();
+  $('blur-power').disabled=$('blur').value==='off' || isDetailShot();
+  document.querySelector('output[for="blur-power"]').value=$('blur-power').value+' %';
   const scale=$('uhd').checked?2:1;
   const [width,height]=dimensions[$('format').value].map(n=>n*scale);
   for(const option of $('format').options){
@@ -134,6 +148,7 @@ async function setScene() {
   window.TOTAL=duration;$('time').max=duration;
   syncSpin();
   if(canvas.width!==width || canvas.height!==height) renderer.setSize(width,height,false);
+  dof.setSize(width,height);
   camera.aspect=width/height;camera.updateProjectionMatrix();
   const id=$('environment').value;
   if(settingId!==id){
@@ -197,7 +212,8 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   const aimX=follow*mount.position.x, aimZ=follow*mount.position.z;
   // Keep both elbows inside the portrait frame during the two-handed hood lift.
   const upperDistance=Math.max(2.47,.94/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*camera.aspect));
-  const distance=Math.max(.28,({whole:4.85,upper:upperDistance,detail:1.26}[framing])*$('distance').valueAsNumber/100);
+  const zoom=zoomFactor($('zoom-move').value,+$('zoom-amount').value/100,p);
+  const distance=Math.max(.28,({whole:4.85,upper:upperDistance,detail:1.26}[framing])*$('distance').valueAsNumber/100*zoom);
   const orbit=T.MathUtils.degToRad(+$('orbit').value);
   const target=new T.Vector3(aimX,aimY,aimZ);
   const offset=new T.Vector3(distance*Math.sin(orbit),.07,distance*Math.cos(orbit));
@@ -213,7 +229,7 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   camera.lookAt(target);
   lights.update({environment:$('environment').value,progress:p,x:mount.position.x,z:mount.position.z});
   activeSet?.userData.setTime?.(time);
-  renderer.render(scene,camera);
+  dof.render({preset:$('blur').value,power:$('blur-power').valueAsNumber/100,progress:p,focus:camera.position.distanceTo(target)});
   $('time').value=time;
 }
 const mannequinMaterials=new Map();
@@ -230,7 +246,7 @@ function setFigure() {
 }
 function endPlayback(){
   playRequest++;
-  voice.stop();
+  voice.stop();tracks.stop();
   start=null;$('play').textContent='Spill av';
   if(recorder?.state==='recording') recorder.stop();
 }
@@ -249,33 +265,36 @@ async function playOrPause(){
   if(start!==null){endPlayback();return;}
   const from=time>=duration?0:time, request=++playRequest;
   try{
-    if(isDetailShot()){
-      await voice.prepare();
+    const narrated=isDetailShot();
+    if(narrated || tracks.count){
+      await Promise.all([narrated?voice.prepare():null,tracks.prepare()]);
       if(request!==playRequest)return;
-      voice.play(from);
+      if(narrated)voice.play(from);
+      tracks.play(from);
     }
     playback(from);
   }catch(e){status.textContent='Avspilling kunne ikke starte. '+e.message;}
 }
 async function record(){
   endPlayback(); renderAt(0,spinAngle);
-  const narrated=isDetailShot(), request=playRequest;
+  const narrated=isDetailShot(), withSound=narrated || tracks.count>0, request=playRequest;
   let stream;
   try{
-    if(narrated){
-      await voice.prepare();
+    if(withSound){
+      await Promise.all([narrated?voice.prepare():null,tracks.prepare()]);
       if(request!==playRequest)return;
     }
     stream=canvas.captureStream(30);
     if(narrated)voice.play(0,{stream});
-    const types=narrated?['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/mp4']:['video/mp4;codecs=avc1.42001E','video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'];
+    if(tracks.count)tracks.play(0,{stream});
+    const types=withSound?['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/mp4']:['video/mp4;codecs=avc1.42001E','video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'];
     const mime=types.find(type=>MediaRecorder.isTypeSupported(type));
     recorder=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:$('uhd').checked?50000000:16000000});
     const chunks=[],filename='techdown-'+$('environment').value+'-'+$('shot').value;
     recorder.ondataavailable=e=>{if(e.data.size) chunks.push(e.data);};
     recorder.onstop=()=>{
       stream.getTracks().forEach(t=>t.stop());
-      $('settings').disabled=$('clips').disabled=false;
+      $('settings').disabled=$('clips').disabled=$('audio').disabled=false;
       if(!chunks.length){status.textContent='Opptaket mangler videodata. Prøv igjen.';return;}
       const type=recorder.mimeType, link=$('download');
       if(downloadUrl) URL.revokeObjectURL(downloadUrl);
@@ -283,9 +302,9 @@ async function record(){
       link.href=downloadUrl;link.download=filename+(type.includes('mp4')?'.mp4':'.webm');
       link.hidden=false;status.textContent='Klippet er klart.';
     };
-    recorder.start();$('settings').disabled=$('clips').disabled=true;
+    recorder.start();$('settings').disabled=$('clips').disabled=$('audio').disabled=true;
     status.textContent='Tar opp '+duration+' sekunder …';playback(0);
-  }catch(e){voice.stop();stream?.getTracks().forEach(t=>t.stop());status.textContent='Opptak kunne ikke starte. '+e.message;}
+  }catch(e){voice.stop();tracks.stop();stream?.getTracks().forEach(t=>t.stop());status.textContent='Opptak kunne ikke starte. '+e.message;}
 }
 window.TOTAL=duration;
 window.ready=(async()=>{
