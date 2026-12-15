@@ -1,39 +1,35 @@
-import {Vector3, Quaternion, Float32BufferAttribute, MathUtils, Matrix4, Object3D} from 'three';
+import {Vector3, Quaternion, Float32BufferAttribute, MathUtils, Matrix4, Object3D, DoubleSide} from 'three';
 import {prepareShoulders} from './shoulder.js';
 
-// Hetta av: hetta rulles bakover rundt en hengsel ved bakre kragesøm, over issen og ned på ryggen.
-// Uten hode i seg faller den sammen til et flatt dobbelt lag som ligger på øvre del av ryggen.
-const HINGE_Y=1.705, HINGE_Z=-.105, FOLD=2.45;
+// Hetta av (referanse IMG_3334–3338): hendene skyver hetta opp og bakover fra tinningene, så slipper de.
+// Uten hode i seg faller hetta sammen og blir liggende som en myk bylt i nakken: issen henger ned mot
+// ryggen, ytterstoffet vender ut og åpningen med foret ligger inn mot nakken. Første halvdel er en
+// vipp bakover rundt kragesømmen; andre halvdel glir over i den sammenfalte bylten.
+const HINGE_Y=1.705, HINGE_Z=-.105, TILT=1.40, DEPTH=.24;
 const HEAD={y:1.862,z:.018,rx:.089,ry:.166,rz:.105};
+const backAt=y=>-.118-.040*MathUtils.smoothstep(HINGE_Y-y,0,.32);
+const tilted=new Vector3(), dropped=new Vector3();
 function foldPoint(v,amount) {
   if(amount<=0)return v;
-  const height=v.y-HINGE_Y;
+  const height=v.y-HINGE_Y, depth=v.z-HINGE_Z;
   const weight=MathUtils.smoothstep(height,-.012,.11);
   if(weight<=0)return v;
-  const front=MathUtils.clamp((v.z-HINGE_Z)/.30,0,1);          // 0 = bakpanelet, 1 = åpningen foran
-  // Tomt for hode: åpningen faller mot bakpanelet og bredden legger seg litt ut.
-  const flat=1-.62*amount*MathUtils.smoothstep(amount,.35,1);
-  let depth=(v.z-HINGE_Z)*(1-(1-flat)*weight);
-  v.x*=1+.10*amount*weight;
-  // Rulles mer jo lenger opp mot issen punktet ligger, så stoffet bøyer seg i en bue i stedet for å knekke.
-  const theta=amount*FOLD*weight*(.82+.18*MathUtils.smoothstep(height,.05,.32));
-  // Løft fra hodet midt i bevegelsen (hendene holder kanten ut og opp).
-  const reach=1+.20*Math.sin(Math.PI*amount)*weight;
+  // Vippet bakover: mer jo lenger opp mot issen, så stoffet bøyer seg i en bue.
+  const lift=MathUtils.smoothstep(amount,0,.55);
+  const theta=TILT*lift*weight*(.85+.15*MathUtils.smoothstep(height,.05,.32));
+  const reach=1+.18*Math.sin(Math.PI*lift)*weight;
   const h=height*reach, d=depth*reach;
-  v.y=HINGE_Y+h*Math.cos(theta)+d*Math.sin(theta);
-  v.z=HINGE_Z+d*Math.cos(theta)-h*Math.sin(theta);
+  tilted.set(v.x*(1+.04*lift*weight),HINGE_Y+h*Math.cos(theta)+d*Math.sin(theta),HINGE_Z+d*Math.cos(theta)-h*Math.sin(theta));
+  // Sammenfalt bylt: issen ned, bakpanelet ytterst, åpningen inn mot nakken.
+  const y=HINGE_Y+.055-height*.55;
+  dropped.set(v.x*1.06,y,backAt(y)-.012-.28*Math.max(0,DEPTH-depth));
+  const fall=MathUtils.smoothstep(amount,.45,1)*weight;
+  v.copy(tilted).lerp(dropped,fall);
   // Hold stoffet utenfor hodet hele veien.
-  const x=v.x/HEAD.rx,y=(v.y-HEAD.y)/HEAD.ry,z=(v.z-HEAD.z)/HEAD.rz,r=Math.hypot(x,y,z);
+  const x=v.x/HEAD.rx,yy=(v.y-HEAD.y)/HEAD.ry,z=(v.z-HEAD.z)/HEAD.rz,r=Math.hypot(x,yy,z);
   if(r>0 && r<1.08){
     const push=(1.08/r-1)*weight;
     v.x+=push*v.x;v.y+=push*(v.y-HEAD.y);v.z+=push*(v.z-HEAD.z);
-  }
-  // Når hetta er nede, ligger den flatt på ryggen: bakpanelet mot jakka, åpningen ytterst.
-  if(amount>.45){
-    const below=HINGE_Y-v.y;
-    const back=-.118-.040*MathUtils.smoothstep(below,0,.32);
-    const lie=MathUtils.smoothstep(amount,.45,1)*weight;
-    v.z+=(back-.010-.030*front-v.z)*lie;
   }
   return v;
 }
@@ -49,6 +45,8 @@ function createHood(model) {
     if (!/hood/i.test(source?.userData.source_object || mesh.name)) return;
     const geometry = mesh.geometry.clone();
     mesh.geometry = geometry;
+    // Den sammenfalte bylten er speilvendt, så begge sider av stoffet må tegnes.
+    mesh.material = Array.isArray(mesh.material) ? mesh.material.map(m=>{const c=m.clone();c.side=DoubleSide;return c;}) : Object.assign(mesh.material.clone(),{side:DoubleSide});
     const attribute = geometry.attributes.position;
     const rest = Array.from({length:attribute.count}, (_, i) => new Vector3().fromBufferAttribute(attribute,i));
     const matrix = mesh.matrixWorld.clone();

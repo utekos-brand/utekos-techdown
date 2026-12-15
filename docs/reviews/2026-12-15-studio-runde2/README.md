@@ -18,3 +18,9 @@ Eiers tilbakemelding 15.12 kl. 08.50 (via prosjektets koordinator): hette av/på
 - Ikke publisert. Merge = publisering, krever eiers ja.
 
 Tester: `npm test` 55/55, ruff grønn.
+
+## Hette, versjon 2 (etter eiers videoer IMG_3334–3338)
+
+- `hette-av-v2.jpg` og `hette-paa-v2.jpg`: forfra (øverst) og fra siden (nederst) gjennom bevegelsen.
+- `hette-av-bakfra-v2.jpg`: hetta nede sett bakfra. Ytterstoffet vender ut; foret er ikke lenger synlig.
+- Grense: siden hetta ikke har tøysimulering, glir den over fra vippet bakover til sammenfalt bylt i andre halvdel av bevegelsen.
