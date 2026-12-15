@@ -3,6 +3,7 @@ import {finish,box,batch} from './set-materials.js';
 import {addFjord} from './fjord.js';
 import {addLodge} from './lodge.js';
 import {addJulestue} from './julestue.js';
+import {addJulestueGifts} from './julestue-gaver.js';
 import {addCaravanPitch} from './caravan.js';
 import {campsite} from './evening.js';
 
@@ -92,7 +93,8 @@ export function createSetting(name,{orbit=false,waterfront=false}={}){
     const group=new T.Group();addLodge(group);return batch(group);
   }
   if(name==='julestue'){
-    const group=new T.Group();addJulestue(group);return batch(group);
+    // Gavene er komprimerte GLB-er og legges til etter sammenslåingen av rommet.
+    const group=new T.Group();addJulestue(group);return addJulestueGifts(batch(group));
   }
   throw new Error('Ukjent studiomiljø: '+name);
 }
