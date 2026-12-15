@@ -22,7 +22,7 @@ import {finishGarment} from '../garment-trim.mjs';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
-for (const id of ['environment','look','shot','format','framing','figure','duration','zoom-move','zoom-amount','blur']) {
+for (const id of ['environment','look','shot','format','framing','figure','duration','zoom-move','zoom-amount','blur','inside']) {
   if ([...$(id).options].some(o=>!o.disabled && o.value===query.get(id))) $(id).value=query.get(id);
 }
 $('spin').checked=query.get('spin')==='1';
@@ -53,6 +53,7 @@ async function setEnvironment(id) {
   scene.environment=studioReflection;
   scene.background=new T.Color({studio:'#000000',camp:'#98b5c8',lodge:'#322c24',winter:'#9eafbf',julestue:'#07110c',hytteterrasse:'#7d8aa3'}[id]);
   contact.visible=id!=='studio';
+  $('inside-row').hidden=id!=='hytteterrasse';
   const credit=$('credit');
   credit.hidden=!['winter','camp'].includes(id);
   credit.innerHTML=id==='winter'?'Skogfoto og terrassedekke fra <a href="https://polyhaven.com/a/snowy_forest_path_01">Poly Haven</a>.':id==='camp'?'Terreng © Kartverket via Mapzen · bearbeidet · <a href="https://creativecommons.org/licenses/by/4.0/deed.no">CC BY 4.0</a>.':'';

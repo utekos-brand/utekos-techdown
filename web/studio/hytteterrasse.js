@@ -12,6 +12,7 @@ import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {hash,noise,material,mesh,box,batch} from './set-materials.js';
+import {addInterior,addJettyAndBoat,addVan,ROOM,PAD,INSIDE_X} from './hytte-detaljer.js';
 
 export const WALL=-1.52;        // hytteveggens ytterflate
 export const EDGE=1.92;         // terrassens ytterkant mot høyre
@@ -239,11 +240,17 @@ function addCabin(group,mats,lights){
   box(group,W-.14,EAVE/2,(DOOR.z1+BACK)/2,.24,EAVE+.4,BACK-DOOR.z1,mats.wallCore);
   box(group,W-.14,(DOOR.h+EAVE+.4)/2+.04,(DOOR.z0+DOOR.z1)/2,.24,EAVE+.4-DOOR.h,DOOR.z1-DOOR.z0,mats.wallCore);
   // Hjørnet: veggen svinger inn mot gavlen, med hjørnekasse.
-  box(group,W-2.6,EAVE/2,CORNER-.12,5.2,EAVE+.4,.24,mats.wallCore);
+  // Gavlen mot vannet har et panoramavindu (ROOM.win); veggen bygges rundt åpningen.
+  {const Gz=CORNER-.12,x0=W-5.4,x1=W,wn=ROOM.win,top=EAVE+.2,bot=-.2;
+    box(group,(x0+wn.x0)/2,EAVE/2,Gz,wn.x0-x0,EAVE+.4,.24,mats.wallCore);
+    box(group,(wn.x1+x1)/2,EAVE/2,Gz,x1-wn.x1,EAVE+.4,.24,mats.wallCore);
+    box(group,(wn.x0+wn.x1)/2,(bot+wn.y0)/2,Gz,wn.x1-wn.x0,wn.y0-bot,.24,mats.wallCore);
+    box(group,(wn.x0+wn.x1)/2,(wn.y1+top)/2,Gz,wn.x1-wn.x0,top-wn.y1,.24,mats.wallCore);}
   const gable=[];
   for(let i=0;i<16;i++){
     const g=new T.BoxGeometry(.19,EAVE+.2,.022);woodUV(g,'y',1/1.3,[hash(i,30)*4,hash(30,i)*5]);
-    g.translate(W-.12-i*.195,(EAVE+.2)/2-.03,CORNER-.001);gable.push(g);
+    const gx=W-.12-i*.195;if(gx>ROOM.win.x0-.1 && gx<ROOM.win.x1+.1)continue;
+    g.translate(gx,(EAVE+.2)/2-.03,CORNER-.001);gable.push(g);
   }
   mesh(group,mergeGeometries(gable),mats.clad);
   box(group,W+.012,(EAVE+.2)/2-.03,CORNER+.03,.05,EAVE+.2,.1,mats.clad);
@@ -304,31 +311,11 @@ function addCabin(group,mats,lights){
   const moving=leaf(D.z0+D.open,W+.035);
   // Håndtak på fløyens forkant: stående stang i børstet stål med to fester.
   const hz=D.z0+D.open+.035;
-  mesh(group,new T.CylinderGeometry(.011,.011,.38,14),mats.steel,W+.11,1.02,hz);
+  mesh(moving.leafG,new T.CylinderGeometry(.011,.011,.38,14),mats.steel,W+.11,1.02,hz);
   for(const y of [.86,1.18]){
-    const arm=mesh(group,new T.CylinderGeometry(.007,.007,.05,10),mats.steel,W+.085,y,hz);arm.rotation.z=Math.PI/2;
+    const arm=mesh(moving.leafG,new T.CylinderGeometry(.007,.007,.05,10),mats.steel,W+.085,y,hz);arm.rotation.z=Math.PI/2;
   }
-  // ---- innsiden: varm stue i panel, gulv, lampe og et teppe
-  const inside=new T.Group();group.add(inside);
-  const roomX0=W-4.6,roomX1=W-.26;
-  const floorG=new T.PlaneGeometry(roomX1-roomX0,6);floorG.rotateX(-Math.PI/2);woodUV(floorG,'z',1/1.2,[.2,.6]);
-  mesh(inside,floorG,mats.insideFloor,(roomX0+roomX1)/2,.03,.9).castShadow=false;
-  const backG=new T.PlaneGeometry(6,2.6);backG.rotateY(Math.PI/2);woodUV(backG,'y',1/1.2,[.1,.3]);
-  mesh(inside,backG,mats.pine,roomX0,1.3,.9);
-  const sideG=new T.PlaneGeometry(roomX1-roomX0,2.6);woodUV(sideG,'y',1/1.2,[.5,.2]);
-  mesh(inside,sideG,mats.pine,(roomX0+roomX1)/2,1.3,-2.1);
-  const sideG2=sideG.clone();sideG2.rotateY(Math.PI);mesh(inside,sideG2,mats.pine,(roomX0+roomX1)/2,1.3,3.9);
-  const ceil=new T.PlaneGeometry(roomX1-roomX0,6);ceil.rotateX(Math.PI/2);mesh(inside,ceil,mats.pine,(roomX0+roomX1)/2,2.5,.9);
-  // Teppe i ull, en sofaarm med pledd og en lav lampe i hjørnet: nok til å forstå stuen.
-  box(inside,W-1.6,.036,-.4,1.8,.012,1.4,mats.rug).castShadow=false;
-  const sofa=new RoundedBoxGeometry(.9,.62,.24,3,.08);
-  mesh(inside,sofa,mats.wool,W-2.6,.31,-1.85);
-  mesh(inside,new RoundedBoxGeometry(.9,.42,.8,3,.1),mats.wool,W-2.6,.21,-1.35);
-  // Lampen står like innenfor, synlig gjennom glipen.
-  const lampPost=mesh(inside,new T.CylinderGeometry(.012,.014,1.25,10),mats.brass,W-.85,.63,-1.75);lampPost.castShadow=false;
-  const shade=mesh(inside,new T.CylinderGeometry(.16,.22,.26,28,1,true),mats.lampShade,W-.85,1.33,-1.75);shade.material.side=T.DoubleSide;
-  const bulb=new T.PointLight('#ffb36b',5,1.6,1.2);bulb.position.set(W-.85,1.28,-1.75);inside.add(bulb);
-  const room=new T.PointLight('#ffa860',6,2.4,1.1);room.position.set(W-2.6,1.9,-.6);inside.add(room);
+  lights.leaf=moving.leafG;
 
   // Varmt lys gjennom åpningen: et skrått, smalt felt over bordene. Karmen og fløyen former
   // feltet i skyggekartet. Fargen er varm, men styrken holder fargestikket lokalt.
@@ -554,7 +541,14 @@ export function terrainHeight(x,z){
   let h=fall+dome*(.35+.65*T.MathUtils.smoothstep(s,0,6))+back;
   // Under dekket og foran hytta ligger berget minst 30 cm under terrassebordene.
   const under=T.MathUtils.smoothstep(x,WALL-1.5,WALL-.3)*(1-T.MathUtils.smoothstep(x,EDGE-.1,EDGE+.5))*T.MathUtils.smoothstep(z,FRONT-.5,FRONT+.1);
-  return T.MathUtils.lerp(h,Math.min(h,-.34-.12*noise(x*.8,z*.8)),under);
+  h=T.MathUtils.lerp(h,Math.min(h,-.34-.12*noise(x*.8,z*.8)),under);
+  // Under hytta ligger grunnen under gulvet, og utenfor gavlen faller berget bort fra vinduet.
+  const sm=T.MathUtils.smoothstep;
+  const house=sm(x,ROOM.x0-2.5,ROOM.x0-.6)*(1-sm(x,WALL-.4,WALL+.2))*sm(z,CORNER-9,CORNER-.6);
+  h=T.MathUtils.lerp(h,Math.min(h,-.5-.1*(CORNER-z>0?Math.min(CORNER-z,9):0)),house);
+  // Oppbygd grusplass for bobilen nedenfor terrassen.
+  const pad=sm(x,PAD.x0-1.6,PAD.x0)*(1-sm(x,PAD.x1,PAD.x1+1.8))*sm(z,PAD.z0-1.8,PAD.z0)*(1-sm(z,PAD.z1,PAD.z1+1.6));
+  return T.MathUtils.lerp(h,PAD.y,pad);
 }
 // Komprimerer avstand radielt fra standardøyet slik at fjerne former holder vinkelen innenfor kameraets
 // rekkevidde (far = 150). Nært (< 28 m) er uendret og gir ekte parallakse.
@@ -606,6 +600,7 @@ function addLand(group,mats){
     const x=-6+hash(i,61)*30,z=-26+hash(i,62)*30;
     if(x<EDGE+.15 && z>FRONT-.15 && x>WALL-.3)continue;
     if(x<WALL-.5 && z>CORNER-.2)continue;
+    if(x>PAD.x0-.3 && x<PAD.x1+.3 && z>PAD.z0-.3 && z<PAD.z1+.3)continue;
     const veg=noise(x*.35+7,z*.35)*.7+noise(x*1.7,z*1.7)*.3;
     const s=(x-EDGE)*.62-(z-FRONT)*.78;
     if(veg<.46 || s>30)continue;
@@ -620,7 +615,7 @@ function addLand(group,mats){
   heather.count=n;heather.receiveShadow=true;group.add(heather);
 
   // Vindformede furuer: få, ulike, plassert lavere i hellingen slik at kronene ikke ligger foran lysstripen.
-  const pines=[[8.6,-8.6,6.8,.9],[11.5,-19,9.6,.5],[16,-12,10.5,-.5],[7.8,-27,9.2,.35],[19,-6.5,7.2,1.2],[-6.5,-13.5,10,-.25],[24,-18,11,.1]];
+  const pines=[[12.6,-9.6,6.8,.9],[11.5,-19,9.6,.5],[16,-12,10.5,-.5],[7.8,-27,9.2,.35],[19,-6.5,7.2,1.2],[-6.5,-13.5,10,-.25],[24,-18,11,.1]];
   pines.forEach(([x,z,h,lean],i)=>addPine(group,mats,x,terrainHeight(x,z)-.05,z,h,lean,i));
 
   // Vannet og fjerne åser: vinkler beholdes via komprimering.
@@ -885,6 +880,10 @@ export function hytteterrasse(renderer){
     batch(piece);
   }
   addLand(group,mats);
+  const ctx={T,WALL,EDGE,FRONT,BACK,CORNER,EAVE,DOOR,LAKE,EYE,chair,sideTable,cup,thermos,compress,terrainHeight,woodUV,tint,deg};
+  const interior=addInterior(group,mats,ctx);
+  addJettyAndBoat(group,mats,ctx);
+  addVan(group,mats,ctx);
   const sky=new T.Mesh(new T.SphereGeometry(146,64,32),skyMaterial());
   sky.position.copy(EYE);sky.castShadow=sky.receiveShadow=false;sky.renderOrder=-10;group.add(sky);
 
@@ -909,25 +908,42 @@ export function hytteterrasse(renderer){
   // studioets origo) og møblene samles tettere i de smalere formatene. Verdiene er i settets meter.
   // [settforskyvning x, ledig stol x,z,rot, vår stol x,z,rot, bord x,z]
   const LAYOUT={
-    wide:  {set:0,  free:[.86,-.42,118], ours:[1.5,2.65,195],  table:[1.08,1.36]},
+    wide:  {set:0,  free:[1.25,-.3,112], ours:[1.5,2.65,195],  table:[1.3,1.5]},
     tall:  {set:.9, free:[-.08,-.62,112],ours:[.05,3.0,190],   table:[-.2,.62]},
     square:{set:.34,free:[.5,-.55,116],  ours:[1.1,2.7,192],   table:[.46,.92]},
   };
   const canvas=renderer?.domElement || document.getElementById('c');
   let lastLayout;
-  function applyLayout(){
+  // «Gå inn i hytta»: 0 = ute på terrassen, 1 = inne i stua. Settet glir sideveis slik at figuren
+  // (som står fast i studioets origo) går gjennom skyvedøra. Kan knyttes til tidslinjen.
+  function insideAt(t){
+    const v=document.getElementById('inside')?.value || '0';
+    const p=T.MathUtils.clamp(t/(window.TOTAL||8),0,1),ease=p*p*(3-2*p);
+    return v==='in'?ease:v==='out'?1-ease:T.MathUtils.clamp(+v/100,0,1);
+  }
+  let lastInside=-1;
+  function applyLayout(t=0){
     const aspect=canvas.width/canvas.height;
     const key=aspect<.9?'tall':aspect<1.2?'square':'wide';
+    const e=insideAt(t);
+    if(e!==lastInside || key!==lastLayout){
+      lastInside=e;
+      group.position.x=T.MathUtils.lerp(LAYOUT[key].set,INSIDE_X,e);
+      lights.leaf.position.z=(1.16-DOOR.open)*T.MathUtils.smoothstep(e,0,.3);
+      interior.setInside(e);
+      lights.spill.intensity=26*(1-.6*e);
+      skyLight.intensity=1.35*(1-.5*e);dusk.intensity=.55*(1-.8*e);
+      group.updateMatrixWorld(true);
+    }
     if(key===lastLayout)return;lastLayout=key;
     const L=LAYOUT[key];
-    group.position.x=L.set;
     free.position.set(L.free[0],0,L.free[1]);free.rotation.y=deg(L.free[2]);
     ours.position.set(L.ours[0],0,L.ours[1]);ours.rotation.y=deg(L.ours[2]);
     table.group.position.set(L.table[0],0,L.table[1]);
     group.updateMatrixWorld(true);
   }
   group.userData.layout=LAYOUT;
-  group.userData.setTime=t=>{applyLayout();mats.water.uniforms.moment.value=t;};
+  group.userData.setTime=t=>{applyLayout(t);interior.setTime(t);mats.water.uniforms.moment.value=t;};
   // Gråmodell for komposisjonsvalg: ?gramodell=1 bytter alle flater til nøytral grå.
   if(new URLSearchParams(location.search).get('gramodell')==='1'){
     const grey=new T.MeshStandardMaterial({color:'#9a9a9a',roughness:.9});
@@ -935,9 +951,10 @@ export function hytteterrasse(renderer){
   }
   // Flater som deler et materiale med vertex-farger får hvit farge, så batch() kan slå dem sammen.
   group.traverse(o=>{if(o.isMesh && o.material.vertexColors && !o.geometry.attributes.color)tint(o.geometry,new T.Color(1,1,1));});
+  lights.leaf.removeFromParent();
   batch(group);
-  // Møblene holdes utenfor sammenslåingen slik at de kan flyttes per format.
-  group.add(props);
+  // Møblene og skyvefløyen holdes utenfor sammenslåingen slik at de kan flyttes.
+  group.add(props,lights.leaf);
   if(new URLSearchParams(location.search).get('gramodell')==='1'){
     const grey=new T.MeshStandardMaterial({color:'#9a9a9a',roughness:.9});
     props.traverse(o=>{if(o.isMesh && !o.material.transparent)o.material=grey;});
