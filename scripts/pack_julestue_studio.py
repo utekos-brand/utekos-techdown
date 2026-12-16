@@ -315,6 +315,23 @@ for name in ("JM_Tre_Kvist", "JM_Krans_Kvist", "JM_Skjenk_Kvist"):
     e = np.load(RAA / f"{name}.npz")
     for k in inst:
         inst[k].append(e[k])
+    if name == "JM_Tre_Kvist":
+        # Fyldigere gran: 60 % av kvistene får en tvilling, dreid rundt kvistaksen og flyttet litt langs den,
+        # så greinene ikke skinner gjennom mellom duskene.
+        gr = np.random.default_rng(11)
+        sel = np.flatnonzero(gr.random(len(e["pos"])) < 0.6)
+        a_, u_, s_ = e["a"][sel], e["u"][sel], e["s"][sel]
+        ang = gr.uniform(0.45, 0.9, len(sel)) * np.where(gr.random(len(sel)) < 0.5, -1, 1)
+        ca, sa = np.cos(ang)[:, None], np.sin(ang)[:, None]
+        sc = e["scale"][sel] * gr.uniform(0.8, 0.98, len(sel))
+        shift = gr.uniform(-0.6, 0.6, len(sel))[:, None] * CH * e["scale"][sel][:, None]
+        inst["pos"].append(e["pos"][sel] + a_ * shift + u_ * 0.004 * gr.uniform(-1, 1, (len(sel), 1)))
+        inst["a"].append(a_)
+        inst["u"].append(u_ * ca + s_ * sa)
+        inst["s"].append(s_ * ca - u_ * sa)
+        inst["scale"].append(sc)
+        inst["var"].append(e["var"][sel])
+        inst["irr"].append(e["irr"][sel] * 0.92)   # tvillingene sitter litt inne i duskene
 inst = {k: np.concatenate(v) for k, v in inst.items()}
 order = np.argsort(inst["var"], kind="stable")
 inst = {k: v[order] for k, v in inst.items()}
