@@ -252,7 +252,7 @@ export function createSofaPerformance(model, timeline, hood) {
       for (const [i, arm] of arms.entries()) {
         const weight = Math.max(loosen, rest);
         if (weight <= 0) continue;
-        for (const node of [arm.upper, arm.lower, arm.hand, ...arm.twists, ...arm.badge, ...arm.fingers]) save(node);
+        for (const node of [arm.upper, arm.lower, arm.hand, arm.thumbBase, ...arm.twists, ...arm.badge, ...arm.fingers, ...arm.pinch.flatMap(d => d.joints)]) save(node);
         let goal, direction;
         if (rest >= loosen) {
           const opening = openings[i]();
