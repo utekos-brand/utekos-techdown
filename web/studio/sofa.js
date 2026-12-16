@@ -1,4 +1,4 @@
-import {Vector3, Quaternion, MathUtils, Matrix4, BufferAttribute} from 'three';
+import {Vector3, Quaternion, MathUtils} from 'three';
 import {createSeatPose} from './seat.js';
 import {armFor, solveArm} from './hood.js';
 
@@ -57,94 +57,96 @@ function openingAnchor(model, sourceName) {
 }
 
 
-// Plagget er under hoftene skinnet til bekkenet og lårene (ca. 60/20/20), ikke til leggene, så det
-// står som et skjørt når figuren setter seg. Mens sofasekvensen spilles, vektes nedre del om til
-// lår og legg på hver side, slik at posen følger beina; midtsømmen deles likt. Originalvektene
-// legges tilbake for alle andre klipp.
-const NOT_LEGS = /sleeve|cuff|muff|^Sleeve stitch|^Muff|^04 \||^Hood/i;
+// Ett lukket plagg rundt begge bein. I R13 flyttes stoffet opptil 25 cm når
+// snoren strammes. Bruk høyden ETTER formnøklene for å finne kneet, også
+// for sømmer, baklomme og løpegang. Ikke bind disse til hvert sitt bein.
+const LOWER = /^(01 \||10 \||Body seam|Bottom drawcord|Hem lining)/;
 
-function createLegSkin(model, timeline) {
-  let meshes = null;
-  // Hvor mye hvert punkt skal følge låret og leggen regnes ut én gang, i oppfestet modus (bilde 520) med figuren
-  // i hvilestilling, i modellens eget rom. Selve vektene bygges oppå de vektene plagget har i øyeblikket, siden
-  // skuldrene (shoulder.js) bytter vekter når hetta tas av og på.
-  function prepare() {
-    if (meshes) return;
-    meshes = [];
-    timeline.seek(400 / 24);   // fullengde: posen henger da ned forbi knærne, så punktene under kneet følger leggen
-    model.updateWorldMatrix(true, true);
-    const toModel = new Matrix4().copy(model.matrixWorld).invert();
-    const at = name => model.getObjectByName(name).getWorldPosition(new Vector3()).applyMatrix4(toModel);
-    const thighL = at('thigh_l'), thighR = at('thigh_r');
-    const hip = thighL.clone().add(thighR).multiplyScalar(.5);
-    const knee = (at('calf_l').y + at('calf_r').y) / 2;
-    const left = Math.sign(thighL.x - thighR.x) || 1;
-    const v = new Vector3();
-    model.traverse(mesh => {
-      if (!mesh.isSkinnedMesh) return;
-      let node = mesh;
-      while (node && !node.userData.source_object) node = node.parent;
-      const name = node?.userData.source_object || mesh.name;
-      if (/^Mannekeng/.test(name) || NOT_LEGS.test(name)) return;
-      const bones = mesh.skeleton.bones, idx = n => bones.findIndex(b => b.name === n);
-      const ids = [idx('thigh_l'), idx('calf_l'), idx('thigh_r'), idx('calf_r')];
-      if (ids.some(i => i < 0)) return;
-      const toWorld = new Matrix4().multiplyMatrices(toModel, mesh.matrixWorld);
-      const count = mesh.geometry.attributes.position.count;
-      const factor = new Float32Array(count * 5); // f, lår v, legg v, lår h, legg h
-      let changed = 0;
-      for (let i = 0; i < count; i++) {
-        mesh.getVertexPosition(i, v).applyMatrix4(toWorld);
-        const f = MathUtils.smoothstep(hip.y - v.y, .02, .14) * (1 - MathUtils.smoothstep(Math.abs(v.x - hip.x), .26, .34));
-        if (f <= 0) continue;
-        changed++;
-        const l = MathUtils.smoothstep((v.x - hip.x) * left, -.035, .035), lower = MathUtils.smoothstep(knee - v.y, -.05, .05);
-        factor.set([f, l * (1 - lower), l * lower, (1 - l) * (1 - lower), (1 - l) * lower], i * 5);
-      }
-      if (changed) meshes.push({geometry: mesh.geometry, ids, factor, derived: new Map(), sources: new Map()});
-    });
-  }
-  function derive(m, sourceIndex, sourceWeight) {
-    const count = sourceIndex.count, index = new Uint16Array(count * 4), weight = new Float32Array(count * 4);
-    for (let i = 0; i < count; i++) {
-      const f = m.factor[i * 5], map = new Map();
-      for (let k = 0; k < 4; k++) {
-        const w = sourceWeight.getComponent(i, k) * (1 - f), id = sourceIndex.getComponent(i, k);
-        if (w > 0) map.set(id, (map.get(id) || 0) + w);
-      }
-      if (f > 0) for (let k = 0; k < 4; k++) {
-        const w = m.factor[i * 5 + 1 + k] * f;
-        if (w > 0) map.set(m.ids[k], (map.get(m.ids[k]) || 0) + w);
-      }
-      const top = [...map].sort((x, y) => y[1] - x[1]).slice(0, 4), sum = top.reduce((t, [, w]) => t + w, 0) || 1;
-      top.forEach(([bone, w], k) => { index[i * 4 + k] = bone; weight[i * 4 + k] = w / sum; });
+function createLegSkin(model) {
+  const parts = [];
+  const at = name => model.worldToLocal(point(model.getObjectByName(name)));
+  const hip = at('thigh_l').lerp(at('thigh_r'), .5);
+  const knee = (at('calf_l').y + at('calf_r').y) / 2;
+  const sign = Math.sign(at('thigh_l').x - hip.x);
+  model.traverse(mesh => {
+    if (!mesh.isSkinnedMesh) return;
+    let node = mesh;
+    while (node && !node.userData.source_object) node = node.parent;
+    if (!LOWER.test(node?.userData.source_object || mesh.name)) return;
+    const geometry = mesh.geometry, rest = geometry.attributes.position;
+    const ids = ['pelvis', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r']
+      .map(name => mesh.skeleton.bones.findIndex(b => b.name === name));
+    if (ids.some(i => i < 0)) throw new Error('Mangler bein for sittestillingen.');
+    const rows = [];
+    for (let i = 0; i < rest.count; i++) {
+      if (rest.getY(i) < hip.y) rows.push(i);
     }
-    return [new BufferAttribute(index, 4), new BufferAttribute(weight, 4)];
-  }
-  function apply(on) {
-    for (const m of meshes || []) {
-      const g = m.geometry, index = g.attributes.skinIndex, weight = g.attributes.skinWeight;
-      const source = m.sources.get(index);
-      if (on && !source) {
-        if (!m.derived.has(index)) {
-          const [di, dw] = derive(m, index, weight);
-          m.derived.set(index, [di, dw]);
-          m.sources.set(di, [index, weight]);
+    if (rows.length) parts.push({mesh, geometry, ids, rows, rest, posed: rest.clone(), variants: new Map()});
+  });
+
+  // Behold skuldervektene som hood.js velger. Bruk egne buffere og lever
+  // originalene tilbake både ved baklengs spoling og ved klippbytte.
+  function apply(sit, time) {
+    for (const part of parts) {
+      const {mesh, geometry: g, ids, rows, rest, posed} = part;
+      if (part.active && g.attributes.skinIndex === part.active.index) {
+        g.setAttribute('skinIndex', part.active.sourceIndex);
+        g.setAttribute('skinWeight', part.active.sourceWeight);
+      }
+      if (!sit) {
+        g.setAttribute('position', rest);
+        part.active = null;
+        continue;
+      }
+      const {skinIndex: sourceIndex, skinWeight: sourceWeight} = g.attributes;
+      let skin = part.variants.get(sourceIndex);
+      if (!skin) {
+        skin = {sourceIndex, sourceWeight, index: sourceIndex.clone(), weight: sourceWeight.clone()};
+        part.variants.set(sourceIndex, skin);
+      }
+      if (part.active !== skin || part.sit !== sit || part.time !== time) {
+        const active = [];
+        mesh.morphTargetInfluences?.forEach((w, i) => {
+          if (w) active.push({w, delta: g.morphAttributes.position[i]});
+        });
+        const [pelvis, tl, tr, cl, cr] = ids;
+        for (const i of rows) {
+          const x = rest.getX(i), y = rest.getY(i);
+          let height = y;
+          for (const {w, delta} of active) height += w * delta.getY(i);
+          const left = ramp(-.22, .22, (x - hip.x) * sign);
+          const thigh = ramp(.01, .17, hip.y - height);
+          const calf = ramp(-.13, .13, knee - height);
+          if (thigh < 1) {
+            skin.index.setXYZW(i, pelvis, tl, tr, 0);
+            skin.weight.setXYZW(i, 1 - thigh, left * thigh, (1 - left) * thigh, 0);
+          } else {
+            skin.index.setXYZW(i, tl, tr, cl, cr);
+            skin.weight.setXYZW(i, left * (1 - calf), (1 - left) * (1 - calf), left * calf, (1 - left) * calf);
+          }
+          // Fordel overskuddslengden under kneet før skinning. Foten
+          // står nærmere loddrett enn i grunnmodellen. Hold falden over tærne.
+          const below = Math.max(0, knee - height) * sit;
+          posed.setY(i, y + .366 * below);
+          posed.setZ(i, rest.getZ(i) - .062 * below);
         }
-        const [di, dw] = m.derived.get(index);
-        g.setAttribute('skinIndex', di); g.setAttribute('skinWeight', dw);
-      } else if (!on && source) {
-        g.setAttribute('skinIndex', source[0]); g.setAttribute('skinWeight', source[1]);
+        posed.needsUpdate = skin.index.needsUpdate = skin.weight.needsUpdate = true;
+        part.sit = sit;
+        part.time = time;
       }
+      part.active = skin;
+      g.setAttribute('position', posed);
+      g.setAttribute('skinIndex', skin.index);
+      g.setAttribute('skinWeight', skin.weight);
     }
   }
-  return {prepare, apply};
+  return {apply};
 }
 
 export function createSofaPerformance(model, timeline, hood) {
   model.updateWorldMatrix(true, true);
   const seat = createSeatPose(model);
-  const legSkin = createLegSkin(model, timeline);
+  const legSkin = createLegSkin(model);
   const bone = name => model.getObjectByName(name);
   const legs = ['l', 'r'].map(side => ({sign: side === 'l' ? 1 : -1, thigh: bone('thigh_' + side), calf: bone('calf_' + side), foot: bone('foot_' + side)}));
   const spine = ['spine_01', 'spine_02', 'spine_03'].map(bone);
@@ -183,7 +185,6 @@ export function createSofaPerformance(model, timeline, hood) {
     // sitter (0 = mot +z), og bekkenets høyde over gulvet. start = {x, z, yaw} der figuren står ved start.
     // Returnerer {x, z, yaw, drop}: hvor modellen skal stå, dreining og hvor mye den senkes.
     seek(p, {seat: s, start}) {
-      legSkin.prepare();
       // 1. Hovedanimasjonen: oppfestet (520) til setet, så snoren løsnes og plagget strekkes ut (520 → 400).
       const stretch = ramp(LOOSEN, FULL, p);
       timeline.seek(MathUtils.lerp(520, 400, stretch) / 24);
@@ -193,7 +194,8 @@ export function createSofaPerformance(model, timeline, hood) {
       if (hoodOn) hood.seek('on', ramp(HOOD, HOOD_END, p) * 6, {frame: 400});
       else hood.cloth(p < HOOD ? 1 : 0);
       // Lår og legg overtar plagget først når gangen er over; under gangen henger det rett fra hoftene.
-      legSkin.apply(p >= TURN);
+      const sit = ramp(TURN, SIT, p);
+      legSkin.apply(sit, timeline.time);
       model.updateWorldMatrix(true, true);
 
       const ankles = legs.reduce((v, leg) => v.add(point(leg.foot)), new Vector3()).multiplyScalar(.5);
@@ -202,7 +204,10 @@ export function createSofaPerformance(model, timeline, hood) {
 
       // 3. Veien: snu mot sofaen, gå, snu ryggen til setet, sett seg.
       const front = new Vector3(Math.sin(s.yaw), 0, Math.cos(s.yaw));
-      const approach = new Vector3(s.x, 0, s.z).addScaledVector(front, .40);
+      // Det bakte setepunktet ligger ved ryggputa. Gi også baklommen
+      // klaring mot forkanten når leggen går ned langs sitteputa.
+      const seated = new Vector3(s.x, 0, s.z).addScaledVector(front, s.offset ?? 0);
+      const approach = seated.clone().addScaledVector(front, .45);
       const from = new Vector3(start.x, 0, start.z);
       const path = approach.clone().sub(from);
       const distance = path.length();
@@ -213,8 +218,7 @@ export function createSofaPerformance(model, timeline, hood) {
       let yaw = MathUtils.lerp(start.yaw, angleTo(start.yaw, heading), turnToPath);
       yaw = MathUtils.lerp(yaw, angleTo(yaw, s.yaw), turnToSeat);
       const position = from.clone().addScaledVector(path, walk);
-      const sit = ramp(TURN, SIT, p);
-      position.lerp(new Vector3(s.x, 0, s.z), sit);
+
 
       // Skritt: gangen under veien, og to små tråkk på stedet mens figuren snur seg.
       const steps = Math.max(2, Math.round(distance / STEP));
@@ -227,11 +231,16 @@ export function createSofaPerformance(model, timeline, hood) {
       let drop = 0;
       if (sit > 0) {
         const before = legs.flatMap(leg => [leg.thigh, leg.calf, leg.foot]).map(node => node.quaternion.clone());
-        drop = seat.apply({pelvisHeight: s.height, ground: ankles.y - .068}) * sit;
+        seat.apply({pelvisHeight: s.height, ground: ankles.y - .068, enclosed: true});
         legs.flatMap(leg => [leg.thigh, leg.calf, leg.foot]).forEach((node, i) => {
           node.quaternion.copy(before[i].slerp(node.quaternion.clone(), sit));
           node.updateWorldMatrix(false, true);
         });
+        // Føttene står i ro mens hoftene går i bue. En lineær senking
+        // av bekkenet presset føttene gjennom gulvet midt i bevegelsen.
+        const planted = point(legs[0].foot).lerp(point(legs[1].foot), .5);
+        drop = planted.y - ankles.y;
+        position.copy(approach).addScaledVector(front, ankles.z - planted.z);
         // Overkroppen bøyer seg litt fram mens den setter seg, og retter seg opp igjen.
         const bend = .16 * Math.sin(Math.PI * sit);
         for (const b of spine) { save(b); rotateWorld(b, side, bend / spine.length); }

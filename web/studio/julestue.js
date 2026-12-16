@@ -8,7 +8,6 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
-const asset = file => new URL('./assets/julestue/'+file,document.baseURI).href;
 const BLENDER_EXPOSURE = 2**.2; // samme eksponering som Blender-forhåndsvisningen
 
 // Felles skala: bakt utstråling × Blender-eksponering, uavhengig av studioets eksponering.
@@ -106,7 +105,8 @@ function glowTexture(){
   return new T.CanvasTexture(c);
 }
 
-export async function loadJulestue(){
+export async function loadJulestue(base = './assets/julestue/'){
+  const asset = file => new URL(base+file,document.baseURI).href;
   const group=new T.Group();
   const textures=new T.TextureLoader();
   const tex=(name,{color=true,repeat=false}={})=>textures.loadAsync(asset(name)).then(t=>{
@@ -125,21 +125,21 @@ export async function loadJulestue(){
   ]);
   env.mapping=T.EquirectangularReflectionMapping;
   // Dekor og Utekos-pakkene ligger i egen, uforenklet fil (eldre pakker hadde dem i rom.glb).
-  const pakker=meta.pakker?await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(asset(meta.pakker)):null;
-  // Dekor (sofa, puter, bilder) og Utekos-pakkene har hvert sitt farge- og lyskart når de er bakt.
-  const kart={};
-  await Promise.all(Object.values(meta.materialer).filter(i=>i.kind==='lightmap'&&i.kart!==undefined).map(async i=>{
-    kart[i.kart]=await Promise.all([tex(i.kart+'-farge.webp'),tex(i.kart+'-lys.webp',{color:false})]);
-  }));
-  // Trykk (papirmønster, merkelapper, lokkenes ordmerke) har egen tekstur i full oppløsning; lyset kommer fra pakkenes lyskart.
-  const trykk={},ruhet={};
-  await Promise.all(Object.entries(meta.materialer).map(async([n,i])=>{
-    if(i.kind==='trykk')trykk[n]=await tex(i.fil,{repeat:i.gjentas});
-    if(i.ruhet)ruhet[n]=await tex(i.ruhet,{color:false});
-  }));
-  // Ullflor i teppet: flislagt detalj ganges inn i to skalaer, så teppet har lo på nært hold og ujevn flor på avstand.
-  const teppeDetalj=meta.teppeDetalj?await tex(meta.teppeDetalj,{color:false,repeat:true}):null;
-  if(meta.materialer.EX_Dekor&&!kart.dekor)kart.dekor=await Promise.all([tex('dekor-farge.webp'),tex('dekor-lys.webp',{color:false})]);
+  const kart={},trykk={},ruhet={};
+  const materials=Object.entries(meta.materialer);
+  const maps=new Set(materials.filter(([,i])=>i.kind==='lightmap'&&i.kart).map(([,i])=>i.kart));
+  if(meta.materialer.EX_Dekor)maps.add('dekor');
+  const [pakker,teppeDetalj]=await Promise.all([
+    meta.pakker?new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(asset(meta.pakker)):null,
+    meta.teppeDetalj?tex(meta.teppeDetalj,{color:false,repeat:true}):null,
+    ...Array.from(maps, async name=>{
+      kart[name]=await Promise.all([tex(name+'-farge.webp'),tex(name+'-lys.webp',{color:false})]);
+    }),
+    ...materials.map(async([n,i])=>{
+      if(i.kind==='trykk')trykk[n]=await tex(i.fil,{repeat:i.gjentas});
+      if(i.ruhet)ruhet[n]=await tex(i.ruhet,{color:false});
+    }),
+  ]);
   const {gamma,hjorne,lyskart,utsikt}=meta.koding;
   for(const t of [vegg,gulv,teppe])t.channel=1;
 
@@ -219,7 +219,7 @@ export async function loadJulestue(){
   group.add(snow);
 
   // Setet i sofaen (fra bakingen) for sofasekvensen; mangler i eldre bakinger uten sofa.
-  if(meta.punkter.sete) group.userData.seat=meta.punkter.sete;
+  if(meta.punkter.sete) group.userData.seat={...meta.punkter.sete,offset:.29};
   group.userData.setTime=t=>{
     flames.forEach((f,i)=>{f.scale.y=2.2*(1+.10*Math.sin(t*11+i*1.7)+.05*Math.sin(t*23+i*2.3));});
     snow.position.y=-.45*((t*.3)%1);

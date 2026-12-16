@@ -42,7 +42,7 @@ export function createSeatPose(model) {
       for (const [node, [p, q, s]] of saved) { node.position.copy(p); node.quaternion.copy(q); node.scale.copy(s); }
       saved.clear();
     },
-    apply({pelvisHeight = 0.485, ground = 0} = {}) {
+    apply({pelvisHeight = 0.485, ground = 0, enclosed = false} = {}) {
       const seatedDrop = hipY - ground - pelvisHeight;
       this.drop = seatedDrop;
       model.updateWorldMatrix(true, true);
@@ -59,15 +59,17 @@ export function createSeatPose(model) {
         // shins angled forward to the soleboards, feet flat.
         const knee = hip.clone()
           .addScaledVector(forward, .37)
-          .addScaledVector(sideDir, leg.sign * .10);
+          .addScaledVector(sideDir, leg.sign * (enclosed ? -.012 : .10));
         knee.y -= .05;
         aim(leg.thigh, leg.calf, knee);
-        const ankle = point(leg.foot);
-        const toe = ankle.clone()
-          .addScaledVector(forward, .21)
-          .addScaledVector(sideDir, -leg.sign * .02);
-        toe.y -= .31;
-        aim(leg.calf, leg.foot, toe);
+        // In the closed garment both shins drop from the knee. A target offset
+        // from the already rotated ankle keeps the lower leg almost horizontal.
+        const origin = point(enclosed ? leg.calf : leg.foot);
+        const ankleTarget = origin
+          .addScaledVector(forward, enclosed ? .045 : .21)
+          .addScaledVector(sideDir, enclosed ? 0 : -leg.sign * .02);
+        ankleTarget.y -= .31;
+        aim(leg.calf, leg.foot, ankleTarget);
         const ballGoal = point(leg.foot)
           .addScaledVector(forward, .13);
         ballGoal.y -= .055;

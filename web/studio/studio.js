@@ -77,12 +77,12 @@ async function setEnvironment(id) {
   }
   syncSeatShot();
 }
-// Sofaklippet krever et sete i miljøet (Julestuen får det ved neste baking).
+// Sofaklippet krever et bakt sete i miljøet.
 function syncSeatShot(){
   const option=$('shot').querySelector('option[value="sofa"]');
   if(!option) return;
   option.disabled=!activeSet?.userData.seat;
-  option.title=option.disabled?'Krever et miljø med sete. Julestuen får sofaen ved neste baking.':'';
+  option.title=option.disabled?'Velg Julestue for å vise sofaklippet.':'';
   if(option.disabled && $('shot').value==='sofa') $('shot').value='hold';
 }
 const mount=new T.Group();scene.add(mount);
@@ -268,9 +268,9 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     const walk=smooth((p-.08)/.3), sit=smooth((p-.36)/.16);
     target.x=T.MathUtils.lerp(target.x,mount.position.x,walk);
     target.z=T.MathUtils.lerp(target.z,mount.position.z,walk);
-    target.y=T.MathUtils.lerp(target.y,.78,sit);
-    const near=Math.min(distance,(camera.aspect<1?4.4:3.7)*$('distance').valueAsNumber/100);
-    const turn=T.MathUtils.lerp(orbit,seat.yaw*.6,sit);
+    target.y=T.MathUtils.lerp(target.y,.69,sit);
+    const near=Math.min(distance,(camera.aspect<1?4.4:3.95)*$('distance').valueAsNumber/100);
+    const turn=orbit+.24*sit;
     const len=T.MathUtils.lerp(distance,near,sit);
     offset.set(len*Math.sin(turn),T.MathUtils.lerp(.07,.42,sit),len*Math.cos(turn));
   }

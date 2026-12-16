@@ -19,7 +19,7 @@ function positionFromAngles(light, angle, elevation, radius, centerY) {
     centerY+radius*Math.sin(tilt), radius*Math.cos(azimuth)*Math.cos(tilt));
 }
 
-export function createStudioLights(scene, renderer) {
+export function createLightRig(scene, renderer) {
   RectAreaLightUniformsLib.init();
   const group = new Group();
   const center = new Vector3(0,1.02,0);
@@ -54,6 +54,32 @@ export function createStudioLights(scene, renderer) {
   key.shadow.normalBias=.008;
   key.shadow.bias=-.0001;
 
+  function illuminate({progress, x, z, power, preset = 'soft', level = presets.soft, space = 'location'}) {
+    const scale=power/10000;
+    const moving=preset==='sweep';
+    const sun=preset==='sunset';
+    const tilt=moving?MathUtils.lerp(30,20,progress):sun?14:30;
+    const angle=moving?MathUtils.lerp(72,-72,MathUtils.smoothstep(progress,0,1)):sun?-69:-46;
+    const fade=moving?MathUtils.smoothstep(progress,0,.14)*(1-MathUtils.smoothstep(progress,.78,1)):1;
+    group.position.set(x,0,z);
+    positionFromAngles(key,angle,tilt,3.2,center.y);
+    const daylight=preset==='daylight';
+    key.color.setHex(sun?0xffbc87:daylight?0xbfe7ff:0xffffff);
+    fill.color.setHex(sun?0xb6cfff:daylight?0x93cfe6:0xffffff);
+    key.intensity=90*level.key*scale*fade;
+    fill.intensity=26*level.fill*scale;
+    left.intensity=80*level.left*scale;
+    right.intensity=80*level.right*scale;
+    top.intensity=28*level.top*scale;
+    graze.intensity=115*level.graze*scale;
+    scene.environmentIntensity=.55*level.bounce*scale;
+    renderer.toneMappingExposure=daylight?(space==='studio'?.53:.61):space==='studio'?.42:.61;
+  }
+  return {illuminate, setVisible(visible){group.visible=visible;}};
+}
+
+export function createStudioLights(scene, renderer) {
+  const {illuminate, setVisible} = createLightRig(scene, renderer);
   const select = document.getElementById('look');
   const master = document.getElementById('power');
   const masterOutput = document.querySelector('output[for="power"]');
@@ -88,25 +114,7 @@ export function createStudioLights(scene, renderer) {
     }
     const masterText=master.value+' %';
     if(masterOutput.value!==masterText) masterOutput.value=masterText;
-    const scale=master.valueAsNumber/10000;
-    const moving=lastPreset==='sweep';
-    const sun=lastPreset==='sunset';
-    const tilt=moving?MathUtils.lerp(30,20,progress):sun?14:30;
-    const angle=moving?MathUtils.lerp(72,-72,MathUtils.smoothstep(progress,0,1)):sun?-69:-46;
-    const fade=moving?MathUtils.smoothstep(progress,0,.14)*(1-MathUtils.smoothstep(progress,.78,1)):1;
-    group.position.set(x,0,z);
-    positionFromAngles(key,angle,tilt,3.2,center.y);
-    const daylight=lastPreset==='daylight';
-    key.color.setHex(sun?0xffbc87:daylight?0xbfe7ff:0xffffff);
-    fill.color.setHex(sun?0xb6cfff:daylight?0x93cfe6:0xffffff);
-    key.intensity=90*level.key*scale*fade;
-    fill.intensity=26*level.fill*scale;
-    left.intensity=80*level.left*scale;
-    right.intensity=80*level.right*scale;
-    top.intensity=28*level.top*scale;
-    graze.intensity=115*level.graze*scale;
-    scene.environmentIntensity=.55*level.bounce*scale;
-    renderer.toneMappingExposure=daylight?(space==='studio'?.53:.61):space==='studio'?.42:.61;
+    illuminate({progress, x, z, power: master.valueAsNumber, preset: lastPreset, level, space});
   }
-  return {update,setVisible(visible){group.visible=visible;},reset(){applyLevels(presets[select.value]);}};
+  return {update, setVisible, reset(){applyLevels(presets[select.value]);}};
 }
