@@ -9,7 +9,10 @@
     "doctor": "uv run --locked python scripts/project.py doctor",
     "preview": "uv run --locked python scripts/project.py serve",
     "first-view": "node scripts/first_view.mjs",
-    "lens-studio": "node scripts/lens_studio.mjs"
+    "lens-studio": "node scripts/lens_studio.mjs",
+    "fittingroom": "node scripts/fittingroom.mjs",
+    "fittingroom:site": "node scripts/fittingroom.mjs --site",
+    "fittingroom:preview": "python3 -m http.server 8795 --bind 127.0.0.1 --directory site"
   },
   "dependencies": {
     "three": "0.180.0"

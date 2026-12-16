@@ -1,6 +1,6 @@
 import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
-import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';
 import {join,resolve,basename} from 'node:path';
 import {verifiedMorphStorage} from './morph_storage_plugin.mjs';
 
@@ -11,7 +11,10 @@ const character=name=>{
   const sum=createHash('sha256').update(readFileSync('assets/characters/'+name+'.glb')).digest('hex');
   return name.toLowerCase()+'-'+sum.slice(0,12)+'.glb';
 };
-const files=['parka-6a742ed807c2.glb',character('Eira'),character('Ask')];
+// Use the parka pack that scripts/fittingroom.mjs placed in the same delivery.
+const parkas=readdirSync(out).filter(file=>/^parka-[0-9a-f]{12}\.glb$/.test(file));
+if(parkas.length!==1)throw Error('Fant ikke nøyaktig én parka-*.glb i '+out+': '+parkas.join(', '));
+const files=[parkas[0],character('Eira'),character('Ask')];
 for(const file of files)if(!existsSync(join(out,file)))throw Error('Mangler modell '+file);
 const offline=process.argv[3];
 const motion='liten-2195f1bf7dbf.bin';

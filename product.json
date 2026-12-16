@@ -8,5 +8,6 @@
   "limits": {"triangles": 237000, "bounds_error_m": 0.00001},
   "animation_review": {"source": "source/studies/techdown-parkas-liten-r13-hemper.blend", "max_file_bytes": 67108864, "max_vertex_error_model_units": 0.00025, "pose_interpolation_error_model_units": 0.00005},
   "units": "provisional meters; no physical measurement or garment pattern supplied",
+  "size_specification": "references/maal/techdown-storrelser.json",
   "reference_status": "v6 working base; visual approval remains a user decision"
 }
