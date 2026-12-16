@@ -137,6 +137,8 @@ export async function loadJulestue(){
     if(i.kind==='trykk')trykk[n]=await tex(i.fil,{repeat:i.gjentas});
     if(i.ruhet)ruhet[n]=await tex(i.ruhet,{color:false});
   }));
+  // Ullflor i teppet: flislagt detalj ganges inn i to skalaer, så teppet har lo på nært hold og ujevn flor på avstand.
+  const teppeDetalj=meta.teppeDetalj?await tex(meta.teppeDetalj,{color:false,repeat:true}):null;
   if(meta.materialer.EX_Dekor&&!kart.dekor)kart.dekor=await Promise.all([tex('dekor-farge.webp'),tex('dekor-lys.webp',{color:false})]);
   const {gamma,hjorne,lyskart,utsikt}=meta.koding;
   for(const t of [vegg,gulv,teppe])t.channel=1;
@@ -163,7 +165,13 @@ export async function loadJulestue(){
       const light=kart[info.kart][1].clone();light.channel=1;
       o.material=lightmapped({map:trykk[name],light,k:lyskart,gamma,envMap:env,roughness:Math.max(info.rough,.2),gloss:.3});
     }
-    else if(name==='EX_Teppe')o.material=lightmapped({map:teppeF,light:teppe,k:lyskart,gamma,envMap:env,roughness:.95});
+    else if(name==='EX_Teppe'){
+      o.material=lightmapped({map:teppeF,light:teppe,k:lyskart,gamma,envMap:env,roughness:.95});
+      if(teppeDetalj)o.material=patch(o.material,{uniforms:{bakeK:{value:lyskart},teppeDetalj:{value:teppeDetalj}},fragment:
+        `totalEmissiveRadiance = texture2D(map, vMapUv).rgb * pow(texture2D(lightMap, vLightMapUv).rgb, vec3(${gamma.toFixed(2)})) * bakeK * bakeScale;
+         float lo = texture2D(teppeDetalj, vMapUv * vec2(80.0, 53.0)).r, flor = texture2D(teppeDetalj, vMapUv * vec2(7.0, 4.6) + 0.37).r;
+         totalEmissiveRadiance *= (0.72 + 0.56 * lo) * (0.88 + 0.24 * flor);`});
+    }
     else if(name==='EX_Ute'){
       const m=new T.MeshBasicMaterial({map:ute});
       m.onBeforeCompile=shader=>{

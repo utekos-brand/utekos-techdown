@@ -199,8 +199,12 @@ for raw, (mesh, slug) in DEKOR.items():
         continue
     # Utekos-pakkene: deler med trykk får egen tekstur (TEXCOORD_0) og lyset fra atlaset (TEXCOORD_1)
     TC = d_["TC"].astype(int); fc = TC[d_["F"][:, 0]]
+    infos = json.loads(str(d_["trykk"]))
     for j in range(-1, int(TC.max()) + 1):
         f = d_["F"][fc == j]
+        # CloudWeave-merket står inne i bagens kropp og ser ut som en blå kile; bare Utekos-merket henger igjen.
+        if j >= 0 and "CloudWeave" in infos[j]["navn"]:
+            continue
         if not len(f):
             continue
         used, inv = np.unique(f, return_inverse=True)
@@ -214,7 +218,6 @@ for raw, (mesh, slug) in DEKOR.items():
             gp.mesh(name, d_["V"][used], F_, N=d_["N"][used], UV=d_["U0"][used], UV1=d_["UV"][used])
             trykk.append(j)
             report[name] = int(len(F_))
-    infos = json.loads(str(d_["trykk"]))
     for j in trykk:
         inf = infos[j]
         mats[f"EX_Trykk{j}"] = dict(kind="trykk", kart=slug, fil=f"trykk-{j}.webp", gjentas=inf["rep"], rough=inf["rough"], kilde=inf["navn"])
@@ -351,6 +354,20 @@ for name in ("vegg", "gulv", "teppe"):
     L[name] = webp(f"lys-{name}.webp", encode(m, K_LIGHT), quality=92)
 for name in ("parkett", "teppe", "vegg"):
     webp(f"{name}-farge.webp", srgb(np.load(RAA / f"flis_{name}_farge.npy")), quality=86)
+# Ullflor for teppet: flislagt gråtone rundt 0,5 som julestue.js ganger inn i to skalaer (lo og bølger i floren).
+_rng = np.random.default_rng(7)
+def _tile_blur(a, r):
+    k = np.exp(-0.5 * (np.arange(-3 * r, 3 * r + 1) / r) ** 2); k /= k.sum()
+    for ax in (0, 1):
+        a = sum(np.roll(a, i, ax) * w for i, w in zip(range(-3 * r, 3 * r + 1), k))
+    return a
+_n = 256
+_lo = _tile_blur(_rng.standard_normal((_n, _n)), 1)          # enkelt-løkker
+_mid = _tile_blur(_rng.standard_normal((_n, _n)), 4)         # dotter av flor
+_rib = np.sin(np.arange(_n) / _n * 2 * np.pi * 64)[None, :] * 0.25   # svak vevretning
+_d = _lo / _lo.std() * 0.55 + _mid / _mid.std() * 0.45 + _rib
+_d = 0.5 + _d / (4 * _d.std())
+webp("teppe-detalj.webp", np.repeat(np.clip(_d, 0, 1)[..., None], 3, -1), quality=90)
 # Normalkartet for parketten utelates: tapsfri WebP ble for stor og tapsfull forvrenger normalene.
 webp("parkett-ruhet.webp", np.load(RAA / "flis_parkett_ruhet.npy"), quality=86)
 webp("ute.webp", encode(np.load(RAA / "ute.npy"), K_OUT), quality=88)
@@ -370,6 +387,6 @@ hdr("miljo-rom.hdr", env.astype(np.float32))
 points = json.loads((RAA / "punkter.json").read_text())
 (OUT / "julestue.json").write_text(json.dumps(dict(
     koding=dict(gamma=GAMMA, hjorne=K_VERTEX, lyskart=K_LIGHT, utsikt=K_OUT),
-    materialer=mats, punkter=points, pakker="pakker.glb" if dekor else None), indent=1))
+    materialer=mats, punkter=points, pakker="pakker.glb" if dekor else None, teppeDetalj="teppe-detalj.webp"), indent=1))
 print(json.dumps(report, indent=1))
 print("ferdig:", sorted(p.name for p in OUT.iterdir()))

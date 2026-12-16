@@ -190,22 +190,6 @@
    "rough": 0.55,
    "kilde": "GiftWrap_Paper_JusterFormNyt"
   },
-  "EX_Trykk2": {
-   "kind": "trykk",
-   "kart": "gaver",
-   "fil": "trykk-2.webp",
-   "gjentas": false,
-   "rough": 0.4,
-   "kilde": "TDBag_Tag_CloudWeave_Front"
-  },
-  "EX_Trykk3": {
-   "kind": "trykk",
-   "kart": "gaver",
-   "fil": "trykk-3.webp",
-   "gjentas": false,
-   "rough": 0.4,
-   "kilde": "TDBag_Tag_CloudWeave_Back"
-  },
   "EX_Trykk4": {
    "kind": "trykk",
    "kart": "gaver",
@@ -3227,5 +3211,6 @@
    "height": 0.5
   }
  },
- "pakker": "pakker.glb"
+ "pakker": "pakker.glb",
+ "teppeDetalj": "teppe-detalj.webp"
 }
