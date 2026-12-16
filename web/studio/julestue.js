@@ -124,9 +124,12 @@ export async function loadJulestue(){
     tex('teppe-farge.webp'),tex('vegg-farge.webp',{repeat:true}),tex('ute.webp',{color:false}),
   ]);
   env.mapping=T.EquirectangularReflectionMapping;
-  // Dekor (gaver i Utekos-papir, Stapper, bilder på veggen) har eget farge- og lyskart når det er bakt.
-  const hasDekor=!!meta.materialer.EX_Dekor;
-  const [dekorF,dekorL]=hasDekor?await Promise.all([tex('dekor-farge.webp'),tex('dekor-lys.webp',{color:false})]):[null,null];
+  // Dekor (sofa, puter, bilder) og Utekos-pakkene har hvert sitt farge- og lyskart når de er bakt.
+  const kart={};
+  await Promise.all(Object.values(meta.materialer).filter(i=>i.kind==='lightmap'&&i.kart!==undefined).map(async i=>{
+    kart[i.kart]=await Promise.all([tex(i.kart+'-farge.webp'),tex(i.kart+'-lys.webp',{color:false})]);
+  }));
+  if(meta.materialer.EX_Dekor&&!kart.dekor)kart.dekor=await Promise.all([tex('dekor-farge.webp'),tex('dekor-lys.webp',{color:false})]);
   const {gamma,hjorne,lyskart,utsikt}=meta.koding;
   for(const t of [vegg,gulv,teppe])t.channel=1;
 
@@ -144,7 +147,10 @@ export async function loadJulestue(){
       o.renderOrder=2;
     }else if(name==='EX_Vegg')o.material=lightmapped({map:veggF,light:vegg,k:lyskart,gamma,envMap:env,roughness:.6});
     else if(name==='EX_Gulv')o.material=lightmapped({map:parkett,light:gulv,k:lyskart,gamma,envMap:env,roughness:1,roughnessMap:parkettR,gloss:.12,direct:.15});
-    else if(name==='EX_Dekor')o.material=lightmapped({map:dekorF,light:dekorL,k:lyskart,gamma,envMap:env,roughness:.75,gloss:.12});
+    else if(name==='EX_Dekor'||name==='EX_DekorGaver'){
+      const [map,light]=kart[info.kart||'dekor'];
+      o.material=lightmapped({map,light,k:lyskart,gamma,envMap:env,roughness:name==='EX_DekorGaver'?.6:.75,gloss:name==='EX_DekorGaver'?.16:.12});
+    }
     else if(name==='EX_Teppe')o.material=lightmapped({map:teppeF,light:teppe,k:lyskart,gamma,envMap:env,roughness:.95});
     else if(name==='EX_Ute'){
       const m=new T.MeshBasicMaterial({map:ute});

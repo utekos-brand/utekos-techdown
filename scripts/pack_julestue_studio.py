@@ -131,6 +131,8 @@ meta = json.loads((RAA / "statisk.json").read_text())
 V, N, F, MI, irr, col = (d[k] for k in ("V", "N", "F", "MI", "irr", "col"))
 # Lampettglasset lyser selv (Emission 4.2 med svartlegeme 2650 K, ca. lineær RGB)
 OPAL = 4.2 * np.array([1.0, 0.43, 0.135])
+# Utekos-stjernen i vinduet lyser selv (Emission 5 i #ffc98a, lineær RGB)
+GLOW = 5.0 * np.array([1.0, 0.58, 0.25])
 mats = {}
 for i, key in enumerate(meta["slots"]):
     f = F[MI == i]
@@ -144,7 +146,7 @@ for i, key in enumerate(meta["slots"]):
     elif metal:
         kind, c = "metal", encode(col[used], 1.0)          # bare albedo; glansen kommer fra refleksjonskartet
     else:
-        rad = col[used] * irr[used] + (OPAL if key == "JM_Opalglass" else 0)
+        rad = col[used] * irr[used] + (OPAL if key == "JM_Opalglass" else GLOW if key == "JM_Glod_Stjerne" else 0)
         kind, c = "baked", encode(rad, K_VERTEX)
     g.mesh(key, V[used], inv.reshape(-1, 3), N=N[used], C=c)
     mats[key] = dict(kind=kind, rough=round(info["rough"], 3), metal=round(info["metal"], 3),
@@ -178,13 +180,16 @@ quad_mesh("EX_Vegg", [(WALL[0], 0, WX0, 3.5), (WX1, 0, WALL[2], 3.5), (WX0, 0, W
 quad_mesh("EX_Gulv", [FLOOR], ("z", 0.0007), FLOOR, tile=tuple(tiles["parkett"]))
 quad_mesh("EX_Teppe", [RUG], ("z", RZ + 0.0006), RUG)
 
-# Dekor (Utekos-papir, Stapper, bilder): egen uv med fargekart og lyskart, så mønster og trykk holder seg skarpe
-dekor = None
-if (RAA / "dekor.npz").exists():
-    dekor = np.load(RAA / "dekor.npz")
-    g.mesh("EX_Dekor", dekor["V"], dekor["F"], N=dekor["N"], UV=dekor["UV"])   # samme uv-retning som lyskartene
-    mats["EX_Dekor"] = dict(kind="lightmap")
-    report["EX_Dekor"] = int(len(dekor["F"]))
+# Dekor (sofa, puter, bilder) og Utekos-pakkene: egen uv med fargekart og lyskart, så mønster og trykk holder seg skarpe.
+# Pakkene har sitt eget atlas (dekor_gaver.npz), så ordmerker, papir og bånd får full oppløsning.
+DEKOR = {"dekor": ("EX_Dekor", "dekor"), "dekor_gaver": ("EX_DekorGaver", "gaver")}
+dekor = {}
+for raw, (mesh, slug) in DEKOR.items():
+    if (RAA / f"{raw}.npz").exists():
+        d_ = dekor[slug] = np.load(RAA / f"{raw}.npz")
+        g.mesh(mesh, d_["V"], d_["F"], N=d_["N"], UV=d_["UV"])   # samme uv-retning som lyskartene
+        mats[mesh] = dict(kind="lightmap", kart=slug)
+        report[mesh] = int(len(d_["F"]))
 
 # Utsikten: kvadrat i dybden bak vinduet, sett fra studiokameraet
 ute = json.loads((RAA / "ute.json").read_text())
@@ -316,9 +321,9 @@ for name in ("parkett", "teppe", "vegg"):
 # Normalkartet for parketten utelates: tapsfri WebP ble for stor og tapsfull forvrenger normalene.
 webp("parkett-ruhet.webp", np.load(RAA / "flis_parkett_ruhet.npy"), quality=86)
 webp("ute.webp", encode(np.load(RAA / "ute.npy"), K_OUT), quality=88)
-if dekor is not None:
-    webp("dekor-farge.webp", srgb(np.clip(dekor["farge"].astype(np.float32), 0, 1)), quality=86)
-    webp("dekor-lys.webp", encode(dekor["lys"].astype(np.float32), K_LIGHT), quality=92)
+for slug, d_ in dekor.items():
+    webp(f"{slug}-farge.webp", srgb(np.clip(d_["farge"].astype(np.float32), 0, 1)), quality=88 if slug == "gaver" else 86)
+    webp(f"{slug}-lys.webp", encode(d_["lys"].astype(np.float32), K_LIGHT), quality=92)
 env = np.load(RAA / "miljo_rom.npy")
 env = env.reshape(env.shape[0] // 2, 2, env.shape[1] // 2, 2, 3).mean((1, 3))     # 512×256 holder for refleksjoner
 # Lysflatene (nøkkellyset er 1,9 m bredt) kappes: uten parallakse ville de lagt seg over hele gulvet
