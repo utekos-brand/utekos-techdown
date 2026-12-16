@@ -2,8 +2,8 @@
 
     python scripts/hytte/bake.py <ut-mappe> [--scene stue|ute] [--light 2048] [--albedo 4096] [--samples 64] [--only rom,mobler]
 
-Filene heter stue-* for stua og ute-* for terrassen. Per bakegruppe (stue: rom, mobler; ute: terrasse,
-utemobler, terreng) skrives:
+Filene heter stue-* for stua og ute-* for terrassen. Per bakegruppe (stue: rom, mobler; ute: dekk,
+terrasse, utemobler, terreng) skrives:
     stue-<gruppe>.glb          én sammenslått maske med én UV-atlas
     stue-<gruppe>-farge.webp   grunnfarge (sRGB)
     stue-<gruppe>-lys.webp     bakt lys, kodet (L / K) ** (1 / 2.2)
@@ -83,7 +83,7 @@ def unwrap(ob):
         me.uv_layers.active.data.foreach_set('uv', uv.ravel())
 
 
-def join_group(name):
+def join_group(name, margin=.0028):
     objs = [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.get('grp') == name]
     log(name, len(objs), 'objekter')
     for o in objs:
@@ -103,7 +103,7 @@ def join_group(name):
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.select_all(action='SELECT')
-    bpy.ops.uv.pack_islands(rotate=True, scale=True, margin_method='FRACTION', margin=.0028, shape_method='AABB')
+    bpy.ops.uv.pack_islands(rotate=True, scale=True, margin_method='FRACTION', margin=margin, shape_method='AABB')
     bpy.ops.object.mode_set(mode='OBJECT')
     a3 = sum(p.area for p in ob.data.polygons)
     a2, _ = uv_area(ob.data)
@@ -240,8 +240,8 @@ def main():
     ap.add_argument('--samples', type=int, default=64)
     ap.add_argument('--only', default='')
     ap.add_argument('--blend', default='')
-    ap.add_argument('--lib', default='/mnt/user-data/uploads/blender')
-    a = ap.parse_args()
+    ap.add_argument('--lib', default=L.library())
+    a = ap.parse_args(L.argv())
     os.makedirs(a.out, exist_ok=True)
     pre = a.scene
     # Punkter studioet trenger (i settets koordinater: x, y opp, z = -Y).
@@ -261,7 +261,7 @@ def main():
     else:
         import ute
         sc = ute.build(a.lib)
-        names = ('terrasse', 'utemobler', 'terreng')
+        names = ('dekk', 'terrasse', 'utemobler', 'terreng')
         meta = {'koding': {'gamma': GAMMA}, 'grupper': {}, 'punkter': {}, **ute.meta()}
         probe_at, probe_size = (0., 0., 1.15), 1024
     sc.render.engine = 'CYCLES'
@@ -272,14 +272,14 @@ def main():
 
     groups = {}
     for name in names:
-        groups[name] = join_group(name)
+        groups[name] = join_group(name, .0028 if a.scene == 'stue' else .0016)
     if a.blend:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(a.blend))
 
     for name in (a.only.split(',') if a.only else names):
         ob = groups[name]
         alb = bake(ob, 'farge', a.albedo, 6, type='DIFFUSE', pass_filter={'COLOR'})
-        rough = bake(ob, 'ruhet', a.albedo // 2, 2, type='ROUGHNESS')
+        rough = bake(ob, 'ruhet', a.albedo // (2 if a.scene == 'stue' else 4), 2, type='ROUGHNESS')
         light = bake(ob, 'lys', a.light, a.samples, type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'})
         np.save(os.path.join(a.out, f'raa-{pre}-{name}-lys.npy'), light.astype('f2'))
         mask = alb[..., 3] > .5
@@ -291,15 +291,21 @@ def main():
         lit = denoise(fill(np.nan_to_num(light[..., :3]), lm, 10))
         k = float(np.percentile(lit[lm], 99.9)) * 1.05
         sizes['lys'] = webp(os.path.join(a.out, f'{pre}-{name}-lys.webp'), (np.clip(lit, 0, k) / k) ** (1 / GAMMA), 92)
+        meta['grupper'][name] = {'k': round(k, 4), 'trekanter': sum(len(p.vertices) - 2 for p in ob.data.polygons), 'bytes': sizes}
+        log(name, 'K =', round(k, 3), sizes)
+    # Refleksjonskartet rendres mens alle originalmaterialene fortsatt sitter på flatene.
+    probe(os.path.join(a.out, f'{pre}-miljo.hdr'), probe_at, size=probe_size)
+
+    # Først nå, etter alle bakepass og refleksjonskartet, byttes materialene ut for eksport.
+    for name in (a.only.split(',') if a.only else names):
+        ob = groups[name]
         # Én flate, ett materiale: studioet setter inn det bakte materialet etter navn.
         ob.data.materials.clear()
         ob.data.materials.append(bpy.data.materials.new('bakt-' + name))
         for extra_attr in ('pref', 'tone'):
             if extra_attr in ob.data.attributes:
                 ob.data.attributes.remove(ob.data.attributes[extra_attr])
-        sizes['glb'] = export_glb(os.path.join(a.out, f'{pre}-{name}.glb'), [ob])
-        meta['grupper'][name] = {'k': round(k, 4), 'trekanter': sum(len(p.vertices) - 2 for p in ob.data.polygons), 'bytes': sizes}
-        log(name, 'K =', round(k, 3), sizes)
+        meta['grupper'][name]['bytes']['glb'] = export_glb(os.path.join(a.out, f'{pre}-{name}.glb'), [ob])
 
     # Lysende flater, glass og skyvefløy: eksporteres med materialnavn, studioet gir dem egne materialer.
     extra = [o for o in sc.objects if o.type == 'MESH' and o.get('grp') in ('lys', 'glass', 'dør')]
@@ -308,9 +314,6 @@ def main():
         for extra_attr in ('pref', 'tone'):
             if extra_attr in o.data.attributes:
                 o.data.attributes.remove(o.data.attributes[extra_attr])
-    for o in extra:
-        if o.parent is None:
-            apply_transform(o)
     meta['lys_bytes'] = export_glb(os.path.join(a.out, f'{pre}-lys.glb'), extra)
     for o in extra:
         if o.get('grp') == 'glass' or o.get('glass'):
@@ -318,8 +321,12 @@ def main():
     meta['materialer'] = {m.name: {'farge': [round(c, 4) for c in m.node_tree.nodes['Emission'].inputs['Color'].default_value[:3]],
                                    'styrke': m.node_tree.nodes['Emission'].inputs['Strength'].default_value}
                           for m in bpy.data.materials if m.get('emit') and m.users}
-    probe(os.path.join(a.out, f'{pre}-miljo.hdr'), probe_at, size=probe_size)
-    with open(os.path.join(a.out, f'{pre}.json'), 'w') as f:
+    # Med --only beholdes verdiene for gruppene som ikke ble bakt på nytt.
+    path = os.path.join(a.out, f'{pre}.json')
+    if a.only and os.path.exists(path):
+        with open(path) as f:
+            meta['grupper'] = {**json.load(f).get('grupper', {}), **meta['grupper']}
+    with open(path, 'w') as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
     log('ferdig')
 

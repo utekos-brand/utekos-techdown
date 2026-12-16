@@ -8,34 +8,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
-const asset=file=>new URL('./assets/hytte/'+file,document.baseURI).href;
-// Samme lysnivå som Blender-forhåndsvisningen (eksponering 0), uavhengig av studioets eksponering.
-const LEVEL=1;
-const bake={value:1};
-const follow=renderer=>{bake.value=LEVEL/renderer.toneMappingExposure;};
-
-// Bakt flate: grunnfargen er svart, alt synlig lys er grunnfarge × bakt lys (pluss speilglans).
-function baked({map,light,rough,k,gamma,envMap,gloss=.5,direct=.25}){
-  const m=new T.MeshStandardMaterial({color:0,map,lightMap:light,roughness:1,roughnessMap:rough,metalness:0,emissive:0xffffff,envMap,envMapIntensity:gloss});
-  m.onBeforeCompile=shader=>{
-    shader.uniforms.bakeScale=bake;shader.uniforms.bakeK={value:k};
-    shader.fragmentShader='uniform float bakeScale;\nuniform float bakeK;\n'+shader.fragmentShader
-      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-        totalEmissiveRadiance = texture2D(map, vMapUv).rgb * pow(texture2D(lightMap, vLightMapUv).rgb, vec3(${gamma.toFixed(2)})) * bakeK * bakeScale;`)
-      .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
-        reflectedLight.directSpecular *= ${direct.toFixed(2)};`);
-  };
-  m.customProgramCacheKey=()=>'hytte-bakt-'+gamma+'-'+direct;
-  return m;
-}
-
-// Lysende flate (lampeskjerm, glør, LED-list): samme utstråling som i bakingen.
-function glowing(info,scale=1){
-  const base=new T.Color().setRGB(info.farge[0],info.farge[1],info.farge[2],T.LinearSRGBColorSpace).multiplyScalar(info.styrke*scale);
-  const m=new T.MeshBasicMaterial({color:base.clone(),side:T.DoubleSide});
-  m.userData.base=base;
-  return m;
-}
+import {asset,bake,follow,baked,glowing,glowTexture} from './hytte-bakt.js';
 
 const fireVertex=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const fireFragment=`
@@ -65,14 +38,6 @@ function fireSheet(seed,gain){
     transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide});
   m.userData.gain=gain;
   return m;
-}
-
-function glowTexture(){
-  const c=document.createElement('canvas');c.width=c.height=64;
-  const ctx=c.getContext('2d'),g=ctx.createRadialGradient(32,32,0,32,32,32);
-  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.2,'rgba(255,255,255,.5)');g.addColorStop(.5,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');
-  ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
-  return new T.CanvasTexture(c);
 }
 
 // Henter og bygger stua. Returnerer gruppen (tom til filene er hentet), et løfte og styringen.

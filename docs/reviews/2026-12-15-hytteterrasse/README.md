@@ -59,3 +59,18 @@ All geometri, alle teksturer og himmelen er generert prosedyralt i `hytteterrass
 - Armlenet i forgrunnen vises bare i noen utsnitt; 1:1 er minst finjustert.
 - Klippet ble rendret før møblene ble slått sammen. Sammenslåingen endrer ikke utseendet (kontrollert i stillbilder).
 - Ikke kontrollert på fysisk mobil, Safari eller ekte GPU.
+
+## Runde 2
+
+16. desember 2026, Claude. Eiers tilbakemelding 15. desember: 16:9 som hovedformat, mulig å gå inn i et eksklusivt innemiljø med sofa, båt ved brygge, svart bobil i kameraretningen og møbler, ved, hus, fjell og sjø i luksusstandard.
+
+- **Bygget i Blender.** Terrasse, dekk, utemøbler, svaberg og stua bygges av skriptene i `scripts/hytte/` med Blender 5.3 som Python-modul. Lyset bakes i Cycles til lyskart (`bake.py`), og `pakk.mjs` komprimerer modellene til `assets/studio/hytte/`.
+- **Langt unna.** Fjord, fjell, brygge med båt, bobil og granskog er et Cycles-panorama (180°) rendret fra kameraets plass (`landskap.py`). Båten og grantrærne kommer fra eiers lokale bibliotek og ligger bare i panoramaet, etter eiers valg 15. desember.
+- **Inne.** «Gå inn i hytta» flytter kameraet inn i stua med sofa, sofabord, peis, vedstabel og lampe.
+- **Tekstiler.** Strikk og pledd er rendret fra materialer i Adobe Substance 3D Designer (se `assets/studio/SOURCES.md`).
+
+| 16:9 | 9:16 | 1:1 |
+| --- | --- | --- |
+| ![16:9](runde-2/wide.jpg) | ![9:16](runde-2/tall.jpg) | ![1:1](runde-2/square.jpg) |
+
+![Inne i hytta, 16:9](runde-2/inne.jpg)

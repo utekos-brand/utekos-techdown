@@ -67,8 +67,11 @@ def materials():
     M.linen = L.fabric('Lin', '#e9e2d4', weave=1400., rough=.9, bump=.3, mottle=.05)
     M.rust = L.fabric('Rust ull', '#9c4a28', weave=700., rough=.95, bump=.6, mottle=.12)
     M.moss = L.fabric('Mose fløyel', '#465040', weave=1800., rough=.8, bump=.25, mottle=.1, sheen=.8)
-    M.cream = L.fabric('Kremstrikk', '#e8dfcd', nub=120., rough=.95, bump=1., mottle=.06)
-    M.throw = L.fabric('Ullpledd', '#8a6d4f', weave=500., rough=.95, bump=.7, mottle=.14)
+    # Strikk og pledd fra Substance Designer når kartene finnes (HYTTE_SUBSTANCE), ellers prosedyralt.
+    M.cream = L.substance('Kremstrikk', 'kart-f25', 5., lambda: L.fabric('Kremstrikk', '#e8dfcd', nub=120., rough=.95, bump=1., mottle=.06),
+                          tint='#f4ead6', normal=.8)
+    M.throw = L.substance('Ullpledd', 'kart-pledd', 2.2, lambda: L.fabric('Ullpledd', '#8a6d4f', weave=500., rough=.95, bump=.7, mottle=.14),
+                          rough=1.1, normal=.7)
     M.rug = rug_material('Ullteppe')
     M.steel = L.plain('Svart stål', '#161616', rough=.5)
     M.cast = L.stone('Støpejern', '#1b1b1b', vein='#262626', rough=.6, scale=30., veins=.0, speck=.4, bump=.3)
@@ -513,15 +516,16 @@ def build(with_dummy=False):
 
 
 if __name__ == '__main__':
-    mode = sys.argv[1] if len(sys.argv) > 1 else 'preview'
-    out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/stue.jpg'
+    args = L.argv()
+    mode = args[0] if args else 'preview'
+    out = args[1] if len(args) > 1 else L.out_path('stue.blend' if mode == 'blend' else 'stue.jpg')
     if mode == 'blend':
         build()
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out))
     else:
-        width = int(sys.argv[3]) if len(sys.argv) > 3 else 960
-        samples = int(sys.argv[4]) if len(sys.argv) > 4 else 48
-        view = sys.argv[5] if len(sys.argv) > 5 else 'studio'
+        width = int(args[2]) if len(args) > 2 else 960
+        samples = int(args[3]) if len(args) > 3 else 48
+        view = args[4] if len(args) > 4 else 'studio'
         build(with_dummy=view == 'studio')
         if view == 'studio':
             L.camera('Studio', EYE, (EYE[0], 0, 1.0), res=(width, width * 9 // 16))

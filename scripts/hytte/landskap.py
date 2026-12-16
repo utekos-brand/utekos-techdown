@@ -2,13 +2,16 @@
 panorama fra kameraets plass. Studioet bruker bildene som himmelkuppel, som speiling i vannet og
 som refleksjonsmiljø.
 
-    python scripts/hytte/landskap.py <ut-mappe> [--strip 8192] [--samples 48] [--preview] [--lib <bibliotek>]
+    python scripts/hytte/landskap.py <ut-mappe> [--strip 8192] [--samples 48] [--preview] [--pack] [--lib <bibliotek>]
 
 Skriver:
-    ute-panorama.webp   180° × 40° rundt blikkretningen (mot vannet), kodet (L / K) ** (1 / 2.2);
-                        alfakanalen viser hvor vannflaten synes
-    ute-himmel.hdr      hele kula i lav oppløsning (lys for bakingen, refleksjoner og resten av kuppelen)
-    ute.json            koding og utsnitt
+    ute-panorama-0.webp, ute-panorama-1.webp
+                        180° × 40° rundt blikkretningen (mot vannet), venstre og høyre halvdel,
+                        kodet (L / K) ** (1 / 2.2)
+    ute-vann.webp       hvor vannflaten synes i stripen (til den rolige krusningen i studioet)
+    ute-himmel.hdr      hele kula i lav oppløsning (resten av kuppelen)
+    ute-panorama.json   koding og utsnitt
+Brygga med båt og granskogen hentes fra 3D-biblioteket (--lib) og finnes bare i de rendrede bildene.
 
 Koordinater i Blender: X = settets x, Y = -settets z (mot vannet), Z = opp. Vannflaten ligger i LAKE.
 """
@@ -432,20 +435,61 @@ def water_mask(path, res):
     return np.clip(a.reshape(h, w, 4)[::-1, :, 0], 0, 1)
 
 
+def load_exr(path):
+    img = bpy.data.images.load(path)
+    w, h = img.size
+    a = np.empty(w * h * 4, 'f')
+    img.pixels.foreach_get(a)
+    bpy.data.images.remove(img)
+    return a.reshape(h, w, 4)[::-1]
+
+
+def pack(out, strip=None, mask=None):
+    """Pakker stripen for studioet: to fliser (venstre og høyre halvdel, så ingen tekstur er bredere
+    enn 4096), vannmasken i kvart oppløsning og målene i ute-panorama.json. Kan kjøres på nytt alene
+    (--pack) fra ute-panorama.npy og ute-maske.exr."""
+    from PIL import Image
+    import cv2
+    if strip is None:
+        strip = np.load(os.path.join(out, 'ute-panorama.npy')).astype('f4')
+        mask = np.clip(load_exr(os.path.join(out, 'ute-maske.exr'))[:, :, 0], 0, 1)
+    h, w = strip.shape[:2]
+    k = float(np.percentile(strip, 99.95)) * 1.05
+    enc = ((np.clip(strip, 0, k) / k) ** (1 / GAMMA) * 255 + .5).astype('u1')
+    sizes = {}
+    for i in range(2):
+        path = os.path.join(out, f'ute-panorama-{i}.webp')
+        Image.fromarray(enc[:, i * w // 2:(i + 1) * w // 2]).save(path, 'WEBP', quality=90, method=6)
+        sizes[os.path.basename(path)] = os.path.getsize(path)
+    small = cv2.resize(mask.astype('f4'), (w // 4, h // 4), interpolation=cv2.INTER_AREA)
+    path = os.path.join(out, 'ute-vann.webp')
+    Image.fromarray((small * 255 + .5).astype('u1')).convert('RGB').save(path, 'WEBP', quality=80, method=6)
+    sizes[os.path.basename(path)] = os.path.getsize(path)
+    width, lat0, lat1 = SPAN
+    meta = {'gamma': GAMMA, 'k': round(k, 4), 'bredde': width, 'ned': lat0, 'opp': lat1, 'px': [w, h], 'lake': LAKE, 'haze': HAZE,
+            'eye': list(EYE), 'sol': {'az': SUN_AZ, 'el': SUN_EL}, 'bytes': sizes}
+    with open(os.path.join(out, 'ute-panorama.json'), 'w') as f:
+        json.dump(meta, f, indent=1)
+    return k
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out')
     ap.add_argument('--strip', type=int, default=8192)
     ap.add_argument('--samples', type=int, default=48)
     ap.add_argument('--preview', action='store_true')
+    ap.add_argument('--pack', action='store_true')
     ap.add_argument('--res', default='1280x720')
     ap.add_argument('--exposure', type=float, default=.5)
     ap.add_argument('--blend', default='')
-    ap.add_argument('--lib', default='/mnt/user-data/uploads/blender')
-    a = ap.parse_args()
+    ap.add_argument('--lib', default=L.library())
+    a = ap.parse_args(L.argv())
     os.makedirs(a.out, exist_ok=True)
+    if a.pack:
+        print('pakket, K', pack(a.out))
+        return
     sc, water = build(a.lib, stand_in=a.preview)
-    from PIL import Image
     if a.preview:
         # Vanlig kamera som i studioet (bred film), for å vurdere landskapet.
         res = tuple(int(v) for v in a.res.split('x'))
@@ -478,14 +522,7 @@ def main():
     strip = render_linear(os.path.join(a.out, 'ute-panorama.exr'), (a.strip, h), a.samples)
     np.save(os.path.join(a.out, 'ute-panorama.npy'), strip.astype('f2'))
     mask = water_mask(os.path.join(a.out, 'ute-maske.exr'), (a.strip, h))
-    k = float(np.percentile(strip, 99.95)) * 1.05
-    enc = (np.clip(strip, 0, k) / k) ** (1 / GAMMA)
-    rgba = np.dstack([(enc * 255 + .5).astype('u1'), (mask * 255 + .5).astype('u1')])
-    Image.fromarray(rgba, 'RGBA').save(os.path.join(a.out, 'ute-panorama.webp'), 'WEBP', quality=90, method=6, exact=True)
-    meta = {'gamma': GAMMA, 'k': round(k, 4), 'bredde': width, 'ned': lat0, 'opp': lat1, 'lake': LAKE, 'haze': HAZE,
-            'eye': list(EYE), 'sol': {'az': SUN_AZ, 'el': SUN_EL}}
-    with open(os.path.join(a.out, 'ute-panorama.json'), 'w') as f:
-        json.dump(meta, f, indent=1)
+    k = pack(a.out, strip, mask)
     print('ferdig', a.strip, h, 'K', k)
 
 

@@ -59,7 +59,8 @@ def materials():
     U.roof = L.plain('Tak', '#101112', rough=.55, metal=.6)
     U.core = L.plain('Veggkjerne', '#070707', rough=.9)
     U.canvas = L.fabric('Utestoff', '#d8d0c0', weave=1100., rough=.92, bump=.35, mottle=.06)
-    U.wool = L.fabric('Ullpledd ute', '#7d6a55', weave=480., rough=.95, bump=.7, mottle=.16)
+    U.wool = L.substance('Ullpledd ute', 'kart-pledd', 2.2, lambda: L.fabric('Ullpledd ute', '#7d6a55', weave=480., rough=.95, bump=.7, mottle=.16),
+                         rough=1.1, normal=.7)
     U.rust = L.fabric('Rustpute ute', '#93482a', weave=700., rough=.95, bump=.6, mottle=.12)
     U.thermos = L.plain('Termos', '#1c2b2d', rough=.36)
     U.spot = L.emission('Spot ute', '#ffc890', 26.)
@@ -83,6 +84,15 @@ def light(name, kind, loc, power, color, **kw):
 
 
 # ---------------------------------------------------------------- dekket
+def drop_faces(ob, test):
+    """Fjerner flater som aldri synes, så de ikke tar plass i den bakte teksturen."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if test(f)], context='FACES')
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
 def deck():
     bw, gap, th = .138, .006, .028
     x, k = WALL + .012, 0
@@ -94,23 +104,27 @@ def deck():
                 ln = FRONT - y
             cy = y + ln / 2
             near = cy > -3.4
-            with grp('terrasse', 1.1 if near else .55):
+            with grp('dekk', 1.1 if near else .55):
                 o = box(f'Dekkbord {k}.{j}', (bw, ln - .004, th), (x + bw / 2, cy, -th / 2 - .0012 * rnd('dz', k * 7 + j)), U.deck, bevel=.004)
                 o['axes'] = 'YXZ'
+                drop_faces(o, lambda f: f.normal.z < -.3)       # undersiden synes aldri
             y += ln
             j += 1
         x += bw + gap
         k += 1
-    with grp('terrasse', .6):
+    with grp('dekk', .6):
         # Kantbord og sokkel: dekket hviler på berget.
         box('Kantbord foran', (EDGE - WALL + .03, .028, .2), ((EDGE + WALL) / 2 + .015, FRONT + .014, -.1), U.deck, bevel=.004)['axes'] = 'XZY'
         box('Kantbord side', (.028, FRONT - BACK + .03, .2), (EDGE + .014, (FRONT + BACK) / 2 + .015, -.1), U.deck, bevel=.004)['axes'] = 'YZX'
+    with grp('terrasse', .6):
         box('Sokkel foran', (EDGE - WALL - .1, .04, .5), ((EDGE + WALL) / 2, FRONT - .06, -.44), U.core)
         box('Sokkel side', (.04, FRONT - BACK - .1, .5), (EDGE - .06, (FRONT + BACK) / 2, -.44), U.core)
         box('Sokkel bak', (EDGE - WALL, .04, .5), ((EDGE + WALL) / 2, BACK + .03, -.44), U.core)
+    with grp('dekk', .8):
         # Ett bredt trinn ned på berget langs høyre side.
         o = box('Trinn', (.4, 3.6, .045), (EDGE + .23, 1.2, -.2), U.deck, bevel=.006)
         o['axes'] = 'YXZ'
+    with grp('terrasse', .6):
         box('Trinn vange a', (.36, .04, .2), (EDGE + .21, -.5, -.32), U.core)
         box('Trinn vange b', (.36, .04, .2), (EDGE + .21, 2.9, -.32), U.core)
 
@@ -347,7 +361,7 @@ def chair(name, x, y, yaw, throw=False):
         o.matrix_world = base @ Matrix.Translation((0, -.023, s))
         add(o, 'XZY')
     # Sittepute i lyst utestoff.
-    c = F + u * .27 + n * (.06 + .021 + .028)
+    c = F + u * .27 + n * (.06 + .021 + .025 + .014)     # puta buler 12 mm ned: løftet klar av spilene
     add(cushion(f'{name} pute', (.5, .47, .05), (0, c.y, c.z), U.canvas, crown=.012, soft=.02, seed=int(rnd(name, 3) * 7), rot=(a, 0, 0)))
     if throw:
         top = P0 + bdir * .8
@@ -387,9 +401,11 @@ def side_table():
 
 
 # ---------------------------------------------------------------- svaberget nærmest hytta
-def near_terrain(step=.12):
+def near_terrain(step=.12, sector=68., close=7.):
     """Berget fra dekket og ut til NEAR meter fra kameraets plass, som eget rutenett. Lenger ute tar
-    panoramaet over. Flatene under hytta og dekket er tatt bort."""
+    panoramaet over. Flatene under hytta og dekket er tatt bort. Bare delen kameraet kan se (vifta
+    mot vannet og det nærmeste rundt dekket) bakes og følger med til studioet; resten står igjen i
+    scenen så lyset og refleksjonene blir riktige."""
     ex, ey = TG.EYE[0], TG.EYE[1]
     half = NEAR + .2
     n = int(round(2 * half / step)) + 1
@@ -397,39 +413,47 @@ def near_terrain(step=.12):
     ys = np.linspace(ey - half, ey + half, n)
     X, Y = np.meshgrid(xs, ys)
     Z = TG.height(X, Y)
-    verts = np.stack([X, Y, Z], -1).reshape(-1, 3).astype('f4')
+    grid = np.stack([X, Y, Z], -1).reshape(-1, 3).astype('f4')
     i = (np.arange(n - 1)[:, None] * n + np.arange(n - 1)[None, :]).ravel()
     quads = np.stack([i, i + 1, i + n + 1, i + n], -1)
-    cx, cy = verts[quads, 0].mean(1), verts[quads, 1].mean(1)
-    keep = np.hypot(cx - ex, cy - ey) < NEAR
+    cx, cy = grid[quads, 0].mean(1), grid[quads, 1].mean(1)
+    dist = np.hypot(cx - ex, cy - ey)
+    keep = dist < NEAR
     keep &= ~((cx > stue.X0 - .1) & (cx < EDGE - .22) & (cy > BACK + .2) & (cy < FRONT - .22))
-    quads = quads[keep]
-    used = np.unique(quads)
-    remap = np.full(len(verts), -1, 'i4')
-    remap[used] = np.arange(len(used))
-    verts, quads = verts[used], remap[quads]
-    me = bpy.data.meshes.new('Svaberg')
-    me.vertices.add(len(verts))
-    me.vertices.foreach_set('co', verts.ravel())
-    me.loops.add(quads.size)
-    me.loops.foreach_set('vertex_index', quads.ravel().astype('i4'))
-    me.polygons.add(len(quads))
-    me.polygons.foreach_set('loop_start', np.arange(0, quads.size, 4, dtype='i4'))
-    me.polygons.foreach_set('loop_total', np.full(len(quads), 4, 'i4'))
-    me.polygons.foreach_set('use_smooth', np.ones(len(quads), bool))
-    me.update(calc_edges=True)
-    # UV rett ovenfra: jevn tetthet over hele flaten.
-    uv = me.uv_layers.new(name='atlas')
-    lv = quads.ravel()
-    uvs = np.stack([(verts[lv, 0] - (ex - half)) / (2 * half), (verts[lv, 1] - (ey - half)) / (2 * half)], -1)
-    uv.data.foreach_set('uv', uvs.astype('f4').ravel())
-    ob = bpy.data.objects.new('Svaberg', me)
-    L.link(ob)
-    me.materials.append(bpy.data.materials['Fjell'])
-    ob['grp'] = 'terreng'
-    ob['tw'] = 1.
-    ob['uv'] = 'plan'
-    return ob
+    seen = (np.abs(np.degrees(np.arctan2(cx - ex, cy - ey))) < sector) | (dist < close)
+
+    def part(name, pick, bake):
+        q = quads[pick]
+        used = np.unique(q)
+        remap = np.full(len(grid), -1, 'i4')
+        remap[used] = np.arange(len(used))
+        verts, q = grid[used], remap[q]
+        me = bpy.data.meshes.new(name)
+        me.vertices.add(len(verts))
+        me.vertices.foreach_set('co', verts.ravel())
+        me.loops.add(q.size)
+        me.loops.foreach_set('vertex_index', q.ravel().astype('i4'))
+        me.polygons.add(len(q))
+        me.polygons.foreach_set('loop_start', np.arange(0, q.size, 4, dtype='i4'))
+        me.polygons.foreach_set('loop_total', np.full(len(q), 4, 'i4'))
+        me.polygons.foreach_set('use_smooth', np.ones(len(q), bool))
+        me.update(calc_edges=True)
+        ob = bpy.data.objects.new(name, me)
+        L.link(ob)
+        me.materials.append(bpy.data.materials['Fjell'])
+        if bake:
+            # UV rett ovenfra: jevn tetthet over hele flaten.
+            uv = me.uv_layers.new(name='atlas')
+            lv = q.ravel()
+            uvs = np.stack([(verts[lv, 0] - (ex - half)) / (2 * half), (verts[lv, 1] - (ey - half)) / (2 * half)], -1)
+            uv.data.foreach_set('uv', uvs.astype('f4').ravel())
+            ob['grp'] = 'terreng'
+            ob['tw'] = 1.
+            ob['uv'] = 'plan'
+        return ob
+
+    part('Svaberg bak', keep & ~seen, False)
+    return part('Svaberg', keep & seen, True)
 
 
 def tag_boulders():
@@ -447,8 +471,8 @@ def dummy():
         cushion('Statist', (.5, .3, 1.78), (0, 0, .89), M.dummy, crown=.02, soft=.12, wrinkle=0)
 
 
-def build(lib='', with_dummy=False, glass=False):
-    sc, water = landskap.build(lib, near_hole=NEAR - .25)
+def furnish():
+    """Selve settet: dekk, hytte, benk med ved, lykter, hvilestoler og bord."""
     materials()
     deck()
     cabin()
@@ -459,6 +483,11 @@ def build(lib='', with_dummy=False, glass=False):
         with grp('utemobler', 1.):
             chair(f'Stol {i}', c['x'], c['y'], c['yaw'], c['throw'])
     side_table()
+
+
+def build(lib='', with_dummy=False, glass=False):
+    sc, water = landskap.build(lib, near_hole=NEAR - .25)
+    furnish()
     near_terrain()
     tag_boulders()
     if with_dummy:
@@ -474,6 +503,23 @@ def build(lib='', with_dummy=False, glass=False):
     for ob in sc.objects:
         if ob.get('glass') and not glass:
             ob.hide_render = True
+    return sc
+
+
+def build_set():
+    """Bare settet under samme himmel, uten landskapet og komponentene fra biblioteket: en liten
+    .blend som kan åpnes og endres i Blender. Kameraet står som i studioet."""
+    sc = L.reset()
+    landskap.sky(1.5)
+    landskap.sunlight()
+    furnish()
+    for ob in sc.objects:
+        if ob.type == 'MESH' and ob.get('grp') and 'pref' not in ob.data.attributes:
+            L.freeze(ob)
+    eye, target, fov = VIEWS['studio']
+    L.camera('Studio', eye, target, fov_v=fov, res=(1920, 1080))
+    sc.cycles.samples = 64
+    sc.view_settings.exposure = .5
     return sc
 
 
@@ -502,16 +548,20 @@ VIEWS = {
 
 
 if __name__ == '__main__':
-    mode = sys.argv[1] if len(sys.argv) > 1 else 'preview'
-    out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/ute.jpg'
-    lib = os.environ.get('HYTTE_LIB', '/mnt/user-data/uploads/blender')
+    args = L.argv()
+    mode = args[0] if args else 'preview'
+    out = args[1] if len(args) > 1 else L.out_path({'blend': 'ute.blend', 'sett': 'terrasse-sett.blend'}.get(mode, 'ute.jpg'))
+    lib = L.library()
     if mode == 'blend':
         build(lib, glass=True)
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out))
+    elif mode == 'sett':
+        build_set()
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out), compress=True)
     else:
-        width = int(sys.argv[3]) if len(sys.argv) > 3 else 960
-        samples = int(sys.argv[4]) if len(sys.argv) > 4 else 32
-        view = sys.argv[5] if len(sys.argv) > 5 else 'studio'
+        width = int(args[2]) if len(args) > 2 else 960
+        samples = int(args[3]) if len(args) > 3 else 32
+        view = args[4] if len(args) > 4 else 'studio'
         build(lib, with_dummy=view in ('studio', 'bred'), glass=True)
         eye, target, fov = VIEWS[view]
         L.camera(view, eye, target, fov_v=fov, res=(width, width * 9 // 16))

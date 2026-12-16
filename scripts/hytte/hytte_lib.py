@@ -4,9 +4,32 @@ Koordinater: studioets sett bruker x mot høyre, y opp og z mot kameraet. I Blen
 X = x, Y = -z og Z = y. Alle mål er i meter.
 """
 import math
+import os
+import sys
 import bpy
 import bmesh
 from mathutils import Vector, Matrix
+
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+
+
+def argv():
+    """Argumentene til skriptet, også når det kjøres i Blender (blender -b -P skript.py -- ...)."""
+    return sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+
+
+def library():
+    """Mappen som holder eiers 3D-komponenter (Komponenter/ og BlenderKit/). Settes med HYTTE_LIB,
+    ellers ~/blender. Mangler den, bygges scenene uten båt og grantrær."""
+    return os.environ.get('HYTTE_LIB') or os.path.expanduser('~/blender')
+
+
+def out_path(name):
+    """Standard utfil under build/hytte/ i prosjektet (ikke sporet av Git)."""
+    path = os.path.join(ROOT, 'build', 'hytte', name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    return path
 
 
 def reset():
@@ -200,6 +223,44 @@ def fabric(name, color, weave=900., nub=.0, rough=.95, sheen=.3, bump=.5, mottle
     g.set(bp, 'Height', h)
     principled(g, **{'Base Color': col, 'Roughness': rough, 'Normal': bp.outputs[0],
                      'Sheen Weight': sheen, 'Sheen Roughness': .5})
+    return m
+
+
+def substance_dir():
+    """Mappen med teksturkart rendret fra Adobe Substance 3D Designer (sbsrender), én undermappe per
+    materiale med basecolor.png, roughness.png og normal.png. Settes med HYTTE_SUBSTANCE. Kartene
+    sjekkes ikke inn; uten dem brukes de prosedyrale materialene."""
+    return os.environ.get('HYTTE_SUBSTANCE', '')
+
+
+def substance(name, kart, scale, fallback, tint=None, rough=1., normal=.6):
+    """Materiale fra Substance-kart i boksprojeksjon på de fastfrosne koordinatene (pref, meter).
+    scale = antall gjentak per meter. tint ganger grunnfargen. Mangler kartene, kalles fallback()."""
+    d = os.path.join(substance_dir(), kart) if substance_dir() else ''
+    if not d or not os.path.exists(os.path.join(d, 'basecolor.png')):
+        return fallback()
+    m = new_mat(name)
+    g = G(m)
+    co = g.n('ShaderNodeVectorMath', {'operation': 'SCALE'})
+    g.set(co, 0, g.coords())
+    co.inputs['Scale'].default_value = scale
+
+    def tex(fn, data):
+        img = bpy.data.images.load(os.path.join(d, fn), check_existing=True)
+        if data:
+            img.colorspace_settings.name = 'Non-Color'
+        t = g.n('ShaderNodeTexImage', {'image': img, 'projection': 'BOX', 'projection_blend': .25})
+        g.set(t, 'Vector', co.outputs[0])
+        return t.outputs['Color']
+
+    col = tex('basecolor.png', False)
+    if tint:
+        col = g.mix(1., col, srgb(tint), blend='MULTIPLY')
+    r = g.math('MULTIPLY', tex('roughness.png', True), rough, clamp=True)
+    nm = g.n('ShaderNodeNormalMap', Strength=normal)
+    g.set(nm, 'Color', tex('normal.png', True))
+    principled(g, **{'Base Color': col, 'Roughness': r, 'Normal': nm.outputs[0],
+                     'Sheen Weight': .3, 'Sheen Roughness': .5})
     return m
 
 
