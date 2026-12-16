@@ -350,7 +350,7 @@ def chair(name, x, y, yaw, throw=False):
         c = F + u * (.02 + .095 * k + .0425) + n * (.06 + .0105)
         add(box(f'{name} setespile {k}', (.556, .085, .02), (0, c.y, c.z), U.teak, bevel=.005, rot=(a, 0, 0)), 'XYZ')
     add(box(f'{name} forkant', (.556, .022, .075), (0, .352, .372), U.teak, bevel=.005), 'XZY')
-    base = Matrix.Translation(P0) @ Matrix.Rotation(-rec, 4, 'X')
+    base = Matrix.Translation(P0) @ Matrix.Rotation(rec, 4, 'X')    # ryggen lener bakover (mot -y), som bdir
     for k in range(-3, 4):
         ln = .8 - .018 * k * k
         o = box(f'{name} ryggspile {k}', (.066, .018, ln), (0, 0, 0), U.teak, bevel=.005)
@@ -364,13 +364,47 @@ def chair(name, x, y, yaw, throw=False):
     c = F + u * .27 + n * (.06 + .021 + .025 + .014)     # puta buler 12 mm ned: løftet klar av spilene
     add(cushion(f'{name} pute', (.5, .47, .05), (0, c.y, c.z), U.canvas, crown=.012, soft=.02, seed=int(rnd(name, 3) * 7), rot=(a, 0, 0)))
     if throw:
+        # Brettet ullpledd sluppet over ryggen med stoffsimulering: faller over toppen, legger seg mot
+        # spilene foran og henger rett ned bak.
+        # Spilene er tynne med smale spalter, så stoffet kolliderer mot én tett, tykk plate med samme
+        # trappede topp som spilene (flere overlappende klosser får stoffet til å smette gjennom).
         top = P0 + bdir * .8
-        path = [(*(P0 + bdir * s + fwd * .016).yz, 0) for s in (.3, .42, .56, .7, .785)]
-        path += [(top.y + .004, top.z + .014, 1), (top.y - .022, top.z + .004, 1)]
-        path += [(top.y - .034 - .01 * i, top.z - .06 - .085 * i, 0) for i in range(5)]
-        add(drape(f'{name} pledd', path, -.2, .36, U.wool, seed=1.7))
+        prof = [(-.29, -.02)]
+        for k in range(-3, 4):
+            ln = .8 - .018 * k * k + .008
+            prof += [(k * .073 - .0365, ln), (k * .073 + .0365, ln)]
+        prof += [(.29, -.02)]
+        bm = bmesh.new()
+        fr = [bm.verts.new((x, .01, z)) for x, z in prof]
+        bk = [bm.verts.new((x, -.06, z)) for x, z in prof]
+        bm.faces.new(fr)
+        bm.faces.new(bk[::-1])
+        for a in range(len(prof)):
+            b = (a + 1) % len(prof)
+            bm.faces.new((fr[a], bk[a], bk[b], fr[b]))
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        proxy = L.obj_from_bm(f'{name} kollisjon', bm, U.teak)
+        proxy.matrix_world = base
+        proxies = [proxy]
+        solid = proxies + [o for o in parts if o.type == 'MESH' and 'pute' in o.name]
+        # Startform: lagt over toppen, framsiden langs spilene og baksiden rett ned; simuleringen gir foldene.
+        front, back, gap = .6, .38, .03
+
+        def over_back(x, y):
+            t = y + (front + back) / 2            # 0 nederst foran, front + back nederst bak
+            ripple = .012 * math.sin(14 * x + 3 * t) + .008 * math.sin(31 * x - 7 * t)
+            if t <= front:
+                p = top - bdir * (front - t) + fwd * (gap + ripple)
+            else:
+                p = top + fwd * gap + Vector((0, -(gap + .04) * min(1., (t - front) / .06), 0)) - Vector((0, 0, t - front)) + Vector((0, ripple, 0))
+            return (x + .02 * math.sin(2.2 * t), p.y, p.z)
+        add(L.cloth_drape(f'{name} pledd', (.46, front + back), (-.03, 0, 0), U.wool, solid, shape=over_back,
+                          thick=.016, mass=.5, stiff=20., bend=6., friction=40., frames=30))
+        for o in proxies:
+            bpy.data.objects.remove(o)
     else:
-        add(pillow(f'{name} ryggpute', .4, .3, .11, (P0 + bdir * .27 + fwd * .075)[:], U.rust, rot=(rad(90) - rec, 0, 0)))
+        add(pillow(f'{name} ryggpute', .4, .3, .11, (P0 + bdir * .27 + fwd * .075)[:], U.rust, rot=(rad(90) + rec, 0, 0)))   # puta står langs ryggen (bdir)
     root = bpy.data.objects.new(name, None)
     L.link(root)
     for o in parts:

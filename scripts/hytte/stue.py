@@ -238,7 +238,8 @@ def sofa():
     top = z0 + bh
     with grp('mobler', 1.25):
         box('Sofa sokkel', (Ln - .16, D - .16, z0), (cx, yb - D / 2, z0 / 2), M.smoke, bevel=.004)
-        cushion('Sofa ramme', (Ln, D, bh), (cx, yb - D / 2, z0 + bh / 2), M.boucle, crown=.004, soft=.035, wrinkle=0)
+        # Rammen ender inne i armene: ellers skjærer forkanten gjennom armens front og gir en mørk, takket søm i bakingen.
+        cushion('Sofa ramme', (Ln - 2 * arm + .06, D, bh), (cx, yb - D / 2, z0 + bh / 2), M.boucle, crown=.004, soft=.035, wrinkle=0)
         for s in (-1, 1):
             cushion(f'Sofa arm {s}', (arm, D - .01, .5), (cx + s * (Ln / 2 - arm / 2), yb - D / 2, z0 + .27), M.boucle, crown=.014, soft=.075, wrinkle=.002)
         cushion('Sofa rygg', (Ln - 2 * arm + .03, back, .6), (cx, yb - back / 2, z0 + .32), M.boucle, crown=.012, soft=.075, wrinkle=.002)
@@ -446,7 +447,7 @@ def wood_wall():
             row += 1
     with grp('lys'):
         box('LED ved', (.012, y1 - y0 - .08, .008), (xf - .03, (y0 + y1) / 2, H - .52 - .006), M.led)
-    light('LED vedlys', 'AREA', (xf - .04, (y0 + y1) / 2, H - .54), 14., (1., .66, .36), shape=(.02, y1 - y0 - .1), rot=(0, rad(-12), 0))
+    light('LED vedlys', 'AREA', (xf - .04, (y0 + y1) / 2, H - .54), 8., (1., .66, .36), shape=(.02, y1 - y0 - .1), rot=(0, rad(-12), 0))
 
 
 # ---------------------------------------------------------------- lamper og gardiner

@@ -187,10 +187,14 @@ def van():
     geo = g.n('ShaderNodeNewGeometry')
     fold = g.n('ShaderNodeTexWave', {'wave_type': 'BANDS', 'bands_direction': 'X'}, Scale=11., Distortion=1.2, Detail=2.)
     g.set(fold, 'Vector', geo.outputs['Position'])
-    em = g.n('ShaderNodeEmission', Color=g.mix(fold.outputs[0], (1., .36, .10, 1), (1., .52, .20, 1)), Strength=g.math('ADD', .22, g.math('MULTIPLY', fold.outputs[0], .5)))
-    gl = g.n('ShaderNodeBsdfGlossy', Color=(.8, .8, .8, 1), Roughness=.04)
+    # Gardin bak tonet glass: dempet, varm glød med folder, og speilingen av himmelen i ruta oppå.
+    # (Før lyste hele ruta som en flat, beige plate.)
+    edge = g.n('ShaderNodeLayerWeight', Blend=.35)
+    em = g.n('ShaderNodeEmission', Color=g.mix(fold.outputs[0], (.55, .16, .04, 1), (.95, .42, .14, 1)),
+             Strength=g.math('ADD', .03, g.math('MULTIPLY', g.math('POWER', fold.outputs[0], 2.), .16)))
+    gl = g.n('ShaderNodeBsdfGlossy', Color=(.75, .75, .75, 1), Roughness=.03)
     mx = g.n('ShaderNodeMixShader')
-    g.set(mx, 0, .12)
+    g.set(mx, 0, g.math('ADD', .38, g.math('MULTIPLY', edge.outputs['Facing'], .45)))
     g.t.links.new(em.outputs[0], mx.inputs[1])
     g.t.links.new(gl.outputs[0], mx.inputs[2])
     g.out(mx)

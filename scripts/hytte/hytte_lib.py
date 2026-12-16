@@ -641,13 +641,26 @@ def split_log(name, r, length, loc, bark, core, kind=0, spin=0., rot=(0, 0, 0), 
         f = bm.faces.new((a[k], a[(k + 1) % m], b[(k + 1) % m], b[k]))
         f.material_index = 0 if k < nb else 1
         f.smooth = k < nb
+    caps = []
     for cap in (list(reversed(a)), b):
         f = bm.faces.new(cap)
         f.material_index = 1
+        caps.append(f)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        f.select = f in caps
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
+    # Til endeveden (birch_core): lokale koordinater rundt kubbens akse, radius og hvilke flater som er ender.
+    nv = len(me.vertices)
+    co = np.empty(nv * 3, 'f')
+    me.vertices.foreach_get('co', co)
+    me.attributes.new('ring', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', co)
+    me.attributes.new('logr', 'FLOAT', 'POINT').data.foreach_set('value', np.full(nv, r, 'f'))
+    sel = np.zeros(len(me.polygons), bool)
+    me.polygons.foreach_get('select', sel)
+    me.attributes.new('ende', 'FLOAT', 'FACE').data.foreach_set('value', sel.astype('f'))
     me.materials.append(bark)
     me.materials.append(core)
     ob = bpy.data.objects.new(name, me)
@@ -688,17 +701,122 @@ def birch_bark(name):
 
 
 def birch_core(name):
-    """Kløyvd bjørk og endeved: lys, kremgul, med årringer rundt lengdeaksen."""
+    """Kløyvd bjørk og endeved: kremgul med årringer rundt lengdeaksen. Endene får tørkesprekker,
+    mørkere kant mot barken, grålig forvitring og noen kubber en brunlig kjerne; hver kubbe sin tone
+    («tone» fra freeze). Koordinater rundt aksen, radius og endeflater kommer fra split_log."""
     m = new_mat(name)
     g = G(m)
-    a, b, c = g.xyz(g.coords())
+    a, b, c = g.xyz(g.n('ShaderNodeAttribute', {'attribute_name': 'ring'}).outputs['Vector'])
     rad = g.math('SQRT', g.math('ADD', g.math('MULTIPLY', b, b), g.math('MULTIPLY', c, c)))
+    r = g.n('ShaderNodeAttribute', {'attribute_name': 'logr'}).outputs['Fac']
+    rn = g.math('DIVIDE', rad, g.math('MAXIMUM', r, .01))
+    rand = g.n('ShaderNodeAttribute', {'attribute_name': 'tone'}).outputs['Fac']
     n = g.n('ShaderNodeTexNoise', {'noise_dimensions': '3D'}, Scale=1., Detail=3., Roughness=.6)
     g.set(n, 'Vector', g.vec(g.math('MULTIPLY', a, 2.), g.math('MULTIPLY', b, 30.), g.math('MULTIPLY', c, 30.)))
-    rings = g.math('SINE', g.math('ADD', g.math('MULTIPLY', rad, 520.), g.math('MULTIPLY', n.outputs[0], 6.)))
-    f = g.math('ADD', g.math('MULTIPLY', rings, .18), n.outputs[0])
-    col = g.ramp(f, [(.25, srgb('#b8935f')), (.55, srgb('#dcbf8e')), (.85, srgb('#efdcb4'))])
-    bp = g.n('ShaderNodeBump', Strength=.35, Distance=.003)
-    g.set(bp, 'Height', f)
-    principled(g, **{'Base Color': col, 'Roughness': .7, 'Normal': bp.outputs[0]})
+    dn = g.n('ShaderNodeTexNoise', {'noise_dimensions': '3D'}, Scale=2.2, Detail=2., Roughness=.5)
+    g.set(dn, 'Vector', g.vec(g.math('MULTIPLY', b, 14.), g.math('MULTIPLY', c, 14.), g.math('MULTIPLY', rand, 9.)))
+    rings = g.math('SINE', g.math('ADD', g.math('MULTIPLY', rad, 360.), g.math('MULTIPLY', dn.outputs[0], 14.)))
+    f = g.math('ADD', g.math('MULTIPLY', rings, .055), n.outputs[0])
+    col = g.ramp(f, [(.25, srgb('#a9824f')), (.55, srgb('#cfae7c')), (.85, srgb('#e3cb9f'))])
+    # Brunlig falsk kjerne i omtrent hver tredje kubbe.
+    heart = g.math('MULTIPLY', g.math('LESS_THAN', rand, .33), g.math('SUBTRACT', 1., g.math('POWER', g.math('MINIMUM', g.math('DIVIDE', rn, .45), 1.), 3.)))
+    col = g.mix(g.math('MULTIPLY', heart, .7), col, srgb('#7a5236'), 'MULTIPLY')
+    # Mørk kant innerst mot barken (kambium) og grå forvitring i flekker.
+    rim = g.math('POWER', g.math('MINIMUM', g.math('MAXIMUM', g.math('DIVIDE', g.math('SUBTRACT', rn, .86), .14), 0.), 1.), 1.5)
+    col = g.mix(g.math('MULTIPLY', rim, .75), col, srgb('#5a4330'))
+    wn = g.n('ShaderNodeTexNoise', {'noise_dimensions': '3D'}, Scale=18., Detail=3., Roughness=.55, Vector=g.coords())
+    weather = g.math('MULTIPLY', g.math('MAXIMUM', g.math('SUBTRACT', wn.outputs[0], .5), 0.), g.math('MULTIPLY', rand, 3.2))
+    col = g.mix(g.math('MINIMUM', weather, .6), col, srgb('#8f8a80'))
+    # Tørkesprekker fra midten og ut, bare på endeflatene (normalen langs fibrene).
+    cap = g.n('ShaderNodeAttribute', {'attribute_name': 'ende'}).outputs['Fac']
+    ang = g.math('ARCTAN2', c, b)
+    wob = g.n('ShaderNodeTexNoise', {'noise_dimensions': '1D'}, Scale=3., Detail=2.)
+    g.set(wob, 'W', g.math('MULTIPLY', rn, 3.))
+    count = g.math('ADD', 2., g.math('FLOOR', g.math('MULTIPLY', rand, 4.)))
+    s_ = g.math('ABSOLUTE', g.math('SINE', g.math('ADD', g.math('MULTIPLY', ang, count), g.math('ADD', g.math('MULTIPLY', wob.outputs[0], 1.4), g.math('MULTIPLY', rand, 40.)))))
+    width = g.math('MULTIPLY', .05, g.math('SUBTRACT', 1., g.math('MULTIPLY', rn, .4)))
+    crack = g.math('MULTIPLY', g.math('MULTIPLY', g.math('LESS_THAN', s_, width), cap), g.math('GREATER_THAN', rn, .12))
+    col = g.mix(crack, col, srgb('#2c2016'))
+    # Egen tone per kubbe.
+    tone = g.math('ADD', .74, g.math('MULTIPLY', rand, .34))
+    col = g.mix(1., col, g.vec(tone, tone, tone), 'MULTIPLY')
+    bp = g.n('ShaderNodeBump', Strength=.45, Distance=.003)
+    g.set(bp, 'Height', g.math('SUBTRACT', f, g.math('MULTIPLY', crack, 1.5)))
+    principled(g, **{'Base Color': col, 'Roughness': .78, 'Normal': bp.outputs[0]})
     return m
+
+
+def cloth_drape(name, size, loc, mat, colliders, rot=(0, 0, 0), seg=.018, frames=70, thick=.012,
+                mass=.35, stiff=12., bend=.9, pin=None, coll=None, wobble=0., shape=None, friction=5.):
+    """Stoff lagt med Blenders stoffsimulering: et rektangel (size = bredde x lengde) slippes fra loc
+    og faller over colliders til det ligger i ro. Resultatet fryses til vanlig geometri med tykkelse.
+    pin(x, y) -> True holder et punkt fast (lokale koordinater i rektangelet).
+    shape(x, y) -> (x, y, z) gir stoffet en startform (f.eks. allerede lagt over en stolrygg), så
+    simuleringen bare legger det til ro med naturlige folder."""
+    w, h = size
+    nx, ny = max(2, round(w / seg)), max(2, round(h / seg))
+    bm = bmesh.new()
+    rows = []
+    for j in range(ny + 1):
+        row = []
+        for i in range(nx + 1):
+            x, y = -w / 2 + w * i / nx, -h / 2 + h * j / ny
+            z = wobble * math.sin(9.1 * x + 3.7 * y) * math.sin(5.3 * y)
+            row.append(bm.verts.new(shape(x, y) if shape else (x, y, z)))
+        rows.append(row)
+    for a, b in zip(rows, rows[1:]):
+        for i in range(nx):
+            bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
+    grid = [(-w / 2 + w * (k % (nx + 1)) / nx, -h / 2 + h * (k // (nx + 1)) / ny) for k in range(len(bm.verts))]
+    ob = obj_from_bm(name, bm, mat, smooth=True, coll=coll)
+    ob.location = loc
+    ob.rotation_euler = rot
+    if pin:
+        vg = ob.vertex_groups.new(name='fest')
+        vg.add([i for i, v in enumerate(ob.data.vertices) if pin(*grid[i])], 1., 'REPLACE')
+    sc = bpy.context.scene
+    added = []
+    for c in colliders:
+        if c.type != 'MESH':
+            continue
+        md = c.modifiers.new('kollisjon', 'COLLISION')
+        c.collision.thickness_outer = .004
+        c.collision.cloth_friction = max(8., friction)
+        added.append((c, md))
+    cl = ob.modifiers.new('stoff', 'CLOTH')
+    st = cl.settings
+    st.quality = 12
+    st.mass = mass
+    st.tension_stiffness = st.compression_stiffness = stiff
+    st.shear_stiffness = stiff * .6
+    st.bending_stiffness = bend
+    st.air_damping = 2.
+    if pin:
+        st.vertex_group_mass = 'fest'
+    cs = cl.collision_settings
+    cs.use_collision = True
+    cs.friction = friction
+    cs.distance_min = .004
+    cs.use_self_collision = True
+    cs.self_distance_min = .004
+    cs.collision_quality = 6
+    cl.point_cache.frame_start = 1
+    cl.point_cache.frame_end = frames
+    sc.frame_start, sc.frame_end = 1, frames
+    bpy.context.view_layer.update()
+    bpy.context.evaluated_depsgraph_get().update()
+    for f in range(1, frames + 1):
+        sc.frame_set(f)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    old = ob.data
+    ob.modifiers.clear()
+    ob.data = me
+    bpy.data.meshes.remove(old)
+    ob.vertex_groups.clear()
+    for c, md in added:
+        c.modifiers.remove(md)
+    sc.frame_set(1)
+    modifier(ob, 'SOLIDIFY', thickness=thick, offset=0.)
+    modifier(ob, 'SUBSURF', levels=1, render_levels=1)
+    return ob

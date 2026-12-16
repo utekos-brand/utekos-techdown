@@ -80,3 +80,25 @@ All geometri, alle teksturer og himmelen er generert prosedyralt i `hytteterrass
 Eier påpekte at plagget var uskarpt i 9:16. Årsakene var tre: foldeskyggen som studioet legger på stoffet laget striper, bildet hadde ingen kantutjevning ut over nettleserens egen, og teksturene ble filtrert uten anisotropi på skrå flater. Nå rendres bildet i dobbel oppløsning og skaleres ned med lett skjerping. Produktmaster, rigg, UV-er og materialer er urørt.
 
 ![Brystlomme før og etter](runde-2/brystlomme-for-etter.jpg)
+
+## Runde 3
+
+Kvalitetsløft på komponentene etter eiers «Bare å fortsette økning av kvalitet på samtlige komponenter».
+
+- Hvilestolene: ryggen og ryggputa lente forover over setet. Nå lener de bakover, som på en ekte Adirondack-stol.
+- Ullpleddet over stolryggen er lagt med stoffsimulering i Blender og har rutete ull fra Substance. Pleddene på benken har samme stoff.
+- Veden i stua har endeved med tørkesprekker, mørkere kant mot barken, brunlig kjerne i noen kubber og egen tone per kubbe.
+- Sømmen nederst på venstre sofaarm er borte. Sofarammen skar gjennom armen.
+- Bobilvinduet er tonet glass med dempet gardinlys bak, ikke lenger en flat, lys plate.
+
+![Stoler og bobil før og etter](runde-3/stoler-bobil-for-etter.jpg)
+
+![Stua før og etter](runde-3/stue-for-etter.jpg)
+
+![Veden i stua på nært hold](runde-3/ved-naerbilde.jpg)
+
+| 16:9 | 9:16 | 1:1 |
+| --- | --- | --- |
+| ![16:9](runde-3/16x9.jpg) | ![9:16](runde-3/9x16.jpg) | ![1:1](runde-3/1x1.jpg) |
+
+![Inne i hytta, 16:9](runde-3/inne.jpg)
