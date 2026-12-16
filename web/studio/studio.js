@@ -19,6 +19,7 @@ import {createDepthOfField, zoomFactor} from './lens.js';
 import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
 import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
+import {createWalker, walkTime} from './walk.js';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -105,7 +106,29 @@ function syncSpin(){
 function schedule(){
   if(!raf && (spinRate || start!==null))raf=requestAnimationFrame(tick);
 }
-let timeline,hood,contact,time=0,start=null,raf=0,recorder,downloadUrl;
+let timeline,hood,contact,time=0,start=null,raf=0,recorder,downloadUrl,figureModel;
+// Gangen mellom stedene: hentes først når et klipp trenger den (WALK_MOTION settes av byggeskriptet).
+const walker=createWalker(typeof WALK_MOTION==='undefined'?null:WALK_MOTION);
+const wantsWalk=()=>$('environment').value==='hytteterrasse' && ['in','out'].includes($('inside').value);
+let walkerShown=false;
+function showWalker(on){
+  const w=walker.ready;
+  if(!w || on===walkerShown)return;
+  walkerShown=on;
+  if(on && w.model.parent!==mount)mount.add(w.model);
+  w.model.visible=on;figureModel.visible=!on;
+}
+async function prepareWalk(){
+  if(!wantsWalk() || walker.ready)return;
+  $('clips').disabled=true;status.textContent='Henter gangen …';
+  try{
+    const w=await walker.load();
+    for(const mat of w.mannequin)if(!mannequinMaterials.has(mat))mannequinMaterials.set(mat,{color:mat.color.clone(),roughness:mat.roughness});
+    lastFinish=null;setFigure();
+    w.model.visible=false;mount.add(w.model);
+    if(!pendingSetting){$('clips').disabled=false;status.textContent=readyText();renderAt(time,spinAngle);}
+  }catch(e){status.textContent='Gangen kunne ikke hentes. '+e.message;if(!pendingSetting)$('clips').disabled=false;}
+}
 let macro, callout, alignZippers, savedControls, playRequest=0;
 const bus=createAudioBus();
 const voice=createClipVoice('./assets/dual-v-zip-nb.wav',{bus});
@@ -164,6 +187,7 @@ async function setScene() {
     if(settingId!==id)return;
     pendingSetting=false;$('clips').disabled=false;status.textContent=readyText();
   }
+  prepareWalk();
   setFigure();
   if(!pendingSetting){
     renderAt(time,spinAngle);schedule();canvas.parentElement.dataset.ready='true';
@@ -190,8 +214,26 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   mount.updateMatrixWorld(true);
   hemContact.update();
   mount.position.set(+$('place').value/100*camera.aspect,-ground,+$('depth').value/100);
-  contact.position.set(mount.position.x,.002,mount.position.z);
   mount.rotation.y=angle;
+  // Miljøet kan flytte figuren til et annet sted (f.eks. inne i stua) eller la den gå dit.
+  const base=mount.position.clone();
+  const placing=detail?null:activeSet?.userData.figure?.(time,camera.aspect);
+  const w=walker.ready, walking=Boolean(placing?.walk && w);
+  showWalker(walking);
+  const stride=new T.Vector3(), lag=new T.Vector3();
+  if(placing){
+    mount.position.x+=placing.x;mount.position.z+=placing.z;
+    if(walking){
+      const at=walkTime(time,duration,w.duration);
+      w.timeline.seek(at);w.contact.update();
+      mount.rotation.y=placing.yaw;mount.position.y=-w.ground;
+      const turn=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),placing.yaw);
+      stride.copy(w.travelAt(at)).applyQuaternion(turn);
+      // Kameraet følger bekkenets vei litt etter, som en fotograf som går med.
+      lag.copy(w.travelAt(Math.max(0,at-.45))).applyQuaternion(turn);
+    }
+  }
+  contact.position.set(mount.position.x+stride.x,.002,mount.position.z+stride.z);
   lights.setVisible(!detail);
   macro.setActive(detail);
   if(detail){
@@ -211,7 +253,7 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     ? smooth((phase-.38)/.15)*smooth((.86-phase)/.12) : 0;
   const aimY=(framing==='whole'?.99:framing==='upper'?1.63-ground:1.89-ground)+$('aim-height').valueAsNumber/100;
   const follow=framing==='whole'?1-T.MathUtils.smoothstep($('distance').valueAsNumber,35,70):1;
-  const aimX=follow*mount.position.x, aimZ=follow*mount.position.z;
+  const aimX=follow*base.x+(placing?placing.x+lag.x:0), aimZ=follow*base.z+(placing?placing.z+lag.z:0);
   // Keep both elbows inside the portrait frame during the two-handed hood lift.
   const upperDistance=Math.max(2.47,.94/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*camera.aspect));
   const zoom=zoomFactor($('zoom-move').value,+$('zoom-amount').value/100,p);
@@ -219,6 +261,13 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   const orbit=T.MathUtils.degToRad(+$('orbit').value);
   const target=new T.Vector3(aimX,aimY,aimZ);
   const offset=new T.Vector3(distance*Math.sin(orbit),.07,distance*Math.cos(orbit));
+  if(walking){
+    // Kameraet står foran figuren i gangretningen og trekker seg rolig bakover mens figuren
+    // kommer mot det gjennom døra, så plagget sees forfra hele veien.
+    const look=placing.yaw+(placing.orbit||0)+orbit;
+    offset.set(Math.sin(look),0,Math.cos(look)).multiplyScalar(distance).addScaledVector(lag,-.55);
+    offset.y=.07;
+  }
   if(grip>0){
     // Approach the fold from above the open front so the hands do not hide one another.
     const focus=new T.Vector3(-.075,1.24,.17).applyQuaternion(mount.quaternion).add(mount.position);
@@ -229,8 +278,8 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   }
   camera.position.copy(target).add(offset);
   camera.lookAt(target);
-  lights.update({environment:$('environment').value,progress:p,x:mount.position.x,z:mount.position.z});
-  activeSet?.userData.setTime?.(time);
+  lights.update({environment:$('environment').value,progress:p,x:mount.position.x+stride.x,z:mount.position.z+stride.z});
+  activeSet?.userData.setTime?.(time,{x:mount.position.x+stride.x,z:mount.position.z+stride.z,walking});
   dof.render({preset:$('blur').value,power:$('blur-power').valueAsNumber/100,progress:p,focus:camera.position.distanceTo(target)});
   $('time').value=time;
 }
@@ -319,7 +368,7 @@ window.ready=(async()=>{
   // Full anisotropic filtering on the garment maps: quilting and weave stay sharp where the cloth turns away from the camera.
   const maxAniso=renderer.capabilities.getMaxAnisotropy();
   model.traverse(m=>{if(!m.isMesh)return;for(const mat of [m.material].flat())for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap'])if(mat[key]){mat[key].anisotropy=maxAniso;mat[key].needsUpdate=true;}});
-  mount.add(model);timeline=new ProductTimeline(model,animations);
+  mount.add(model);figureModel=model;timeline=new ProductTimeline(model,animations);
   model.traverse(m=>{
     if(!m.isMesh)return;
     m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;

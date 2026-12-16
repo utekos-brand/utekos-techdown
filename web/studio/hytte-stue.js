@@ -17,14 +17,19 @@ const fireFragment=`
   float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
     return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
   float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p*=2.03;a*=.5;}return s;}
+  // Rolig ild: tungene stiger sakte, svaier lavfrekvent og puster i høyden; ingen rask flimring.
   void main(){
-    float y=vUv.y;
-    float n=fbm(vec2(vUv.x*3.1+seed*7.,y*2.3-moment*1.9+seed*3.));
-    float lick=fbm(vec2(vUv.x*5.+seed*2.,y*4.-moment*3.1));
-    float x=(vUv.x-.5)*2.+(lick-.5)*.55*y;
-    float width=mix(.82,.04,pow(y,.75));
-    float body=smoothstep(width,width*.2,abs(x));
-    float f=body*(n*1.5+.28)*(1.-y)*1.7*smoothstep(0.,.07,y);
+    float t=moment,y=vUv.y,x=(vUv.x-.5)*2.;
+    float sway=sin(t*.83+seed*2.1)*.07+sin(t*.47+seed*5.3)*.05;
+    float breathe=.9+.07*sin(t*1.17+seed*4.)+.05*sin(t*.61+seed*1.7);
+    float yy=y/breathe;
+    float n=fbm(vec2(x*1.55+seed*7.,yy*2.1-t*.82+seed*3.));
+    float lick=fbm(vec2(x*2.5+n*1.1+seed*2.,yy*3.2-t*1.18));
+    float xx=x+(lick-.5)*.45*yy+sway*yy*yy;
+    float width=mix(.84,.05,pow(clamp(yy,0.,1.),.72));
+    float body=smoothstep(width,width*.22,abs(xx));
+    float f=body*(n*1.4+.3)*max(0.,1.-yy)*1.7*smoothstep(.02,.24,y);   // foten skjules bak veden
+    f*=smoothstep(.12,.5,lick+(1.-yy)*.6);
     vec3 col=mix(vec3(1.,.13,.01),vec3(1.,.5,.07),smoothstep(.2,.6,f));
     col=mix(col,vec3(1.,.86,.55),smoothstep(.65,1.15,f));
     float a=smoothstep(.1,.42,f);
@@ -98,7 +103,7 @@ export function addStue(group,renderer){
     const P=meta.punkter,O=meta.ovn;
     const fire=new T.Group();fire.position.set(O.x,.62,O.z);fire.rotation.y=Math.atan2(O.fx,O.fz);inside.add(fire);
     [[0,0,0,.34,.4,1],[-.05,.0,.05,.26,.33,.8],[.06,0,-.05,.24,.3,.7]].forEach(([x,y,z,w,h,g],i)=>{
-      const sheet=new T.Mesh(new T.PlaneGeometry(w,h),fireSheet(i*1.37+.2,5.5*g));
+      const sheet=new T.Mesh(new T.PlaneGeometry(w,h),fireSheet(i*1.37+.2,3.4*g));
       sheet.position.set(x,y+h/2,z);sheet.rotation.y=(i-1)*.5;sheet.renderOrder=3;fire.add(sheet);state.sheets.push(sheet.material);
     });
     fireLight.position.set(P.bal[0]+O.fx*.25,P.bal[1],P.bal[2]+O.fz*.25);
@@ -128,12 +133,13 @@ export function addStue(group,renderer){
     setInside(e){state.level=T.MathUtils.smoothstep(e,.3,.9);},
     // Ilden følger tidslinjen: samme tidspunkt gir samme flamme.
     setTime(time){
-      const flick=.84+.09*Math.sin(time*9.1)+.07*Math.sin(time*14.7+1.3);
+      // Lyset fra ilden puster rolig med flammene (ingen rask flimring).
+      const flick=.9+.05*Math.sin(time*1.17+.8)+.035*Math.sin(time*2.3+1.3)+.015*Math.sin(time*4.1);
       fireLight.intensity=(.6+7*state.level)*flick;
       lampLight.intensity=2.2*state.level;
       for(const m of state.sheets){m.uniforms.moment.value=time;m.uniforms.gain.value=m.userData.gain*bake.value;}
       for(const m of state.glows)m.color.copy(m.userData.base).multiplyScalar(bake.value);
-      state.candles.forEach((c,i)=>{const k=1+.12*Math.sin(time*10.3+i*2.1)+.06*Math.sin(time*23.1+i);c.scale.set(c.userData.scale.x,c.userData.scale.y*k,c.userData.scale.z);});
+      state.candles.forEach((c,i)=>{const k=1+.06*Math.sin(time*2.3+i*2.1)+.03*Math.sin(time*5.1+i);c.scale.set(c.userData.scale.x,c.userData.scale.y*k,c.userData.scale.z);c.rotation.z=.05*Math.sin(time*.9+i*1.7);});
     },
   };
 }

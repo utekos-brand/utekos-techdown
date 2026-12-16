@@ -363,6 +363,8 @@ def boulders(mat):
         for v, n_, q in zip(bm.verts, nrm, rr):
             v.co = (n_[0] * q * 1.15, n_[1] * q, n_[2] * q * flat)
         o = L.obj_from_bm(f'Stein {seed}', bm, mat, smooth=True)
+        # Merket følger med når steinene slås sammen med berget: fjellmaterialet gir steinene lav, ikke sprekker.
+        o.data.attributes.new('stein', 'FLOAT', 'POINT').data.foreach_set('value', np.ones(len(o.data.vertices), 'f4'))
         z = float(TG.height(np.array(x), np.array(y)))
         o.location = (x, y, z + r * flat * .22)
         o.rotation_euler = (0, 0, seed * 1.3)

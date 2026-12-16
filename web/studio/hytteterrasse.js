@@ -203,26 +203,42 @@ export function hytteterrasse(renderer){
   })();
 
   const canvas=renderer?.domElement || document.getElementById('c');
-  // «Gå inn i hytta»: 0 = ute på terrassen, 1 = inne i stua. Settet glir sideveis slik at figuren
-  // (som står fast i studioets origo) går gjennom skyvedøra. Kan knyttes til tidslinjen.
+  // «Gå inn i hytta»: 0 = ute på terrassen, 1 = inne i stua. Settet står fast; figuren flyttes til
+  // stedet, og kameraet følger med. «Går inn/ut i løpet av klippet» lar figuren gå gjennom døra med
+  // den ekte gangebevegelsen (walk.js), så figuren beveger seg fysisk fra terrassen inn i stua.
   function insideAt(t){
     const v=document.getElementById('inside')?.value || '0';
     const p=T.MathUtils.clamp(t/(window.TOTAL||8),0,1),ease=p*p*(3-2*p);
     return v==='in'?ease:v==='out'?1-ease:T.MathUtils.clamp(+v/100,0,1);
   }
-  let lastInside=-1,lastLayout;
-  function applyLayout(t=0){
-    const aspect=canvas?canvas.width/canvas.height:16/9;
-    const key=aspect<.9?'tall':aspect<1.2?'square':'wide';
+  const layoutKey=aspect=>aspect<.9?'tall':aspect<1.2?'square':'wide';
+  // Gangen går rett gjennom den åpne skyvedøra: start et halvt skritt fra veggen og fire skritt
+  // fram (bevegelsen er 1,35 m), så figuren står godt inne i stua, eller ute på terrassen.
+  const DOOR_Z=-.1;
+  // Kameraet står skrått foran figuren, så fjorden sees gjennom glassveggen (inn) eller bak kameraet
+  // ligger terrassen (ut). orbit er vinkelen ut fra gangretningen.
+  const WALK={in:{x:WALL+.55,yaw:-Math.PI/2,orbit:.6},out:{x:WALL-.8,yaw:Math.PI/2,orbit:-.6}};
+  group.userData.figure=(t,aspect)=>{
+    const key=layoutKey(aspect||(canvas?canvas.width/canvas.height:16/9)),set=LAYOUT[key].set;
+    const v=document.getElementById('inside')?.value || '0';
+    if(WALK[v])return {walk:true,x:set+WALK[v].x,z:DOOR_Z,yaw:WALK[v].yaw,orbit:WALK[v].orbit};
     const e=insideAt(t);
-    if(e===lastInside && key===lastLayout)return;
-    lastInside=e;lastLayout=key;
-    // Først rett inn gjennom døra, deretter litt lenger inn i rommet (mot kameraet).
-    group.position.x=T.MathUtils.lerp(LAYOUT[key].set,-INSIDE[key],e);
-    group.position.z=-INSIDE.z*T.MathUtils.smoothstep(e,.55,1);
+    return {walk:false,x:e*(INSIDE[key]+set),z:INSIDE.z*T.MathUtils.smoothstep(e,.55,1)};
+  };
+  let lastInside=-1,lastLayout,lastMode;
+  function applyLayout(t=0,figure=null){
+    const aspect=canvas?canvas.width/canvas.height:16/9;
+    const key=layoutKey(aspect);
+    const v=document.getElementById('inside')?.value || '0';
+    const walking=Boolean(WALK[v] && figure);
+    // Hvor langt inn figuren er: under gange regnet fra der figuren faktisk står i forhold til døra.
+    const e=walking?1-T.MathUtils.smoothstep(figure.x-LAYOUT[key].set,WALL-.45,WALL+.45):insideAt(t);
+    if(e===lastInside && key===lastLayout && v===lastMode)return;
+    lastInside=e;lastLayout=key;lastMode=v;
+    group.position.set(LAYOUT[key].set,0,0);
     fadeCentre.value.copy(EYE).add(group.position);
-    // Skyvefløyen glir helt opp idet figuren går mot døra.
-    const slide=(state.meta?.dor.gang ?? .54)*T.MathUtils.smoothstep(e,0,.3);
+    // Skyvefløyen står helt åpen når figuren skal gjennom døra.
+    const slide=(state.meta?.dor.gang ?? .54)*(WALK[v]?1:T.MathUtils.smoothstep(e,0,.3));
     for(const o of state.leaf)o.position.z=o.userData.z+slide;
     interior.setInside(e);
     // Kameraet eksponerer for der figuren står: et halvt trinn lysere ute enn inne.
@@ -245,12 +261,12 @@ export function hytteterrasse(renderer){
   }
   group.userData.layout=LAYOUT;
   group.userData.seat={x:SEAT.x,z:SEAT.z,yaw:SEAT.yaw,height:SEAT.height};
-  group.userData.setTime=t=>{
-    applyLayout(t);interior.setTime(t);
+  group.userData.setTime=(t,figure)=>{
+    applyLayout(t,figure);interior.setTime(t);
     sky.moment.value=t;
     for(const m of state.glows)m.color.copy(m.userData.base).multiplyScalar(bake.value);
     for(const m of state.sprites)m.color.setRGB(1,.55,.2).multiplyScalar(1.6*bake.value);
-    state.candles.forEach((c,i)=>{const k=1+.12*Math.sin(t*10.3+i*2.1)+.06*Math.sin(t*23.1+i);c.scale.set(c.userData.scale.x,c.userData.scale.y*k,c.userData.scale.z);});
+    state.candles.forEach((c,i)=>{const k=1+.06*Math.sin(t*2.3+i*2.1)+.03*Math.sin(t*5.1+i);c.scale.set(c.userData.scale.x,c.userData.scale.y*k,c.userData.scale.z);c.rotation.z=.05*Math.sin(t*.9+i*1.7);});
   };
   // Terrassen og stua hentes ved siden av hverandre.
   group.userData.ready=Promise.all([

@@ -102,3 +102,20 @@ Kvalitetsløft på komponentene etter eiers «Bare å fortsette økning av kvali
 | ![16:9](runde-3/16x9.jpg) | ![9:16](runde-3/9x16.jpg) | ![1:1](runde-3/1x1.jpg) |
 
 ![Inne i hytta, 16:9](runde-3/inne.jpg)
+
+## Runde 4
+
+16. desember. Eier ba om rolige flammer i peisen og at figuren skal gå fysisk mellom stedene.
+
+- **Gange inn og ut.** Settet står fast; figuren og kameraet flyttes. Med «Går inn gjennom døra» eller «Går ut på terrassen» spiller figuren den verifiserte bevegelsen «Oppjustert og gå» (samme fil som produktviseren, stoffsimulert i hvert bilde): plagget løftes, så går figuren fire skritt gjennom skyvedøra. Kameraet står skrått foran figuren og trekker seg rolig bakover, så plagget sees forfra. Korte klipp hopper over starten av løftet; lange klipp får stillstand før og etter.
+
+  ![Går inn](runde-4/gar-inn.jpg)
+  ![Går ut](runde-4/gar-ut.jpg)
+
+- **Rolig ild.** Flammene i ovnen stiger sakte, svaier og puster i høyden; lyset fra ilden og lyktene puster rolig i stedet for å flimre.
+
+  ![Ilden i ovnen, tre tidspunkter](runde-4/peis.jpg)
+
+- **Svaberget (skript klart, ikke bakt).** Nytt bergmateriale i `scripts/hytte/landskap.py`: to sprekkesett med mose og gress i sprekkene, gneisbånd og kvartsårer, skorpelav i kolonier, oransje messinglav og svart strandlav over vannkanten. Løse steiner får lav, ikke sprekker (`stein`-attributt i `mellom.py`). Prøverender fra Blender under. Terrenget (`bake.py --only terreng`) og panoramaet (`landskap.py`) må bakes på nytt før studioet viser det.
+
+  ![Svaberget, prøverender i Blender](runde-4/svaberg-proeve.jpg)

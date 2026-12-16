@@ -171,26 +171,89 @@ def terrain_material():
     snow = g.math('MULTIPLY', g.ramp(g.math('DIVIDE', zz, 1000.), [(.93, (0, 0, 0)), (1.12, (1, 1, 1))]), g.ramp(nz, [(.45, (0, 0, 0)), (.7, (1, 1, 1))]))
     far = g.mix(g.math('MULTIPLY', snow, .85), far, (.62, .64, .68, 1))
 
-    # ---- nært: svaberg
+    # ---- nært: svaberg (slipt gneis med sprekker, lav og mose)
+    a = g.math('ADD', g.math('MULTIPLY', x, .82), g.math('MULTIPLY', y, .57))       # langs isskuringen
+    bb = g.math('SUBTRACT', g.math('MULTIPLY', y, .82), g.math('MULTIPLY', x, .57))  # på tvers
+    warp = g.n('ShaderNodeTexNoise', {'noise_dimensions': '3D'}, Scale=.55, Detail=3., Roughness=.5, Vector=pos).outputs['Color']
+    wp = g.n('ShaderNodeVectorMath', {'operation': 'MULTIPLY_ADD'})
+    g.set(wp, 0, warp)
+    wp.inputs[1].default_value = (.55, .55, .3)
+    wp.inputs[2].default_value = (-.27, -.27, -.15)
+    wx, wy, wz = g.xyz(wp.outputs[0])
+
+    def edge(sa, sb, scale, ox=0.):
+        """Avstand til nærmeste sprekk i et sett parallelle sprekker (strukket Voronoi)."""
+        v = g.vec(g.math('ADD', g.math('MULTIPLY', g.math('ADD', a, wx), sa), ox), g.math('MULTIPLY', g.math('ADD', bb, wy), sb), g.math('MULTIPLY', g.math('ADD', z, wz), .45))
+        return g.n('ShaderNodeTexVoronoi', {'voronoi_dimensions': '3D', 'feature': 'DISTANCE_TO_EDGE'}, Scale=scale, Vector=v).outputs['Distance']
+
+    def band(v, lo, hi):
+        """1 nær null, 0 utenfor hi."""
+        return g.math('SUBTRACT', 1., g.n('ShaderNodeMapRange', {'interpolation_type': 'SMOOTHSTEP'}, Value=v, **{'From Min': lo, 'From Max': hi}).outputs[0])
+
+    e1 = edge(.34, 1.05, 1.)                                  # hovedsprekker på skrå mot vannet
+    e2 = edge(1.25, .38, .8, 7.)                              # tverrsprekker, bare her og der
+    cross = g.ramp(noise(.35, 2., .5), [(.46, (0, 0, 0)), (.56, (1, 1, 1))])
+    solid = g.math('SUBTRACT', 1., g.n('ShaderNodeAttribute', {'attribute_name': 'stein'}).outputs['Fac'])   # 0 på løse steiner
+    crack = g.math('MULTIPLY', g.math('MAXIMUM', band(e1, .006, .02), g.math('MULTIPLY', band(e2, .005, .016), cross)), solid)
+    lip = g.math('MULTIPLY', g.math('MAXIMUM', band(e1, .02, .075), g.math('MULTIPLY', band(e2, .016, .06), cross)), solid)  # kanten rundt sprekken
+
+    # Gneisbånd: lyse og mørke lag på tvers, med kvartsårer.
+    wave = g.n('ShaderNodeTexWave', {'wave_type': 'BANDS', 'bands_direction': 'X', 'wave_profile': 'SIN'}, Scale=1.,
+               Distortion=4.5, Detail=4., **{'Detail Scale': 1.2}, Vector=g.vec(g.math('MULTIPLY', g.math('ADD', bb, g.math('MULTIPLY', wx, 1.6)), .14), z, 0.)).outputs['Fac']
+    vein = g.n('ShaderNodeTexWave', {'wave_type': 'BANDS', 'bands_direction': 'X', 'wave_profile': 'SIN'}, Scale=1.,
+               Distortion=2., Detail=2., Vector=g.vec(g.math('MULTIPLY', g.math('ADD', bb, g.math('MULTIPLY', wy, 2.4)), .9), z, 0.)).outputs['Fac']
+    vein = g.math('MULTIPLY', solid, g.math('MULTIPLY', g.ramp(vein, [(.955, (0, 0, 0)), (.985, (1, 1, 1))]), g.ramp(noise(.6, 2., .5), [(.5, (0, 0, 0)), (.62, (1, 1, 1))])))
     tone = noise(.22, 4., .55)                      # store felt i berget
     grainy = noise(38., 3., .7)                     # korn
     streak = g.n('ShaderNodeTexNoise', {'noise_dimensions': '3D'}, Scale=1., Detail=4., Roughness=.6)
-    g.set(streak, 'Vector', g.vec(g.math('MULTIPLY', g.math('ADD', g.math('MULTIPLY', x, .82), g.math('MULTIPLY', y, .57)), 2.6), g.math('MULTIPLY', g.math('SUBTRACT', g.math('MULTIPLY', y, .82), g.math('MULTIPLY', x, .57)), .22), g.math('MULTIPLY', z, 1.5)))
-    granite = g.ramp(g.math('ADD', g.math('MULTIPLY', tone, .55), g.math('ADD', g.math('MULTIPLY', streak.outputs[0], .3), g.math('MULTIPLY', grainy, .15))),
-                     [(.28, (.03, .028, .029, 1)), (.5, (.062, .057, .054, 1)), (.72, (.115, .102, .092, 1))])
-    lichen = g.ramp(noise(2.6, 5., .7, dist_=.6), [(.63, (0, 0, 0)), (.69, (1, 1, 1))])
-    granite = g.mix(g.math('MULTIPLY', lichen, .5), granite, (.16, .17, .12, 1))
-    dark = g.ramp(noise(1.1, 5., .7, dist_=1.2), [(.56, (0, 0, 0)), (.66, (1, 1, 1))])            # svart lav og fuktige striper
-    granite = g.mix(g.math('MULTIPLY', dark, .6), granite, (.012, .012, .013, 1))
-    # Lyng og mose i søkk og på flatene mellom ryggene.
-    patch = g.math('ADD', g.math('MULTIPLY', noise(.3, 4., .6), .75), g.math('MULTIPLY', noise(1.7, 3., .6), .25))
-    flat = g.ramp(nz, [(.86, (0, 0, 0)), (.97, (1, 1, 1))])
-    veg = g.math('MULTIPLY', g.ramp(patch, [(.44, (0, 0, 0)), (.52, (1, 1, 1))]), flat)
+    g.set(streak, 'Vector', g.vec(g.math('MULTIPLY', a, 2.6), g.math('MULTIPLY', bb, .22), g.math('MULTIPLY', z, 1.5)))
+    shade = g.math('ADD', g.math('MULTIPLY', tone, .4), g.math('ADD', g.math('MULTIPLY', wave, .3), g.math('ADD', g.math('MULTIPLY', streak.outputs[0], .18), g.math('MULTIPLY', grainy, .12))))
+    granite = g.ramp(shade, [(.3, (.036, .033, .034, 1)), (.48, (.075, .068, .064, 1)), (.62, (.118, .104, .094, 1)), (.76, (.15, .132, .118, 1))])
+    granite = g.mix(g.math('MULTIPLY', vein, .7), granite, (.2, .195, .185, 1))
+    # Skorpelav: runde flekker med mørk rand (kartlav), grå-grønne og lyse rosetter.
+    land_ = g.ramp(g.math('SUBTRACT', z, LAKE), [(.55, (0, 0, 0)), (1.1, (1, 1, 1))])
+    lichen_zone = g.math('MULTIPLY', g.math('MULTIPLY', g.ramp(noise(.45, 3., .6), [(.5, (0, 0, 0)), (.6, (1, 1, 1))]), land_), g.math('SUBTRACT', 1., lip))
+    # Kolonier med flikete kant: koordinatene vris med støy, størrelsen varierer mye.
+    lw = g.n('ShaderNodeVectorMath', {'operation': 'MULTIPLY_ADD'})
+    g.set(lw, 0, g.n('ShaderNodeTexNoise', {'noise_dimensions': '3D'}, Scale=7., Detail=4., Roughness=.65, Vector=pos).outputs['Color'])
+    lw.inputs[1].default_value = (.09, .09, .09)
+    g.set(lw, 2, pos)
+    for scale, dens, cols in ((3.4, .4, ((.11, .115, .045, 1), (.13, .135, .112, 1), (.165, .162, .15, 1))),
+                              (9., .26, ((.12, .124, .102, 1), (.155, .153, .142, 1), (.1, .104, .042, 1)))):
+        vo = g.n('ShaderNodeTexVoronoi', {'voronoi_dimensions': '3D', 'feature': 'F1'}, Scale=scale, Randomness=1., Vector=lw.outputs[0])
+        rnd = g.xyz(vo.outputs['Color'])
+        r = g.math('ADD', .08, g.math('MULTIPLY', g.math('POWER', rnd[0], 1.8), .4))
+        dd = g.math('DIVIDE', vo.outputs['Distance'], r)
+        spot = g.math('MULTIPLY', band(dd, .82, 1.), g.math('MULTIPLY', g.ramp(rnd[1], [(1 - dens, (0, 0, 0)), (1 - dens + .02, (1, 1, 1))]), lichen_zone))
+        rim = g.math('MULTIPLY', spot, g.ramp(dd, [(.72, (0, 0, 0)), (.86, (1, 1, 1))]))
+        lc = g.ramp(rnd[2], [(.33, cols[0]), (.34, cols[1]), (.66, cols[1]), (.67, cols[2])], interp='CONSTANT')
+        lc = g.mix(g.math('MULTIPLY', noise(60., 2., .7), .35), lc, (.03, .03, .025, 1))     # rosettens korn
+        granite = g.mix(spot, granite, lc)
+        granite = g.mix(g.math('MULTIPLY', rim, g.ramp(rnd[2], [(.32, (1, 1, 1)), (.34, (0, 0, 0))])), granite, (.015, .015, .014, 1))
+    # Oransje messinglav like over tangranda.
+    shore = g.math('MULTIPLY', g.ramp(g.math('SUBTRACT', z, LAKE), [(.35, (0, 0, 0)), (.55, (1, 1, 1)), (1.4, (1, 1, 1)), (2.2, (0, 0, 0))]),
+                   g.ramp(noise(3.2, 3., .7, dist_=.5), [(.62, (0, 0, 0)), (.68, (1, 1, 1))]))
+    granite = g.mix(g.math('MULTIPLY', shore, .85), granite, (.3, .11, .025, 1))
+    # Svart strandlav i et belte over vannet, mørke rennestriper og fukt i sprekkene.
+    black = g.ramp(g.math('ADD', g.math('SUBTRACT', z, LAKE), g.math('MULTIPLY', g.math('SUBTRACT', noise(2., 3., .6), .5), .5)), [(.08, (1, 1, 1)), (.42, (0, 0, 0))])
+    granite = g.mix(g.math('MULTIPLY', black, .9), granite, (.009, .009, .01, 1))
+    dark = g.ramp(noise(1.1, 5., .7, dist_=1.2), [(.6, (0, 0, 0)), (.68, (1, 1, 1))])
+    granite = g.mix(g.math('MULTIPLY', dark, .45), granite, (.014, .014, .015, 1))
+    granite = g.mix(g.math('MULTIPLY', lip, .35), granite, (.026, .025, .024, 1))
+    # Lyng og mose i søkk og langs sprekkene på flatene.
+    patch = g.math('ADD', g.math('MULTIPLY', noise(.3, 4., .6), .7), g.math('ADD', g.math('MULTIPLY', noise(1.7, 3., .6), .2), g.math('MULTIPLY', noise(9., 3., .7), .1)))
+    flat = g.ramp(nz, [(.8, (0, 0, 0)), (.95, (1, 1, 1))])
+    hollow = g.math('MULTIPLY', g.ramp(patch, [(.53, (0, 0, 0)), (.55, (1, 1, 1))]), g.math('ADD', .25, g.math('MULTIPLY', solid, .75)))
+    seam = g.math('MULTIPLY', lip, g.ramp(noise(2.2, 3., .6), [(.42, (0, 0, 0)), (.5, (1, 1, 1))]))
+    veg = g.math('MULTIPLY', g.math('MAXIMUM', hollow, seam), g.math('MULTIPLY', flat, land_))
     tuft = noise(26., 3., .75)
     heather = g.ramp(tuft, [(.3, (.016, .014, .011, 1)), (.55, (.04, .036, .018, 1)), (.8, (.075, .05, .052, 1))])
     moss = g.ramp(tuft, [(.3, (.014, .024, .008, 1)), (.75, (.05, .07, .018, 1))])
+    grass = g.ramp(noise(90., 2., .8), [(.3, (.05, .045, .022, 1)), (.7, (.11, .095, .045, 1))])
     cover = g.mix(g.ramp(noise(.9, 2., .5), [(.45, (0, 0, 0)), (.6, (1, 1, 1))]), heather, moss)
+    cover = g.mix(g.math('MULTIPLY', seam, .7), cover, grass)
     near = g.mix(veg, granite, cover)
+    near = g.mix(g.math('MULTIPLY', crack, g.math('SUBTRACT', 1., veg)), near, (.006, .006, .006, 1))
     # Grusplassen.
     pd = g.n('ShaderNodeVectorMath', {'operation': 'DISTANCE'})
     g.set(pd, 0, g.vec(x, g.math('MULTIPLY', g.math('SUBTRACT', y, TG.PAD['y']), .8), 0.))
@@ -203,10 +266,10 @@ def terrain_material():
     near = g.mix(g.math('MULTIPLY', wet, .62), near, (.012, .012, .012, 1))
 
     col = g.mix(nearfac, far, near)
-    rough = g.math('SUBTRACT', g.math('ADD', .84, g.math('MULTIPLY', veg, .12)), g.math('MULTIPLY', g.math('MULTIPLY', wet, nearfac), .62))
-    hgt = g.math('ADD', g.math('MULTIPLY', g.math('MULTIPLY', fine, 6.), g.math('SUBTRACT', 1., nearfac)),
-                 g.math('MULTIPLY', nearfac, g.math('ADD', g.math('MULTIPLY', grainy, .006),
-                                                  g.math('ADD', g.math('MULTIPLY', noise(7., 4., .65), .05), g.math('MULTIPLY', g.math('MULTIPLY', tuft, veg), .09)))))
+    rough = g.math('SUBTRACT', g.math('ADD', .88, g.math('MULTIPLY', g.math('MAXIMUM', veg, crack), .1)), g.math('MULTIPLY', g.math('MULTIPLY', wet, nearfac), .6))
+    relief = g.math('ADD', g.math('MULTIPLY', grainy, .006), g.math('ADD', g.math('MULTIPLY', noise(7., 4., .65), .04),
+                    g.math('ADD', g.math('MULTIPLY', g.math('MULTIPLY', tuft, veg), .07), g.math('MULTIPLY', g.math('ADD', g.math('MULTIPLY', crack, .9), g.math('MULTIPLY', lip, .25)), -.022))))
+    hgt = g.math('ADD', g.math('MULTIPLY', g.math('MULTIPLY', fine, 6.), g.math('SUBTRACT', 1., nearfac)), g.math('MULTIPLY', nearfac, relief))
     bump = g.n('ShaderNodeBump', Strength=.75, Distance=1.)
     g.set(bump, 'Height', hgt)
     b = g.n('ShaderNodeBsdfPrincipled')
