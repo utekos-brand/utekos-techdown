@@ -71,7 +71,7 @@ function createLegSkin(model, timeline) {
   function prepare() {
     if (meshes) return;
     meshes = [];
-    timeline.seek(520 / 24);
+    timeline.seek(400 / 24);   // fullengde: posen henger da ned forbi knærne, så punktene under kneet følger leggen
     model.updateWorldMatrix(true, true);
     const toModel = new Matrix4().copy(model.matrixWorld).invert();
     const at = name => model.getObjectByName(name).getWorldPosition(new Vector3()).applyMatrix4(toModel);

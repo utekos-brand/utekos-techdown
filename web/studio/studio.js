@@ -262,6 +262,18 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     target.lerp(focus,grip);
     offset.lerp(close,grip);
   }
+  if(sofaPlace && seat){
+    // Sofaklippet: kameraet følger figuren bort til sofaen og går så nærmere og litt høyere,
+    // slik at pakkene og Stapperen foran sofaen ikke skjuler figuren når den sitter.
+    const walk=smooth((p-.08)/.3), sit=smooth((p-.36)/.16);
+    target.x=T.MathUtils.lerp(target.x,mount.position.x,walk);
+    target.z=T.MathUtils.lerp(target.z,mount.position.z,walk);
+    target.y=T.MathUtils.lerp(target.y,.78,sit);
+    const near=Math.min(distance,(camera.aspect<1?4.4:3.7)*$('distance').valueAsNumber/100);
+    const turn=T.MathUtils.lerp(orbit,seat.yaw*.6,sit);
+    const len=T.MathUtils.lerp(distance,near,sit);
+    offset.set(len*Math.sin(turn),T.MathUtils.lerp(.07,.42,sit),len*Math.cos(turn));
+  }
   camera.position.copy(target).add(offset);
   camera.lookAt(target);
   lights.update({environment:$('environment').value,progress:p,x:mount.position.x,z:mount.position.z});

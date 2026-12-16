@@ -154,7 +154,7 @@ export async function loadJulestue(){
     else if(info.kind==='glass'){
       o.material=new T.MeshPhysicalMaterial({color:'#dfe7ef',roughness:.03,transparent:true,opacity:.1,depthWrite:false,envMap:env,envMapIntensity:.15,side:T.DoubleSide});
       o.renderOrder=2;
-    }else if(name==='EX_Vegg')o.material=lightmapped({map:veggF,light:vegg,k:lyskart,gamma,envMap:env,roughness:.6});
+    }else if(name==='EX_Vegg')o.material=lightmapped({map:veggF,light:vegg,k:lyskart,gamma,envMap:env,roughness:.6,direct:.1});   // studiolysene ga ellers en lysstripe som fulgte figuren over veggen
     else if(name==='EX_Gulv')o.material=lightmapped({map:parkett,light:gulv,k:lyskart,gamma,envMap:env,roughness:1,roughnessMap:parkettR,gloss:.12,direct:.15});
     else if(name==='EX_Dekor'||name==='EX_DekorGaver'){
       const [map,light]=kart[info.kart||'dekor'];
