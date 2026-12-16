@@ -118,14 +118,19 @@ function showWalker(on){
   if(on && w.model.parent!==mount)mount.add(w.model);
   w.model.visible=on;figureModel.visible=!on;
 }
-async function prepareWalk(){
-  if(!wantsWalk() || walker.ready)return;
+// Samtidige kall (innstilling endret mens gangen hentes) deler samme klargjøring.
+let walkPrep=null;
+function prepareWalk(){
+  if(!wantsWalk() || walker.ready)return walkPrep;
+  return walkPrep||=loadWalk().finally(()=>{walkPrep=null;});
+}
+async function loadWalk(){
   $('clips').disabled=true;status.textContent='Henter gangen …';
   try{
     const w=await walker.load();
     for(const mat of w.mannequin)if(!mannequinMaterials.has(mat))mannequinMaterials.set(mat,{color:mat.color.clone(),roughness:mat.roughness});
     lastFinish=null;setFigure();
-    w.model.visible=false;mount.add(w.model);
+    if(w.model.parent!==mount){w.model.visible=false;mount.add(w.model);walkerShown=false;figureModel.visible=true;}
     if(!pendingSetting){$('clips').disabled=false;status.textContent=readyText();renderAt(time,spinAngle);}
   }catch(e){status.textContent='Gangen kunne ikke hentes. '+e.message;if(!pendingSetting)$('clips').disabled=false;}
 }
