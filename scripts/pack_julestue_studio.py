@@ -133,10 +133,12 @@ V, N, F, MI, irr, col = (d[k] for k in ("V", "N", "F", "MI", "irr", "col"))
 OPAL = 4.2 * np.array([1.0, 0.43, 0.135])
 # Utekos-stjernen i vinduet lyser selv (Emission 5 i #ffc98a, lineær RGB)
 GLOW = 5.0 * np.array([1.0, 0.58, 0.25])
+# Fjernet etter eiers ønske 16.12: stjernen i vinduet (med snor) og ordmerket på veggen
+UTELAT = {"JM_Glod_Stjerne", "JM_Merke_Snor", "JM_Merke_Messing"}
 mats = {}
 for i, key in enumerate(meta["slots"]):
     f = F[MI == i]
-    if not len(f):
+    if not len(f) or key in UTELAT:
         continue
     used, inv = np.unique(f, return_inverse=True)
     info = meta["info"][key]
@@ -184,12 +186,43 @@ quad_mesh("EX_Teppe", [RUG], ("z", RZ + 0.0006), RUG)
 # Pakkene har sitt eget atlas (dekor_gaver.npz), så ordmerker, papir og bånd får full oppløsning.
 DEKOR = {"dekor": ("EX_Dekor", "dekor"), "dekor_gaver": ("EX_DekorGaver", "gaver")}
 dekor = {}
+gp = Gltf()            # dekor og pakker i egen fil som ikke forenkles: bagens rynker og papirets bretter skal synes
+trykk = []
 for raw, (mesh, slug) in DEKOR.items():
-    if (RAA / f"{raw}.npz").exists():
-        d_ = dekor[slug] = np.load(RAA / f"{raw}.npz")
-        g.mesh(mesh, d_["V"], d_["F"], N=d_["N"], UV=d_["UV"])   # samme uv-retning som lyskartene
+    if not (RAA / f"{raw}.npz").exists():
+        continue
+    d_ = dekor[slug] = np.load(RAA / f"{raw}.npz")
+    if "TC" not in d_:
+        gp.mesh(mesh, d_["V"], d_["F"], N=d_["N"], UV=d_["UV"])   # samme uv-retning som lyskartene
         mats[mesh] = dict(kind="lightmap", kart=slug)
         report[mesh] = int(len(d_["F"]))
+        continue
+    # Utekos-pakkene: deler med trykk får egen tekstur (TEXCOORD_0) og lyset fra atlaset (TEXCOORD_1)
+    TC = d_["TC"].astype(int); fc = TC[d_["F"][:, 0]]
+    for j in range(-1, int(TC.max()) + 1):
+        f = d_["F"][fc == j]
+        if not len(f):
+            continue
+        used, inv = np.unique(f, return_inverse=True)
+        F_ = inv.reshape(-1, 3)
+        if j < 0:
+            gp.mesh(mesh, d_["V"][used], F_, N=d_["N"][used], UV=d_["UV"][used])
+            mats[mesh] = dict(kind="lightmap", kart=slug, ruhet=f"{slug}-ruhet.webp")
+            report[mesh] = int(len(F_))
+        else:
+            name = f"EX_Trykk{j}"
+            gp.mesh(name, d_["V"][used], F_, N=d_["N"][used], UV=d_["U0"][used], UV1=d_["UV"][used])
+            trykk.append(j)
+            report[name] = int(len(F_))
+    infos = json.loads(str(d_["trykk"]))
+    for j in trykk:
+        inf = infos[j]
+        mats[f"EX_Trykk{j}"] = dict(kind="trykk", kart=slug, fil=f"trykk-{j}.webp", gjentas=inf["rep"], rough=inf["rough"], kilde=inf["navn"])
+gp.save(OUT / "pakker.gltf")
+subprocess.run(["npx", "--prefix", str(ROOT), "gltfpack", "-i", str(OUT / "pakker.gltf"), "-o", str(OUT / "pakker.glb"),
+                "-cc", "-kn", "-km", "-kv", "-vtf", "-vp", "16"], check=True)
+(OUT / "pakker.gltf").unlink()
+(OUT / "pakker.bin").unlink()
 
 # Utsikten: kvadrat i dybden bak vinduet, sett fra studiokameraet
 ute = json.loads((RAA / "ute.json").read_text())
@@ -324,6 +357,10 @@ webp("ute.webp", encode(np.load(RAA / "ute.npy"), K_OUT), quality=88)
 for slug, d_ in dekor.items():
     webp(f"{slug}-farge.webp", srgb(np.clip(d_["farge"].astype(np.float32), 0, 1)), quality=88 if slug == "gaver" else 86)
     webp(f"{slug}-lys.webp", encode(d_["lys"].astype(np.float32), K_LIGHT), quality=92)
+    if "ruhet" in d_:
+        webp(f"{slug}-ruhet.webp", np.repeat(np.clip(d_["ruhet"].astype(np.float32), 0, 1)[..., None], 3, -1), quality=86)
+    for j in (trykk if slug == "gaver" else []):
+        webp(f"trykk-{j}.webp", srgb(np.clip(d_[f"trykk{j}"].astype(np.float32), 0, 1)), quality=90)
 env = np.load(RAA / "miljo_rom.npy")
 env = env.reshape(env.shape[0] // 2, 2, env.shape[1] // 2, 2, 3).mean((1, 3))     # 512×256 holder for refleksjoner
 # Lysflatene (nøkkellyset er 1,9 m bredt) kappes: uten parallakse ville de lagt seg over hele gulvet
@@ -333,6 +370,6 @@ hdr("miljo-rom.hdr", env.astype(np.float32))
 points = json.loads((RAA / "punkter.json").read_text())
 (OUT / "julestue.json").write_text(json.dumps(dict(
     koding=dict(gamma=GAMMA, hjorne=K_VERTEX, lyskart=K_LIGHT, utsikt=K_OUT),
-    materialer=mats, punkter=points), indent=1))
+    materialer=mats, punkter=points, pakker="pakker.glb" if dekor else None), indent=1))
 print(json.dumps(report, indent=1))
 print("ferdig:", sorted(p.name for p in OUT.iterdir()))

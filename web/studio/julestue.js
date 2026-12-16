@@ -124,18 +124,25 @@ export async function loadJulestue(){
     tex('teppe-farge.webp'),tex('vegg-farge.webp',{repeat:true}),tex('ute.webp',{color:false}),
   ]);
   env.mapping=T.EquirectangularReflectionMapping;
+  // Dekor og Utekos-pakkene ligger i egen, uforenklet fil (eldre pakker hadde dem i rom.glb).
+  const pakker=meta.pakker?await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(asset(meta.pakker)):null;
   // Dekor (sofa, puter, bilder) og Utekos-pakkene har hvert sitt farge- og lyskart når de er bakt.
   const kart={};
   await Promise.all(Object.values(meta.materialer).filter(i=>i.kind==='lightmap'&&i.kart!==undefined).map(async i=>{
     kart[i.kart]=await Promise.all([tex(i.kart+'-farge.webp'),tex(i.kart+'-lys.webp',{color:false})]);
+  }));
+  // Trykk (papirmønster, merkelapper, lokkenes ordmerke) har egen tekstur i full oppløsning; lyset kommer fra pakkenes lyskart.
+  const trykk={},ruhet={};
+  await Promise.all(Object.entries(meta.materialer).map(async([n,i])=>{
+    if(i.kind==='trykk')trykk[n]=await tex(i.fil,{repeat:i.gjentas});
+    if(i.ruhet)ruhet[n]=await tex(i.ruhet,{color:false});
   }));
   if(meta.materialer.EX_Dekor&&!kart.dekor)kart.dekor=await Promise.all([tex('dekor-farge.webp'),tex('dekor-lys.webp',{color:false})]);
   const {gamma,hjorne,lyskart,utsikt}=meta.koding;
   for(const t of [vegg,gulv,teppe])t.channel=1;
 
   const room=gltf.scene;
-  room.traverse(o=>{
-    if(!o.isMesh)return;
+  const paint=o=>{
     const name=o.material.name,info=meta.materialer[name];
     o.castShadow=false;o.receiveShadow=false;
     o.onBeforeRender=follow;
@@ -149,7 +156,12 @@ export async function loadJulestue(){
     else if(name==='EX_Gulv')o.material=lightmapped({map:parkett,light:gulv,k:lyskart,gamma,envMap:env,roughness:1,roughnessMap:parkettR,gloss:.12,direct:.15});
     else if(name==='EX_Dekor'||name==='EX_DekorGaver'){
       const [map,light]=kart[info.kart||'dekor'];
-      o.material=lightmapped({map,light,k:lyskart,gamma,envMap:env,roughness:name==='EX_DekorGaver'?.6:.75,gloss:name==='EX_DekorGaver'?.16:.12});
+      const gaver=name==='EX_DekorGaver';
+      o.material=lightmapped({map,light,k:lyskart,gamma,envMap:env,roughness:gaver&&ruhet[name]?1:gaver?.6:.75,roughnessMap:ruhet[name]||null,gloss:gaver?.35:.12});
+    }
+    else if(info.kind==='trykk'){
+      const light=kart[info.kart][1].clone();light.channel=1;
+      o.material=lightmapped({map:trykk[name],light,k:lyskart,gamma,envMap:env,roughness:Math.max(info.rough,.2),gloss:.3});
     }
     else if(name==='EX_Teppe')o.material=lightmapped({map:teppeF,light:teppe,k:lyskart,gamma,envMap:env,roughness:.95});
     else if(name==='EX_Ute'){
@@ -162,8 +174,10 @@ export async function loadJulestue(){
       m.customProgramCacheKey=()=>'bakt-utsikt';
       o.material=m;
     }
-  });
+  };
+  room.traverse(o=>{if(o.isMesh)paint(o);});
   group.add(room);
+  if(pakker){pakker.scene.traverse(o=>{if(o.isMesh)paint(o);});group.add(pakker.scene);}
 
   // Granens, kransens og skjenkens kvister: 7 kvistvarianter som instanser med eget bakt lys.
   const needles=twigs(group,readTwigs(twigBuffer));

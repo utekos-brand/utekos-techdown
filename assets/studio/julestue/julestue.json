@@ -132,18 +132,6 @@
    "metal": 0.0,
    "coat": 0.0
   },
-  "JM_Glod_Stjerne": {
-   "kind": "baked",
-   "rough": 0.5,
-   "metal": 0.0,
-   "coat": 0.0
-  },
-  "JM_Merke_Snor": {
-   "kind": "baked",
-   "rough": 0.6,
-   "metal": 0.0,
-   "coat": 0.0
-  },
   "JM_Merke_Kobber": {
    "kind": "metal",
    "rough": 0.28,
@@ -183,7 +171,88 @@
   },
   "EX_DekorGaver": {
    "kind": "lightmap",
-   "kart": "gaver"
+   "kart": "gaver",
+   "ruhet": "gaver-ruhet.webp"
+  },
+  "EX_Trykk0": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-0.webp",
+   "gjentas": false,
+   "rough": 0.5,
+   "kilde": "GiftBox_Paper_FrostedChampagne_LidL"
+  },
+  "EX_Trykk1": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-1.webp",
+   "gjentas": true,
+   "rough": 0.55,
+   "kilde": "GiftWrap_Paper_JusterFormNyt"
+  },
+  "EX_Trykk2": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-2.webp",
+   "gjentas": false,
+   "rough": 0.4,
+   "kilde": "TDBag_Tag_CloudWeave_Front"
+  },
+  "EX_Trykk3": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-3.webp",
+   "gjentas": false,
+   "rough": 0.4,
+   "kilde": "TDBag_Tag_CloudWeave_Back"
+  },
+  "EX_Trykk4": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-4.webp",
+   "gjentas": false,
+   "rough": 0.36,
+   "kilde": "TDBag_Tag_YKK_Front"
+  },
+  "EX_Trykk5": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-5.webp",
+   "gjentas": false,
+   "rough": 0.62,
+   "kilde": "TDBag_Tag_Utekos_Front"
+  },
+  "EX_Trykk6": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-6.webp",
+   "gjentas": false,
+   "rough": 0.5,
+   "kilde": "GiftBox_Paper_FrostedChampagne_LidS"
+  },
+  "EX_Trykk7": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-7.webp",
+   "gjentas": false,
+   "rough": 0.46,
+   "kilde": "GiftBox_Paper_SignatureCopper_LidL"
+  },
+  "EX_Trykk8": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-8.webp",
+   "gjentas": false,
+   "rough": 0.55,
+   "kilde": "Stapper_Fabric_Nylon_Black"
+  },
+  "EX_Trykk9": {
+   "kind": "trykk",
+   "kart": "gaver",
+   "fil": "trykk-9.webp",
+   "gjentas": false,
+   "rough": 0.46,
+   "kilde": "GiftBox_Paper_SignatureCopper_LidS"
   },
   "EX_Ute": {
    "kind": "view"
@@ -3157,5 +3226,6 @@
    "yaw": -0.2443,
    "height": 0.5
   }
- }
+ },
+ "pakker": "pakker.glb"
 }
