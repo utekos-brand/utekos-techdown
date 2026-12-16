@@ -41,7 +41,9 @@ export function detailTexture(size=256,seed=7){
 //   fade   = {centre:{value:Vector3}, from, to}: flaten tones ut med avstanden fra et punkt (svaberget
 //            går over i det rendrede panoramaet).
 //   detail = gråtonetekstur som legger findetaljer i grunnfargen (i verdenskoordinater).
-export function baked({map,light,rough,k,gamma,envMap,gloss=.5,direct=.25,fade=null,detail=null}){
+//   open   = bakt lysverdi (kodet, 0–1) for en åpen, fullt belyst flate. Glans og speilinger dempes der
+//            det bakte lyset er mørkere (under stoler og bord), ellers lyser himmelen opp skyggene.
+export function baked({map,light,rough,k,gamma,envMap,gloss=.5,direct=.25,fade=null,detail=null,open=0}){
   const m=new T.MeshStandardMaterial({color:0,map,lightMap:light,roughness:1,roughnessMap:rough,metalness:0,emissive:0xffffff,envMap,envMapIntensity:gloss,transparent:!!fade});
   const world=!!(fade || detail);
   m.onBeforeCompile=shader=>{
@@ -58,11 +60,14 @@ export function baked({map,light,rough,k,gamma,envMap,gloss=.5,direct=.25,fade=n
       .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
         vec3 bakedBase = texture2D(map, vMapUv).rgb;
         ${detail?'bakedBase *= mix(.74, 1.26, texture2D(detailMap, vBakeWorld.xz * .83).r * .55 + texture2D(detailMap, vBakeWorld.zx * 3.9).r * .45);':''}
-        totalEmissiveRadiance = bakedBase * pow(texture2D(lightMap, vLightMapUv).rgb, vec3(${gamma.toFixed(2)})) * bakeK * bakeScale;`)
+        vec3 bakedCode = texture2D(lightMap, vLightMapUv).rgb;
+        float bakedOpen = ${open>0?`smoothstep(${(open*.2).toFixed(3)}, ${open.toFixed(3)}, dot(bakedCode, vec3(.2126, .7152, .0722)))`:'1.'};
+        totalEmissiveRadiance = bakedBase * pow(bakedCode, vec3(${gamma.toFixed(2)})) * bakeK * bakeScale;`)
       .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
-        reflectedLight.directSpecular *= ${direct.toFixed(2)};`);
+        reflectedLight.directSpecular *= ${direct.toFixed(2)} * bakedOpen;
+        reflectedLight.indirectSpecular *= bakedOpen;`);
   };
-  m.customProgramCacheKey=()=>['hytte-bakt',gamma,direct,fade?1:0,detail?1:0].join('-');
+  m.customProgramCacheKey=()=>['hytte-bakt',gamma,direct,open,fade?1:0,detail?1:0].join('-');
   return m;
 }
 

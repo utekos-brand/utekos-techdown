@@ -165,7 +165,7 @@ export function hytteterrasse(renderer){
     state.env=envMap;
     // Bakte flater.
     const gamma=meta.koding.gamma,detail=detailTexture();
-    const look={dekk:{gloss:.5,direct:.25},terrasse:{gloss:.5,direct:.25},utemobler:{gloss:.4,direct:.3},
+    const look={dekk:{gloss:.5,direct:0,open:.42},terrasse:{gloss:.5,direct:.1,open:.35},utemobler:{gloss:.4,direct:.3,open:.25},
       terreng:{gloss:.22,direct:.12,detail,fade:{centre:fadeCentre,from:meta.naer-2.4,to:meta.naer-.45}}};
     names.forEach((n,i)=>{
       const [gltf,map,light,rough]=parts.slice(i*4,i*4+4);

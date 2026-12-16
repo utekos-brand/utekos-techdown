@@ -352,6 +352,7 @@ Av-/påkledning krever egen prøve med kropp, hender, tykk polstring og kollisjo
 
 - 15. desember · Claude · Filmmiljø «Hytteterrasse · siste kveldssol» er laget lokalt på grenen `claude/project-thread-vgwvio` etter eiers regiprompt. Eiers prompt overstyrer rekkefølgen (Julestue først). Ikke publisert. Neste handling er eiers visuelle vurdering av [tre hovedbilder, klipp og kontaktark](reviews/2026-12-15-hytteterrasse/README.md), og valg mellom merket synlig og figuren vendt mot vannet.
 - 16. desember · Claude · Runde 2 av hytteterrassen: bygget i Blender (skript i `scripts/hytte/`), lys bakt i Cycles, fjord/fjell/båt/bobil som rendret panorama, stue med sofa og peis («Gå inn i hytta»), 16:9 som hovedformat. Tekstiler fra Adobe Substance 3D Designer. Ikke publisert. Neste handling er eiers vurdering av [runde 2](reviews/2026-12-15-hytteterrasse/README.md#runde-2).
+- 16. desember · Claude · Skarpere plagg i alle miljøer (eier: «Lav skarphet? … Ser jo ikke detaljene ordentlig»): bildet rendres i dobbel oppløsning (1,5× på mobil) og skaleres ned med lett skjerping, plaggets teksturer får anisotropisk filtrering, og foldeskyggen i `cloth-finish.js` er dempet fordi den laget striper. Produktmaster er urørt. Lysstripen på dekket under stolen var glans fra kveldslyset uten skygge og er slått av for dekket. [Før og etter](reviews/2026-12-15-hytteterrasse/README.md#skarpere-plagg).
 
 - 14. desember · Codex · Kontroller 360°-miljøet på fysiske telefoner og vurder lastetid og utsnitt før eventuell produksjon.
 

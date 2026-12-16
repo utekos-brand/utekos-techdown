@@ -316,6 +316,9 @@ window.ready=(async()=>{
   const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const {scene:model,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,'');
   applyStudioClothFinish(model);
+  // Full anisotropic filtering on the garment maps: quilting and weave stay sharp where the cloth turns away from the camera.
+  const maxAniso=renderer.capabilities.getMaxAnisotropy();
+  model.traverse(m=>{if(!m.isMesh)return;for(const mat of [m.material].flat())for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap'])if(mat[key]){mat[key].anisotropy=maxAniso;mat[key].needsUpdate=true;}});
   mount.add(model);timeline=new ProductTimeline(model,animations);
   model.traverse(m=>{
     if(!m.isMesh)return;

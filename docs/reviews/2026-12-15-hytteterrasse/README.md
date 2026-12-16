@@ -74,3 +74,9 @@ All geometri, alle teksturer og himmelen er generert prosedyralt i `hytteterrass
 | ![16:9](runde-2/wide.jpg) | ![9:16](runde-2/tall.jpg) | ![1:1](runde-2/square.jpg) |
 
 ![Inne i hytta, 16:9](runde-2/inne.jpg)
+
+### Skarpere plagg
+
+Eier påpekte at plagget var uskarpt i 9:16. Årsakene var tre: foldeskyggen som studioet legger på stoffet laget striper, bildet hadde ingen kantutjevning ut over nettleserens egen, og teksturene ble filtrert uten anisotropi på skrå flater. Nå rendres bildet i dobbel oppløsning og skaleres ned med lett skjerping. Produktmaster, rigg, UV-er og materialer er urørt.
+
+![Brystlomme før og etter](runde-2/brystlomme-for-etter.jpg)
