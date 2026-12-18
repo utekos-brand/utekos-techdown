@@ -16,10 +16,11 @@ spec.loader.exec_module(grade)
 
 
 def fixture():
-    # Kroppsstoff fra hetta (2,0) til nederkanten (0,225); mannekeng som egen primitiv.
-    body = [(0.0, 2.0, 0.0), (0.2, 1.5, 0.1), (-0.2, 1.045, -0.1), (0.25, 0.225, 0.0)]
+    # Kroppsstoff fra hetta (2,0) til nederkanten midt bak (0,24); siden henger lavere (0,225), som i parkas.
+    # Mannekeng som egen primitiv.
+    body = [(0.0, 2.0, 0.0), (0.2, 1.5, 0.1), (-0.2, 1.045, -0.1), (0.25, 0.225, 0.0), (0.0, 0.24, -0.1)]
     pos = array("f", [c for v in body for c in v])
-    nrm = array("f", [0.0, 0.0, 1.0] * 4)
+    nrm = array("f", [0.0, 0.0, 1.0] * 5)
     man = array("f", [0.0, 0.4, 0.0, 0.0, 1.9, 0.0, 0.1, 1.0, 0.0])
     blob = pos.tobytes() + nrm.tobytes() + man.tobytes()
 
@@ -30,10 +31,10 @@ def fixture():
     doc = {
         "asset": {"version": "2.0"},
         "buffers": [{"byteLength": len(blob)}],
-        "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": 48},
-                        {"buffer": 0, "byteOffset": 48, "byteLength": 48},
-                        {"buffer": 0, "byteOffset": 96, "byteLength": 36}],
-        "accessors": [acc(0, 4, pos), acc(1, 4, nrm), acc(2, 3, man)],
+        "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": 60},
+                        {"buffer": 0, "byteOffset": 60, "byteLength": 60},
+                        {"buffer": 0, "byteOffset": 120, "byteLength": 36}],
+        "accessors": [acc(0, 5, pos), acc(1, 5, nrm), acc(2, 3, man)],
         "materials": [{"name": "Havdyp | reference-derived body cloth PBR.001"}, {"name": "Mannekeng | nøytral grå.001"}],
         "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1}, "material": 0},
                                    {"attributes": {"POSITION": 2}, "material": 1}]}],
@@ -51,13 +52,34 @@ def body_positions(glb):
 
 
 class GradeSizes(unittest.TestCase):
+    def test_owner_targets_are_consistent_across_modes(self):
+        expected = {"liten": (520, 14), "middels": (620, 14), "stor": (720, 15), "storre": (820, 15)}
+        self.assertEqual(set(grade.SIZES), set(expected))
+        for size, (fill, height) in expected.items():
+            for mode in grade.MODE_KEY:
+                with self.subTest(size=size, mode=mode):
+                    _, info = grade.grade(fixture(), size, mode)
+                    self.assertEqual(info["ownerTargets"], {
+                        "fillWeightG": fill,
+                        "frontMuffHeightAlongSeamCm": height,
+                        "fixedSizeComponents": ["armmerke", "glidelaashemper"],
+                    })
+
+    def test_liten_muff_seam_height_is_separate_from_depth(self):
+        data = json.loads((ROOT / "references/maal/techdown-liten.json").read_text(encoding="utf-8"))
+        active = {m["id"]: m for m in data["maal"] if m["gjeldende"]}
+        self.assertEqual(active["L26"]["verdi"], 5)
+        self.assertEqual(active["L28"]["verdi"], grade.SPEC["storrelser"]["liten"]["muffehoyde_langs_som_cm"])
+
     def test_back_length_hits_target_for_every_size_and_mode(self):
         for size in ("middels", "stor", "storre"):
             for mode, key in grade.MODE_KEY.items():
                 glb, info = grade.grade(fixture(), size, mode)
                 _, pts = body_positions(glb)
-                hem = min(p[1] for p in pts)
+                # Rygglengden måles midt bak; sidepunktet henger lavere og skal ikke styre målet.
+                hem = min(p[1] for p in pts if abs(p[0]) < grade.CENTRE_BACK_X and p[2] < grade.CENTRE_BACK_Z)
                 self.assertAlmostEqual((grade.ANCHOR - hem) * 100, grade.SIZES[size][key], places=3)
+                self.assertLess(min(p[1] for p in pts), hem)
 
     def test_deformation_is_continuous_at_the_knots(self):
         yfunc, _, sx, _ = grade.grading("storre", "parka", 0.7)

@@ -1,0 +1,37 @@
+{
+  "schema": "utekos-techdown/storrelser/v1",
+  "oppdatert": "2026-12-13",
+  "kilder": {
+    "plaggmaal_cm": "Utekos' interne plaggmålinger 2026-12-02, plaggmaal-import.json. Utekos har ikke mottatt måleskjema fra produsenten.",
+    "komponenter": "Prosjekteiers opplysninger 2026-12-13 om armmerke, glidelåshemper og håndmuffe på magen.",
+    "fyll_g": "Prosjekteiers opplysninger 2026-12-13 om total fyllvekt per plagg. Middels er korrigert til 620 g."
+  },
+  "maalepunkter": {
+    "A1": "Halv flat brystbredde",
+    "A3": "Ermelengde fra hettesømmen midt bak til ytterkant av mansjetten",
+    "A5": "Rygglengde i langform",
+    "A6": "Rygglengde i parkasstilling",
+    "B5": "Hettehøyde",
+    "B9": "Halv flat bunnbredde",
+    "muffehoyde_langs_som_cm": "Høyden på håndmuffen foran, målt langs sømmen fra øvre til nedre kant"
+  },
+  "fast_storrelse": ["armmerke", "glidelaashemper"],
+  "storrelser": {
+    "liten": {
+      "fyll_g": 520, "muffehoyde_langs_som_cm": 14,
+      "plaggmaal_cm": {"A1": 27, "A3": 83, "A5": 152, "A6": 103, "B5": 32, "B9": 30.5}
+    },
+    "middels": {
+      "fyll_g": 620, "muffehoyde_langs_som_cm": 14,
+      "plaggmaal_cm": {"A1": 28, "A3": 89, "A5": 160, "A6": 114, "B5": 35, "B9": 30.5}
+    },
+    "stor": {
+      "fyll_g": 720, "muffehoyde_langs_som_cm": 15,
+      "plaggmaal_cm": {"A1": 29, "A3": 92, "A5": 162, "A6": 116, "B5": 35, "B9": 32}
+    },
+    "storre": {
+      "fyll_g": 820, "muffehoyde_langs_som_cm": 15,
+      "plaggmaal_cm": {"A1": 32, "A3": 96, "A5": 170, "A6": 118, "B5": 35, "B9": 35}
+    }
+  }
+}
