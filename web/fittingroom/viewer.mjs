@@ -8,6 +8,7 @@ import {collar} from './grade.mjs';
 import {createAvatar} from './avatar.mjs';
 import {createDressing,loadMotion,motionGrade,waitText,mayPreload} from './motion.mjs';
 import {playback,showZip} from './modes.mjs';
+import {createStudio} from './studio.mjs';
 import {pullHandle} from './pull.mjs';
 
 const el=id=>document.getElementById(id);
@@ -46,6 +47,7 @@ export function createViewer(files,base,motionUrl){
   const back=lighting(2,2,-3,3.1,0xebf3ff);
   const front=lighting(2,0,4,.38,0xfff5ed);
   const camera=new THREE.OrthographicCamera(-1,1,1,-1,.1,20);
+  const studio=createStudio(scene);
   const shadow=contact();
   scene.add(shadow);
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -54,8 +56,20 @@ export function createViewer(files,base,motionUrl){
     if(!cache.has(mode))cache.set(mode,loader.loadAsync(files[mode]).then(readSource));
     return cache.get(mode);
   }
-  let generation=0, rigs=[],bounds=[],state,pending=0,last=0,stopped=false;
+  let generation=0, rigs=[],bounds=[],state,avatar,pending=0,last=0,stopped=false;
   const dressing=createDressing();
+  // Sizes change vertex positions only. Keep one set of compiled cloth
+  // shaders per source, including while the customer edits the bare figure.
+  const surfaces=new Map();
+  function prepareGarment(garment,model){
+    const materials=surfaces.get(model);
+    if(!materials){
+      dressing.prepare(garment,false);
+      surfaces.set(model,garment.children.map(mesh=>mesh.material));
+      return;
+    }
+    garment.children.forEach((mesh,i)=>{mesh.material=materials[i];});
+  }
   let master,loading,waiting=false,warmed=false,noteTimer;
   const motion=playback(),zip=el('zip');
   const pull=pullHandle(canvas,changeZip);
@@ -195,9 +209,16 @@ export function createViewer(files,base,motionUrl){
       rig.group.rotation.y=angle;
       const length=state.bodyOnly?0:dressing.select(state,base,rig,bounds[i],angle,pose);
       if(moving)master.place(state,bounds[i],length);
+      avatar.group.rotation.y=angle;
+      if(state.bodyOnly)avatar.dress();
+      else {
+        const hem=bounds[i].neck-(moving?length:rig.size[state.mode])/100;
+        avatar.dress(hem,bounds[i].neck,motion.opening,rig.size.bottom/base.bottom);
+      }
       if(pair)labels.children[i].textContent=rig.size.name+(moving?'':' · '+rig.size[state.mode]+' cm');
-      shadow.position.y=moving?Math.min(0,bounds[i].neck-length/100):bounds[i].bottom;
+      shadow.position.y=state.bodyOnly?0:moving?Math.min(0,bounds[i].neck-length/100):bounds[i].bottom;
       const x=Math.round(i*width),slice=Math.round((i+1)*width)-x;
+      studio.frame(camera,slice/total,shadow.position.y,light.look);
       renderer.setViewport(x,0,slice,total);
       if(pair)renderer.setScissor(x,0,slice,total);
       if(moving){
@@ -247,6 +268,10 @@ export function createViewer(files,base,motionUrl){
       cancelAnimationFrame(pending);
       observer.disconnect();
       clearTimeout(noteTimer);
+      for(const materials of surfaces.values())for(const material of new Set(materials))material.dispose();
+      surfaces.clear();
+      studio.dispose();
+      avatar?.dispose();
     },
     async set(settings,sizes,animate=false,change=false){
       const run=++generation;
@@ -263,19 +288,23 @@ export function createViewer(files,base,motionUrl){
       const [model,portrait]=await Promise.all([settings.bodyOnly?null:source(settings.mode),cache.get(gender)]);
       settings.portrait=portrait;
       if(run!==generation)return;
-      if(settings.bodyOnly&&!state?.bodyOnly&&view.frame!=='whole')ui.reset();
+      if(avatar?.gender!==gender){
+        if(avatar){scene.remove(avatar.group);avatar.dispose();}
+        avatar=createAvatar(portrait,gender);
+        scene.add(avatar.group);
+      }
+      const wearer=avatar.fit(settings);
       state=settings;
-      const next=sizes.map(size=>{
-        if(state.bodyOnly)return rigs.find(r=>r.mode==='body'&&r.gender===gender)||createAvatar(portrait,gender);
+      const next=(state.bodyOnly?sizes.slice(0,1):sizes).map(size=>{
+        if(state.bodyOnly)return avatar;
         const current=rigs.find(r=>r.size===size&&r.mode===state.mode);
         if(current)return current;
-        const r=createRig(model,base,size,state.mode);
-        dressing.prepare(r.garment,false);
+        const r=createRig(model,base,size,state.mode,true);
+        prepareGarment(r.garment,model);
         return r;
       });
-      for(const r of rigs)if(!next.includes(r)){
+      for(const r of rigs)if(r.garment&&!next.includes(r)){
         scene.remove(r.group);
-        if(r.garment)for(const mat of new Set(r.garment.children.map(m=>m.material)))mat.dispose();
         r.dispose();
       }
       for(const r of next)if(!r.group.parent)scene.add(r.group);
@@ -283,14 +312,18 @@ export function createViewer(files,base,motionUrl){
       labels.hidden=rigs.length===1;
       stage.classList.toggle('pair',!labels.hidden);
       bounds=rigs.map((r,i)=>{
+        // Reserve the same headroom and floor in both views. A short person
+        // must not become as tall as a tall person just because the coat hides.
+        const top=Math.max(2,wearer.head+.14);
+        const bottom=Math.min(0,wearer.neck-sizes[i][state.mode]/100);
+        if(state.bodyOnly)return {...wearer,top,bottom};
         const fit=r.fit(settings);
-        if(state.bodyOnly)return fit;
         const y=r.garment.position.y;
         const label=labels.children[i];
         label.style.left=(i===0?'25%':'75%');
         label.textContent=settings.style!==settings.mode?r.size.name:r.size.name+' · '+r.size[state.mode]+' cm';
         label.removeAttribute('aria-label');
-        return {...fit,neck:y+collar,badge:y+r.anchors.get('badge').y};
+        return {...fit,top,bottom,head:wearer.head,neck:wearer.neck,badge:y+r.anchors.get('badge').y};
       });
       if(failure)problem(failure);
       else {
@@ -300,7 +333,7 @@ export function createViewer(files,base,motionUrl){
       resize();
       cancelAnimationFrame(pending);
       draw(performance.now());
-      if(!failure)warm();
+      if(!failure&&!state.bodyOnly)warm();
     },
   };
 }

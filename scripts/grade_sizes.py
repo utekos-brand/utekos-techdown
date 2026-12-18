@@ -12,6 +12,8 @@ Midlertidige størrelsesmodeller til prøverommet til hver størrelse har sin eg
 
 Mål med uregelmessigheter i skjemaet brukes ikke: skulderbredde B2 (49/59/59/64) og armlengde fra armhule A4
 (Middels–Større er kopier av gammelt størrelsesskjema). Mannekengen fjernes fra resultatet.
+Fyllvekt, muffehøyde og deler med fast størrelse er oppgitte krav i rapporten.
+Den midlertidige graderingen skalerer fortsatt alle plaggdeler med kroppsstoffet.
 Bruk: uv run --locked python scripts/grade_sizes.py <liten.glb> <modus: full|parka> <utmappe>
 """
 import argparse
@@ -22,20 +24,20 @@ from array import array
 import math
 import sys
 
-sys.path.insert(0, str(Path(__file__).parent))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 from lens_strip import join_glb, split_glb, strip  # noqa: E402
 
 ANCHOR = 1.745  # hettesømmen midt bak, liten-eksporten (utviklingsplanen 28. nov.)
 CUFF = 1.045    # mansjettens ytterkant, laveste punkt i Liten-eksporten
 BODY = "Havdyp | reference-derived body cloth"
+# A5/A6 måles midt bak (som masteren og web/fittingroom/grade.mjs centreBackHem): toppunktene i midtsømmen bak,
+# |x| < 0,1 mm på baksiden (z < -4 cm). I parkas henger sidene lavere enn midt bak, så laveste punkt er ikke nedkanten.
+CENTRE_BACK_X, CENTRE_BACK_Z = 1e-4, -0.04
 
-# Prosjekteiers måleskjema 2026-12-02 (utekos-fit-studio-discovery/maaling/plaggmaal-import.json), cm.
-SIZES = {
-    "liten":   {"A1": 27.0, "A3": 83.0, "A5": 152.0, "A6": 103.0, "B5": 32.0, "B9": 30.5},
-    "middels": {"A1": 28.0, "A3": 89.0, "A5": 160.0, "A6": 114.0, "B5": 35.0, "B9": 30.5},
-    "stor":    {"A1": 29.0, "A3": 92.0, "A5": 162.0, "A6": 116.0, "B5": 35.0, "B9": 32.0},
-    "storre":  {"A1": 32.0, "A3": 96.0, "A5": 170.0, "A6": 118.0, "B5": 35.0, "B9": 35.0},
-}
+PRODUCT = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
+SPEC = json.loads((ROOT / PRODUCT["size_specification"]).read_text(encoding="utf-8"))
+SIZES = {code: values["plaggmaal_cm"] for code, values in SPEC["storrelser"].items()}
 MODE_KEY = {"full": "A5", "parka": "A6"}
 
 
@@ -73,6 +75,21 @@ def _view(doc, accessor):
     return bv.get("byteOffset", 0) + acc.get("byteOffset", 0), acc["count"], width
 
 
+def centre_back_hem(doc, binary, body):
+    """Laveste y blant kroppsstoffets toppunkter midt bak (nedkanten midt bak)."""
+    hem = math.inf
+    for p in body:
+        start, count, _ = _view(doc, p["attributes"]["POSITION"])
+        pos = _read(binary, start, count * 3)
+        for i in range(count):
+            x, y, z = pos[i * 3:i * 3 + 3]
+            if abs(x) < CENTRE_BACK_X and z < CENTRE_BACK_Z:
+                hem = min(hem, y)
+    if hem == math.inf:
+        raise ValueError("Fant ingen toppunkter midt bak i kroppsstoffet")
+    return hem
+
+
 def _read(binary, start, n):
     a = array("f"); a.frombytes(bytes(binary[start:start + n * 4])); return a
 
@@ -88,7 +105,7 @@ def grade(data, size, mode):
     prims = [p for m in doc["meshes"] for p in m["primitives"]]
     body = [p for p in prims if mats[p["material"]].startswith(BODY)]
     if not body: raise ValueError("Fant ikke kroppsstoffet")
-    hem_y = min(doc["accessors"][p["attributes"]["POSITION"]]["min"][1] for p in body)
+    hem_y = centre_back_hem(doc, binary, body)
     yfunc, slope, sx, ratios = grading(size, mode, hem_y)
     done = set()
     for p in prims:
@@ -118,9 +135,19 @@ def grade(data, size, mode):
                 vec[j], vec[j + 1], vec[j + 2] = x / n, y / n, z / n
             binary[st:st + cnt * w * 4] = vec.tobytes()
     graded, _ = strip(join_glb(doc, rest[:8] + bytes(binary)))
-    return graded, {"size": size, "mode": mode, "litenHemY": round(hem_y, 4),
-                    "ratios": {k: round(v, 4) for k, v in ratios.items()},
-                    "targetBackLengthCm": SIZES[size][MODE_KEY[mode]]}
+    reference = SPEC["storrelser"][size]
+    return graded, {
+        "size": size,
+        "mode": mode,
+        "litenHemY": round(hem_y, 4),
+        "ratios": {k: round(v, 4) for k, v in ratios.items()},
+        "targetBackLengthCm": SIZES[size][MODE_KEY[mode]],
+        "ownerTargets": {
+            "fillWeightG": reference["fyll_g"],
+            "frontMuffHeightAlongSeamCm": reference["muffehoyde_langs_som_cm"],
+            "fixedSizeComponents": SPEC["fast_storrelse"].copy(),
+        },
+    }
 
 
 def main():

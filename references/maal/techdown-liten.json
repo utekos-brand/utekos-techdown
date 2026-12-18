@@ -1,0 +1,749 @@
+{
+  "schema": "utekos-techdown/maal/v1",
+  "oppdatert": "2026-12-13",
+  "storrelse": "Liten",
+  "eksemplar": "Liten studioeksemplar (eksemplar 1 i målearket); samme plagg som i references/liten/",
+  "regel": "Nyeste eiermåling er gjeldende og vinner over størrelsestabell, nettbutikk og eldre utsagn (E-PHYS-018). Alle poster her er gjeldende; erstattede verdier står i «erstatter».",
+  "enhet_og_metode": "cm. «flatt» = plagget liggende flatt; halve verdier fra arket er regnet om til hel bredde og står i merknaden.",
+  "usikkerhet": "Ett eksemplar (n = 1); produksjonsspredning er ukjent (E-PHYS-001). Bevisloggen: utekos-fit-studio-discovery/EVIDENCE.jsonl.",
+  "andre_storrelser": {
+    "Fyll, muffehøyde og felles komponenter": "references/maal/techdown-storrelser.json",
+    "Middels hengende 2026-12-04": "utekos-fit-studio-discovery/maaling/middels-hengende-2026-12-04.json (E-PHYS-015–017)",
+    "Alle størrelser, motor": "utekos-fit-studio-discovery/engine/src/registry.ts (versjon 2026-12-02-sheet-3)"
+  },
+  "mangler": [
+    {
+      "hva": "Snorlåsene (sidesnor, nederkant, hette): høyde, bredde, dybde, hullavstand",
+      "metode": "skyvelære",
+      "trengs_for": "5.1"
+    },
+    {
+      "hva": "Glidelåshempen: lengde, bredde, tykkelse, symbolets størrelse",
+      "metode": "skyvelære",
+      "trengs_for": "5.12"
+    },
+    {
+      "hva": "Ermets bredde ved mansjettsømmen og mansjettens tykkelse",
+      "metode": "flatt og skyvelære",
+      "trengs_for": "5.7, 5.8"
+    },
+    {
+      "hva": "Hetteåpningens bredde og høyde, hettedybde",
+      "metode": "flatt og på hodet",
+      "trengs_for": "5.2"
+    },
+    {
+      "hva": "Ermet bøyd: kammerform og fall",
+      "metode": "foto fra siden med målebrett",
+      "trengs_for": "5.8, 5.10"
+    },
+    {
+      "hva": "Brysttykkelse (B10a)",
+      "metode": "arkets metode",
+      "trengs_for": "silhuett"
+    },
+    {
+      "hva": "Norsk flagg: bredde og høyde",
+      "metode": "linjal",
+      "trengs_for": "område 19"
+    }
+  ],
+  "maal": [
+    {
+      "id": "A1",
+      "navn": "Brystvidde flatt",
+      "verdi": 54.0,
+      "enhet": "cm",
+      "landemerke": "armhule til armhule, rett over",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-005"
+      ],
+      "erstatter": "tabell 54 (lik)",
+      "merknad": "Arket oppgir halv verdi 27.",
+      "gjeldende": true
+    },
+    {
+      "id": "A2",
+      "navn": "Livomkrets",
+      "verdi": 115.0,
+      "enhet": "cm",
+      "landemerke": "ved sidesnoren, snoren helt slakk",
+      "metode": "flatt ×2",
+      "dato": "2026-11-28",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-001",
+        "E-PHYS-003"
+      ],
+      "merknad": "Kontroll: livkanal flatt 58 × 2 = 116 (L10).",
+      "gjeldende": true
+    },
+    {
+      "id": "A3",
+      "navn": "Armlengde fra midt bak",
+      "verdi": 83.0,
+      "enhet": "cm",
+      "landemerke": "hettesøm midt bak → over skuldersømmen → ytterkant mansjett, mansjett med",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-005",
+        "E-PHYS-008"
+      ],
+      "erstatter": "tabell 78",
+      "gjeldende": true
+    },
+    {
+      "id": "A4",
+      "navn": "Armlengde fra armhule",
+      "verdi": 57,
+      "enhet": "cm",
+      "landemerke": "armhulen langs undersiden av ermet → ytterkant mansjett, mansjett med",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L01",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "erstatter": "tabell 51; arkets 78 var tabellens «fra midt»",
+      "gjeldende": true
+    },
+    {
+      "id": "A5",
+      "navn": "Rygglengde, langform",
+      "verdi": 152.0,
+      "enhet": "cm",
+      "landemerke": "hettesøm midt bak → nederkant midt bak",
+      "metode": "flatt",
+      "dato": "2026-11-28",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003",
+        "E-PHYS-018"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "A6",
+      "navn": "Rygglengde, parkas",
+      "verdi": 103.0,
+      "enhet": "cm",
+      "landemerke": "hettesøm midt bak → synlig bretten midt bak",
+      "metode": "flatt",
+      "dato": "2026-11-28",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003"
+      ],
+      "merknad": "Omtrentlig (ca. 103).",
+      "gjeldende": true
+    },
+    {
+      "id": "A7",
+      "navn": "Rygglengde, jakke",
+      "verdi": 80.0,
+      "enhet": "cm",
+      "landemerke": "hettesøm midt bak → synlig bretten midt bak",
+      "metode": "flatt",
+      "dato": "2026-11-28",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003"
+      ],
+      "merknad": "Kontroll: kamre under snoren 8+15,5+16+16+15,5 = 71, med kanal 73,5 ≈ 152 − 80 = 72 (L22).",
+      "gjeldende": true
+    },
+    {
+      "id": "A8",
+      "navn": "Oppjustert",
+      "enhet": "cm",
+      "landemerke": "variabel løftehøyde holdt av sidesnoren",
+      "metode": "definisjon",
+      "dato": "2026-12-02",
+      "kilde": "eier",
+      "evidens": [
+        "E-PHYS-010"
+      ],
+      "erstatter": "arkets 150",
+      "merknad": "Ingen fast verdi. Modellen løfter Liten 152 → 127 cm; eier godtok logikken, ikke utseendet.",
+      "gjeldende": true
+    },
+    {
+      "id": "B1",
+      "navn": "Frontlengde",
+      "verdi": 160.0,
+      "enhet": "cm",
+      "landemerke": "toppen av halsen → nederkant foran",
+      "metode": "flatt",
+      "dato": "2026-11-27",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003"
+      ],
+      "merknad": "Avlesninger 158/160/160, median brukt.",
+      "gjeldende": true
+    },
+    {
+      "id": "B2",
+      "navn": "Skulderbredde",
+      "verdi": 49.0,
+      "enhet": "cm",
+      "landemerke": "skuldersøm til skuldersøm",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "B3",
+      "navn": "Overarmsvidde flatt",
+      "verdi": 18.0,
+      "enhet": "cm",
+      "landemerke": "2,5 cm under armhulen, rett over ermet",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-006"
+      ],
+      "merknad": "Arket oppgir halv verdi 9. Omkrets ca. 36.",
+      "gjeldende": true
+    },
+    {
+      "id": "B4a",
+      "navn": "Mansjettåpning flatt, avslappet",
+      "verdi": 10.0,
+      "enhet": "cm",
+      "landemerke": "hele bredden rett over åpningen",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-007"
+      ],
+      "merknad": "Omkrets ca. 20.",
+      "gjeldende": true
+    },
+    {
+      "id": "B4b",
+      "navn": "Mansjettåpning flatt, lett strukket",
+      "verdi": 10.5,
+      "enhet": "cm",
+      "landemerke": "hele bredden rett over åpningen",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-007"
+      ],
+      "merknad": "Omkrets ca. 21.",
+      "gjeldende": true
+    },
+    {
+      "id": "B5",
+      "navn": "Hettehøyde",
+      "verdi": 32.0,
+      "enhet": "cm",
+      "landemerke": "arkets definisjon",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003"
+      ],
+      "erstatter": "tabell 35",
+      "gjeldende": true
+    },
+    {
+      "id": "B6",
+      "navn": "Glidelås foran (omvendt V)",
+      "verdi": 76.0,
+      "enhet": "cm",
+      "landemerke": "glidelåsens lengde",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003"
+      ],
+      "erstatter": "tabell 72; journal 76–77",
+      "merknad": "Glidelåsene ender over snorkanalen (E-PHYS-014).",
+      "gjeldende": true
+    },
+    {
+      "id": "B7",
+      "navn": "Nederste tann til nederkant, foran",
+      "verdi": 89.5,
+      "enhet": "cm",
+      "landemerke": "nederste glidelåstann → nederkant, langform",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L05",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "erstatter": "journal ca. 88",
+      "gjeldende": true
+    },
+    {
+      "id": "B8a",
+      "navn": "Baklomme, høyde",
+      "verdi": 27.0,
+      "enhet": "cm",
+      "landemerke": "arkets definisjon",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003"
+      ],
+      "erstatter": "tabell 29",
+      "gjeldende": true
+    },
+    {
+      "id": "B8b",
+      "navn": "Baklomme, bredde",
+      "verdi": 57.0,
+      "enhet": "cm",
+      "landemerke": "arkets definisjon",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "B9",
+      "navn": "Bunnvidde flatt",
+      "verdi": 61,
+      "enhet": "cm",
+      "landemerke": "5 cm over nederkanten, rett over",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L02",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "merknad": "Arket oppgir halv verdi 30,5.",
+      "gjeldende": true
+    },
+    {
+      "id": "B10b",
+      "navn": "Tykkelse, rygg",
+      "verdi": 5.5,
+      "enhet": "cm",
+      "landemerke": "med kort, arkets metode",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/plaggmaal-import.json (eiers måleark 2026-12-02, eksemplar 1)",
+      "evidens": [
+        "E-PHYS-003"
+      ],
+      "merknad": "L20 gir 6,5 uten kort (annen metode).",
+      "gjeldende": true
+    },
+    {
+      "id": "L03",
+      "navn": "Bredde mellom V-glidelåsene midt på brystet",
+      "verdi": 43,
+      "enhet": "cm",
+      "landemerke": "mellom de to glidelåsene, midt på brystet",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L03",
+      "evidens": [
+        "E-PHYS-009"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L04",
+      "navn": "Avstand mellom glidelåstoppene ved kragen",
+      "verdi": 14.5,
+      "enhet": "cm",
+      "landemerke": "liggende på ryggen",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L04",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L06",
+      "navn": "Brystlommens glidelås",
+      "verdi": 13,
+      "enhet": "cm",
+      "landemerke": "øverste til nederste tann",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L06",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L07",
+      "navn": "Skulderlengde",
+      "verdi": 13,
+      "enhet": "cm",
+      "landemerke": "nedre halssøm → skuldersøm der ermet starter",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L07",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L08",
+      "navn": "Halstopp til hettetopp",
+      "verdi": 29,
+      "enhet": "cm",
+      "landemerke": "midt mellom glidelåstoppene → midten av den runde hettetoppen, innvendig, middels press",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L08",
+      "evidens": [
+        "E-PHYS-009"
+      ],
+      "merknad": "Rettet av eier 2026-12-02 (svar 7).",
+      "gjeldende": true
+    },
+    {
+      "id": "L09",
+      "navn": "Oransje trekksnor på brystlommehempene",
+      "verdi": 2,
+      "enhet": "cm",
+      "landemerke": "fra festet på hempen",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L09",
+      "evidens": [
+        "E-PHYS-009"
+      ],
+      "merknad": "Gjelder begge brystlommene. Hempens egne mål mangler.",
+      "gjeldende": true
+    },
+    {
+      "id": "L10",
+      "navn": "Livkanal flatt",
+      "verdi": 58,
+      "enhet": "cm",
+      "landemerke": "søm til søm ved den vannrette snorkanalen",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L10",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L18",
+      "navn": "Tommelhull",
+      "verdi": 3,
+      "enhet": "cm",
+      "landemerke": "åpning i mansjetten, uten kryssnitt",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L18",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "merknad": "Spalte, se references/liten/user-2026-12-03/05.",
+      "gjeldende": true
+    },
+    {
+      "id": "L20",
+      "navn": "Kammerhøyde liggende",
+      "verdi": 6.5,
+      "enhet": "cm",
+      "landemerke": "underlag → topp av kammer, begge lag, uten kort",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L20",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L23",
+      "navn": "Snorkanalens høyde",
+      "verdi": 2.5,
+      "enhet": "cm",
+      "landemerke": "kanalen for livsnoren",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L23",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L24",
+      "navn": "Håndmuffe, øvre kant",
+      "verdi": 23.5,
+      "enhet": "cm",
+      "landemerke": "søm til søm",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L24",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L25",
+      "navn": "Håndmuffe, nedre kant",
+      "verdi": 29,
+      "enhet": "cm",
+      "landemerke": "søm til søm",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L25",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L26",
+      "navn": "Håndmuffens dybde",
+      "verdi": 5,
+      "enhet": "cm",
+      "landemerke": "arm inni og presset utover: avstand plaggets stoff → muffens ytre panel",
+      "metode": "på hånd",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L26",
+      "evidens": [
+        "E-PHYS-009"
+      ],
+      "merknad": "Ikke åpningens høyde.",
+      "gjeldende": true
+    },
+    {
+      "id": "L11",
+      "navn": "Antall ermekamre",
+      "verdi": 5,
+      "enhet": "stk.",
+      "landemerke": "Q1 øverst til Q5 ved mansjetten; mansjetten er egen del",
+      "metode": "telling",
+      "dato": "2026-12-03",
+      "kilde": "eier",
+      "evidens": [
+        "E-PHYS-011"
+      ],
+      "erstatter": "L11 = 6",
+      "gjeldende": true
+    },
+    {
+      "id": "L12",
+      "navn": "Ermekammer Q1, lengde",
+      "verdi": 10,
+      "enhet": "cm",
+      "landemerke": "fra toppen (eggen)",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L12",
+      "evidens": [
+        "E-PHYS-009",
+        "E-PHYS-013"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L13",
+      "navn": "Ermekammer Q1, midt",
+      "verdi": 11,
+      "enhet": "cm",
+      "landemerke": "midt på kammeret",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L13",
+      "evidens": [
+        "E-PHYS-009",
+        "E-PHYS-013"
+      ],
+      "merknad": "Startpunktet ligger 1–1,5 cm lenger inn enn glidelåstanna som først ble oppgitt.",
+      "gjeldende": true
+    },
+    {
+      "id": "L14",
+      "navn": "Ermekammer Q2",
+      "verdi": {
+        "top": 15,
+        "middle": 14.5,
+        "armpit_to_end": 11.5
+      },
+      "enhet": "cm",
+      "landemerke": "topp / midt / ende til ende (eller armhule til ende)",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L14",
+      "evidens": [
+        "E-PHYS-009",
+        "E-PHYS-013"
+      ],
+      "merknad": "Tolkning: lengder langs ermet på oversiden og midten (E-PHYS-013, 3. desember, utledet av at armhulen er 0). E-PHYS-009 leste dem som bredder.",
+      "gjeldende": true
+    },
+    {
+      "id": "L15",
+      "navn": "Ermekammer Q3",
+      "verdi": {
+        "top": 14.5,
+        "middle": 14.5,
+        "end_to_end": 15
+      },
+      "enhet": "cm",
+      "landemerke": "topp / midt / ende til ende (eller armhule til ende)",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L15",
+      "evidens": [
+        "E-PHYS-009",
+        "E-PHYS-013"
+      ],
+      "merknad": "Tolkning: lengder langs ermet på oversiden og midten (E-PHYS-013, 3. desember, utledet av at armhulen er 0). E-PHYS-009 leste dem som bredder.",
+      "gjeldende": true
+    },
+    {
+      "id": "L16",
+      "navn": "Ermekammer Q4",
+      "verdi": {
+        "top": 14,
+        "middle": 14,
+        "end_to_end": 15
+      },
+      "enhet": "cm",
+      "landemerke": "topp / midt / ende til ende (eller armhule til ende)",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L16",
+      "evidens": [
+        "E-PHYS-009",
+        "E-PHYS-013"
+      ],
+      "merknad": "Tolkning: lengder langs ermet på oversiden og midten (E-PHYS-013, 3. desember, utledet av at armhulen er 0). E-PHYS-009 leste dem som bredder.",
+      "gjeldende": true
+    },
+    {
+      "id": "L17",
+      "navn": "Ermekammer Q5",
+      "verdi": {
+        "top": 11.5,
+        "middle": 11,
+        "end_to_end": 11
+      },
+      "enhet": "cm",
+      "landemerke": "topp / midt / ende til ende (eller armhule til ende)",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L17",
+      "evidens": [
+        "E-PHYS-009",
+        "E-PHYS-013"
+      ],
+      "merknad": "Tolkning: lengder langs ermet på oversiden og midten (E-PHYS-013, 3. desember, utledet av at armhulen er 0). E-PHYS-009 leste dem som bredder.",
+      "gjeldende": true
+    },
+    {
+      "id": "L19",
+      "navn": "Mansjetthøyde",
+      "verdi": {
+        "relaxed": 10,
+        "light_stretch": 11
+      },
+      "enhet": "cm",
+      "landemerke": "langs armen",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L19",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "erstatter": "tabell 7",
+      "gjeldende": true
+    },
+    {
+      "id": "L21",
+      "navn": "Antall kropps-kamre",
+      "verdi": {
+        "neck_top_to_drawcord": 6,
+        "drawcord_to_hem": 5
+      },
+      "enhet": "stk.",
+      "landemerke": "halstopp → midt snorkanal / snorkanal → nederkant",
+      "metode": "telling",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L21",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L22",
+      "navn": "Kammerhøyder under snorkanalen",
+      "verdi": {
+        "bottom": 8,
+        "chambers_4_to_1": [
+          15.5,
+          16,
+          16,
+          15.5
+        ]
+      },
+      "enhet": "cm",
+      "landemerke": "nederste kammer, deretter kammer 4 til 1 oppover",
+      "metode": "flatt",
+      "dato": "2026-12-02",
+      "kilde": "utekos-fit-studio-discovery/maaling/liten-detaljmaal-2026-12-02.json L22",
+      "evidens": [
+        "E-PHYS-008"
+      ],
+      "gjeldende": true
+    },
+    {
+      "id": "L27",
+      "navn": "Norsk flagg, plassering",
+      "verdi": 5,
+      "enhet": "cm",
+      "landemerke": "over den vannrette sømmen der V-glidelåsen og håndmuffen slutter, langs den loddrette sømmen på bærerens høyre side (til venstre sett forfra). De 5 cm gjelder flaggets underkant (eier 2026-12-10).",
+      "metode": "eiers oppgave",
+      "dato": "2026-12-10",
+      "kilde": "prosjekteier i samtalen 2026-12-10 («5 cm over horisontal søm …», rettet til «HØYRE side»; senere samme dag: «flaggets underkant»)",
+      "evidens": [],
+      "merknad": "Siden stemmer med IMG_0019.CR2 (22.11, liggende med fronten opp), der flagget sitter ved den loddrette sømmen på bærerens høyre side. Flaggets størrelse er ikke målt. Eier 10.12: 3D-modellen har ikke flagget.",
+      "gjeldende": true
+    },
+    {
+      "id": "L28",
+      "navn": "Håndmuffe på magen, høyde langs søm",
+      "verdi": 14,
+      "enhet": "cm",
+      "landemerke": "langs sømmen fra muffens øvre til nedre kant",
+      "metode": "intern måling",
+      "dato": "2026-12-13",
+      "kilde": "Prosjekteier 2026-12-13, references/maal/techdown-storrelser.json",
+      "evidens": [],
+      "gjeldende": true
+    }
+  ]
+}
