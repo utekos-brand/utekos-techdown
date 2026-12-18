@@ -3,6 +3,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 
 const ease = x => T.MathUtils.smoothstep(x, 0, 1);
 
@@ -41,8 +42,48 @@ export function blurSettings(preset, power, progress, focus) {
   };
 }
 
+// The sharp frame is rendered at SUPERSAMPLE times the output size, tone mapped, then reduced to the
+// canvas with a light unsharp mask: thin zips, seams and quilting stay crisp without stair steps.
+export const SUPERSAMPLE = 2;
+// Largest supersampled side; UHD frames are already large and get the sharpening alone.
+export const MAX_SIDE = 4096;
+// Phones and tablets get 1.5× so the frame still keeps pace there.
+export const TOUCH_SUPERSAMPLE = 1.5;
+export const supersample = (w, h, limit = SUPERSAMPLE) => Math.max(1, Math.min(limit, MAX_SIDE / Math.max(w, h)));
+const touch = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+export const SHARPEN = .35;
+const downsampleSharpen = {
+  uniforms: {tDiffuse: {value: null}, texel: {value: new T.Vector2()}, amount: {value: SHARPEN}},
+  vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `uniform sampler2D tDiffuse;uniform vec2 texel;uniform float amount;varying vec2 vUv;
+    void main(){
+      vec4 c=texture2D(tDiffuse,vUv);
+      vec3 n=texture2D(tDiffuse,vUv+vec2(texel.x,0.)).rgb+texture2D(tDiffuse,vUv-vec2(texel.x,0.)).rgb
+            +texture2D(tDiffuse,vUv+vec2(0.,texel.y)).rgb+texture2D(tDiffuse,vUv-vec2(0.,texel.y)).rgb;
+      gl_FragColor=vec4(clamp(c.rgb+amount*(c.rgb-n*.25),0.,1.),c.a);
+    }`,
+};
+
 export function createDepthOfField(renderer, scene, camera) {
-  let composer, bokeh, width = 1, height = 1;
+  let composer, bokeh, sharp, sharpPass, width = 1, height = 1;
+  function ensureSharp() {
+    if (sharp) return;
+    const target = new T.WebGLRenderTarget(1, 1, {type: T.HalfFloatType});
+    sharp = new EffectComposer(renderer, target);
+    sharp.setPixelRatio(1);
+    sharp.addPass(new RenderPass(scene, camera));
+    sharp.addPass(new OutputPass());
+    sharpPass = new ShaderPass(downsampleSharpen);
+    sharp.addPass(sharpPass);
+    resizeSharp();
+  }
+  function resizeSharp() {
+    if (!sharp) return;
+    const k = supersample(width, height, touch() ? TOUCH_SUPERSAMPLE : SUPERSAMPLE);
+    sharp.setSize(Math.round(width * k), Math.round(height * k));
+    // The neighbours sit one output pixel away, whatever the supersampling.
+    sharpPass.uniforms.texel.value.set(1 / width, 1 / height);
+  }
   function ensure() {
     if (composer) return;
     const target = new T.WebGLRenderTarget(width, height, {type: T.HalfFloatType, samples: 4});
@@ -58,10 +99,11 @@ export function createDepthOfField(renderer, scene, camera) {
       if (w === width && h === height) return;
       width = w; height = h;
       composer?.setSize(w, h);
+      resizeSharp();
     },
     render({preset, power, progress, focus}) {
       const settings = blurSettings(preset, power, progress, focus);
-      if (!settings) { renderer.render(scene, camera); return; }
+      if (!settings) { ensureSharp(); sharp.render(); return; }
       ensure();
       bokeh.uniforms.focus.value = settings.focus;
       bokeh.uniforms.aperture.value = settings.aperture;
