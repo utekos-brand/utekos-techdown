@@ -4,7 +4,7 @@ import {createBackLength} from '../back-length.mjs';
 import {installZipperClearance} from '../zipper-clearance.mjs';
 import {applyClothCreases} from '../studio/cloth-finish.js';
 import {grading,rigidGroup,collar,wrist} from './grade.mjs';
-import {accessories,trimHead} from './figure.mjs';
+import {accessories,trimHead,keepHands} from './figure.mjs';
 import {seatHoodTab,hoodTab,hoodShell} from './garment.mjs';
 
 export const limit=273;
@@ -12,7 +12,9 @@ export const endpoint=mode=>mode==='full'?1:limit;
 export function poseAt(length){
   const lift=T.MathUtils.clamp((152-length)/49,0,1);
   const fold=T.MathUtils.clamp(103-length,0,23);
-  return {lift,fold,hem:T.MathUtils.lerp(.225,.69942,lift)+fold/100};
+  // Hem height at the centre back of the Liten master: 0.225 in langform and 0.715
+  // in parka (103 cm, scripts/calibrate_liten.py), i.e. collar - length/100 throughout.
+  return {lift,fold,hem:T.MathUtils.lerp(.225,.715,lift)+fold/100};
 }
 export function motionGrade(base,size,pose){
   const scale=grading(base,size,'full',pose.hem);
@@ -229,15 +231,16 @@ export function mayPreload(connection=globalThis.navigator?.connection){
 }
 export async function loadMotion(url,loader,dressing,progress){
   const {scene,animations}=await readMotion(url,loader,progress);
-  return createMotion(scene,animations,dressing);
+  return createMotion(scene,animations,dressing,true);
 }
-export function createMotion(model,animations,dressing){
+export function createMotion(model,animations,dressing,customer=false){
   const timeline=new ProductTimeline(model,animations);
   const back=createBackLength(model,timeline);
   if(!back)throw Error('Mangler ryggmål på R12.');
   if(timeline.duration<520/24-1e-6)throw Error('R12 mangler oppjustert modus.');
   const mount=new T.Group(),wear=accessories(),anchors=[];
-  mount.add(model,wear.boots,wear.cap);
+  mount.add(model,wear.cap);
+  if(!customer)mount.add(wear.boots);
   const align=installZipperClearance(model);
   let skin,head,sleeve;
   model.traverse(mesh=>{
@@ -253,6 +256,7 @@ export function createMotion(model,animations,dressing){
     if(name.startsWith('Mannekeng')){
       const geo=mesh.geometry,p=geo.attributes.position;
       trimHead(geo);
+      if(customer)keepHands(geo);
       let crown=0;
       for(let i=1;i<p.count;i++)if(p.getY(i)>p.getY(crown))crown=i;
       const origin=new T.Vector3().fromBufferAttribute(p,crown);

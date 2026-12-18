@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {collar, wrist, grading, rigidGroup, pivotDelta, isMuff} from './grade.mjs';
+import {collar, wrist, grading, rigidGroup, pivotDelta, isMuff, centreBackHem} from './grade.mjs';
 import {applyClothCreases} from '../studio/cloth-finish.js';
-import {accessories,trimHead} from './figure.mjs';
+import {accessories,trimHead,keepHands} from './figure.mjs';
 import {drape} from './drape.mjs';
 import {preset} from './body.mjs';
 
@@ -75,7 +75,8 @@ export function readSource(gltf) {
     const geometry=inMetres(mesh);
     const box=geometry.boundingBox;
     if(original.startsWith('Mannekeng')){figure=geometry;return;}
-    if(original.startsWith('01 | continuous quilted body'))hem=box.min.y;
+    // The back length is graded at the centre back, not at the lowest point (grade.mjs).
+    if(original.startsWith('01 | continuous quilted body'))hem=centreBackHem(geometry.attributes.position.array);
     if(original.startsWith('05 | insulated hand muff'))muff=box;
     const rigid=rigidGroup(original);
     if(rigid&&(/oval sleeve badge|Zipper slider/i.test(original))) {
@@ -125,7 +126,7 @@ function reshape(part,source,size,scale){
   return new THREE.Mesh(geo,material);
 }
 
-export function createRig(source,base,size,mode) {
+export function createRig(source,base,size,mode,customer=false) {
   const scale=grading(base,size,mode,source.hem);
   scale.muffWidth=size.muffWidth/base.width;
   const group=new THREE.Group(), garment=new THREE.Group();
@@ -142,23 +143,25 @@ export function createRig(source,base,size,mode) {
   }
   const geometry=source.figure.clone();
   trimHead(geometry);
+  if(customer)keepHands(geometry);
   const original=source.figure.attributes.position;
   const colors=new THREE.BufferAttribute(new Float32Array(original.count*3),3);
   geometry.setAttribute('color',colors);
   const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.78});
   const person=new THREE.Mesh(geometry,material);
   const wear=accessories();
-  group.add(garment,person,wear.boots,wear.cap);
+  group.add(garment,person,wear.cap);
+  if(!customer)group.add(wear.boots);
   const feet=source.figure.boundingBox.min.y;
   const height0=source.figure.boundingBox.max.y-feet;
   const pants=new THREE.Color('#34393b'), boots=new THREE.Color('#282b2a');
   const top=new THREE.Box3().setFromObject(garment).max.y;
   function fit(state){
     let {height,tone,shape}=state;
-    const rings=drape(size,{...preset(1),...state});
+    const rings=drape(size,customer?state:{...preset(1),...state});
     shape=THREE.MathUtils.clamp(shape,.84,1.18);
     const skin=new THREE.Color(tone);
-    const neck=height/100-(height0+feet-collar);
+    const neck=customer?height/100-.266:height/100-(height0+feet-collar);
     const ratio=neck/(collar-feet);
     garment.position.y=neck-collar;
     wear.dressHead(state);

@@ -31,6 +31,17 @@ export function trimHead(geo){
   }
   geo.setIndex(keep);
 }
+// The fitted customer supplies the body. Retain only the articulated fingers
+// by the sleeve ends and keep the original vertex indices for animation.
+export function keepHands(geo){
+  const p=geo.attributes.position,index=geo.index.array,keep=[];
+  const hand=i=>Math.abs(p.getX(i))>.157&&p.getY(i)>.81&&p.getY(i)<1.22;
+  for(let i=0;i<index.length;i+=3){
+    const a=index[i],b=index[i+1],c=index[i+2];
+    if(hand(a)&&hand(b)&&hand(c))keep.push(a,b,c);
+  }
+  geo.setIndex(keep);
+}
 // The portraits carry their full hairstyle. Under the raised hood the lining
 // presses the back and sides flat, so pull those vertices towards the skull
 // on a private copy and leave the fringe and the shared portrait untouched.

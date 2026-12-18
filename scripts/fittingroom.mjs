@@ -58,7 +58,7 @@ fs.copyFileSync(join(root,'assets/fonts/OFL.txt'),join(out,'OFL.txt'));
 const product = JSON.parse(fs.readFileSync(join(root,'product.json')));
 const spec = JSON.parse(fs.readFileSync(join(root,product.size_specification)));
 const characters={};
-for(const [key,name] of [['woman','Eira'],['man','Ask']]){
+for(const [key,name] of [['woman','EiraStudio'],['man','Ask']]){
   const original=join(root,'assets/characters',name+'.glb');
   const file=name.toLowerCase()+'-'+digest(original).slice(0,12)+'.glb';
   fs.copyFileSync(original,join(out,file));
