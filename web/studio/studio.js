@@ -9,12 +9,14 @@ import {createSetting} from './deck.js';
 import {installFloorContact} from './floor-contact.js';
 import {createFloor} from '../motions.mjs';
 import {createHoodPerformance} from './hood.js';
+import {createSofaPerformance} from './sofa.js';
 import {createZipperMacro} from './zipper-macro.js';
 import {createZipperCallout} from './zipper-callout.js';
 import {createClipVoice} from './clip-voice.js';
 import {createAudioBus} from './audio-bus.js';
 import {createAudioTracks} from './audio-tracks.js';
 import {createDepthOfField, zoomFactor} from './lens.js';
+import {attachDrag} from './drag.js';
 import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
 import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
@@ -73,10 +75,19 @@ async function setEnvironment(id) {
       throw error;
     }
   }
+  syncSeatShot();
+}
+// Sofaklippet krever et sete i miljøet (Julestuen får det ved neste baking).
+function syncSeatShot(){
+  const option=$('shot').querySelector('option[value="sofa"]');
+  if(!option) return;
+  option.disabled=!activeSet?.userData.seat;
+  option.title=option.disabled?'Krever et miljø med sete. Julestuen får sofaen ved neste baking.':'';
+  if(option.disabled && $('shot').value==='sofa') $('shot').value='hold';
 }
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
-const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
+const frames={sofa:[520,520],sequence:[0,520],parka:[0,273],full:[273,0],jacket:[273,345],unjacket:[345,273],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
 // Timed to the opening, inside lift, cord pull and closing of the real garment.
 // Hermite interpolation keeps the hands moving across the joins in both directions.
@@ -87,6 +98,23 @@ function parkaFrame(p){
   const i=parkaBeats.findIndex(([end],index)=>index>0 && p<=end)-1;
   const [a,from]=parkaBeats[i], [b,to]=parkaBeats[i+1], t=(p-a)/(b-a);
   return T.MathUtils.lerp(from,to,smooth(t))+(b-a)*t*(1-t)*((1-t)*tangent(i)-t*tangent(i+1));
+}
+// Sammenhengende klipp (eiers steg 1–5): fullengde → jakke → parkas → fullengde → oppfestet.
+// [fra, til, andel av klippet]; korte pauser mellom stegene så hver modus rekker å synes.
+const sequence=[[0,0,.03],[0,273,.26],[273,345,.10],[345,345,.03],[345,273,.10],[273,273,.03],[273,0,.22],[0,0,.03],[400,520,.17],[520,520,.03]];
+function sequenceFrame(p){
+  const total=sequence.reduce((s,[, ,w])=>s+w,0);let at=0;
+  for(const [a,b,w] of sequence){
+    const end=at+w/total;
+    if(p<=end || w===sequence.at(-1)[2]&&a===sequence.at(-1)[0]){
+      const q=T.MathUtils.clamp((p-at)/(end-at||1),0,1);
+      if(a===0 && b===273)return parkaFrame(q);
+      if(a===273 && b===0)return parkaFrame(1-q);
+      return T.MathUtils.lerp(a,b,smooth(q));
+    }
+    at=end;
+  }
+  return 520;
 }
 let duration=+$('duration').value, ground, hemContact;
 let spinAngle=0, spinTime=0, spinRate=0;
@@ -103,7 +131,7 @@ function syncSpin(){
 function schedule(){
   if(!raf && (spinRate || start!==null))raf=requestAnimationFrame(tick);
 }
-let timeline,hood,contact,time=0,start=null,raf=0,recorder,downloadUrl;
+let timeline,hood,sofa,contact,time=0,start=null,raf=0,recorder,downloadUrl;
 let macro, callout, alignZippers, savedControls, playRequest=0;
 const bus=createAudioBus();
 const voice=createClipVoice('./assets/dual-v-zip-nb.wav',{bus});
@@ -177,19 +205,28 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   const angle=T.MathUtils.degToRad(+$('angle').value+rotation+(shot==='turn' && !$('spin').checked?48*(progress-.5):0));
   // Solve hand targets in the master's original coordinate system before placing it on set.
   mount.position.set(0,0,0);mount.rotation.y=0;mount.updateMatrixWorld(true);
-  hood.reset();
-  if(frames[shot]){
+  hood.reset();sofa?.reset();
+  const seat=shot==='sofa'?activeSet?.userData.seat:null;
+  let sofaPlace=null;
+  if(seat){
+    hood.clearCloth();
+    sofaPlace=sofa.seek(p,{seat,start:{x:0,z:0,yaw:T.MathUtils.degToRad(+$('angle').value)}});
+  }else if(frames[shot]){
+    sofa?.off();
     hood.clearCloth();
     const [a,b]=frames[shot];
-    const frame=shot==='parka'?parkaFrame(p):shot==='full'?parkaFrame(1-p):T.MathUtils.lerp(a,b,progress);
+    const frame=shot==='parka'?parkaFrame(p):shot==='full'?parkaFrame(1-p):shot==='sequence'?sequenceFrame(p):T.MathUtils.lerp(a,b,progress);
     timeline.seek(frame/24);
-  }else hood.seek(shot,p*6);
+    // Det sammenhengende klippet har hetta nede, slik sofaklippet (steg 6–11) begynner.
+    if(shot==='sequence'){mount.updateMatrixWorld(true);hood.cloth(1);}
+  }else{sofa?.off();hood.seek(shot,p*6);}
   alignZippers();
   mount.updateMatrixWorld(true);
   hemContact.update();
   mount.position.set(+$('place').value/100*camera.aspect,-ground,+$('depth').value/100);
-  contact.position.set(mount.position.x,.002,mount.position.z);
   mount.rotation.y=angle;
+  if(sofaPlace){mount.position.set(sofaPlace.x,-ground-sofaPlace.drop,sofaPlace.z);mount.rotation.y=sofaPlace.yaw;}
+  contact.position.set(mount.position.x,.002,mount.position.z);
   lights.setVisible(!detail);
   macro.setActive(detail);
   if(detail){
@@ -224,6 +261,18 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     const close=new T.Vector3(.46,.44,1).normalize().multiplyScalar(closeDistance).applyQuaternion(mount.quaternion);
     target.lerp(focus,grip);
     offset.lerp(close,grip);
+  }
+  if(sofaPlace && seat){
+    // Sofaklippet: kameraet følger figuren bort til sofaen og går så nærmere og litt høyere,
+    // slik at pakkene og Stapperen foran sofaen ikke skjuler figuren når den sitter.
+    const walk=smooth((p-.08)/.3), sit=smooth((p-.36)/.16);
+    target.x=T.MathUtils.lerp(target.x,mount.position.x,walk);
+    target.z=T.MathUtils.lerp(target.z,mount.position.z,walk);
+    target.y=T.MathUtils.lerp(target.y,.78,sit);
+    const near=Math.min(distance,(camera.aspect<1?4.4:3.7)*$('distance').valueAsNumber/100);
+    const turn=T.MathUtils.lerp(orbit,seat.yaw*.6,sit);
+    const len=T.MathUtils.lerp(distance,near,sit);
+    offset.set(len*Math.sin(turn),T.MathUtils.lerp(.07,.42,sit),len*Math.cos(turn));
   }
   camera.position.copy(target).add(offset);
   camera.lookAt(target);
@@ -329,12 +378,14 @@ window.ready=(async()=>{
   contact=createFloor(0,bounds);contact.scale.set(.56,.48,1);scene.add(contact);
   finishGarment(model);
   hood=createHoodPerformance(model,timeline);
+  sofa=createSofaPerformance(model,timeline,hood);
   alignZippers=installZipperClearance(model);
   macro=createZipperMacro(model,scene);
   callout=createZipperCallout(renderer);
   await setScene();window.renderAt=renderAt;
   $('settings').disabled=false;
   $('settings').oninput=setScene;
+  attachDrag(canvas,$,{enabled:()=>!$('settings').disabled && !isDetailShot()});
   $('reset-light').onclick=()=>{lights.reset();renderAt(time,spinAngle);};
   $('shot').onchange=()=>{endPlayback();time=0;setScene();};
   $('time').oninput=e=>{endPlayback();renderAt(+e.target.value,spinAngle);};
