@@ -20,6 +20,12 @@ test('hair is pressed in behind the head and left alone at the fringe',()=>{
   assert.deepEqual(at(g,3),[0,1.6,-.077]);
 });
 
+test('long hair below the jaw is drawn in towards the neck under the hood',()=>{
+  const g=tuckHair(points([[.1,1.42,.02],[.1,1.53,.02]]));
+  assert.deepEqual(at(g,0),[.062,1.42,.0124]);
+  assert.deepEqual(at(g,1),[.1,1.53,.02]);
+});
+
 test('only the hidden shoulder slope behind the collar seam is narrowed',()=>{
   const seam=1.554;
   const g=slimNeck(points([[.1,1.48,-.05],[.1,1.48,.06],[.06,1.7,-.05]]),seam);

@@ -12,7 +12,7 @@ function open(file,sha){
   const doc=JSON.parse(b.subarray(20,end));
   return {doc,views:doc.bufferViews.map(v=>b.subarray(end+8+v.byteOffset,end+8+v.byteOffset+v.byteLength))};
 }
-const {doc,views}=open('assets/characters/Eira.glb','1e9493ed0fe9');
+const {doc,views}=open('assets/characters/Eira.glb','e1d37d3d28f9');
 const detail=open(process.argv[2],'5eee5cfbff71');
 const mesh=(model,name)=>model.meshes.find(m=>m.name===name).primitives[0];
 // Retain the later fitted neck and shoulders and use the higher-resolution eyes.
@@ -79,7 +79,7 @@ edit('Hair',(x,y,z)=>{
   return [x-.013*sweep,y+Math.max(0,1.597-y)*.94*fringe+.007*sweep,z-.006*sweep];
 });
 const material=name=>doc.materials[mesh(doc,name).material].pbrMetallicRoughness;
-material('Hair').baseColorFactor=[.104,.048,.027,1];
+material('Hair').baseColorFactor=[.25,.135,.08,1];
 const brow=doc.materials[mesh(doc,'Brow').material];
 brow.alphaMode='BLEND';
 delete brow.alphaCutoff;

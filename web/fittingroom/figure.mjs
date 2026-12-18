@@ -45,12 +45,14 @@ export function keepHands(geo){
 // The portraits carry their full hairstyle. Under the raised hood the lining
 // presses the back and sides flat, so pull those vertices towards the skull
 // on a private copy and leave the fringe and the shared portrait untouched.
-export function tuckHair(geometry,back=.23,side=.14){
+export function tuckHair(geometry,back=.23,side=.14,below=.38){
   const p=geometry.attributes.position;
   for(let i=0;i<p.count;i++){
     const z=p.getZ(i),tuck=THREE.MathUtils.smoothstep(-z,.008,.085);
-    p.setZ(i,z*(1-back*tuck));
-    p.setX(i,p.getX(i)*(1-side*tuck));
+    // Long hair below the jaw runs inside the collar instead of over it.
+    const low=below*THREE.MathUtils.smoothstep(1.52-p.getY(i),0,.07);
+    p.setZ(i,z*(1-back*tuck)*(1-low));
+    p.setX(i,p.getX(i)*(1-side*tuck)*(1-low));
   }
   p.needsUpdate=true;
   geometry.computeVertexNormals();

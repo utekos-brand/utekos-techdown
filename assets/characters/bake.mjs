@@ -4,18 +4,24 @@ import {form,fit,bounds,asset} from './shape.mjs';
 import * as T from 'three';
 import assert from 'node:assert/strict';
 
-for(const sex of ['female','male']){
+const HAIR_LENGTH=+(process.env.HAIR_LENGTH||.5);
+for(const sex of (process.env.ONLY?[process.env.ONLY]:['female','male'])){
  const f=sex==='female',id=f?'Eira':'Ask',m=form(sex);
  const top=bounds(m.faces.flat().map(([i])=>m.pts[i]))[1][1];
  const height=f?1.68:1.82;
  const shoes=fit(m,'clothes/shoes03'),bottom=bounds(shoes.pts)[1][0];
  const doc={asset:{version:'2.0',generator:'Utekos · '+id+' 01',copyright:'MakeHuman Community CC0 1.0, adapted for Utekos'},scene:0,scenes:[{name:id,nodes:[]}],nodes:[],meshes:[],materials:[],textures:[],images:[],bufferViews:[],accessors:[]};
+ // Eira wears a short-sleeved tee, so her Hands mesh carries the arms below the
+ // sleeve. They follow the same arm rotation as the sleeve that covers them.
+ const isArm=(x,y)=>f&&Math.abs(x)>2.2&&top-y>=3.48;
+ const isHand=(x,y)=>Math.abs(x)>(f?3.53:4.1)&&y<(f?2.04:3.08);
  function pose(name,[x,y,z]){
    const side=Math.sign(x),ax=Math.abs(x);
    const hand=name==='Hands';
-   if(hand||name==='Outfit'){
+   const arm=name==='Hands'&&isArm(x,y)&&!isHand(x,y);
+   if(hand||arm||name==='Outfit'){
      const shoulder=f?4.9:6.1,sx=f?1.72:2.02;
-     const weight=hand?1:T.MathUtils.smoothstep(ax,sx-.35,sx+.64)*T.MathUtils.smoothstep(y,.15,1.48);
+     const weight=hand&&!arm?1:T.MathUtils.smoothstep(ax,sx-.35,sx+.64)*T.MathUtils.smoothstep(y,.15,1.48);
      const a=.46*weight,u=ax-sx,v=y-shoulder;
      x=side*(sx+u*Math.cos(a)+v*Math.sin(a));
      y=shoulder+v*Math.cos(a)-u*Math.sin(a);
@@ -57,10 +63,11 @@ for(const sex of ['female','male']){
  }
  async function part(name,model,file,alpha=false){
    let faces=model.faces;
-   if(model===m)faces=faces.filter(face=>face.every(([i])=>{
-     const [x,y]=m.pts[i];
-     return name==='Hands'?Math.abs(x)>(f?3.53:4.1)&&y<(f?2.04:3.08):top-y<3.48;
-   }));
+   if(model===m)faces=faces.filter(face=>{
+     const all=test=>face.every(([i])=>test(...m.pts[i]));
+     if(name==='Hands')return all(isHand)||all(isArm);
+     return all((x,y)=>top-y<3.48);
+   });
    const pts=[],uv=[],idx=[],ids=new Map(),src=[];
    for(const face of faces){
      const indices=face.map(([i,j])=>{
@@ -74,6 +81,26 @@ for(const sex of ['female','male']){
        return ids.get(key);
      });
      for(let i=2;i<indices.length;i++)idx.push(indices[0],indices[i-1],indices[i]);
+   }
+   if(f&&name==='Boots'){
+     // Slim the boot shafts so they stay inside Eira's narrow jeans.
+     for(const side of [-1,1]){
+       const shaft=[];
+       for(let i=0;i<pts.length;i+=3)if(Math.sign(pts[i])===side&&pts[i+1]>.1)shaft.push(i);
+       const cx=shaft.reduce((s,i)=>s+pts[i],0)/shaft.length,cz=shaft.reduce((s,i)=>s+pts[i+2],0)/shaft.length;
+       for(let i=0;i<pts.length;i+=3)if(Math.sign(pts[i])===side){
+         const k=1-.16*T.MathUtils.smoothstep(pts[i+1],.07,.11);
+         pts[i]=cx+(pts[i]-cx)*k;pts[i+2]=cz+(pts[i+2]-cz)*k;
+       }
+     }
+   }
+   if(f&&name==='Hair'){
+     // Shorten the long hair to below the shoulder blades, keeping the tips.
+     const y0=1.4;
+     for(let i=0;i<pts.length;i+=3){
+       const d=Math.max(0,y0-pts[i+1]);
+       if(d>0){pts[i+1]=y0-d*HAIR_LENGTH;pts[i+2]-=.018*T.MathUtils.smoothstep(d,0,.2);}
+     }
    }
    assert(pts.every(Number.isFinite)&&uv.every(Number.isFinite)&&src.length<65536);
    const g=new T.BufferGeometry();
@@ -112,14 +139,15 @@ for(const sex of ['female','male']){
    doc.meshes.push({name,primitives:[{material:number,attributes:{POSITION:attr(pts,3),NORMAL:attr(normals,3),TEXCOORD_0:attr(uv,2)},indices:attr(idx,1)}]});
    doc.nodes.push({mesh:number,name});doc.scenes[0].nodes.push(number);
  }
- const hair=f?'bob02':'short01',brow=f?'eyebrow003':'eyebrow008';
+ const hair=f?(process.env.HAIR||'long01'):'short01',brow=f?'eyebrow003':'eyebrow008';
  await part('Skin',m,'skins/young_caucasian_'+sex+'2/young_lightskinned_'+sex+'_diffuse2.png');
  await part('Eyes',fit(m,'eyes/low-poly'),'eyes/materials/'+(f?'green':'blue')+'_eye.png');
  await part('Brow',fit(m,'eyebrows/'+brow),'eyebrows/'+brow+'/'+brow+'.png',true);
  await part('Hair',fit(m,'hair/'+hair),'hair/'+hair+'/'+hair+'_diffuse.png',true);
  await part('Hands',m,'skins/young_caucasian_'+sex+'2/young_lightskinned_'+sex+'_diffuse2.png');
- const outfit=f?'male_casualsuit03':'male_casualsuit01';
- await part('Outfit',fit(m,'clothes/'+outfit),'clothes/'+outfit+'/'+outfit+'_diffuse.png');
+ const outfit=f?'female_casualsuit01':'male_casualsuit01';
+ // Eira: the CC0 tee recoloured without the MakeHuman print (recolor_tee.py).
+ await part('Outfit',fit(m,'clothes/'+outfit),f?'tex/'+outfit+'_diffuse.png':'clothes/'+outfit+'/'+outfit+'_diffuse.png');
  await part('Boots',shoes,'clothes/shoes03/shoes03_diffuse.png');
  doc.buffers=[{byteLength:size}];
  const json=Buffer.from(JSON.stringify(doc)),padded=Buffer.concat([json,Buffer.alloc((4-json.length%4)%4,32)]);
