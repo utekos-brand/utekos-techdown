@@ -25,7 +25,11 @@ Til sammen 1,45 MB (produktmodellen er 31 MB). Trekanter: bag 48 092, innpakket 
 
 - `node docs/reviews/2026-12-15-julestue-gaver/qa.mjs` mot den bygde `site/` i hodeløs Chromium (programvaregjengivelse): julestue i 16:9, 1:1 og 9:16, bevegelsene «parkas» og «rundt» ved 3 s, samt fjellstue og produktstudio. Ingen konsollfeil, sidefeil eller 4xx i noen av dem.
 - `npm test`: 49 Python-tester og 64 Node-tester besto (tre nye i `tests/test_julestue_gifts.mjs`). `ruff check scripts addon tests` uten funn.
-- `npm run build` er ikke kjørt (krever Blender; produktmodellen er urørt).
+- `npm run build` er forsøkt 20. desember og besto ikke, av en grunn som ikke har med denne endringen å gjøre:
+  - Uten Blender stopper kommandoen i `doctor`: `RuntimeError: Blender not found. Set BLENDER_BIN to the Blender executable.` Blender-programmet finnes ikke i byggemiljøet, og nedlasting fra download.blender.org er sperret av nettverksreglene der.
+  - Med Blender 5.3.1 som Python-modul (`bpy`) satt inn som `BLENDER_BIN` åpnes `source/techdown.blend`, men eksportsteget stopper i prosjektets egen kontroll før noe eksporteres: `RuntimeError: Protected original arm identity changed: 07 | original SVG logo decal` (`scripts/blender_job.py`, `inspect`).
+  - `source/`, `scripts/blender_job.py`, `scripts/project.py`, `product.json` og `references/` er like i denne grenen og i `main`, så resultatet er det samme uten endringen. Endringen rører bare `web/studio/`, `assets/studio/`, `site/studio/`, byggeskriptene for studioet, tester og dokumentasjon.
+  - Gjenstår: kjør `npm run build` på maskinen med Blender-programmet (eiers Mac) for å se om identitetskontrollen består der.
 - Ikke målt: bildefrekvens på eiers Mac. Gavene legger til om lag 288 000 trekanter og to skyggekart på 1024 px.
 
 Bilder: [før](for-julestue-16x9.webp) · [etter 16:9](etter-julestue-16x9.webp) · [1:1](etter-julestue-1x1.webp) · [9:16](etter-julestue-9x16.webp) · [parkas ved 3 s](etter-julestue-parkas-3s.webp)
