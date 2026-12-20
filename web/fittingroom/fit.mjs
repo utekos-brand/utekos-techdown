@@ -1,3 +1,5 @@
+import {drape} from './drape.mjs';
+
 // A2 at the completely slack drawcord, owner measurements 2026-11-28.
 const drawcord={liten:115,middels:119,stor:123,storre:136};
 const definitions = [
@@ -19,6 +21,14 @@ export function sizeTable(source) {
 }
 export function guide(height) {
   return definitions.flatMap(([, ,min,max],i)=>height>=min&&height<=max?[i]:[]);
+}
+// Start with the height guide. Move up only if an actual measurement
+// reaches the estimated garment circumference. Never invent a larger shell.
+export function suggestedSize(sizes,state){
+  const first=guide(state.height).at(-1);
+  if(first===undefined)return null;
+  const index=sizes.findIndex((size,i)=>i>=first&&drape(size,state).every(r=>r.ease>0));
+  return {index:index<0?sizes.length-1:index,limited:index<0};
 }
 export function pairedSize(index,height) {
   if (index===0) return 1;

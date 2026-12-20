@@ -1,0 +1,53 @@
+{
+  "source": "/Users/kristofferohnstadhjelmeland/blender/utekos-techdown/source/studies/techdown-parkas-liten-r13-hemper.blend",
+  "hemMethod": "nedkanten midt bak (|x| < 0,1 mm, y > 4 cm)",
+  "hem_full": 0.225,
+  "hem_parka": 0.715,
+  "lowest_full": 0.225,
+  "lowest_parka": 0.699432,
+  "muff_z": [
+    1.14,
+    1.375
+  ],
+  "studies": [
+    {
+      "size": "middels",
+      "file": "source/studies/techdown-parkas-middels-r13-gradert.blend",
+      "sha256": "dde99eb459cbee2cd9aa1e1b0b134d32fa162f6fd8eaa64b707792f446296f85",
+      "bytes": 35591389,
+      "gradedMeshes": 66,
+      "rigidObjects": 19,
+      "fullBackLengthCm": 160.0,
+      "parkaBackLengthCm": 114.0,
+      "fullLowestPointCm": 160.0,
+      "parkaLowestPointCm": 115.837,
+      "muffHeightCm": 14.0
+    },
+    {
+      "size": "stor",
+      "file": "source/studies/techdown-parkas-stor-r13-gradert.blend",
+      "sha256": "15517ee4e8278385d7e777debf37198f8972b94512b220f334d01bb556b07fd3",
+      "bytes": 35611893,
+      "gradedMeshes": 66,
+      "rigidObjects": 19,
+      "fullBackLengthCm": 162.0,
+      "parkaBackLengthCm": 116.0,
+      "fullLowestPointCm": 162.0,
+      "parkaLowestPointCm": 117.812,
+      "muffHeightCm": 15.0
+    },
+    {
+      "size": "storre",
+      "file": "source/studies/techdown-parkas-storre-r13-gradert.blend",
+      "sha256": "497d95abd75654afe470b2cf2bae3e7ced0b5718281e3e1459f34bfef63654b8",
+      "bytes": 35596448,
+      "gradedMeshes": 66,
+      "rigidObjects": 19,
+      "fullBackLengthCm": 170.0,
+      "parkaBackLengthCm": 118.0,
+      "fullLowestPointCm": 170.0,
+      "parkaLowestPointCm": 119.7472,
+      "muffHeightCm": 15.0
+    }
+  ]
+}

@@ -100,32 +100,41 @@
     </section>
     <section class="panel" id="sizing" aria-label="Størrelsesvalg">
       <div class="intro"><div class="row"><span>Utekos TechDown™</span><span class="color"><i></i>Havdyp</span></div><h1>Finn din størrelse</h1></div>
-      <div class="row height">
-        <label for="height">Din høyde</label>
-        <div class="cm"><input id="height" type="number" required min="145" max="210" inputmode="numeric" value="172" aria-describedby="h-error"> cm</div>
-      </div>
-      <p id="h-error" class="error" role="alert" hidden>Bruk et heltall fra 145 til 210 cm.</p>
-      <input type="range" min="145" max="210" value="172" id="slide" aria-label="Juster høyden din">
-      <div class="ends"><span>145 cm</span><span>210 cm</span></div>
-      <section id="garmentModes" aria-label="Juster plagg" hidden>
-        <div role="group" aria-label="Flere plaggmoduser">
-          <button data-mode="jacket" aria-pressed="false">Jakke</button>
-          <button data-mode="waist" aria-pressed="false">Stram livet</button>
-          <button data-mode="raised" aria-pressed="false">Oppjustert</button>
-        </div>
-        <label id="zipRow">Glidelås <input id="zip" type="range" min="0" max="100" value="0"><output id="zipValue" for="zip">Lukket</output></label>
-        <p id="baseLength" hidden>Plaggmål og passform gjelder langform uten stramming.</p>
-      </section>
-      <details id="personal">
-        <summary><svg><use href="#tune"/></svg>Lag din egen figur <svg class="chev"><use href="#down"/></svg></summary>
+      <div id="figureView">
         <div class="switch" role="group" aria-label="Vis figuren">
           <button id="bodyOnly" aria-pressed="false">Min figur</button>
-          <button id="dressed" aria-pressed="true">Med TechDown</button>
+          <button id="dressed" aria-label="Med TechDown" aria-describedby="shownSize" aria-pressed="true">Med TechDown<small id="shownSize"></small></button>
         </div>
-        <div class="row"><span>Kjønn</span><div id="gender" role="group" aria-label="Kjønn">
-          <button data-gender="woman" aria-pressed="true">Kvinne</button>
-          <button data-gender="man" aria-pressed="false">Mann</button>
-        </div></div>
+      </div>
+      <div class="row appearance cast">
+        <span>Modell</span>
+        <div id="gender" role="group" aria-label="Velg modell">
+          <button data-gender="woman" aria-pressed="true">Dame</button>
+          <button data-gender="man" aria-pressed="false">Herre</button>
+        </div>
+      </div>
+      <div class="row height">
+        <label for="height">Din høyde</label>
+        <div class="cm"><input id="height" type="number" required min="155" max="210" inputmode="numeric" value="172" aria-describedby="h-error"> cm</div>
+      </div>
+      <p id="h-error" class="error" role="alert" hidden>Bruk et heltall fra 155 til 210 cm.</p>
+      <input type="range" min="155" max="210" value="172" id="slide" aria-label="Juster høyden din">
+      <div class="ends"><span>155 cm</span><span>210 cm</span></div>
+      <div class="row breadth">
+        <label for="bodyWidth">Kroppsbredde</label>
+        <span>Smalere ↔ Bredere</span>
+      </div>
+      <input type="range" id="bodyWidth" aria-describedby="widthHelp">
+      <div class="circumferences">
+        <span>Bryst <b id="chestValue"></b> cm</span>
+        <span>Midje <b id="waistValue"></b> cm</span>
+        <span>Hofter <b id="hipsValue"></b> cm</span>
+      </div>
+      <p id="widthHelp" hidden>Juster omkretsen rundt bryst, midje og hofter samlet. Du kan også angi hvert mål for seg under «Juster enkeltmål».</p>
+      <p id="boundsNote" role="status" hidden>Minstemålene i 3D-visningen er justert etter høyden.</p>
+      <p id="fitLimit" role="status" hidden></p>
+      <details id="personal">
+        <summary><svg><use href="#tune"/></svg>Juster enkeltmål <svg class="chev"><use href="#down"/></svg></summary>
         <p>Mål rundt brystet, midjen og den bredeste delen av hoftene.</p>
         <div class="row"><span>Startform</span><div id="build" role="group" aria-label="Startform">
           <button data-shape="0.88" aria-pressed="false">Smal</button>
@@ -133,14 +142,13 @@
           <button data-shape="1.12" aria-pressed="false">Bred</button></div></div>
         <div id="bodyMeasures"></div>
         <div class="adjust" id="projectionRow">
-          <label for="projection">Bryststørrelse</label><output id="profileValue" for="projection"></output>
+          <label for="projection">Brystprofil</label><output id="profileValue" for="projection"></output>
           <input type="range" id="projection" min="0" max="10" step="1" aria-describedby="profileInfo">
           <div class="ends"><span>Flatere</span><span>Fyldigere</span></div>
           <p id="profileInfo">Juster hvor mye brystet bygger foran. Brystomkretsen er den samme.</p>
         </div>
-        <p id="fitLimit" role="status" hidden></p>
-        <div class="row"><span>Hudtone</span><div id="tones" role="group" aria-label="Hudtone"></div></div>
-        <p>Velg «Med TechDown» for å se passformen mens du justerer. Målene blir bare i denne fanen.</p>
+        <div class="row appearance"><span>Hudtone</span><div id="tones" role="group" aria-label="Hudtone"></div></div>
+        <p><span class="appearance">Velg «Med TechDown» for å se plagget mens du justerer. </span>Målene blir bare i denne fanen.</p>
         <div class="row"><button id="resetBody">Nullstill figur</button><button id="tryOn">Prøv plagget<svg><use href="#arrow"/></svg></button></div>
       </details>
       <div class="row sizes">
@@ -156,7 +164,19 @@
         </table>
         <p id="fitNote"></p>
       </section>
+      <div class="row sizeBasis">
+        <span id="sizeBasis"></span><button id="autoSize" hidden>Bruk størrelsesforslag</button>
+      </div>
       <p id="guide" aria-live="polite"></p>
+      <section id="garmentModes" aria-label="Juster plagg" hidden>
+        <div role="group" aria-label="Flere plaggmoduser">
+          <button data-mode="jacket" aria-pressed="false">Jakke</button>
+          <button data-mode="waist" aria-pressed="false">Stram livet</button>
+          <button data-mode="raised" aria-pressed="false">Oppjustert</button>
+        </div>
+        <label id="zipRow">Glidelås <input id="zip" type="range" min="0" max="100" value="0"><output id="zipValue" for="zip">Lukket</output></label>
+        <p id="baseLength" hidden>Plaggmål og passform gjelder langform uten stramming.</p>
+      </section>
       <div class="measure">
         <table><caption>Plaggmål i centimeter</caption>
           <thead><tr><th scope="col">Plaggmål</th><th scope="col" id="first"></th><th scope="col" id="second"></th></tr></thead>
@@ -180,11 +200,11 @@
   <dialog id="guideDialog" aria-labelledby="helpTitle">
     <form method="dialog"><button aria-label="Lukk"><svg><use href="#close"/></svg></button></form>
     <h2 id="helpTitle">Slik bruker du prøverommet</h2>
-    <p>Still inn høyden din. Ved grensen mellom to størrelser kan du sammenligne dem på samme figur. Se på rygglengden og mål gjerne en jakke du allerede trives i.</p>
+    <p>Velg Dame eller Herre, høyde og kroppsbredde. Modellen kan vise høyder fra 155 til 210 cm. Minste bredde øker med høyden og er en begrensning i 3D-visningen. Med «Kroppsbredde» justerer du omkretsen rundt bryst, midje og hofter samlet. Ved grensen mellom to størrelser kan du sammenligne dem på samme figur. Se på rygglengden og mål gjerne en jakke du allerede trives i.</p>
     <h3>Hvordan måler vi?</h3>
-    <p>Vi måler ryggen fra hettesømmen midt bak til nederkanten, og ermet fra samme søm over skulderen til mansjetten. Brystbredden måles flatt fra armhule til armhule.</p>
+    <p>Vi måler ryggen fra hettesømmen midt bak til nederkanten, og ermet fra samme søm over skulderen og langs ermet til ytterkanten av mansjetten. Brystbredden måles flatt fra armhule til armhule.</p>
     <h3>Din figur og omstilling</h3>
-    <p>Velg «Lag din egen figur» for å se kroppen i basisplagg. Trykk på «Med TechDown» og juster målene for å se hvordan stoffet faller. Velg «Sammenlign» for å prøve to størrelser samtidig.</p>
+    <p>Velg «Min figur» for å se kroppen i basisplagg og skrive inn hvert mål i centimeter. Vi bruker høyden din som utgangspunkt og prøver en større størrelse hvis bryst, midje eller hofter fyller hele plaggvidden. Når du velger størrelse selv, beholder vi valget til du trykker «Bruk størrelsesforslag». Velg en startform før du finjusterer målene. Trykk på «Med TechDown» og juster målene for å se hvordan stoffet faller. Velg «Sammenlign» for å prøve to størrelser samtidig.</p>
     <h3>Hvordan anslås passformen?</h3>
     <p>Vi bruker høyden din til å finne hvor bryst, midje og hofter treffer plagget. Vi anslår omkretsen der ut fra flat brystbredde og omkrets ved slakk sidesnor. Vi mangler egne innvendige mål for midje og hofter.</p>
     <p>Med mindre plass glattes foldene ut og plagget følger kroppen tettere. Når kroppsmålet når anslått plaggvidde, slutter modellen å utvide plagget. Det kan da være vanskelig å få det på.</p>

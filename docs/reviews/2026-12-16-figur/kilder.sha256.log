@@ -1,0 +1,12 @@
+site/liten-2195f1bf7dbf.bin: OK
+assets/characters/Eira.glb: OK
+assets/characters/Ask.glb: OK
+web/fittingroom/avatar.mjs: OK
+web/fittingroom/viewer.mjs: OK
+web/fittingroom/garment.mjs: OK
+web/fittingroom/grade.mjs: OK
+web/fittingroom/drape.mjs: OK
+web/fittingroom/figure.mjs: OK
+web/fittingroom/motion.mjs: OK
+product.json: OK
+references/maal/techdown-storrelser.json: OK

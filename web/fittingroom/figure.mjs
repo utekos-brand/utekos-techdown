@@ -31,15 +31,66 @@ export function trimHead(geo){
   }
   geo.setIndex(keep);
 }
+// The fitted customer supplies the body. Retain only the articulated fingers
+// by the sleeve ends and keep the original vertex indices for animation.
+export function keepHands(geo){
+  const p=geo.attributes.position,index=geo.index.array,keep=[];
+  const hand=i=>Math.abs(p.getX(i))>.157&&p.getY(i)>.81&&p.getY(i)<1.22;
+  for(let i=0;i<index.length;i+=3){
+    const a=index[i],b=index[i+1],c=index[i+2];
+    if(hand(a)&&hand(b)&&hand(c))keep.push(a,b,c);
+  }
+  geo.setIndex(keep);
+}
+// In the master the lower rim of each thumb opening runs a few millimetres
+// inside the thumb. Push cuff vertices out along the nearest hand normal so
+// the thumb passes through the opening instead of the fabric.
+export function clearThumbs(cuff,figure,gap=.003,reach=.02){
+  const c=cuff.attributes.position,f=figure.attributes.position;
+  if(!figure.attributes.normal)figure.computeVertexNormals();
+  const n=figure.attributes.normal,hand=[];
+  for(let i=0;i<f.count;i++){
+    if(Math.abs(f.getX(i))>.157&&f.getY(i)>.81&&f.getY(i)<1.22)hand.push(i);
+  }
+  const p=new THREE.Vector3(),h=new THREE.Vector3(),m=new THREE.Vector3();
+  // The mannequin is drawn double sided and its stored normals point inwards.
+  // Orient them by the majority around each hand's centre rather than trusting the winding.
+  const centre=side=>{const o=new THREE.Vector3();let k=0;for(const j of hand)if(Math.sign(f.getX(j))===side){o.add(h.fromBufferAttribute(f,j));k++;}return o.divideScalar(k||1);};
+  const centres={'1':centre(1),'-1':centre(-1)};
+  let outward=0;
+  for(const j of hand){
+    h.fromBufferAttribute(f,j).sub(centres[Math.sign(f.getX(j))]);
+    outward+=Math.sign(h.dot(m.fromBufferAttribute(n,j)));
+  }
+  const flip=outward<0?-1:1;
+  for(let i=0;i<c.count;i++){
+    p.fromBufferAttribute(c,i);
+    let best=-1,near=reach*reach;
+    for(const j of hand){
+      const d=h.fromBufferAttribute(f,j).distanceToSquared(p);
+      if(d<near){near=d;best=j;}
+    }
+    if(best<0)continue;
+    h.fromBufferAttribute(f,best);m.fromBufferAttribute(n,best).normalize().multiplyScalar(flip);
+    const depth=p.clone().sub(h).dot(m);
+    if(depth<gap){p.addScaledVector(m,gap-depth);c.setXYZ(i,p.x,p.y,p.z);}
+  }
+  c.needsUpdate=true;
+  return cuff;
+}
 // The portraits carry their full hairstyle. Under the raised hood the lining
 // presses the back and sides flat, so pull those vertices towards the skull
 // on a private copy and leave the fringe and the shared portrait untouched.
-export function tuckHair(geometry,back=.23,side=.14){
+export function tuckHair(geometry,back=.23,side=.14,below=.38,nape=.2){
   const p=geometry.attributes.position;
   for(let i=0;i<p.count;i++){
-    const z=p.getZ(i),tuck=THREE.MathUtils.smoothstep(-z,.008,.085);
-    p.setZ(i,z*(1-back*tuck));
-    p.setX(i,p.getX(i)*(1-side*tuck));
+    const z=p.getZ(i),y=p.getY(i),tuck=THREE.MathUtils.smoothstep(-z,.008,.085);
+    // Long hair below the jaw runs inside the collar instead of over it.
+    const low=below*THREE.MathUtils.smoothstep(1.52-y,0,.07);
+    // Behind the ears the hood narrows towards the neck; keep the hair inside it.
+    const narrow=nape*tuck*THREE.MathUtils.smoothstep(1.585-y,0,.05);
+    p.setZ(i,z*(1-back*tuck)*(1-low));
+    p.setX(i,p.getX(i)*(1-side*tuck)*(1-low)*(1-narrow));
   }
   p.needsUpdate=true;
   geometry.computeVertexNormals();

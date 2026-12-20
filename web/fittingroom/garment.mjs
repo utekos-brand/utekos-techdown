@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {collar, wrist, grading, rigidGroup, pivotDelta, isMuff} from './grade.mjs';
+import {collar, wrist, grading, rigidGroup, pivotDelta, isMuff, centreBackHem} from './grade.mjs';
 import {applyClothCreases} from '../studio/cloth-finish.js';
-import {accessories,trimHead} from './figure.mjs';
+import {accessories,trimHead,keepHands,clearThumbs} from './figure.mjs';
 import {drape} from './drape.mjs';
 import {preset} from './body.mjs';
 
@@ -75,7 +75,8 @@ export function readSource(gltf) {
     const geometry=inMetres(mesh);
     const box=geometry.boundingBox;
     if(original.startsWith('Mannekeng')){figure=geometry;return;}
-    if(original.startsWith('01 | continuous quilted body'))hem=box.min.y;
+    // The back length is graded at the centre back, not at the lowest point (grade.mjs).
+    if(original.startsWith('01 | continuous quilted body'))hem=centreBackHem(geometry.attributes.position.array);
     if(original.startsWith('05 | insulated hand muff'))muff=box;
     const rigid=rigidGroup(original);
     if(rigid&&(/oval sleeve badge|Zipper slider/i.test(original))) {
@@ -84,6 +85,7 @@ export function readSource(gltf) {
     parts.push({geometry,name:original,material:mesh.material,rigid});
   });
   seatHoodTab(parts.find(p=>hoodTab(p.name))?.geometry,parts.find(p=>hoodShell(p.name))?.geometry);
+  if(figure)parts.filter(p=>/^03 \| .*cuff with thumb opening/.test(p.name)).forEach(p=>clearThumbs(p.geometry,figure));
   if(!figure||!hem||!muff||pivots.size!==5||parts.some(p=>p.rigid&&!pivots.has(p.rigid))) {
     throw Error('Kontroller figur, rygg, muffe, armmerke og de fire hempene i masteren.');
   }
@@ -125,7 +127,7 @@ function reshape(part,source,size,scale){
   return new THREE.Mesh(geo,material);
 }
 
-export function createRig(source,base,size,mode) {
+export function createRig(source,base,size,mode,customer=false) {
   const scale=grading(base,size,mode,source.hem);
   scale.muffWidth=size.muffWidth/base.width;
   const group=new THREE.Group(), garment=new THREE.Group();
@@ -142,23 +144,25 @@ export function createRig(source,base,size,mode) {
   }
   const geometry=source.figure.clone();
   trimHead(geometry);
+  if(customer)keepHands(geometry);
   const original=source.figure.attributes.position;
   const colors=new THREE.BufferAttribute(new Float32Array(original.count*3),3);
   geometry.setAttribute('color',colors);
   const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.78});
   const person=new THREE.Mesh(geometry,material);
   const wear=accessories();
-  group.add(garment,person,wear.boots,wear.cap);
+  group.add(garment,person,wear.cap);
+  if(!customer)group.add(wear.boots);
   const feet=source.figure.boundingBox.min.y;
   const height0=source.figure.boundingBox.max.y-feet;
   const pants=new THREE.Color('#34393b'), boots=new THREE.Color('#282b2a');
   const top=new THREE.Box3().setFromObject(garment).max.y;
   function fit(state){
     let {height,tone,shape}=state;
-    const rings=drape(size,{...preset(1),...state});
+    const rings=drape(size,customer?state:{...preset(1),...state});
     shape=THREE.MathUtils.clamp(shape,.84,1.18);
     const skin=new THREE.Color(tone);
-    const neck=height/100-(height0+feet-collar);
+    const neck=customer?height/100-.266:height/100-(height0+feet-collar);
     const ratio=neck/(collar-feet);
     garment.position.y=neck-collar;
     wear.dressHead(state);
@@ -171,7 +175,9 @@ export function createRig(source,base,size,mode) {
       // Keep the fingers attached to their cuffs as the sleeve changes length.
       const leg=y<.9?Math.min(1,Math.max(0,(y-feet-.08)/.08)):0;
       const px=hand?x*scale.chest+Math.sign(x)*rings[2].arm:head?x:(x+(x-Math.sign(x)*.103)*.15*leg)*shape;
-      const py=hand?neck+scale.y(y)-collar:head?neck+(y-collar):ratio*(y-feet);
+      // The hand leaves the cuff at the wrist. Below it, follow the sleeve
+      // rather than the body length, or the thumb slides out of its opening.
+      const py=hand?neck-collar+(y>=wrist?scale.y(y):scale.cuff+(y-wrist)*scale.shoulder):head?neck+(y-collar):ratio*(y-feet);
       const pz=hand?z*scale.chest:head?z:z*shape;
       position.setXYZ(i,px,py,pz);
       const c=head||hand?skin:y<feet+.12?boots:pants;

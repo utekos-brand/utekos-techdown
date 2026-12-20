@@ -1,0 +1,467 @@
+{
+  "generatedAt": "2026-12-18T14:11:42.631Z",
+  "toleranceMm": 0.25,
+  "backLength": "A5/A6 midt bak: hettesøm 1,745 m til nedkanten på toppunktene midt bak (|x| < 0,1 mm, z < -4 cm), grade.mjs centreBackHem",
+  "method": "Blender-evaluerte toppunkter (scripts/dump_blend_eval.py) for gradert studie mot JS-gradering (web/fittingroom/grade.mjs) av Liten-masteren, toppunkt for toppunkt",
+  "master": {
+    "file": "source/studies/techdown-parkas-liten-r13-hemper.blend",
+    "sha256": "c5cab9ecdcf7083aa33f79d88364be213e5cbcca9fa5b073f1dd547bc8c32b6e",
+    "identity": {
+      "07 | original SVG logo decal": {
+        "exact_lock_match": true,
+        "delta_location": [
+          0,
+          0,
+          0
+        ],
+        "source_mesh_sha": "37cd7cda9831ec26a295120e64de9de920efe664c23e775324bdc8fd4c7c5e8a",
+        "evaluated_local_sha": "37cd7cda9831ec26a295120e64de9de920efe664c23e775324bdc8fd4c7c5e8a",
+        "materials_count": 1
+      },
+      "07 | oval sleeve badge | ORIGINAL logo and wordmark": {
+        "exact_lock_match": true,
+        "delta_location": [
+          0,
+          0,
+          0
+        ],
+        "source_mesh_sha": "c062f19d7bee10c4ec84e1191bc01829a1458b7cd66575645a14a5ddd7dc9bc6",
+        "evaluated_local_sha": "a6e29ae703ff5039603e6576a7b9f005b3d64270b69f7b95df74ab0b6f480155",
+        "materials_count": 1
+      },
+      "Badge sewn edge": {
+        "exact_lock_match": true,
+        "delta_location": [
+          0,
+          0,
+          0
+        ],
+        "source_mesh_sha": null,
+        "evaluated_local_sha": "d3903fb99baec289d1cd53147200346940fadcfd10d699d294223b19a94fdeeb",
+        "materials_count": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "size": "middels",
+      "mode": "full",
+      "frame": 1,
+      "objectsCompared": 85,
+      "verticesCompared": 123554,
+      "worstVertexErrorMm": 0.02077,
+      "worstObject": "Muff horizontal seam 1.015",
+      "centreBackLengthCm": 160,
+      "centreBackTargetCm": 160,
+      "centreBackTargetErrorMm": 0.0001,
+      "lowestPointLengthCm": 160,
+      "backLengthVs4cDiffMm": 0.0001,
+      "outliers": [],
+      "blend": {
+        "file": "source/studies/techdown-parkas-middels-r13-gradert.blend",
+        "sha256": "dde99eb459cbee2cd9aa1e1b0b134d32fa162f6fd8eaa64b707792f446296f85"
+      },
+      "identityDeltaLocations": {
+        "07 | original SVG logo decal": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ],
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ],
+        "Badge sewn edge": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ]
+      },
+      "identity": {
+        "07 | original SVG logo decal": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "Badge sewn edge": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        }
+      },
+      "badgePivotDeltaCheck": {
+        "expectedDeltaLocationBlender": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ],
+        "actualDeltaLocationBlender": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ],
+        "maxDiffMm": 0.0004
+      },
+      "pass": true
+    },
+    {
+      "size": "middels",
+      "mode": "parka",
+      "frame": 273,
+      "objectsCompared": 85,
+      "verticesCompared": 123554,
+      "worstVertexErrorMm": 0.02077,
+      "worstObject": "Muff horizontal seam 1.015",
+      "centreBackLengthCm": 114,
+      "centreBackTargetCm": 114,
+      "centreBackTargetErrorMm": 0.0001,
+      "lowestPointLengthCm": 115.837,
+      "backLengthVs4cDiffMm": 0.0001,
+      "outliers": [],
+      "blend": {
+        "file": "source/studies/techdown-parkas-middels-r13-gradert.blend",
+        "sha256": "dde99eb459cbee2cd9aa1e1b0b134d32fa162f6fd8eaa64b707792f446296f85"
+      },
+      "identityDeltaLocations": {
+        "07 | original SVG logo decal": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ],
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ],
+        "Badge sewn edge": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ]
+      },
+      "identity": {
+        "07 | original SVG logo decal": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "Badge sewn edge": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        }
+      },
+      "badgePivotDeltaCheck": {
+        "expectedDeltaLocationBlender": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ],
+        "actualDeltaLocationBlender": [
+          0.009749,
+          -0.00049,
+          -0.015472
+        ],
+        "maxDiffMm": 0.0004
+      },
+      "pass": true
+    },
+    {
+      "size": "stor",
+      "mode": "full",
+      "frame": 1,
+      "objectsCompared": 85,
+      "verticesCompared": 123554,
+      "worstVertexErrorMm": 0.02079,
+      "worstObject": "Muff horizontal seam 1.015",
+      "centreBackLengthCm": 162,
+      "centreBackTargetCm": 162,
+      "centreBackTargetErrorMm": 0.0001,
+      "lowestPointLengthCm": 162,
+      "backLengthVs4cDiffMm": 0.0001,
+      "outliers": [],
+      "blend": {
+        "file": "source/studies/techdown-parkas-stor-r13-gradert.blend",
+        "sha256": "15517ee4e8278385d7e777debf37198f8972b94512b220f334d01bb556b07fd3"
+      },
+      "identityDeltaLocations": {
+        "07 | original SVG logo decal": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ],
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ],
+        "Badge sewn edge": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ]
+      },
+      "identity": {
+        "07 | original SVG logo decal": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "Badge sewn edge": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        }
+      },
+      "badgePivotDeltaCheck": {
+        "expectedDeltaLocationBlender": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ],
+        "actualDeltaLocationBlender": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ],
+        "maxDiffMm": 0.0003
+      },
+      "pass": true
+    },
+    {
+      "size": "stor",
+      "mode": "parka",
+      "frame": 273,
+      "objectsCompared": 85,
+      "verticesCompared": 123554,
+      "worstVertexErrorMm": 0.02079,
+      "worstObject": "Muff horizontal seam 1.015",
+      "centreBackLengthCm": 116,
+      "centreBackTargetCm": 116,
+      "centreBackTargetErrorMm": 0.0001,
+      "lowestPointLengthCm": 117.812,
+      "backLengthVs4cDiffMm": 0.0001,
+      "outliers": [],
+      "blend": {
+        "file": "source/studies/techdown-parkas-stor-r13-gradert.blend",
+        "sha256": "15517ee4e8278385d7e777debf37198f8972b94512b220f334d01bb556b07fd3"
+      },
+      "identityDeltaLocations": {
+        "07 | original SVG logo decal": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ],
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ],
+        "Badge sewn edge": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ]
+      },
+      "identity": {
+        "07 | original SVG logo decal": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "Badge sewn edge": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        }
+      },
+      "badgePivotDeltaCheck": {
+        "expectedDeltaLocationBlender": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ],
+        "actualDeltaLocationBlender": [
+          0.019499,
+          -0.000981,
+          -0.023208
+        ],
+        "maxDiffMm": 0.0003
+      },
+      "pass": true
+    },
+    {
+      "size": "storre",
+      "mode": "full",
+      "frame": 1,
+      "objectsCompared": 85,
+      "verticesCompared": 123554,
+      "worstVertexErrorMm": 0.02079,
+      "worstObject": "Muff horizontal seam 1.015",
+      "centreBackLengthCm": 170,
+      "centreBackTargetCm": 170,
+      "centreBackTargetErrorMm": 0.0001,
+      "lowestPointLengthCm": 170,
+      "backLengthVs4cDiffMm": 0.0001,
+      "outliers": [],
+      "blend": {
+        "file": "source/studies/techdown-parkas-storre-r13-gradert.blend",
+        "sha256": "497d95abd75654afe470b2cf2bae3e7ced0b5718281e3e1459f34bfef63654b8"
+      },
+      "identityDeltaLocations": {
+        "07 | original SVG logo decal": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ],
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ],
+        "Badge sewn edge": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ]
+      },
+      "identity": {
+        "07 | original SVG logo decal": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "Badge sewn edge": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        }
+      },
+      "badgePivotDeltaCheck": {
+        "expectedDeltaLocationBlender": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ],
+        "actualDeltaLocationBlender": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ],
+        "maxDiffMm": 0.0002
+      },
+      "pass": true
+    },
+    {
+      "size": "storre",
+      "mode": "parka",
+      "frame": 273,
+      "objectsCompared": 85,
+      "verticesCompared": 123554,
+      "worstVertexErrorMm": 0.02079,
+      "worstObject": "Muff horizontal seam 1.015",
+      "centreBackLengthCm": 118,
+      "centreBackTargetCm": 118,
+      "centreBackTargetErrorMm": 0.0001,
+      "lowestPointLengthCm": 119.7472,
+      "backLengthVs4cDiffMm": 0.0001,
+      "outliers": [],
+      "blend": {
+        "file": "source/studies/techdown-parkas-storre-r13-gradert.blend",
+        "sha256": "497d95abd75654afe470b2cf2bae3e7ced0b5718281e3e1459f34bfef63654b8"
+      },
+      "identityDeltaLocations": {
+        "07 | original SVG logo decal": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ],
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ],
+        "Badge sewn edge": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ]
+      },
+      "identity": {
+        "07 | original SVG logo decal": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "07 | oval sleeve badge | ORIGINAL logo and wordmark": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        },
+        "Badge sewn edge": {
+          "exactLockMatch": false,
+          "sourceMeshEqualsLiten": true,
+          "evaluatedLocalEqualsLiten": true,
+          "materialsCount": 1
+        }
+      },
+      "badgePivotDeltaCheck": {
+        "expectedDeltaLocationBlender": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ],
+        "actualDeltaLocationBlender": [
+          0.048747,
+          -0.002452,
+          -0.033523
+        ],
+        "maxDiffMm": 0.0002
+      },
+      "pass": true
+    }
+  ]
+}

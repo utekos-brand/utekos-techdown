@@ -1,13 +1,13 @@
-import {sizeTable, guide, pairedSize, validNumber, difference, closestWidths} from './fit.mjs';
-import {bodyInputs,preset,measurements,characters} from './body.mjs';
+import {sizeTable, guide, suggestedSize, pairedSize, validNumber, difference, closestWidths} from './fit.mjs';
+import {bodyInputs,preset,measurements,characters,fitMeasurements} from './body.mjs';
 import {drape} from './drape.mjs';
 
 const byId = id=>document.getElementById(id);
 const sizes = sizeTable(FIT_SIZES);
-const state={height:172,index:1,other:null,style:'parka',mode:'parka',shape:1,tone:'#bc8260',...preset(1),bodyOnly:false,gender:'woman',projection:characters.woman.projection};
+const state={height:172,index:1,manualSize:false,other:null,style:'parka',mode:'parka',shape:1,tone:'#bc8260',...preset(1),bodyOnly:false,gender:'woman',projection:characters.woman.projection};
 const tones=[['Lys','#efd0b4'],['Lys gyllen','#d7a381'],['Mellombrun','#bc8260'],['Brun','#885137'],['Mørk brun','#553126']];
 const range=byId('slide'), field=byId('height'), width=byId('width');
-let viewer, revision=0;
+let viewer, revision=0, pending=0;
 const press=(element,selected)=>element.setAttribute('aria-pressed',String(selected));
 function makeButton(parent,label,action){
   const button=document.createElement('button');
@@ -20,6 +20,7 @@ const buttons=sizes.map((s,i)=>{
   const button=makeButton('choices',s.name+', '+s.guide+' cm',()=>{
     state.bodyOnly=false;
     if(state.other===i)state.other=state.index;
+    state.manualSize=true;
     state.index=i;
     update();
   });
@@ -36,7 +37,7 @@ const shades=tones.map(([name,color])=>{
   return button;
 });
 const shapes=[...document.querySelectorAll('[data-shape]')];
-bodyInputs(state,update);
+const body=bodyInputs(state,update);
 const modes=[...document.querySelectorAll('[data-mode]')];
 function changeMode(mode,explicit=false){
   const motion=!state.bodyOnly&&state.style!==mode&&(explicit||!matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -52,6 +53,11 @@ function comparison(){
   if(close&&state.index<sizes.length-1)return state.index+1;
   return pairedSize(state.index,state.height);
 }
+byId('autoSize').onclick=()=>{
+  state.manualSize=false;
+  state.other=null;
+  update();
+};
 byId('compare').onclick=()=>{
   state.bodyOnly=false;
   state.other=state.other==null?comparison():null;
@@ -99,17 +105,14 @@ byId('home').onclick=()=>viewer?.reset();
 byId('magnify').onclick=()=>viewer?.zoom();
 
 function setHeight(value){
-  const valid=validNumber(value,145,210)&&Number.isInteger(Number(value));
+  const valid=validNumber(value,Number(range.min),Number(range.max))&&Number.isInteger(Number(value));
   byId('h-error').hidden=valid;
   field.setAttribute('aria-invalid',String(!valid));
   if(!valid){
     showGuide();
     return;
   }
-  state.height=Number(value);
-  const options=guide(state.height);
-  if(options.length&&!options.includes(state.index))state.index=options.at(-1);
-  if(state.other!==null)state.other=comparison();
+  body.setHeight(Number(value));
   update();
 }
 range.oninput=()=>{field.value=range.value;setHeight(range.value);};
@@ -176,9 +179,9 @@ function showFit(){
   });
   const limited=sizesShown.filter((s,i)=>profiles[i].some(r=>r.ease<=0));
   byId('fitLimit').hidden=state.bodyOnly||!limited.length;
-  byId('fitLimit').textContent=limited.map(s=>s.name).join(' og ')+' kan bli for trang. Se passformen under størrelsene.';
+  byId('fitLimit').textContent=limited.map(s=>s.name).join(' og ')+' kan bli for trang. Plagget har en grense for hvor mye det kan utvide seg.';
   byId('fitNote').textContent=limited.length
-    ? 'Målene når eller overstiger anslått vidde i '+limited.map(s=>s.name).join(' og ')+'. Plagget vises med maksimal vidde der det strammer.'
+    ? 'Målene når eller overstiger anslått vidde i '+limited.map(s=>s.name).join(' og ')+'.'+(byId('fallback').hidden?' Plagget vises med maksimal vidde der det strammer.':'')
     : 'Beregnet ut fra figurens mål og plaggvidde med slakk snor.';
   return profiles[0].some(r=>r.ease<10);
 }
@@ -186,6 +189,13 @@ function showGuide(){
   const close=showFit();
   const active=sizes[state.index], [first,second]=selected();
   const matching=guide(state.height);
+  const suggestion=suggestedSize(sizes,state);
+  byId('shownSize').textContent=selected().map(s=>s.name).join(' / ');
+  byId('autoSize').hidden=!state.manualSize||!suggestion;
+  byId('sizeBasis').textContent=second?'Sammenligning på samme figur':state.manualSize?'Du har valgt '+active.name+'.':
+    !suggestion?'Viser '+active.name+' utenfor høydeguiden':
+    suggestion.limited?'Viser største størrelse. Den kan bli for trang.':
+    !matching.includes(state.index)?active.name+' gir mer plass rundt kroppen.':'Ut fra målene dine viser vi '+active.name+'.';
   let text;
   if(!matching.length)text='Høyden din er under 155 cm. Bruk plaggmålene for å sammenligne.';
   else if(matching.length===2)text=state.height+' cm er på grensen mellom '+matching.map(i=>sizes[i].name).join(' og ')+'.';
@@ -220,14 +230,18 @@ function fallback(error) {
   byId('sizing').hidden=false;
   byId('stage').setAttribute('aria-busy','false');
   byId('fallback').hidden=false;
-  for(const id of ['load','model','labels','scale','magnify','home','drag','personal','playMotion','motionBar','motionNote','garmentModes'])byId(id).hidden=true;
+  for(const id of ['load','model','labels','scale','magnify','home','drag','figureView','playMotion','motionBar','motionNote','garmentModes'])byId(id).hidden=true;
+  for(const item of document.querySelectorAll('.appearance,.modes'))item.hidden=true;
+  state.bodyOnly=false;
+  byId('tryOn').textContent='Se passform';
   viewer=null;
+  update();
 }
 async function draw(motion=false,change=false) {
   const token=++revision;
   const stage=byId('stage');
   try{
-    await viewer.set({...state},state.bodyOnly?[sizes[0]]:selected(),motion,change);
+    await viewer.set({...state},selected(),motion,change);
     if(token!==revision)return;
     byId('openStudio').hidden=false;
     byId('garmentModes').hidden=state.bodyOnly;
@@ -236,12 +250,17 @@ async function draw(motion=false,change=false) {
   }catch(error){if(token===revision)fallback(error);}
 }
 function update(motion=false,change=false){
+  if(!state.manualSize){
+    const suggestion=suggestedSize(sizes,state);
+    if(suggestion)state.index=suggestion.index;
+    if(state.other===state.index)state.other=comparison();
+  }
   range.value=state.height;
   range.setAttribute('aria-valuetext',state.height+' centimeter');
-  range.style.setProperty('--percent',(state.height-145)*100/65+'%');
-  modes.forEach(b=>press(b,b.dataset.mode===state.style));
+  range.style.setProperty('--percent',(state.height-range.min)*100/(range.max-range.min)+'%');
+  modes.forEach(b=>press(b,!state.bodyOnly&&b.dataset.mode===state.style));
   shades.forEach((b,i)=>press(b,tones[i][1]===state.tone));
-  shapes.forEach(b=>press(b,Object.entries(preset(Number(b.dataset.shape))).every(([k,v])=>v===state[k])));
+  shapes.forEach(b=>press(b,Object.entries(fitMeasurements(preset(Number(b.dataset.shape)),state.height)).every(([k,v])=>v===state[k])));
   press(byId('bodyOnly'),state.bodyOnly);press(byId('dressed'),!state.bodyOnly);
   buttons.forEach((b,i)=>{press(b,i===state.index);b.classList.toggle('paired',state.other===i);});
   const two=state.other!=null;
@@ -255,7 +274,11 @@ function update(motion=false,change=false){
   const extra=state.style!==state.mode;
   byId('baseLength').hidden=!extra;
   byId('baseLength').textContent=state.style==='jacket'?'Plaggmål og passform gjelder parkas før oppbrett.':'Plaggmål og passform gjelder langform uten stramming.';
-  if(viewer)draw(motion,change);
+  if(viewer){
+    cancelAnimationFrame(pending);
+    if(motion||change)draw(motion,change);
+    else pending=requestAnimationFrame(()=>draw());
+  }
 }
 update();
 byId('retry').onclick=()=>window.location.reload();
