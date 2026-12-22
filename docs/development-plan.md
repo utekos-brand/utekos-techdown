@@ -364,6 +364,7 @@ Av-/påkledning krever egen prøve med kropp, hender, tykk polstring og kollisjo
 
 ## Gjeldende status og neste handling
 
+- 22. desember · Claude · Modusguiden rettes ett punkt om gangen ([liste 6](tilbakemeldinger.md)). 6.1 (stopp ved snorløkken) ligger på preview til prosjekteiers gjennomsyn; neste punkt venter på godkjenning. Kilden til den publiserte forsiden må hentes fra eiers Mac før neste ombygging.
 - 15. desember · Claude · Filmmiljø «Hytteterrasse · siste kveldssol» er laget lokalt på grenen `claude/project-thread-vgwvio` etter eiers regiprompt. Eiers prompt overstyrer rekkefølgen (Julestue først). Ikke publisert. Neste handling er eiers visuelle vurdering av [tre hovedbilder, klipp og kontaktark](reviews/2026-12-15-hytteterrasse/README.md), og valg mellom merket synlig og figuren vendt mot vannet.
 - 16. desember · Claude · Runde 2 av hytteterrassen: bygget i Blender (skript i `scripts/hytte/`), lys bakt i Cycles, fjord/fjell/båt/bobil som rendret panorama, stue med sofa og peis («Gå inn i hytta»), 16:9 som hovedformat. Tekstiler fra Adobe Substance 3D Designer. Ikke publisert. Neste handling er eiers vurdering av [runde 2](reviews/2026-12-15-hytteterrasse/README.md#runde-2).
 - 16. desember · Claude · Skarpere plagg i alle miljøer (eier: «Lav skarphet? … Ser jo ikke detaljene ordentlig»): bildet rendres i dobbel oppløsning (1,5× på mobil) og skaleres ned med lett skjerping, plaggets teksturer får anisotropisk filtrering, og foldeskyggen i `cloth-finish.js` er dempet fordi den laget striper. Produktmaster er urørt. Lysstripen på dekket under stolen var glans fra kveldslyset uten skygge og er slått av for dekket. [Før og etter](reviews/2026-12-15-hytteterrasse/README.md#skarpere-plagg).
@@ -416,6 +417,8 @@ Tidligere resultater fra 5.–8. november finnes i daterte reviewer og endringsl
 
 | Dato | Beslutning/endring | Grunnlag og evidens |
 | --- | --- | --- |
+| 22. desember 2026 | Claude · Snorsteget i modusguiden fullføres uansett hvor løkken slippes. | Stoppen gjenskapt i Chromium (sluppet ved 53 %, sto stille). Etter rettelsen: langform → parkas fullført med mus, bred skjerm, avbrutt berøring og endret vindusstørrelse. 88 nettester består. Ikke prøvd på fysisk telefon eller i Safari. |
+| 22. desember 2026 | Claude · Hånden legger snorløkken ned i bretten før den slipper (runde 3 av 6.1). | Bevegelsen sett gjennom bilde for bilde i Chromium på PC- og mobilformat. Hele ruten fullført med mus, bred skjerm, avbrutt berøring og endret vindu; avbrudd midt i bevegelsen (tilbake, lukk, klikk) gir riktig stilling. 88 nettester består. Ikke prøvd på fysisk telefon eller i Safari. |
 | 15. desember 2026 | Claude · Nytt filmmiljø Hytteterrasse i studioet, med tre formater og 8 s klipp. Til vurdering, ikke publisert. | [Bilder, tester, ytelse, opphav og avvik](reviews/2026-12-15-hytteterrasse/README.md). `npm test` 61/61. |
 | 16. desember 2026 | Claude · Hytteterrassen runde 2: Blender-bygget terrasse og stue med bakt lys, panorama med båt og bobil. Til vurdering, ikke publisert. | [Runde 2](reviews/2026-12-15-hytteterrasse/README.md#runde-2). |
 | 14. desember 2026 | Codex · Camping fra start i full bredde, zoom og rotasjon. | [Visuell kontroll og målt høyde](reviews/2026-12-14-karakterer/camping-360.md) i preview 306ba76. |
