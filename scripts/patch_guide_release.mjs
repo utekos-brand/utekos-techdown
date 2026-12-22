@@ -14,6 +14,7 @@ const release = minify(`var makeCordRelease=(()=>{${source};return createCordRel
 const holdSource = fs.readFileSync(new URL('../web/hand-hold.mjs', import.meta.url), 'utf8').replaceAll('export ', '');
 const handHold = minify(`var makeHandHold=(()=>{${holdSource};return createHandHold})();`);
 const badge = minify(`var makeSleeveBadge=(()=>{${fs.readFileSync(new URL('../web/sleeve-badge.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return createSleeveBadge})();`);
+const repair = minify(`var repairFigure=(()=>{${fs.readFileSync(new URL('../web/figure-repair.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return repairFigure})();`);
 const next = minify(`var nextChoices=(()=>{${fs.readFileSync(new URL('../web/next-choices.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return {addRoutes,createChoices}})();`);
 // Navnene fra den bygde guiden: b=steg, y=andel, T=animasjon, Oe=gripepunkter, t=kamera, r=kontroller, o=tegn, te=oppdater, N=plasser,
 // f=klippets stilling, g=ankere, M=ruter, MA=plasserer hempene, E=ferdig, ne=etikett.
@@ -256,11 +257,12 @@ const edits = [
   // Hånden legger løkken ned i bretten, slipper den og går til fronten før guiden går videre (web/cord-release.mjs).
   // Halvveis byttes steget, og kameraet trekker seg mykt ut mens hendene flytter seg.
   ['function H(){y<.995||(b+1===', 'function H(){if(y<.995||advance())return;(b+1==='],
+  // Ryggen på dukken og ermekantene rettes først (web/figure-repair.mjs), så merket og flagget festes til det ferdige stoffet.
   // Armmerket følger ermet hver gang scenen tegnes, også når lengden og livet justeres (web/sleeve-badge.mjs).
-  ['MA=Vu(i.scene),', 'MA=(z=>{let X=Vu(i.scene);return()=>{X(),z()}})(makeSleeveBadge(i.scene)),'],
+  ['MA=Vu(i.scene),', 'MA=(z=>{let X=Vu(i.scene);return()=>{X(),z()}})((repairFigure(i.scene),makeSleeveBadge(i.scene))),'],
   // «Ikke link til filmstudio oppe til høyre. Link til prøverommet på utekos.no/fittingroom» (22. desember, kl. 18.05).
   ['<a class="return-link" href="/studio/">Filmstudio →</a>', '<a class="return-link" href="https://utekos.no/fittingroom">Prøverom →</a>'],
-  ['function dA({timeline:i,model:e,', () => `${next}${badge}${release}${handHold}function dA({timeline:i,model:e,`],
+  ['function dA({timeline:i,model:e,', () => `${repair}${next}${badge}${release}${handHold}function dA({timeline:i,model:e,`],
   ['function $(){if(cancelAnimationFrame(T)', () => `${flow}function $(){if(cancelAnimationFrame(T),endFlow()`],
   // Ved ferdig modusskifte vises hvilestillingen, ellers holder hendene i det som dras.
   ['function V(){let z=R();f.set(z.from+(z.to-z.from)*y,z.front&&z.front[0]+(z.front[1]-z.front[0])*y),',
