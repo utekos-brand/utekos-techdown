@@ -42,7 +42,7 @@ if(l&&i.duration>=520/24-1e-6){
   for(let X of M){let q=plan[X.route.name];if(!q||!hold)continue;
     X.route={...X.route,rest:q.rest,steps:X.route.steps.map((z,k)=>q.at[k]?{...z,from:q.at[k][0],to:q.at[k][1]}:z)}}
   i.seek(was);
-  if(hold)choices=nextChoices.createChoices({stage:n,camera:t,box:m,Vec:I,start:go});
+  if(hold)choices=nextChoices.createChoices({stage:n,camera:t,box:m,Vec:I,start:go,pull:{begin:grab,move(q){if(pulled)pulled.want=q*S().steps.length},end:letGo}});
 }
 function pose(F,w,front){
   hold?.clear();f.set(F,front);if(!hold)return;
@@ -101,6 +101,33 @@ function tween(from,to){
     z.position.lerpVectors(A[j].p,B[j].p,k);z.quaternion.slerpQuaternions(A[j].q,B[j].q,k);
     A[j].w?.forEach((w,h)=>{z.morphTargetInfluences[h]=w+(B[j].w[h]-w)*k});
   });
+}
+// Man drar i en sirkel på plagget: grepene i ruten følger fingeren etter hverandre, og hendene går selv fra det ene til det neste.
+// Slipper man, fullføres grepet man er midt i, og ringen for det neste står klar som vanlig.
+var pulled=null;
+function say(){E||(h("guide-text").textContent=pulled?"Fortsett \\xE5 dra.":R().text)}
+function grab(name){
+  if(flow||!E)return 0;
+  go(name);if(E)return 0;
+  let mine=pulled={want:0},last=performance.now();say();
+  let tick=now=>{
+    if(pulled!==mine)return;
+    let dt=Math.min(.05,Math.max(0,(now-last)/1e3));last=now;
+    if(!flow&&!T&&!v&&!E){
+      let goal=zu(mine.want-b),most=D()?dt*1e3/(R().part==="cord"?2200:1300):dt*2e3/span();
+      if(goal>y+.001){
+        y=zu(y+Math.min(most,(goal-y)*(1-Math.exp(-dt*24))+.002));V();
+        if(y>=.995){y=1;H()}
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  return S().steps.length;
+}
+function letGo(){
+  if(!pulled)return;pulled=null;say();
+  if(!flow&&!T&&!v&&!E&&y>.05)y<.995?Ie():H();
 }
 // En pil på plagget er valgt: samme rute som i menyen, men rett fra stillingen plagget står i.
 function go(name,keys){
@@ -217,17 +244,18 @@ const edits = [
   // Ved ferdig modusskifte vises hvilestillingen, ellers holder hendene i det som dras.
   ['function V(){let z=R();f.set(z.from+(z.to-z.from)*y,z.front&&z.front[0]+(z.front[1]-z.front[0])*y),',
     'function V(){let z=R();E&&S().rest?pose(S().rest[1],{}):pose(z.from+(z.to-z.from)*y,{[z.part]:1},z.front&&z.front[0]+(z.front[1]-z.front[0])*y),'],
-  ['F.close(!1),$(),f.clear()', 'F.close(!1),$(),hold?.clear(),f.clear()'],
+  ['F.close(!1),$(),f.clear()', 'F.close(!1),pulled=null,choices?.release(),$(),hold?.clear(),f.clear()'],
   // Når modusskiftet er ferdig, står pilene for veien videre på plagget (web/next-choices.mjs).
   ['M=Jv(i.duration,l),', 'M=(z=>l&&i.duration>=520/24-1e-6?nextChoices.addRoutes(z):z)(Jv(i.duration,l)),'],
   ['"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."',
-    'choices?.has(S().rest?.[1])?"Trykk p\\xE5 en pil p\\xE5 plagget for \\xE5 fortsette.":"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."'],
+    'choices?.has(S().rest?.[1])?"Dra i en pil p\\xE5 plagget for \\xE5 fortsette.":"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."'],
+  [':X.text,h("guide-prev")', ':pulled?"Fortsett \\xE5 dra.":X.text,h("guide-prev")'],
   ['waist:{left:"Trekk ut"}', 'waist:{left:"Trekk ut",right:"Slakk"}'],
   ['"Stram livet i langform":{group:1,title:"Stram livet",', () => `"Slakk livet i langform":{group:1,title:"Slakk livet",summary:"F\\xF8r sidesnoren inn igjen, s\\xE5 livet blir l\\xF8st."},"Jakke \\u2192 parkas":{group:0,title:"Jakke til parkas",summary:"Slipp kanten ned ett trinn og lukk fronten igjen."},"Stram livet i langform":{group:1,title:"Stram livet",`],
   ['</style>\n<header>', () => `${fs.readFileSync(new URL('../web/next-choices.css', import.meta.url), 'utf8')}</style>\n<header>`],
-  ['function we(){$(),b=0,y=0,E=!1,te()}', 'function we(){b=0,y=0,E=!1,$(),te(),enter()}'],
-  ['if(v||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture', 'if(v||flow||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture'],
-  ['.includes(X.key))return;X.preventDefault(),$();let le=', '.includes(X.key)||flow)return;X.preventDefault(),$();let le='],
+  ['function we(){$(),b=0,y=0,E=!1,te()}', 'function we(){pulled=null,choices?.release(),b=0,y=0,E=!1,$(),te(),enter()}'],
+  ['if(v||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture', 'if(v||flow||pulled||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture'],
+  ['.includes(X.key))return;X.preventDefault(),$();let le=', '.includes(X.key)||flow||pulled)return;X.preventDefault(),$();let le='],
   ['function N(){if(u.hidden||E){', 'function N(){choices?.place(E&&!flow&&!u.hidden?S().rest?.[1]:null);if(u.hidden||E||flow){'],
   // Når grepet spilles av seg selv, følger ringen med, men teksten er borte.
   ['if(D()){let{x:j,y:q}=ce[0];', 'if(T&&!v){ne.hidden=!0;return}if(D()){let{x:j,y:q}=ce[0];'],
@@ -237,7 +265,7 @@ const edits = [
   ['y=zu(v.initial+le/v.travel),V()}',
     'v.track?(v.goal=v.track(le),chase()):(y=zu(v.initial+le/v.travel),V(),v.pull&&y>=.995&&($(),H()))}'],
   ['initial:y,travel:W,d:ce,pull:qe,moved:!1}', 'initial:y,travel:W,d:ce,pull:qe,moved:!1,track:qe?null:follow(ce,be-6)}'],
-  ['function Ie(){if(T||v||E||!D())return;', () => `${follow}function Ie(){if(T||v||E)return;`],
+  ['function Ie(){if(T||v||E||!D())return;', () => `${follow}function Ie(){if(T||v||E||pulled)return;`],
   ['?0:R().part==="cord"?2800:1500;', '?0:D()?R().part==="cord"?2800:1500:Math.max(250,(1-z)*span());'],
   ['y=le?zu(z+(be-X)/le):1,V()', 'y=le?zu(D()?z+(be-X)/le:z+(1-z)*(be-X)/le):1,V()'],
   // Teksten ved ringen («Dra ned») kan trykkes på og dras i, på samme måte som ringen.

@@ -30,12 +30,14 @@ export function addRoutes(routes) {
     text:'Før sidesnoren inn igjen mot låsen, så blir livet løst.'}]});
   return routes;
 }
-export function createChoices({stage,camera,box,Vec,start}) {
+// Sirklene kan også dras i med en gang («Det skjer ingenting når man drar i noen av "sirklene"», 22. desember kl. 19.25):
+// pull.begin starter ruten og sier hvor mange grep den har, pull.move får andelen av hele draget, og pull.end kalles når man slipper.
+export function createChoices({stage,camera,box,Vec,start,pull}) {
   const holder=document.createElement('div');
   holder.className='choices';holder.setAttribute('role','group');holder.setAttribute('aria-label','Velg hva du vil gjøre videre');holder.hidden=true;
   stage.append(holder);
   const p=new Vec();
-  let shown=null, items=[];
+  let shown=null, items=[], held=null;
   const screen=(x,y,z)=>{p.set(x,y,z).project(camera);return [(p.x+1)/2*stage.clientWidth,(1-p.y)/2*stage.clientHeight];};
   function build(state) {
     shown=state;
@@ -45,15 +47,50 @@ export function createChoices({stage,camera,box,Vec,start}) {
       button.style.setProperty('--wait',i*90+'ms');
       button.innerHTML='<span class="choice-arrow" aria-hidden="true"></span><span class="choice-line" aria-hidden="true"></span><span class="choice-label"><b></b> <small></small></span>';
       button.querySelector('b').textContent=choice.title;button.querySelector('small').textContent=choice.mode;
-      button.onclick=event=>start(choice.route,!event.detail);
-      return {choice,button,line:button.children[1],label:button.children[2]};
+      const item={choice,button,line:button.children[1],label:button.children[2]};
+      let press=null, dragged=false;
+      const finish=event=>{
+        if (press?.id!==event.pointerId) return;
+        press=null;if (held===item) {release();pull.end();}
+      };
+      button.onpointerdown=event=>{
+        if (press || held || !event.isPrimary || event.button!==0) return;
+        press={id:event.pointerId,x:event.clientX,y:event.clientY};dragged=false;button.setPointerCapture(event.pointerId);
+      };
+      button.onpointermove=event=>{
+        if (press?.id!==event.pointerId) return;
+        const dx=event.clientX-press.x, dy=event.clientY-press.y;
+        const along={up:-dy,down:dy,left:-dx,right:dx}[choice.arrow];
+        if (!dragged) {
+          if (along<6 && Math.hypot(dx,dy)<14) return;
+          dragged=true;held=item;
+          const steps=pull.begin(choice.route);
+          if (!steps) {held=null;return;}
+          const r=stage.getBoundingClientRect();
+          const room={up:press.y-r.top,down:r.bottom-press.y,left:press.x-r.left,right:r.right-press.x}[choice.arrow]-24;
+          press.travel=Math.max(60,Math.min(room,steps*110));button.classList.add('held');stage.classList.add('pulling');
+          for (const other of items) if (other!==item) other.button.remove();
+        }
+        if (held!==item) return;
+        const way=Math.min(press.travel,Math.max(0,along)), sign=choice.arrow==='up' || choice.arrow==='left' ? -1 : 1;
+        const upright=choice.arrow==='up' || choice.arrow==='down';
+        button.style.translate=upright ? `0 ${sign*way}px` : `${sign*way}px 0`;
+        pull.move(way/press.travel);
+      };
+      button.onpointerup=button.onpointercancel=button.onlostpointercapture=finish;
+      button.onclick=event=>{if (dragged) {dragged=false;return;}start(choice.route,!event.detail);};
+      return item;
     });
     holder.replaceChildren(...items.map(i=>i.button));
   }
+  // Sirkelen under fingeren står til man slipper, selv om de andre pilene er borte.
+  function release() {held=null;stage.classList.remove('pulling');shown=null;items=[];holder.replaceChildren();}
   return {
+    release,
     has:state=>!!NEXT[state],
     // Kalles hver gang scenen tegnes; state er hvilebildet, eller null når ingenting skal vises.
     place(state) {
+      if (held) {if (!state) {holder.hidden=false;return;}release();pull.end();}
       if (!state || !NEXT[state]) {if (shown!==null) {shown=null;items=[];holder.replaceChildren();}holder.hidden=true;return;}
       holder.hidden=false;if (state!==shown) build(state);
       const width=stage.clientWidth, height=stage.clientHeight;
