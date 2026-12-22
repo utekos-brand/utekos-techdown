@@ -104,7 +104,8 @@ export function createCordRelease(model,timeline,from=205,to=217) {
   cord.frustumCulled=false;cord.matrixAutoUpdate=false;cord.visible=false;
   let scene=model;while (scene.parent) scene=scene.parent;
   scene.add(cord);
-  let points, before, simulated;
+  let points, before, simulated, history=[], recorded=0;
+  let blendFrom=null;
   function reset() {points=line.map(p=>p.clone());before=points.map(p=>p.clone());simulated=0;}
   const step=1/120, v=new Vec();
   function fall(free) {
@@ -157,19 +158,22 @@ export function createCordRelease(model,timeline,from=205,to=217) {
   }
   return {
     duration:RELEASE.end, leave:RELEASE.leave,
-    start() {timeline.seek(from/24);write(A);reset();loop.visible=false;cord.visible=true;},
+    start() {timeline.seek(from/24);write(A);reset();recorded=0;history=[];loop.visible=false;cord.visible=true;},
     // Etter at guiden har byttet steg midt i bevegelsen: snoren er fortsatt løs.
     resume() {loop.visible=false;cord.visible=true;},
     set(t) {
-      while (simulated+step<=t+1e-9) {
-        simulated+=step;
+      // Snorens vei lagres første gang, så bevegelsen også kan spilles baklengs (hånden henter løkken ut av bretten).
+      while (recorded+step<=t+1e-9) {
+        recorded+=step;simulated=recorded;
         const free=simulated>=RELEASE.drop;
         if (!free) {
           pose(simulated);bone.hand_r.localToWorld(points[count-1].copy(held));before[count-1].copy(points[count-1]);
         }
-        fall(free);
+        fall(free);history.push(points.map(p=>p.clone()));
       }
       pose(t);
+      const seen=history[Math.min(history.length,Math.round(t/step))-1] ?? line;
+      seen.forEach((p,k)=>points[k].copy(p));
       const settle=smooth(t,[RELEASE.leave[0]+.2,RELEASE.end-.1]), position=geometry.attributes.position;
       offsets.forEach((offset,i)=>{
         at(points,along[i],V);tangent(points,along[i],T);
@@ -177,6 +181,14 @@ export function createCordRelease(model,timeline,from=205,to=217) {
         position.setXYZ(i,V.x,V.y,V.z);
       });
       position.needsUpdate=true;geometry.computeVertexNormals();
+    },
+    // Mykt fra en annen stilling med samme plagg (bilde 303) til bilde 217, uten å spille klippet imellom.
+    blend(frame,k) {
+      if (blendFrom?.frame!==frame) {timeline.seek(frame/24);blendFrom={frame,pose:snapshot()};}
+      nodes.forEach((n,i)=>{const a=blendFrom.pose[i],b=B[i];
+        n.position.lerpVectors(a.p,b.p,k);n.quaternion.slerpQuaternions(a.q,b.q,k);
+        a.w?.forEach((w,j)=>{n.morphTargetInfluences[j]=w+(b.w[j]-w)*k;});});
+      model.updateMatrixWorld(true);
     },
     // Stillingen i klippet på nytt; tidslinjen skriver bare det som er endret siden sist.
     stop(frame=from) {write(frame===to?B:A);loop.visible=true;cord.visible=false;model.updateMatrixWorld(true);}

@@ -11,65 +11,197 @@ let html = fs.readFileSync(file, 'utf8');
 const minify = code => transformSync(code, {minify:true, target:'es2022'}).code.trim();
 const source = fs.readFileSync(new URL('../web/cord-release.mjs', import.meta.url), 'utf8').replaceAll('export ', '');
 const release = minify(`var makeCordRelease=(()=>{${source};return createCordRelease})();`);
-// Navnene fra den bygde guiden: b=steg, y=andel, T=animasjon, Oe=gripepunkter, t=kamera, r=kontroller, o=tegn, te=oppdater, N=plasser.
-const letGo = `var rel,relAt=0,relView=null;
-function camera(v){t.position.copy(v.p);r.target.copy(v.g);return r.update()}
-function endRelease(){if(!relAt)return;rel?.stop(relAt);relAt=0;r.enabled=!0;if(relView)camera(relView);relView=null;Oe.forEach(g=>{g.style.opacity=""})}
-function letGo(){
-  let z=R(),X=S().steps[b+1];
-  if(!l||z.part!=="bottom"||!X||X.from===z.to||matchMedia("(prefers-reduced-motion: reduce)").matches)return!1;
-  cancelAnimationFrame(T);
-  let first=performance.now(),hide=()=>Oe.forEach(g=>{g.style.opacity="0"});
-  if(z.to===205&&X.from===217&&rel===undefined)rel=makeCordRelease(e,i);
-  hide();
-  if(z.to!==205||X.from!==217||!rel){
-    let slack=now=>{let k=zu((now-first)/900);k=k*k*(3-2*k);f.set(z.to+(X.from-z.to)*k);o();
-      if(k<1)T=requestAnimationFrame(slack);else{T=0;b++;y=0;te()}};
-    T=requestAnimationFrame(slack);return!0;
-  }
-  f.clear();rel.start();relAt=205;ne.hidden=!0;
-  let near,far;
-  let move=now=>{
-    let k=Math.min(rel.duration,Math.max(0,(now-first)/1e3));
-    if(!far&&k>=rel.leave[0]){
-      near={p:t.position.clone(),g:r.target.clone()};
-      rel.stop(217);b++;y=0;te();rel.resume();relAt=217;r.enabled=!1;
-      far=relView={p:t.position.clone(),g:r.target.clone()};
-      hide();ne.hidden=!0;
-    }
-    rel.set(k);
-    let drawn=!1;
-    if(far){
-      let q=(k-rel.leave[0])/(rel.duration-rel.leave[0]);q=q*q*q*(q*(6*q-15)+10);
-      let g=near.g.clone().lerp(far.g,q),A=near.p.clone().sub(near.g),B=far.p.clone().sub(far.g);
-      let reach=A.length()**(1-q)*B.length()**q,dir=A.normalize().lerp(B.normalize(),q).normalize();
-      drawn=camera({g,p:g.clone().addScaledVector(dir,reach)});
-    }
-    drawn||o();
-    if(k<rel.duration)T=requestAnimationFrame(move);else{T=0;endRelease();o()}
+const holdSource = fs.readFileSync(new URL('../web/hand-hold.mjs', import.meta.url), 'utf8').replaceAll('export ', '');
+const handHold = minify(`var makeHandHold=(()=>{${holdSource};return createHandHold})();`);
+// Navnene fra den bygde guiden: b=steg, y=andel, T=animasjon, Oe=gripepunkter, t=kamera, r=kontroller, o=tegn, te=oppdater, N=plasser,
+// f=klippets stilling, g=ankere, M=ruter, MA=plasserer hempene, E=ferdig, ne=etikett.
+//
+// Årsaken til at hver overgang var trøblete (prosjekteier 22. desember 2026): stegene begynte før hendene hadde grepet og sluttet
+// etter at de hadde sluppet, og bevegelsen mellom to steg var klippet bort. Nå er et steg bare selve draget, fra hånden holder til den
+// slipper. Det imellom (glide) spilles av seg selv: hendene slipper, går til neste grep og tar tak, og kameraet følger mykt med.
+const grips = {
+  'Langform → parkas':{rest:[1,273],at:[[13,49],0,0,[217,265]]},
+  'Parkas → jakke':{rest:[273,345],at:[[281,297],[303,323],[327,339]]},
+  'Jakke → langform':{rest:[345,1],at:[[339,327],[323,303],0,0,[49,13]]},
+  'Parkas → langform':{rest:[273,1],at:[[265,217],0,0,[49,13]]},
+  'Oppjustert':{rest:[400,520],at:[[416,452],[460,488]]},
+  'Oppjustert → langform':{rest:[520,400],at:[[488,460],[452,416]]},
+  'Stram livet i langform':{rest:[346,392],at:[[358,378]]},
+};
+const flow = `var hold=null,flow=null,rel,relAt=0;
+if(l&&i.duration>=520/24-1e-6){
+  let was=i.time;
+  hold=makeHandHold(e,i,g,()=>MA?.());
+  if(hold?.edge)g.fold=[hold.edge];
+  if(hold)g.waist=[hold.cord];
+  let plan=${JSON.stringify(grips)};
+  for(let X of M){let q=plan[X.route.name];if(!q||!hold)continue;
+    X.route={...X.route,rest:q.rest,steps:X.route.steps.map((z,k)=>q.at[k]?{...z,from:q.at[k][0],to:q.at[k][1]}:z)}}
+  i.seek(was);
+}
+function pose(F,w,front){
+  hold?.clear();f.set(F,front);if(!hold)return;
+  // Høyre hånd holder snorlåsen til venstre hånd overtar (bilde 445).
+  if(w.raise)w={...w,raise:w.raise*(1-ease((F-430)/14))};
+  MA?.();hold.set(w);
+}
+function ease(k,a=0,b=1){k=zu((k-a)/(b-a));return k*k*k*(k*(6*k-15)+10)}
+function view(){return{p:t.position.clone(),g:r.target.clone()}}
+function camera(q){t.position.copy(q.p);r.target.copy(q.g);return r.update()}
+function between(A,B,q){
+  let c=A.g.clone().lerp(B.g,q),d=A.p.clone().sub(A.g),j=B.p.clone().sub(B.g),reach=d.length()**(1-q)*j.length()**q;
+  return camera({g:c,p:c.clone().addScaledVector(d.normalize().lerp(j.normalize(),q).normalize(),reach)});
+}
+function hide(){ne.hidden=!0;Oe.forEach(X=>{X.style.opacity="0";X.style.pointerEvents="none"})}
+function endFlow(){
+  if(relAt){hold?.forget();rel?.stop(relAt);relAt=0}
+  if(!flow)return;
+  let q=flow;flow=null;r.enabled=!0;if(q.far)camera(q.far);
+  Oe.forEach(X=>{X.style.opacity="";X.style.pointerEvents=""});
+}
+function run(ms,draw,then){
+  let first=performance.now(),move=now=>{
+    let k=ms?zu((now-first)/ms):1;draw(k);
+    if(k<1)T=requestAnimationFrame(move);else{T=0;then()}
   };
-  T=requestAnimationFrame(move);return!0;
+  T=requestAnimationFrame(move);
+}
+function arrive(){endFlow();V();N()}
+function calm(){return matchMedia("(prefers-reduced-motion: reduce)").matches||!S().rest||!hold}
+// Neste steg: bytt tekst og kamera med en gang, men la kameraet gå mykt dit mens hendene flytter seg.
+function turn(){let near=view();b++;y=0;te();flow.near=near;flow.far=view();camera(near);hide();hold.clear()}
+function enter(){
+  if(calm())return;
+  let X=R(),rest=S().rest[0];
+  $();flow={};r.enabled=!1;hide();
+  run(850,k=>{pose(rest+(X.from-rest)*ease(k),{[X.part]:ease(k,.45,1)});o()},arrive);
+}
+function advance(){
+  let z=R(),X=S().steps[b+1];
+  if(calm())return!1;
+  $();flow={};r.enabled=!1;hide();
+  if(!X){
+    let rest=S().rest[1];flow.near=view();E=!0;y=1;te();flow.far=view();camera(flow.near);hide();
+    run(900,k=>{pose(z.to+(rest-z.to)*ease(k,.12,1),{[z.part]:1-ease(k,0,.6)});between(flow.near,flow.far,ease(k))||o()},arrive);
+    return!0;
+  }
+  if((z.to===205&&X.from===217||X.from===205)&&rel===undefined){hold.clear();rel=makeCordRelease(e,i);V();hide()}
+  if(rel&&z.to===205&&X.from===217)putDown();
+  else if(rel&&X.from===205)pickUp(z);
+  else{
+    turn();let ms=Math.min(1000,Math.max(550,Math.abs(X.from-z.to)*55));
+    run(ms,k=>{pose(z.to+(X.from-z.to)*ease(k),{[z.part]:1-ease(k,0,.6),[X.part]:ease(k,.35,1)});between(flow.near,flow.far,ease(k))||o()},arrive);
+  }
+  return!0;
+}
+// Hånden legger løkken ned i bretten, slipper den og går rett til hempene.
+function putDown(){
+  hold.clear();f.clear();rel.start();relAt=205;
+  let away=rel.leave[0]/rel.duration;
+  run(rel.duration*1e3,k=>{
+    if(!flow.far&&k>=away){rel.stop(217);turn();rel.resume();relAt=217}
+    hold.forget();rel.set(k*rel.duration);
+    if(k>away){MA?.();hold.set({zip:ease(k,away+.15,1)})}
+    flow.far&&between(flow.near,flow.far,ease(k,away,1))||o();
+  },arrive);
+}
+// Motsatt vei: hendene slipper det forrige, går ned til bretten og henter løkken ut.
+function pickUp(z){
+  let part=z.part,fold=z.to!==217,go=()=>{
+    hold.clear();f.clear();rel.start();relAt=205;rel.set(rel.duration);
+    run(rel.duration*720,k=>{
+      hold.forget();rel.set((1-k)*rel.duration);
+      if(!fold){MA?.();hold.set({zip:1-ease(k,0,.35)})}
+      between(flow.near,flow.far,ease(k,0,.6))||o();
+    },arrive);
+  };
+  turn();
+  if(!fold){go();return}
+  relAt=205;
+  run(900,k=>{hold.forget();rel.blend(z.to,ease(k,.2,1));MA?.();hold.set({[part]:1-ease(k,0,.6)});o()},go);
+}
+`;
+// Hvor langt gripepunktet flytter seg på skjermen gjennom steget. Stillheten før og etter bevegelsen går av seg selv.
+const follow = `function span(){let z=R();return Math.min(2100,Math.max(1100,Math.abs(z.to-z.from)*25))}
+function follow(way,space){
+  let z=R(),n1=24,path=[],top=-1/0,start=0,side=way==="left"||way==="right",sign=way==="left"||way==="up"?-1:1;
+  for(let k=0;k<=n1;k++){
+    let q=k/n1;pose(z.from+(z.to-z.from)*q,{},z.front&&z.front[0]+(z.front[1]-z.front[0])*q);e.updateMatrixWorld(!0);
+    g[z.part][0](p).project(t);
+    let at=sign*(side?(p.x+1)/2*n.clientWidth:(1-p.y)/2*n.clientHeight);
+    if(!k)start=at;top=Math.max(top,at-start);path.push(top);
+  }
+  pose(z.from+(z.to-z.from)*y,{[z.part]:1},z.front&&z.front[0]+(z.front[1]-z.front[0])*y);
+  let where=q=>{let k=Math.min(n1-1,Math.floor(q*n1));return path[k]+(path[k+1]-path[k])*(q*n1-k)};
+  let way0=y,here=where(y),left=top-here,scale=Math.min(1,Math.max(28,space)/Math.max(1,left));
+  if(left*scale<60&&space>60)scale=60/Math.max(1,left);
+  if(top<30)return moved=>zu(way0+moved/90);
+  return moved=>{
+    if(moved<=0&&!y)return 0;
+    let want=here+moved/scale;
+    if(want>=top-4)return 1;
+    let k=path.findIndex(at=>at>want);
+    if(k<=0)return 0;
+    return(k-1+(want-path[k-1])/(path[k]-path[k-1]))/n1;
+  };
+}
+function chase(){
+  if(v.raf)return;
+  let last=performance.now(),mine=v;
+  let run=now=>{
+    if(v!==mine)return;
+    let dt=Math.min(.05,Math.max(0,(now-last)/1e3)),gap=v.goal-y;last=now;
+    let most=dt*3e3/span();
+    y=zu(y+Math.max(-most,Math.min(most,gap*(1-Math.exp(-dt*24)))));
+    if(Math.abs(v.goal-y)<.002)y=v.goal;
+    V();
+    if(y>=.995){y=1;$();H();return}
+    if(y===v.goal){v.raf=0;return}
+    v.raf=requestAnimationFrame(run);
+  };
+  v.raf=requestAnimationFrame(run);
 }
 `;
 const edits = [
   // Slippes løkken etter at draget har begynt, går resten av seg selv (før: først fra 82 %).
-  ['le=v.pull&&(!v.moved||y>=.82);', 'le=v.pull&&(!v.moved||y>.05);'],
+  // Gjelder alle grep: et trykk uten drag spiller også grepet, så ingen blir stående fast («Stopper på "Dra ned"», runde 4).
+  ['le=v.pull&&(!v.moved||y>=.82);', 'le=!v.moved||y>.05||v.goal>.05;'],
   // Mister nettleseren pekeren underveis (berøring, pekeplate), fullføres grepet på samme måte.
   ['X=>{v?.id===X.pointerId&&($(),N())}',
-    'X=>{if(v?.id!==X.pointerId)return;let le=v.pull&&y>.05;$(),le?y<.995?Ie():H():N()}'],
+    'X=>{if(v?.id!==X.pointerId)return;let le=y>.05||v.goal>.05;$(),le?y<.995?Ie():H():N()}'],
   // Endrer vinduet størrelse underveis (adresselinjen på mobil), fortsetter bevegelsen.
-  ['resize(){u.hidden||($(),te())}', 'resize(){if(u.hidden)return;let z=!!T||!!v?.pull&&y>.05;$(),te(),z&&Ie()}'],
+  ['resize(){u.hidden||($(),te())}', 'resize(){if(u.hidden)return;let z=(!flow||!flow.far&&y>=.995)&&(!!T||!!v&&y>.05);$(),te(),z&&(y<.995?Ie():H())}'],
   // Neste steg begynte mens hånden ennå holdt snoren (bilde 205/169). Nå begynner det etter at den har sluppet (217/157).
   ['t[e-1]?.part==="bottom"?{...i,from:i.from===157?169:205}:', 't[e-1]?.part==="bottom"?i:'],
   // Hånden legger løkken ned i bretten, slipper den og går til fronten før guiden går videre (web/cord-release.mjs).
   // Halvveis byttes steget, og kameraet trekker seg mykt ut mens hendene flytter seg.
-  ['function H(){y<.995||(b+1===', 'function H(){if(y<.995||letGo())return;(b+1==='],
-  ['function dA({timeline:i,model:e,', () => `${release}function dA({timeline:i,model:e,`],
-  ['function $(){if(cancelAnimationFrame(T)', () => `${letGo}function $(){if(cancelAnimationFrame(T),endRelease()`],
-  ['function N(){if(u.hidden||E){', 'function N(){if(u.hidden||E||relAt){'],
+  ['function H(){y<.995||(b+1===', 'function H(){if(y<.995||advance())return;(b+1==='],
+  ['function dA({timeline:i,model:e,', () => `${release}${handHold}function dA({timeline:i,model:e,`],
+  ['function $(){if(cancelAnimationFrame(T)', () => `${flow}function $(){if(cancelAnimationFrame(T),endFlow()`],
+  // Ved ferdig modusskifte vises hvilestillingen, ellers holder hendene i det som dras.
+  ['function V(){let z=R();f.set(z.from+(z.to-z.from)*y,z.front&&z.front[0]+(z.front[1]-z.front[0])*y),',
+    'function V(){let z=R();E&&S().rest?pose(S().rest[1],{}):pose(z.from+(z.to-z.from)*y,{[z.part]:1},z.front&&z.front[0]+(z.front[1]-z.front[0])*y),'],
+  ['F.close(!1),$(),f.clear()', 'F.close(!1),$(),hold?.clear(),f.clear()'],
+  ['function we(){$(),b=0,y=0,E=!1,te()}', 'function we(){b=0,y=0,E=!1,$(),te(),enter()}'],
+  ['if(v||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture', 'if(v||flow||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture'],
+  ['.includes(X.key))return;X.preventDefault(),$();let le=', '.includes(X.key)||flow)return;X.preventDefault(),$();let le='],
+  ['function N(){if(u.hidden||E){', 'function N(){if(u.hidden||E||flow){'],
+  // Når grepet spilles av seg selv, følger ringen med, men teksten er borte.
+  ['if(D()){let{x:j,y:q}=ce[0];', 'if(T&&!v){ne.hidden=!0;return}if(D()){let{x:j,y:q}=ce[0];'],
   ['be.textContent="",be.setAttribute("aria-label"', 'be.style.opacity="",be.textContent="",be.setAttribute("aria-label"'],
   // Er løkken dratt helt ut, slipper hånden med en gang, også om knappen fortsatt holdes inne.
-  ['y=zu(v.initial+le/v.travel),V()}', 'y=zu(v.initial+le/v.travel),V(),v.pull&&y>=.995&&($(),H())}'],
+  // De andre grepene følger pekeren langs hempens egen vei på skjermen, så den kan dras helt ned (før: slutt etter 3/4).
+  ['y=zu(v.initial+le/v.travel),V()}',
+    'v.track?(v.goal=v.track(le),chase()):(y=zu(v.initial+le/v.travel),V(),v.pull&&y>=.995&&($(),H()))}'],
+  ['initial:y,travel:W,d:ce,pull:qe,moved:!1}', 'initial:y,travel:W,d:ce,pull:qe,moved:!1,track:qe?null:follow(ce,be-6)}'],
+  ['function Ie(){if(T||v||E||!D())return;', () => `${follow}function Ie(){if(T||v||E)return;`],
+  ['?0:R().part==="cord"?2800:1500;', '?0:D()?R().part==="cord"?2800:1500:Math.max(250,(1-z)*span());'],
+  ['y=le?zu(z+(be-X)/le):1,V()', 'y=le?zu(D()?z+(be-X)/le:z+(1-z)*(be-X)/le):1,V()'],
+  // Teksten ved ringen («Dra ned») kan trykkes på og dras i, på samme måte som ringen.
+  ['me.disabled=!D()', 'me.disabled=!1'],
+  ['me.onclick=Ie;', 'me.onclick=Ie,me.onpointerdown=X=>Oe[0].onpointerdown(X);'],
+  ['.callout[data-side=above] .callout-label{pointer-events:auto;touch-action:manipulation}',
+    '.callout .callout-label{pointer-events:auto;touch-action:none;cursor:grab}'],
 ];
 for (const [from, to] of edits) {
   if (html.split(from).length !== 2) throw new Error('Fant ikke stedet nøyaktig én gang: ' + from);
