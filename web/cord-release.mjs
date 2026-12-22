@@ -4,7 +4,13 @@
 // hånden bærer løkken inn over bretten, fingrene åpner seg, snoren faller, og først da går hendene til fronten.
 // Ingen import: klassene hentes fra modellen, så modulen også kan legges inn i den bygde siden.
 export const RELEASE = {carry:[0,.95], open:[.95,1.3], drop:1.06, leave:[1.38,2.7], end:2.7};
-export function createCordRelease(model,timeline,from=205,to=217) {
+// Runde 5 («Trekk løkken ut bevegelsen er blitt betydelig dårligere, nesten ødelagt»): å bære løkken inn igjen så ut som om
+// draget ble angret. Etter et drag (snap) står snoren nå stram et øyeblikk, fingrene åpner seg der hånden er, og den strammede
+// snoren springer tilbake mot låsen og faller ned i bretten av seg selv. Hendene går rett til hempene.
+// Den gamle bevegelsen brukes fortsatt baklengs, når hånden henter løkken ut av bretten.
+export const SNAP = {carry:[0,0], open:[.2,.42], drop:.28, leave:[.64,2.1], end:2.1};
+export function createCordRelease(model,timeline,snap=false,from=205,to=217) {
+  const T0=snap?SNAP:RELEASE;
   const nodes=[], bone={};
   let loop;
   model.traverse(n=>{
@@ -92,7 +98,10 @@ export function createCordRelease(model,timeline,from=205,to=217) {
     write(A);for (const i of side==='r'?rightArm:leftArm) nodes[i].quaternion.slerpQuaternions(from[i].q,B[i].q,.5);
     model.updateMatrixWorld(true);return place(side,goal,new Quat());
   };
-  const outR=apart('r',over,new Vec(-.27,1.32,.25)), outL=apart('l',A,new Vec(.27,1.32,.25));
+  const outR=apart('r',snap?A:over,new Vec(-.27,1.32,.25)), outL=apart('l',A,new Vec(.27,1.32,.25));
+  write(A);model.updateMatrixWorld(true);
+  // Når spenningen slipper, gir hånden et par centimeter etter utover.
+  const give=snap?place('r',wp(bone.hand_r).add(new Vec(-.022,.006,.004)),new Quat()):null;
   write(A);model.updateMatrixWorld(true);
 
   // Egen snor uten skjelett mens den er løs.
@@ -108,10 +117,18 @@ export function createCordRelease(model,timeline,from=205,to=217) {
   let blendFrom=null;
   function reset() {points=line.map(p=>p.clone());before=points.map(p=>p.clone());simulated=0;}
   const step=1/120, v=new Vec();
+  // Snoren er stram: når fingrene åpner seg, springer den mot låsen, mest ytterst.
+  function spring() {
+    for (let k=1;k<count;k++) {
+      const u=k/(count-1);
+      v.copy(points[0]).sub(points[count-1]).normalize().multiplyScalar(1.15*u*step);v.y+=.35*u*step;
+      before[k].copy(points[k]).sub(v);
+    }
+  }
   function fall(free) {
     for (let k=1;k<count;k++) {
       if (k===count-1 && !free) continue;
-      v.copy(points[k]).sub(before[k]).multiplyScalar(.968);
+      v.copy(points[k]).sub(before[k]).multiplyScalar(snap?.984:.968);
       before[k].copy(points[k]);points[k].add(v);points[k].y-=9.81*step*step;
     }
     for (let n=0;n<24;n++) for (let k=0;k<count-1;k++) {
@@ -120,6 +137,7 @@ export function createCordRelease(model,timeline,from=205,to=217) {
       if (!(wa+wb) || d<1e-9) continue;
       v.multiplyScalar((d-rest[k])/d/(wa+wb));a.addScaledVector(v,wa);b.addScaledVector(v,-wb);
     }
+    if (snap) for (let k=1;k<count-1;k++) points[k].addScaledVector(v.copy(points[k-1]).add(points[k+1]).multiplyScalar(.5).sub(points[k]),.12);
     // Bretten: snoren ligger mellom fôret og den oppbrettede kanten.
     for (let k=2;k<count;k++) {
       const p=points[k], depth=Math.min(1,Math.max(0,(1.19-p.y)/.02));
@@ -130,23 +148,27 @@ export function createCordRelease(model,timeline,from=205,to=217) {
   const c1=new Quat(), c2=new Quat();
   const curve=(out,a,b,c,t)=>{c1.slerpQuaternions(a,b,t);c2.slerpQuaternions(b,c,t);out.slerpQuaternions(c1,c2,t);};
   function pose(t) {
-    const go=smooth(t,RELEASE.leave), carry=smooth(t,RELEASE.carry);
-    const open=smooth(t,RELEASE.open), close=smooth(t,[RELEASE.leave[0]+.35,RELEASE.leave[1]]);
-    const left=smooth(t,[RELEASE.leave[0]+.12,RELEASE.leave[1]]);
+    const go=smooth(t,T0.leave), carry=smooth(t,T0.carry);
+    const open=smooth(t,T0.open), close=smooth(t,[T0.leave[0]+.35,T0.leave[1]]);
+    const left=smooth(t,[T0.leave[0]+.12,T0.leave[1]]);
     for (const i of moving) {
       const n=nodes[i],a=A[i],b=B[i];
       if (rightArm.has(i)) {
         // A → løft → over bretten (en bue), deretter til fronten.
+        if (snap) {
+          q.slerpQuaternions(a.q,give[i].q,smooth(t,[T0.drop,T0.drop+.3]));
+          n.quaternion.slerpQuaternions(q,outR[i].q,go);continue; // resten av veien til hempen: hand-hold.mjs
+        }
         q.slerpQuaternions(a.q,lift[i].q,carry);Q.slerpQuaternions(lift[i].q,over[i].q,carry);q.slerp(Q,carry);
         curve(n.quaternion,q,outR[i].q,b.q,go);
-      } else if (leftArm.has(i)) curve(n.quaternion,a.q,outL[i].q,b.q,left);
+      } else if (leftArm.has(i)) snap ? n.quaternion.slerpQuaternions(a.q,outL[i].q,left) : curve(n.quaternion,a.q,outL[i].q,b.q,left);
       else {
         n.position.lerpVectors(a.p,b.p,go);n.quaternion.slerpQuaternions(a.q,b.q,go);
         a.w?.forEach((w,j)=>{n.morphTargetInfluences[j]=w+(b.w[j]-w)*go;});
       }
     }
-    for (const i of rightFingers) nodes[i].quaternion.slerp(O[i].q,.62*open*(1-close));
-    const ease=smooth(t,[RELEASE.leave[0],RELEASE.leave[0]+.35]);
+    for (const i of rightFingers) nodes[i].quaternion.slerp(O[i].q,(!snap?.62:/^(index|thumb)/.test(nodes[i].name)?.5:.2)*open*(1-close));
+    const ease=smooth(t,[T0.leave[0],T0.leave[0]+.35]);
     for (const i of leftFingers) nodes[i].quaternion.slerp(O[i].q,.5*ease*(1-close));
     model.updateMatrixWorld(true);
     badges.forEach((i,k)=>{
@@ -157,7 +179,7 @@ export function createCordRelease(model,timeline,from=205,to=217) {
     });
   }
   return {
-    duration:RELEASE.end, leave:RELEASE.leave,
+    duration:T0.end, leave:T0.leave,
     start() {timeline.seek(from/24);write(A);reset();recorded=0;history=[];loop.visible=false;cord.visible=true;},
     // Etter at guiden har byttet steg midt i bevegelsen: snoren er fortsatt løs.
     resume() {loop.visible=false;cord.visible=true;},
@@ -165,7 +187,9 @@ export function createCordRelease(model,timeline,from=205,to=217) {
       // Snorens vei lagres første gang, så bevegelsen også kan spilles baklengs (hånden henter løkken ut av bretten).
       while (recorded+step<=t+1e-9) {
         recorded+=step;simulated=recorded;
-        const free=simulated>=RELEASE.drop;
+        const free=simulated>=T0.drop;
+        if (snap && !free) {history.push(points.map(p=>p.clone()));continue;}
+        if (snap && simulated-step<T0.drop) spring();
         if (!free) {
           pose(simulated);bone.hand_r.localToWorld(points[count-1].copy(held));before[count-1].copy(points[count-1]);
         }
@@ -174,7 +198,7 @@ export function createCordRelease(model,timeline,from=205,to=217) {
       pose(t);
       const seen=history[Math.min(history.length,Math.round(t/step))-1] ?? line;
       seen.forEach((p,k)=>points[k].copy(p));
-      const settle=smooth(t,[RELEASE.leave[0]+.2,RELEASE.end-.1]), position=geometry.attributes.position;
+      const settle=smooth(t,[T0.leave[0]+.2,T0.end-.1]), position=geometry.attributes.position;
       offsets.forEach((offset,i)=>{
         at(points,along[i],V);tangent(points,along[i],T);
         V.add(v.copy(offset).applyQuaternion(q.setFromUnitVectors(tangents[i],T))).lerp(loopB[i],settle);

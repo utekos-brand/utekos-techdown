@@ -28,7 +28,7 @@ const grips = {
   'Oppjustert → langform':{rest:[520,400],at:[[488,460],[452,416]]},
   'Stram livet i langform':{rest:[346,392],at:[[358,378]]},
 };
-const flow = `var hold=null,flow=null,rel,relAt=0;
+const flow = `var hold=null,flow=null,rel,rels={},relAt=0;
 if(l&&i.duration>=520/24-1e-6){
   let was=i.time;
   hold=makeHandHold(e,i,g,()=>MA?.());
@@ -64,6 +64,7 @@ function run(ms,draw,then){
     let k=ms?zu((now-first)/ms):1;draw(k);
     if(k<1)T=requestAnimationFrame(move);else{T=0;then()}
   };
+  draw(0); // ellers vises neste stegs stilling i ett bilde før bevegelsen begynner
   T=requestAnimationFrame(move);
 }
 function arrive(){endFlow();V();N()}
@@ -85,7 +86,7 @@ function advance(){
     run(900,k=>{pose(z.to+(rest-z.to)*ease(k,.12,1),{[z.part]:1-ease(k,0,.6)});between(flow.near,flow.far,ease(k))||o()},arrive);
     return!0;
   }
-  if((z.to===205&&X.from===217||X.from===205)&&rel===undefined){hold.clear();rel=makeCordRelease(e,i);V();hide()}
+  if(z.to===205&&X.from===217||X.from===205){let way=X.from===205?'in':'out';if(rels[way]===undefined){hold.clear();rels[way]=makeCordRelease(e,i,way==='out');V();hide()}rel=rels[way]}
   if(rel&&z.to===205&&X.from===217)putDown();
   else if(rel&&X.from===205)pickUp(z);
   else{
@@ -94,14 +95,14 @@ function advance(){
   }
   return!0;
 }
-// Hånden legger løkken ned i bretten, slipper den og går rett til hempene.
+// Fingrene åpner seg, snoren springer tilbake og faller ned i bretten, og hendene går rett til hempene.
 function putDown(){
   hold.clear();f.clear();rel.start();relAt=205;
   let away=rel.leave[0]/rel.duration;
   run(rel.duration*1e3,k=>{
     if(!flow.far&&k>=away){rel.stop(217);turn();rel.resume();relAt=217}
     hold.forget();rel.set(k*rel.duration);
-    if(k>away){MA?.();hold.set({zip:ease(k,away+.15,1)})}
+    if(k>away){MA?.();hold.set({zip:ease(k,away+.05,1)})}
     flow.far&&between(flow.near,flow.far,ease(k,away,1))||o();
   },arrive);
 }
