@@ -249,12 +249,14 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   dof.render({preset:$('blur').value,power:$('blur-power').valueAsNumber/100,progress:p,focus:camera.position.distanceTo(target)});
   $('time').value=time;
 }
-const mannequinMaterials=new Map();
+const mannequinMaterials=new Map(), mannequinMeshes=[];
 const graphite=new T.Color('#535358');
 let lastFinish;
 function setFigure() {
   const selected=$('figure').value;
   if(selected===lastFinish)return;
+  // Only the drawn figure goes away. The rig keeps driving the garment.
+  for(const mesh of mannequinMeshes)mesh.visible=selected!=='none';
   for(const [mat,rest] of mannequinMaterials){
     mat.color.copy(selected==='original'?rest.color:graphite);
     mat.roughness=selected==='original'?rest.roughness:.85;
@@ -335,7 +337,9 @@ window.ready=(async()=>{
   model.traverse(m=>{
     if(!m.isMesh)return;
     m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;
-    if(m.material.name?.startsWith('Mannekeng') && !mannequinMaterials.has(m.material)){
+    if(!m.material.name?.startsWith('Mannekeng'))return;
+    mannequinMeshes.push(m);
+    if(!mannequinMaterials.has(m.material)){
       mannequinMaterials.set(m.material,{color:m.material.color.clone(),roughness:m.material.roughness});
     }
   });
