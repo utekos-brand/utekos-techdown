@@ -3,13 +3,20 @@
 // stegene leses ut av site/index.html, på samme måte som modellfilen. Da kan de to aldri komme fra hver sin utgave.
 export function publishedRoutes(html, duration=520/24) {
   const first=html.search(/var [\w$]+=\{part:"zip",direction:"down"/);
-  const available=/function ([\w$]+)\([^)]*\)\{return [\w$]+\.map\([^]{0,400}?Math\.max\(\w+\.from,\w+\.to\)\/24<=/g;
+  // Den publiserte forsiden har en vanlig funksjon, mens web/mode-guide.mjs gir en pilfunksjon når den bygges fra repoet.
+  const available=/(?:function ([\w$]+)\([^)]*\)\{return |([\w$]+)=[\w$]+=>)[\w$]+\.map\([^]{0,400}?Math\.max\(\w+\.from,\w+\.to\)\/24<=/g;
   available.lastIndex=Math.max(0,first);
   const match=available.exec(html);
   if (first<0 || !match || match.index-first>20000) throw new Error('Fant ikke modusendringene i den publiserte forsiden.');
-  let depth=0, end=html.indexOf('{',match.index);
-  do {const c=html[end++];if (c==='{') depth++;else if (c==='}') depth--;} while (depth && end<html.length);
-  const routes=new Function(html.slice(first,end)+';return '+match[1]+'('+duration+',true)')();
+  // Funksjonen slutter ved den siste krøllparentesen sin, pilfunksjonen ved første komma eller semikolon utenfor parenteser.
+  let depth=0, end=match[1] ? html.indexOf('{',match.index) : match.index;
+  for (;end<html.length;end++) {
+    const c=html[end];
+    if ('({['.includes(c)) depth++;
+    else if (')}]'.includes(c) && --depth===0 && match[1]) {end++;break;}
+    else if (!depth && !match[1] && ',;'.includes(c)) break;
+  }
+  const routes=new Function(html.slice(first,end)+';return '+(match[1]??match[2])+'('+duration+',true)')();
   return routes.map(({route:{name,result,steps}})=>({name,result,
     steps:steps.map(({part,direction,from,to})=>({part,direction,from,to}))}));
 }

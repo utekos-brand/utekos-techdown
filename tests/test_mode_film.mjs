@@ -16,6 +16,15 @@ test('studioet er bygget med modusendringene som ligger på forsiden nå',()=>{
   const model=/liten-[0-9a-f]+\.bin/;
   assert.equal(studio.match(model)[0],read('site/index.html').match(model)[0]);
 });
+test('stegene kan også leses fra en forside som er bygget fra kildekoden i repoet',async()=>{
+  const {build}=await import('esbuild');
+  const {available}=await import('../web/mode-guide.mjs');
+  const {outputFiles}=await build({entryPoints:[new URL('../web/mode-guide.mjs',import.meta.url).pathname],bundle:true,minify:true,
+    external:['three'],format:'esm',write:false,logLevel:'silent'});
+  const expected=available(520/24).map(({route:{name,result,steps}})=>({name,result,
+    steps:steps.map(({part,direction,from,to})=>({part,direction,from,to}))}));
+  assert.deepEqual(publishedRoutes(outputFiles[0].text),expected);
+});
 test('hver modusendring går fra hvilestilling til hvilestilling og dekker alle stegene',()=>{
   const ends={'Langform → parkas':[1,273],'Parkas → jakke':[273,345],'Jakke → langform':[345,1],'Parkas → langform':[273,1],
     'Oppjustert':[400,520],'Oppjustert → langform':[520,400],'Stram livet i langform':[346,392]};
