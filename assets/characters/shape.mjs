@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {execFileSync} from 'node:child_process';
-export const asset=p=>execFileSync('unzip',['-p','system.zip',p],{maxBuffer:16*1024*1024});
+// tex/ holds Utekos edits of CC0 textures; everything else comes from the MakeHuman archive.
+export const asset=p=>p.startsWith('tex/')?fs.readFileSync(p):execFileSync('unzip',['-p','system.zip',p],{maxBuffer:64*1024*1024});
 export function obj(s,body=false){
  const pts=[],uv=[],faces=[];let include=!body;
  for(const line of s.split('\n')){

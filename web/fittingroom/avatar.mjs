@@ -10,24 +10,36 @@ const skinBalance=new T.Color(1.55,2.25,3.25);
 function baseLayer(material,cover){
   material.onBeforeCompile=shader=>{
     shader.uniforms.fitCover=cover;
-    const header='varying vec3 wearer; uniform vec4 fitCover;\n';
+    const header=`varying vec3 wearer; uniform vec4 fitCover;
+      // 1 when the hem falls below the knees and the coat stands open
+      // around the shins, 0 when it closes in on the thighs.
+      float fitOpen(vec4 cover){
+        return 1.-smoothstep(cover.y*.22,cover.y*.34,cover.x);
+      }
+      float fitReach(vec4 cover){ return .10+.18*fitOpen(cover); }\n`;
     shader.vertexShader=header+shader.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
       wearer=position;
+      // A long coat is open below the knees. Keep the legs visible further up
+      // inside it, or a low hem shows its lining where the shins should be.
+      // Near the hips the coat fits closely, so stop just above the hem there.
+      float reach=fitReach(fitCover);
       // Guide trouser fabric inside the opening before it meets the down.
       // The cross-section depends on the garment, including during a fold.
       float tuck=smoothstep(fitCover.x-.32,fitCover.x,position.y)
-        *(1.-smoothstep(fitCover.x+.10,fitCover.x+.19,position.y));
-      transformed.xz*=mix(1.,fitCover.w,tuck);`);
+        *(1.-smoothstep(fitCover.x+reach,fitCover.x+reach+.09,position.y));
+      // Draw the legs in only where the coat closes around them. Pulled
+      // together under an open hem they read as one dark block.
+      transformed.xz*=mix(1.,fitCover.w,tuck*(1.-fitOpen(fitCover)));`);
     shader.fragmentShader=header+shader.fragmentShader.replace(
       '#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-        if (wearer.y > fitCover.x+.10) {
+        if (wearer.y > fitCover.x+fitReach(fitCover)) {
           bool exposed = fitCover.z > 0. && abs(wearer.x) < .155
             && wearer.y > fitCover.y - .64 && wearer.z > -.06;
           if (!exposed) discard;
         }`).replace('#include <opaque_fragment>',`
-        float shadow=smoothstep(fitCover.x-.082,fitCover.x+.014,wearer.y)
-          *(1.-smoothstep(fitCover.x+.07,fitCover.x+.13,wearer.y));
+        float shadow=smoothstep(fitCover.x-.082+.05*fitOpen(fitCover),fitCover.x+.014,wearer.y)
+          *(1.-smoothstep(fitCover.x+fitReach(fitCover)-.03,fitCover.x+fitReach(fitCover)+.03,wearer.y));
         outgoingLight*=1.-.63*shadow;
         #include <opaque_fragment>`);
   };
