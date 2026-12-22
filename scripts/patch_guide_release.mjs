@@ -42,7 +42,7 @@ if(l&&i.duration>=520/24-1e-6){
   for(let X of M){let q=plan[X.route.name];if(!q||!hold)continue;
     X.route={...X.route,rest:q.rest,steps:X.route.steps.map((z,k)=>q.at[k]?{...z,from:q.at[k][0],to:q.at[k][1]}:z)}}
   i.seek(was);
-  if(hold)choices=nextChoices.createChoices({stage:n,camera:t,box:m,Vec:I,start:go,pull:{begin:grab,move(q){if(pulled)pulled.want=q*S().steps.length},end:letGo}});
+  if(hold)choices=nextChoices.createChoices({stage:n,camera:t,box:m,Vec:I,start:(X,q)=>go(X,q,!0),pull:{begin:grab,move(q){if(pulled)pulled.want=q*S().steps.length},end:letGo}});
 }
 function pose(F,w,front){
   hold?.clear();f.set(F,front);if(!hold)return;
@@ -105,9 +105,21 @@ function tween(from,to){
 // Man drar i en sirkel på plagget: grepene i ruten følger fingeren etter hverandre, og hendene går selv fra det ene til det neste.
 // Slipper man, fullføres grepet man er midt i, og ringen for det neste står klar som vanlig.
 var pulled=null;
+// Trykker man på en sirkel uten å dra, går hele modusskiftet av seg selv, slik teksten sier. Tar man over underveis, stopper det ved neste grep.
+var auto=null;
+["pointerdown","keydown"].forEach(X=>document.addEventListener(X,()=>{if(auto){auto=null;say()}},!0));
+function playOn(){
+  let mine=auto,tick=()=>{
+    if(!mine||auto!==mine)return;
+    if(E&&!flow||u.hidden){auto=null;return}
+    if(!flow&&!T&&!v&&!E)Ie();
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 function say(){E||(h("guide-text").textContent=pulled?"Fortsett \\xE5 dra.":told(R()))}
 // Man kan velge selv: dra, eller trykke og se grepet gå av seg selv. Sies ved første grep og står alltid på merkelappen.
-function told(X){return X.text+(b===0?" Eller trykk p\\xE5 \\xAB"+$v(X)+"\\xBB, s\\xE5 g\\xE5r det av seg selv.":"")}
+function told(X){return X.text+(b===0&&!auto?" Eller trykk p\\xE5 \\xAB"+$v(X)+"\\xBB, s\\xE5 g\\xE5r det av seg selv.":"")}
 function grab(name){
   if(flow||!E)return 0;
   go(name);if(E)return 0;
@@ -132,10 +144,10 @@ function letGo(){
   if(!flow&&!T&&!v&&!E&&y>.05)y<.995?Ie():H();
 }
 // En pil på plagget er valgt: samme rute som i menyen, men rett fra stillingen plagget står i.
-function go(name,keys){
+function go(name,keys,whole){
   let k=M.findIndex(X=>X.route.name===name);if(k<0||flow||!E)return;
   let from=S().rest?.[1],near=view();
-  d.selectedIndex=k;b=0;y=0;E=!1;$();te();enter(near,from,()=>{keys&&Oe[0].focus()});
+  auto=whole?{}:null;d.selectedIndex=k;b=0;y=0;E=!1;$();te();enter(near,from,()=>{keys&&Oe[0].focus()});playOn();
 }
 function advance(){
   let z=R(),X=S().steps[b+1];
@@ -248,7 +260,7 @@ const edits = [
   // Ved ferdig modusskifte vises hvilestillingen, ellers holder hendene i det som dras.
   ['function V(){let z=R();f.set(z.from+(z.to-z.from)*y,z.front&&z.front[0]+(z.front[1]-z.front[0])*y),',
     'function V(){let z=R();E&&S().rest?pose(S().rest[1],{}):pose(z.from+(z.to-z.from)*y,{[z.part]:1},z.front&&z.front[0]+(z.front[1]-z.front[0])*y),'],
-  ['F.close(!1),$(),f.clear()', 'F.close(!1),pulled=null,choices?.release(),$(),hold?.clear(),f.clear()'],
+  ['F.close(!1),$(),f.clear()', 'F.close(!1),pulled=auto=null,choices?.release(),$(),hold?.clear(),f.clear()'],
   // Når modusskiftet er ferdig, står pilene for veien videre på plagget (web/next-choices.mjs).
   ['M=Jv(i.duration,l),', 'M=(z=>l&&i.duration>=520/24-1e-6?nextChoices.addRoutes(z):z)(Jv(i.duration,l)),'],
   ['"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."',
@@ -257,7 +269,7 @@ const edits = [
   ['waist:{left:"Trekk ut"}', 'waist:{left:"Trekk ut",right:"Slakk"}'],
   ['"Stram livet i langform":{group:1,title:"Stram livet",', () => `"Slakk livet i langform":{group:1,title:"Slakk livet",summary:"F\\xF8r sidesnoren inn igjen, s\\xE5 livet blir l\\xF8st."},"Jakke \\u2192 parkas":{group:0,title:"Jakke til parkas",summary:"Slipp kanten ned ett trinn og lukk fronten igjen."},"Stram livet i langform":{group:1,title:"Stram livet",`],
   ['</style>\n<header>', () => `${fs.readFileSync(new URL('../web/next-choices.css', import.meta.url), 'utf8')}</style>\n<header>`],
-  ['function we(){$(),b=0,y=0,E=!1,te()}', 'function we(){pulled=null,choices?.release(),b=0,y=0,E=!1,$(),te(),enter()}'],
+  ['function we(){$(),b=0,y=0,E=!1,te()}', 'function we(){pulled=auto=null,choices?.release(),b=0,y=0,E=!1,$(),te(),enter()}'],
   ['if(v||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture', 'if(v||flow||pulled||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture'],
   ['.includes(X.key))return;X.preventDefault(),$();let le=', '.includes(X.key)||flow||pulled)return;X.preventDefault(),$();let le='],
   ['function N(){if(u.hidden||E){', 'function N(){choices?.place(E&&!flow&&!u.hidden?S().rest?.[1]:null);if(u.hidden||E||flow){'],
