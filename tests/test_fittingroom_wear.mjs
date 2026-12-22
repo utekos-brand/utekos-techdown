@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {tuckHair,slimNeck} from '../web/fittingroom/figure.mjs';
+import {tuckHair,slimNeck,clearThumbs} from '../web/fittingroom/figure.mjs';
 import {seatHoodTab} from '../web/fittingroom/garment.mjs';
 import {waitText,mayPreload} from '../web/fittingroom/motion.mjs';
 
@@ -18,6 +18,19 @@ test('hair is pressed in behind the head and left alone at the fringe',()=>{
   assert.deepEqual(at(g,1),[.09,1.6,0]);
   assert.deepEqual(at(g,2),[.0774,1.6,-.077]);
   assert.deepEqual(at(g,3),[0,1.6,-.077]);
+});
+
+test('long hair below the jaw is drawn in towards the neck under the hood',()=>{
+  const g=tuckHair(points([[.1,1.42,.02],[.1,1.53,.02]]));
+  assert.deepEqual(at(g,0),[.062,1.42,.0124]);
+  assert.deepEqual(at(g,1),[.1,1.53,.02]);
+});
+
+test('hair behind the ears is drawn in where the hood narrows towards the neck',()=>{
+  const g=tuckHair(points([[.092,1.53,-.06],[.092,1.53,.06],[.092,1.6,-.06]]));
+  assert.deepEqual(at(g,0),[.0699,1.53,-.0496]);
+  assert.deepEqual(at(g,1),[.092,1.53,.06]);
+  assert.deepEqual(at(g,2),[.0823,1.6,-.0496]);
 });
 
 test('only the hidden shoulder slope behind the collar seam is narrowed',()=>{
@@ -63,4 +76,18 @@ test('the wait names its progress and preloading respects data saving',()=>{
   assert.equal(mayPreload({effectiveType:'4g'}),true);
   assert.equal(mayPreload({saveData:true,effectiveType:'4g'}),false);
   for(const effectiveType of ['slow-2g','2g','3g'])assert.equal(mayPreload({effectiveType}),false);
+});
+
+test('the thumb opening is pushed clear of the thumb, even with inward mannequin normals',()=>{
+  const ring=[],normals=[];
+  for(let k=0;k<8;k++){
+    const a=k*Math.PI/4,dx=Math.cos(a),dz=Math.sin(a);
+    ring.push([.2+.01*dx,1,.01*dz]);normals.push([-dx,0,-dz]);
+  }
+  const figure=points(ring);
+  figure.setAttribute('normal',new THREE.Float32BufferAttribute(normals.flat(),3));
+  const cuff=clearThumbs(points([[.209,1,0],[.26,1,0],[.214,1,0]]),figure);
+  assert.deepEqual(at(cuff,0),[.213,1,0]);
+  assert.deepEqual(at(cuff,1),[.26,1,0]);
+  assert.deepEqual(at(cuff,2),[.214,1,0]);
 });

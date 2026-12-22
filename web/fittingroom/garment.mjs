@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {collar, wrist, grading, rigidGroup, pivotDelta, isMuff, centreBackHem} from './grade.mjs';
 import {applyClothCreases} from '../studio/cloth-finish.js';
-import {accessories,trimHead,keepHands} from './figure.mjs';
+import {accessories,trimHead,keepHands,clearThumbs} from './figure.mjs';
 import {drape} from './drape.mjs';
 import {preset} from './body.mjs';
 
@@ -85,6 +85,7 @@ export function readSource(gltf) {
     parts.push({geometry,name:original,material:mesh.material,rigid});
   });
   seatHoodTab(parts.find(p=>hoodTab(p.name))?.geometry,parts.find(p=>hoodShell(p.name))?.geometry);
+  if(figure)parts.filter(p=>/^03 \| .*cuff with thumb opening/.test(p.name)).forEach(p=>clearThumbs(p.geometry,figure));
   if(!figure||!hem||!muff||pivots.size!==5||parts.some(p=>p.rigid&&!pivots.has(p.rigid))) {
     throw Error('Kontroller figur, rygg, muffe, armmerke og de fire hempene i masteren.');
   }
@@ -174,7 +175,9 @@ export function createRig(source,base,size,mode,customer=false) {
       // Keep the fingers attached to their cuffs as the sleeve changes length.
       const leg=y<.9?Math.min(1,Math.max(0,(y-feet-.08)/.08)):0;
       const px=hand?x*scale.chest+Math.sign(x)*rings[2].arm:head?x:(x+(x-Math.sign(x)*.103)*.15*leg)*shape;
-      const py=hand?neck+scale.y(y)-collar:head?neck+(y-collar):ratio*(y-feet);
+      // The hand leaves the cuff at the wrist. Below it, follow the sleeve
+      // rather than the body length, or the thumb slides out of its opening.
+      const py=hand?neck-collar+(y>=wrist?scale.y(y):scale.cuff+(y-wrist)*scale.shoulder):head?neck+(y-collar):ratio*(y-feet);
       const pz=hand?z*scale.chest:head?z:z*shape;
       position.setXYZ(i,px,py,pz);
       const c=head||hand?skin:y<feet+.12?boots:pants;

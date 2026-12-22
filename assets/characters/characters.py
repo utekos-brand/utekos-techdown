@@ -80,7 +80,7 @@ def character(name, height, offset):
             elif part == "Boots":
                 t = blend(z, .039, .088)
                 weights = {"Foot"+side: 1-t, "Shin"+side: t}
-            elif part == "Hands":
+            elif part == "Hands" and z < .51:
                 t = blend(z, .47, .51)
                 weights = {"Hand"+side: 1-t, "Forearm"+side: t}
             else:

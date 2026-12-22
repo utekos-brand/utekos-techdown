@@ -8,7 +8,7 @@ import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {Box3,Vector3} from 'three';
 import {createRig,readSource} from '../web/fittingroom/garment.mjs';
 import {sizeTable} from '../web/fittingroom/fit.mjs';
-import {collar} from '../web/fittingroom/grade.mjs';
+import {collar,centreBackHem} from '../web/fittingroom/grade.mjs';
 import {geometryOnly} from './fittingroom_geometry.mjs';
 
 const folder=resolve(process.argv[2]);
@@ -27,7 +27,8 @@ for(const mode of ['parka','full']){
     const rig=createRig(source,sizes[0],size,mode);
     const garment=rig.group.children[0];
     const part=n=>garment.children.find(m=>m.name===n.name);
-    const length=(collar-part(source.parts.find(p=>p.name.startsWith('01 |'))).geometry.boundingBox.min.y)*100;
+    // A5/A6 er rygglengden midt bak (grade.mjs centreBackHem), ikke til laveste punkt.
+    const length=(collar-centreBackHem(part(source.parts.find(p=>p.name.startsWith('01 |'))).geometry.attributes.position.array))*100;
     const muff=part(source.parts.find(p=>p.name.startsWith('05 |'))).geometry.boundingBox.getSize(new Vector3()).y*100;
     assert.ok(Math.abs(size[mode]-length)<.01);
     assert.ok(Math.abs(size.muff-muff)<.01);
