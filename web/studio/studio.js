@@ -19,6 +19,7 @@ import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
 import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
 import {createModeFilm} from '../mode-film.mjs';
+import {createSleeveBadge} from '../sleeve-badge.mjs';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -80,8 +81,8 @@ const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
 const frames={hold:[0,0],turn:[0,0],zipper:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
 // Modusendringene spilles som på forsiden: stegene hentes derfra når studioet bygges (MODE_ROUTES settes av byggeskriptet).
-const modeShots={parka:'Langform → parkas',full:'Parkas → langform',jacket:'Parkas → jakke',unjacket:'Jakke → langform',
-  raised:'Oppjustert',lower:'Oppjustert → langform',waist:'Stram livet i langform'};
+const modeShots={parka:'Langform → parkas',full:'Parkas → langform',jacket:'Parkas → jakke',unjacket:'Jakke → langform',tocoat:'Jakke → parkas',
+  raised:'Oppjustert',lower:'Oppjustert → langform',waist:'Stram livet i langform',slack:'Slakk livet i langform'};
 let film, modeShot=null, plainDuration='6';
 const clipLength=()=>$('duration').value==='front'?film.length(modeShots[$('shot').value]):+$('duration').value;
 // Klippet kan være lengre enn bevegelsen (figuren står stille til slutt), men aldri så kort at bevegelsen må gå fortere.
@@ -350,8 +351,10 @@ window.ready=(async()=>{
   contact=createFloor(0,bounds);contact.scale.set(.56,.48,1);scene.add(contact);
   finishGarment(model);
   hood=createHoodPerformance(model,timeline);
-  film=createModeFilm(model,timeline,MODE_ROUTES);
-  alignZippers=installZipperClearance(model);
+  const clearZippers=installZipperClearance(model), followSleeve=createSleeveBadge(model);
+  film=createModeFilm(model,timeline,MODE_ROUTES,clearZippers);
+  // Armmerket og flagget følger stoffet under seg, som på forsiden.
+  alignZippers=()=>{clearZippers();followSleeve();};
   macro=createZipperMacro(model,scene);
   callout=createZipperCallout(renderer);
   await setScene();window.renderAt=renderAt;

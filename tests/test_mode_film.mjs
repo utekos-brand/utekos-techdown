@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {publishedRoutes} from '../scripts/published_motion.mjs';
-import {Vector3} from 'three';
-import {armSwing, smoothSwing, filmAt, filmFrames, filmParts, filmTimes, LEAD} from '../web/mode-film.mjs';
+import {checkPlayable, flowOf, FLOW, publishedRoutes} from '../scripts/published_motion.mjs';
+import {addRoutes, NEXT} from '../web/next-choices.mjs';
+import {ease, filmAt, filmLength, filmParts, LEAD} from '../web/mode-film.mjs';
+import {CALM, RELEASE} from '../web/cord-release.mjs';
 
 const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
-const routes=publishedRoutes(read('site/index.html'));
-const film=name=>filmParts(routes.find(r=>r.name===name).steps);
+const page=read('site/index.html'), routes=publishedRoutes(page), route=name=>routes.find(r=>r.name===name);
+const kinds=name=>filmParts(route(name)).map(p=>p.kind==='step'?p.step.part:p.kind);
 
 test('studioet er bygget med modusendringene som ligger på forsiden nå',()=>{
   const studio=read('site/studio/studio.js');
@@ -21,48 +22,41 @@ test('stegene kan også leses fra en forside som er bygget fra kildekoden i repo
   const {available}=await import('../web/mode-guide.mjs');
   const {outputFiles}=await build({entryPoints:[new URL('../web/mode-guide.mjs',import.meta.url).pathname],bundle:true,minify:true,
     external:['three'],format:'esm',write:false,logLevel:'silent'});
-  const expected=available(520/24).map(({route:{name,result,steps}})=>({name,result,
-    steps:steps.map(({part,direction,from,to})=>({part,direction,from,to}))}));
-  assert.deepEqual(publishedRoutes(outputFiles[0].text),expected);
+  const parts=list=>list.map(({name,steps})=>[name,steps.map(s=>s.part+' '+s.direction)]);
+  assert.deepEqual(parts(publishedRoutes(outputFiles[0].text)),parts(addRoutes(available(520/24)).map(r=>r.route)));
 });
-test('hver modusendring går fra hvilestilling til hvilestilling og dekker alle stegene',()=>{
+test('studioet spiller den samme håndføringen som forsiden, og byggingen stopper når den endres der',()=>{
+  assert.equal(flowOf(page),FLOW);
+  checkPlayable(page);
+  assert.throws(()=>checkPlayable(page.replace('function putDown(){','function putDown(){let changed=1;')),/Overgangene på forsiden er endret/);
+  assert.throws(()=>checkPlayable(page.replace('var makeCordRelease=','var makeCordRelease=0,')),/cord-release/);
+});
+test('hver modusendring går fra hvilestilling til hvilestilling, og filmen dekker alle valgene på plagget',()=>{
   const ends={'Langform → parkas':[1,273],'Parkas → jakke':[273,345],'Jakke → langform':[345,1],'Parkas → langform':[273,1],
-    'Oppjustert':[400,520],'Oppjustert → langform':[520,400],'Stram livet i langform':[346,392]};
-  assert.deepEqual(routes.map(r=>r.name).sort(),Object.keys(ends).sort());
-  for (const [name,[from,to]] of Object.entries(ends)) {
-    const parts=film(name);
-    assert.deepEqual([parts[0].from,parts.at(-1).to],[from,to],name);
-    parts.slice(1).forEach((p,i)=>assert.equal(p.from,parts[i].to,name));
-    for (const s of routes.find(r=>r.name===name).steps.filter(s=>!(s.part==='fold' && s.direction==='down')))
-      assert.ok(parts.some(p=>!p.blend && Math.min(p.from,p.to)<=Math.max(1,Math.min(s.from,s.to)) && Math.max(p.from,p.to)>=Math.max(s.from,s.to)),name);
+    'Jakke → parkas':[345,273],'Oppjustert':[400,520],'Oppjustert → langform':[520,400],
+    'Stram livet i langform':[346,392],'Slakk livet i langform':[392,346]};
+  assert.deepEqual(Object.fromEntries(routes.map(r=>[r.name,r.rest])),ends);
+  for (const {route:name} of Object.values(NEXT).flat()) assert.ok(route(name),name);
+  const studio=read('web/studio/studio.js');
+  for (const name of Object.keys(ends)) assert.ok(studio.includes(`'${name}'`),name+' kan velges i studioet');
+});
+test('snorløkken legges ned og hentes opp med hånden, aldri med klippet mellom bilde 205 og 217',()=>{
+  assert.deepEqual(kinds('Langform → parkas'),['enter','zip','glide','hem','glide','bottom','putDown','zip','leave']);
+  assert.deepEqual(kinds('Parkas → langform'),['enter','zip','pickUp','bottom','glide','hem','glide','zip','leave']);
+  assert.deepEqual(kinds('Jakke → langform'),['enter','zip','travel','fold','unfold','pickUp','bottom','glide','hem','glide','zip','leave']);
+  assert.deepEqual(kinds('Parkas → jakke'),['enter','zip','travel','fold','travel','zip','leave']);
+  const ms=(name,kind)=>filmParts(route(name)).find(p=>p.kind===kind).ms;
+  assert.equal(ms('Langform → parkas','putDown'),CALM.end*1000);
+  assert.equal(ms('Parkas → langform','pickUp'),RELEASE.end*720);
+});
+test('hvert tidspunkt i filmen har én plass, med ro først og sist',()=>{
+  for (const r of routes) {
+    const parts=filmParts(r), length=filmLength(r);
+    assert.deepEqual(filmAt(parts,0),{part:parts[0],k:0});
+    assert.equal(filmAt(parts,LEAD).k,0);
+    assert.deepEqual(filmAt(parts,length),{part:parts.at(-1),k:1});
+    let last=0;
+    for (let t=0;t<=length;t+=.02) {const {part,k}=filmAt(parts,t), at=parts.indexOf(part)+k;assert.ok(at>=last && k>=0 && k<=1);last=at;}
   }
-});
-test('bevegelsen går aldri fortere enn klippet, og roligere der hendene flytter seg langt',()=>{
-  const {frames,steps}=filmFrames(film('Oppjustert'));
-  const still=filmTimes(steps,steps.map(()=>0)), fast=filmTimes(steps,steps.map((_,i)=>i===60?.17:0));
-  assert.equal(frames.length,still.length);
-  still.slice(1).forEach((t,i)=>assert.ok(t-still[i]>=1/24-1e-9));
-  assert.ok(fast[61]-fast[60]>=.17/.85-1e-9);
-  const f={frames,times:still}, frame=t=>{const {part,u}=filmAt(f,t);return part.from+(part.to-part.from)*u;};
-  assert.equal(frame(0),400);assert.equal(frame(LEAD),400);assert.equal(frame(99),520);
-  for (let t=0,last=0;t<8;t+=.01) {assert.ok(frame(t)>=last);last=frame(t);}
-});
-test('jakke til langform lukker ikke fronten underveis',()=>{
-  assert.deepEqual(film('Jakke → langform').map(p=>[p.from,p.to,!!p.blend]),[[345,303,false],[303,217,true],[217,1,false]]);
-});
-
-test('armen svinges fram bare når fingrene ellers ville gått gjennom fronten',()=>{
-  const shoulder=new Vector3(-.17,1.6,0);
-  assert.equal(armSwing(shoulder,[new Vector3(-.1,1.7,.25)]),0);
-  assert.equal(armSwing(shoulder,[new Vector3(-.3,1.1,0)]),0);
-  const hand=new Vector3(-.1,1.1,.02), angle=armSwing(shoulder,[hand]);
-  assert.ok(angle>.2 && angle<.5,String(angle));
-  assert.ok(hand.z*Math.cos(angle)-(hand.y-1.6)*Math.sin(angle)>.17);
-});
-
-test('svingen jevnes ut uten å bli mindre på det verste, og hvilestillingen er urørt',()=>{
-  const list=Array.from({length:21},(_,i)=>i===10?.3:0), smooth=smoothSwing(list);
-  assert.equal(smooth[0],0);assert.equal(smooth.at(-1),0);
-  assert.ok(Math.abs(smooth[10]-.3)<1e-9);
-  smooth.slice(1).forEach((v,i)=>assert.ok(Math.abs(v-smooth[i])<.12));
+  assert.equal(ease(0),0);assert.equal(ease(1),1);assert.equal(ease(.5),.5);assert.equal(ease(.2,.45,1),0);
 });
