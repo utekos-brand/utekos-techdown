@@ -268,11 +268,9 @@ export function hytteterrasse(renderer){
     for(const m of state.sprites)m.color.setRGB(1,.55,.2).multiplyScalar(1.6*bake.value);
     state.candles.forEach((c,i)=>{const k=1+.06*Math.sin(t*2.3+i*2.1)+.03*Math.sin(t*5.1+i);c.scale.set(c.userData.scale.x,c.userData.scale.y*k,c.userData.scale.z);c.rotation.z=.05*Math.sin(t*.9+i*1.7);});
   };
-  // Terrassen og stua hentes ved siden av hverandre.
-  group.userData.ready=Promise.all([
-    ready.catch(error=>console.warn('Hytteterrasse: terrassen kunne ikke hentes',error)),
-    interior.ready.catch(error=>console.warn('Hytteterrasse: stua kunne ikke hentes',error)),
-  ]).then(()=>{lastInside=-1;applyLayout();});
+  // Terrassen og stua hentes ved siden av hverandre. Feiler én fil, feiler hele miljøet,
+  // slik at studioet melder fra og prøver på nytt neste gang i stedet for å vise et halvt sett.
+  group.userData.ready=Promise.all([ready,interior.ready]).then(()=>{lastInside=-1;applyLayout();});
   applyLayout();
   return group;
 }

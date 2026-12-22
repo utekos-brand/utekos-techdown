@@ -187,7 +187,7 @@ async function setScene() {
     status.textContent='Klargjør miljø …';
     try{await setEnvironment(id);}
     catch(e){
-      status.textContent='Miljøet kunne ikke åpnes. Velg et annet miljø. '+e.message;
+      status.textContent='Miljøet kunne ikke åpnes. Velg et annet miljø. '+(e?.message||'En fil kunne ikke hentes.');
       settingId=null;pendingSetting=false;return;
     }
     if(settingId!==id)return;
