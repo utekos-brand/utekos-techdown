@@ -4099,7 +4099,7 @@ function tween(from,to){
   });
 }
 // Man drar i en sirkel på plagget: grepene i ruten følger fingeren etter hverandre, og hendene går selv fra det ene til det neste.
-// Slipper man, fullføres grepet man er midt i, og ringen for det neste står klar som vanlig.
+// Slipper man, fullføres grepene man har dratt gjennom, og ringen for det neste står klar som vanlig.
 var pulled=null;
 // Trykker man på en sirkel uten å dra, går hele modusskiftet av seg selv, slik teksten sier. Tar man over underveis, stopper det ved neste grep.
 var auto=null;
@@ -4108,6 +4108,7 @@ function playOn(){
   let mine=auto,tick=()=>{
     if(!mine||auto!==mine)return;
     if(E&&!flow||u.hidden){auto=null;return}
+    if(!flow&&b>=mine.until){auto=null;say();return}
     if(!flow&&!T&&!v&&!E)Ie();
     requestAnimationFrame(tick);
   };
@@ -4136,8 +4137,12 @@ function grab(name){
   return S().steps.length;
 }
 function letGo(){
-  if(!pulled)return;pulled=null;say();
+  if(!pulled)return;
+  // Det man har dratt, blir gjort, også når man slipper før hendene har rukket fram.
+  let until=Math.ceil(pulled.want-.05);pulled=null;
+  auto=!E&&until>b?{until}:null;say();
   if(!flow&&!T&&!v&&!E&&y>.05)y<.995?Ie():H();
+  playOn();
 }
 // En pil på plagget er valgt: samme rute som i menyen, men rett fra stillingen plagget står i.
 function go(name,keys,whole){
