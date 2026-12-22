@@ -114,6 +114,30 @@ function panel(group,mat,x0,x1,y0,y1){
   box(group,x1-t/2,(y0+y1)/2,zz,t,y1-y0,d,mat);
 }
 
+function gift(group,mat,x,z,w,h,d,ry,{ribbon=true,card=null}={}){
+  const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;group.add(g);
+  box(g,0,h/2,0,w,h,d,mat);
+  box(g,0,h+h*.155,0,w+.008,h*.31,d+.008,mat); // lokk med skjørt
+  if(ribbon){
+    const satin=material('#a3470f',{roughness:.38});
+    box(g,0,h/2,0,w+.006,h+.004,.026,satin);
+    box(g,0,h/2,0,.026,h+.004,d+.006,satin);
+    const bow=mesh(g,new T.TorusGeometry(.026,.007,8,20),satin,-.028,h+.012,-.01);
+    bow.rotation.set(1.2,.4,.7);
+    const bow2=mesh(g,new T.TorusGeometry(.022,.006,8,20),satin,.03,h+.014,.012);
+    bow2.rotation.set(1.5,-.5,-.8);
+    mesh(g,new T.SphereGeometry(.011,12,8),satin,0,h+.012,0);
+  }
+  if(card){
+    const c=new T.Group();c.position.set(card.x,h*.28,-(d/2)-.026);c.rotation.x=-.32;g.add(c);
+    box(c,0,0,0,.092,.064,.003,material(card.color,{roughness:.5}));
+    box(c,0,.004,-.004,.098,.07,.002,material('#0c2b25',{roughness:.55}));
+    const band=box(c,0,0,-.006,.006,.07,.002,material('#a3470f',{roughness:.4}));
+    band.position.z=-.006;
+  }
+  return g;
+}
+
 export function addJulestue(group){
   const wall=material('#082e26',{roughness:.62});
   const wallInner=material('#0a332a',{roughness:.64});
@@ -308,7 +332,8 @@ export function addJulestue(group){
     const pl=new T.PointLight('#ff9a3c',2.4,3.2,2);
     pl.position.set(-.72,.85,.02);cred.add(pl);
   }
-  // skål med kuler på skjenken (gaven ved siden av kommer fra julestue-gaver.js)
+  // gave og skål med kuler på skjenken
+  gift(cred,material('#27293d',{roughness:.55}),.02,.02,.27,.16,.17,-.18,{});
   mesh(cred,new T.CylinderGeometry(.115,.06,.07,30),brass,.55,.575,.0);
   for(const [dx,dz,r,mi] of [[.05,.03,.033,0],[-.05,.02,.033,1],[.01,-.05,.036,3],[0,.005,.038,2]]){
     mesh(cred,new T.SphereGeometry(r,20,14),baubleMats[mi],.55+dx,.63+ (mi===2?.03:0),dz);
@@ -327,18 +352,20 @@ export function addJulestue(group){
     pl.position.set(x,1.94,WALLZ+.12);group.add(pl);
   }
 
-  // ---- to varme taklys over gavene på hver side. De gir gavene egne skygger på teppet;
-  // produktets lysrigg følger figuren og når ikke ut dit.
-  for(const side of [-1,1]){
-    const lamp=new T.SpotLight('#ffd9b0',60,7,T.MathUtils.degToRad(27),.85,2);
-    lamp.position.set(side*1.75,3.25,.95);
-    lamp.target.position.set(side*1.2,0,-.55);
-    lamp.castShadow=true;
-    lamp.shadow.mapSize.set(1024,1024);
-    lamp.shadow.camera.near=1.2;lamp.shadow.camera.far=6;
-    lamp.shadow.bias=-.0002;lamp.shadow.normalBias=.01;
-    group.add(lamp,lamp.target);
-  }
+  // ---- gaver ved produktet: alle fire paletter, gavekort og småesker
+  const champagne=material('#e9e4d8',{roughness:.55});
+  const greenM=material('#012622',{roughness:.55});
+  const navy=material('#27293d',{roughness:.55});
+  const copperM=material('#9a4410',{roughness:.5});
+  gift(group,champagne,-1.18,-.62,.44,.26,.28,.32,{card:{x:.07,color:'#0c2b25'}});
+  gift(group,greenM,-1.02,.52,.44,.26,.28,-.14,{card:{x:-.08,color:'#b06428'}});
+  gift(group,copperM,-1.42,.86,.24,.13,.15,.5,{ribbon:false});
+  gift(group,navy,-1.16,-.6,.108,.024,.078,.9,{});
+  const med=group.children.at(-1);med.position.y=.345; // småeske oppå champagne-esken
+  gift(group,champagne,1.18,-.55,.44,.26,.28,-.38,{card:{x:-.07,color:'#27293d'}});
+  gift(group,navy,1.02,.5,.44,.26,.28,.18,{});
+  gift(group,greenM,1.38,.9,.108,.024,.078,-.4,{});
+  gift(group,navy,.66,-1.02,.34,.2,.22,.35,{});
 
   // ---- gulvlykter til høyre
   function lantern(x,z,w,h,withLight){

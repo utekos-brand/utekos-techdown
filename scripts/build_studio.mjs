@@ -15,7 +15,7 @@ fs.mkdirSync(path.join(out,'filmer'),{recursive:true});
 fs.copyFileSync(path.join(root,'web/studio/filmer/index.html'),path.join(out,'filmer/index.html'));
 const assets=path.join(root,'assets/studio');
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
-for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr|wav|glb)$/.test(file))) {
+for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr|wav)$/.test(file))) {
   fs.copyFileSync(path.join(assets,file),path.join(out,'assets',file));
 }
 // Hytteterrassens stue: bygget og bakt i Blender med scripts/hytte/stue.py og bake.py
