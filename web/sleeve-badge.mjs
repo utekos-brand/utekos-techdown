@@ -200,11 +200,12 @@ function surface(cloth) {
   const Vec=cloth.position.constructor, index=cloth.geometry.index, count=cloth.geometry.attributes.position.count;
   const at=Array.from({length:count},(_,i)=>cloth.getVertexPosition(i,new Vec()).applyMatrix4(cloth.matrixWorld));
   const list=[];
-  for (let i=0;i<index.count;i+=3) {const t=[0,1,2].map(k=>index.getX(i+k));if (t.every(k=>at[k].x<-.05)) list.push(t);}
+  for (let i=0;i<index.count;i+=3) {const t=[0,1,2].map(k=>index.getX(i+k));const [a,b,c]=t.map(k=>at[k]);
+    if (Math.max(a.x,b.x,c.x)<-.05) list.push({tri:t,a,b,c,y0:Math.min(a.y,b.y,c.y),y1:Math.max(a.y,b.y,c.y),z0:Math.min(a.z,b.z,c.z),z1:Math.max(a.z,b.z,c.z)});}
   return (y,z)=>{
     let best=null;
-    for (const tri of list) {
-      const [a,b,c]=tri.map(k=>at[k]);
+    for (const {tri,a,b,c,y0,y1,z0,z1} of list) {
+      if (y<y0-1e-5 || y>y1+1e-5 || z<z0-1e-5 || z>z1+1e-5) continue;
       const d=(b.z-c.z)*(a.y-c.y)+(c.y-b.y)*(a.z-c.z);if (Math.abs(d)<1e-12) continue;
       const u=((b.z-c.z)*(y-c.y)+(c.y-b.y)*(z-c.z))/d, v=((c.z-a.z)*(y-c.y)+(a.y-c.y)*(z-c.z))/d, w=1-u-v;
       if (u<-1e-6 || v<-1e-6 || w<-1e-6) continue;
