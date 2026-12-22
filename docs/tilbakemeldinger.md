@@ -4,6 +4,21 @@
 
 Status: **Åpen**, **Pågår**, **Rettet lokalt**, **Publisert (til vurdering)** eller **Godkjent**.
 
+## 22. desember 2026, liste 6 (4 skjermbilder av modusguiden på blender.utekos.no)
+
+Tas ett punkt om gangen; prosjekteier ser over og godkjenner før neste.
+
+| Nr. | Punkt (prosjekteiers ord) | Tolkning og årsak | Status |
+| --- | --- | --- | --- |
+| 6.1 | «Stopper opp i situasjonen ved vedlagt bilde» (3/4 Snorløkke) | Ble løkken sluppet før 82 % av draget, sto den stille, selv om snoren så ferdig trukket ut og teksten sier «slipp». Nå fullføres grepet uansett hvor man slipper, også når nettleseren avbryter berøringen eller vinduet endrer størrelse. | Rettet lokalt, til gjennomsyn |
+| 6.2 | «Man får ikke dradd den helt ned, bare 3/4 … gjør den resten selv» (1/4 Glidelåshempe) | Ikke undersøkt ennå. | Åpen |
+| 6.3 | «Ingen piler eller fortsettelse» etter første modusskifte; flere alternativer videre | Ikke påbegynt. | Åpen |
+| 6.4 | «Jakke eller parkas må ikke være nøyaktig én lengde» | Trinnløs lengde. Ikke påbegynt. | Åpen |
+| 6.5 | «Stående med armene i en merkelig posisjon» rett etter at hempene er dratt ned | Ikke undersøkt ennå. | Åpen |
+| 6.6 | «Mange av overgangene er trøblete» | Ikke undersøkt ennå. | Åpen |
+
+Merk: kilden til den publiserte forsiden (snorgrep og 3D-terreng) er ikke i repoet. 6.1 er derfor rettet i `site/index.html` med `scripts/patch_guide_release.mjs`. Rettelsen må også inn i kilden på eiers Mac før siden bygges på nytt.
+
 ## 6. desember 2026, etter 3D-seksjonen på forsiden
 
 | Nr. | Punkt (prosjekteiers ord) | Tolkning og årsak | Status |
