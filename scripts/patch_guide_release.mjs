@@ -13,6 +13,8 @@ const source = fs.readFileSync(new URL('../web/cord-release.mjs', import.meta.ur
 const release = minify(`var makeCordRelease=(()=>{${source};return createCordRelease})();`);
 const holdSource = fs.readFileSync(new URL('../web/hand-hold.mjs', import.meta.url), 'utf8').replaceAll('export ', '');
 const handHold = minify(`var makeHandHold=(()=>{${holdSource};return createHandHold})();`);
+const badge = minify(`var makeSleeveBadge=(()=>{${fs.readFileSync(new URL('../web/sleeve-badge.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return createSleeveBadge})();`);
+const next = minify(`var nextChoices=(()=>{${fs.readFileSync(new URL('../web/next-choices.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return {addRoutes,createChoices}})();`);
 // Navnene fra den bygde guiden: b=steg, y=andel, T=animasjon, Oe=gripepunkter, t=kamera, r=kontroller, o=tegn, te=oppdater, N=plasser,
 // f=klippets stilling, g=ankere, M=ruter, MA=plasserer hempene, E=ferdig, ne=etikett.
 //
@@ -27,8 +29,10 @@ const grips = {
   'Oppjustert':{rest:[400,520],at:[[416,452],[460,488]]},
   'Oppjustert → langform':{rest:[520,400],at:[[488,460],[452,416]]},
   'Stram livet i langform':{rest:[346,392],at:[[358,378]]},
+  'Jakke → parkas':{rest:[345,273],at:[[339,327],[323,303],[297,281]]},
+  'Slakk livet i langform':{rest:[392,346],at:[[378,358]]},
 };
-const flow = `var hold=null,flow=null,rel,rels={},relAt=0;
+const flow = `var choices=null,hold=null,flow=null,rel,rels={},relAt=0;
 if(l&&i.duration>=520/24-1e-6){
   let was=i.time;
   hold=makeHandHold(e,i,g,()=>MA?.());
@@ -38,6 +42,7 @@ if(l&&i.duration>=520/24-1e-6){
   for(let X of M){let q=plan[X.route.name];if(!q||!hold)continue;
     X.route={...X.route,rest:q.rest,steps:X.route.steps.map((z,k)=>q.at[k]?{...z,from:q.at[k][0],to:q.at[k][1]}:z)}}
   i.seek(was);
+  if(hold)choices=nextChoices.createChoices({stage:n,camera:t,box:m,Vec:I,start:go});
 }
 function pose(F,w,front){
   hold?.clear();f.set(F,front);if(!hold)return;
@@ -56,7 +61,7 @@ function hide(){ne.hidden=!0;Oe.forEach(X=>{X.style.opacity="0";X.style.pointerE
 function endFlow(){
   if(relAt){hold?.forget();rel?.stop(relAt);relAt=0}
   if(!flow)return;
-  let q=flow;flow=null;r.enabled=!0;if(q.far)camera(q.far);
+  let q=flow;flow=null;q.fix?.();r.enabled=!0;if(q.far)camera(q.far);
   Oe.forEach(X=>{X.style.opacity="";X.style.pointerEvents=""});
 }
 function run(ms,draw,then){
@@ -71,11 +76,37 @@ function arrive(){endFlow();V();N()}
 function calm(){return matchMedia("(prefers-reduced-motion: reduce)").matches||!S().rest||!hold}
 // Neste steg: bytt tekst og kamera med en gang, men la kameraet gå mykt dit mens hendene flytter seg.
 function turn(){let near=view();b++;y=0;te();flow.near=near;flow.far=view();camera(near);hide();hold.clear()}
-function enter(){
-  if(calm())return;
-  let X=R(),rest=S().rest[0];
-  $();flow={};r.enabled=!1;hide();
-  run(850,k=>{pose(rest+(X.from-rest)*ease(k),{[X.part]:ease(k,.45,1)});o()},arrive);
+// Fra near/from: guiden fortsetter fra forrige hvilestilling, så verken plagget, armene eller kameraet hopper.
+function enter(near,from,then){
+  if(calm()){then?.();return}
+  let X=R(),rest=S().rest[0],mix=from!=null&&from!==rest?tween(from,rest):null,cut=mix?.25:0;
+  $();flow={};r.enabled=!1;
+  if(near){flow.near=near;flow.far=view();camera(near)}
+  if(mix)flow.fix=()=>mix(1);
+  hide();
+  run(mix?1300:near?1150:850,k=>{
+    if(k<cut)mix(ease(k/cut));
+    else{
+      if(flow.fix){flow.fix();flow.fix=null}
+      let q=(k-cut)/(1-cut);pose(rest+(X.from-rest)*ease(q),{[X.part]:ease(q,.45,1)});
+    }
+    near&&between(near,flow.far,ease(k))||o();
+  },()=>{arrive();then?.()});
+}
+// Myk overgang mellom to hvilestillinger som er laget hver for seg i klippet (langform finnes i bilde 1, 346 og 400).
+function tween(from,to){
+  let list=[],snap=()=>list.map(z=>({p:z.position.clone(),q:z.quaternion.clone(),w:z.morphTargetInfluences?.slice()}));
+  e.traverse(z=>{list.push(z)});pose(from,{});let A=snap();pose(to,{});let B=snap();
+  return k=>list.forEach((z,j)=>{
+    z.position.lerpVectors(A[j].p,B[j].p,k);z.quaternion.slerpQuaternions(A[j].q,B[j].q,k);
+    A[j].w?.forEach((w,h)=>{z.morphTargetInfluences[h]=w+(B[j].w[h]-w)*k});
+  });
+}
+// En pil på plagget er valgt: samme rute som i menyen, men rett fra stillingen plagget står i.
+function go(name,keys){
+  let k=M.findIndex(X=>X.route.name===name);if(k<0||flow||!E)return;
+  let from=S().rest?.[1],near=view();
+  d.selectedIndex=k;b=0;y=0;E=!1;$();te();enter(near,from,()=>{keys&&Oe[0].focus()});
 }
 function advance(){
   let z=R(),X=S().steps[b+1];
@@ -95,7 +126,7 @@ function advance(){
   }
   return!0;
 }
-// Fingrene åpner seg, snoren springer tilbake og faller ned i bretten, og hendene går rett til hempene.
+// Hånden legger løkken rolig tilbake i bretten, slipper den der, og hendene går til hempene.
 function putDown(){
   hold.clear();f.clear();rel.start();relAt=205;
   let away=rel.leave[0]/rel.duration;
@@ -177,16 +208,27 @@ const edits = [
   // Hånden legger løkken ned i bretten, slipper den og går til fronten før guiden går videre (web/cord-release.mjs).
   // Halvveis byttes steget, og kameraet trekker seg mykt ut mens hendene flytter seg.
   ['function H(){y<.995||(b+1===', 'function H(){if(y<.995||advance())return;(b+1==='],
-  ['function dA({timeline:i,model:e,', () => `${release}${handHold}function dA({timeline:i,model:e,`],
+  // Armmerket følger ermet hver gang scenen tegnes, også når lengden og livet justeres (web/sleeve-badge.mjs).
+  ['MA=Vu(i.scene),', 'MA=(z=>{let X=Vu(i.scene);return()=>{X(),z()}})(makeSleeveBadge(i.scene)),'],
+  // «Ikke link til filmstudio oppe til høyre. Link til prøverommet på utekos.no/fittingroom» (22. desember, kl. 18.05).
+  ['<a class="return-link" href="/studio/">Filmstudio →</a>', '<a class="return-link" href="https://utekos.no/fittingroom">Prøverom →</a>'],
+  ['function dA({timeline:i,model:e,', () => `${next}${badge}${release}${handHold}function dA({timeline:i,model:e,`],
   ['function $(){if(cancelAnimationFrame(T)', () => `${flow}function $(){if(cancelAnimationFrame(T),endFlow()`],
   // Ved ferdig modusskifte vises hvilestillingen, ellers holder hendene i det som dras.
   ['function V(){let z=R();f.set(z.from+(z.to-z.from)*y,z.front&&z.front[0]+(z.front[1]-z.front[0])*y),',
     'function V(){let z=R();E&&S().rest?pose(S().rest[1],{}):pose(z.from+(z.to-z.from)*y,{[z.part]:1},z.front&&z.front[0]+(z.front[1]-z.front[0])*y),'],
   ['F.close(!1),$(),f.clear()', 'F.close(!1),$(),hold?.clear(),f.clear()'],
+  // Når modusskiftet er ferdig, står pilene for veien videre på plagget (web/next-choices.mjs).
+  ['M=Jv(i.duration,l),', 'M=(z=>l&&i.duration>=520/24-1e-6?nextChoices.addRoutes(z):z)(Jv(i.duration,l)),'],
+  ['"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."',
+    'choices?.has(S().rest?.[1])?"Trykk p\\xE5 en pil p\\xE5 plagget for \\xE5 fortsette.":"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."'],
+  ['waist:{left:"Trekk ut"}', 'waist:{left:"Trekk ut",right:"Slakk"}'],
+  ['"Stram livet i langform":{group:1,title:"Stram livet",', () => `"Slakk livet i langform":{group:1,title:"Slakk livet",summary:"F\\xF8r sidesnoren inn igjen, s\\xE5 livet blir l\\xF8st."},"Jakke \\u2192 parkas":{group:0,title:"Jakke til parkas",summary:"Slipp kanten ned ett trinn og lukk fronten igjen."},"Stram livet i langform":{group:1,title:"Stram livet",`],
+  ['</style>\n<header>', () => `${fs.readFileSync(new URL('../web/next-choices.css', import.meta.url), 'utf8')}</style>\n<header>`],
   ['function we(){$(),b=0,y=0,E=!1,te()}', 'function we(){b=0,y=0,E=!1,$(),te(),enter()}'],
   ['if(v||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture', 'if(v||flow||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture'],
   ['.includes(X.key))return;X.preventDefault(),$();let le=', '.includes(X.key)||flow)return;X.preventDefault(),$();let le='],
-  ['function N(){if(u.hidden||E){', 'function N(){if(u.hidden||E||flow){'],
+  ['function N(){if(u.hidden||E){', 'function N(){choices?.place(E&&!flow&&!u.hidden?S().rest?.[1]:null);if(u.hidden||E||flow){'],
   // Når grepet spilles av seg selv, følger ringen med, men teksten er borte.
   ['if(D()){let{x:j,y:q}=ce[0];', 'if(T&&!v){ne.hidden=!0;return}if(D()){let{x:j,y:q}=ce[0];'],
   ['be.textContent="",be.setAttribute("aria-label"', 'be.style.opacity="",be.textContent="",be.setAttribute("aria-label"'],
