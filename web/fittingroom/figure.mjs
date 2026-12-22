@@ -63,12 +63,18 @@ export function clearThumbs(cuff,figure,gap=.003,reach=.02){
     outward+=Math.sign(h.dot(m.fromBufferAttribute(n,j)));
   }
   const flip=outward<0?-1:1;
+  // Sort the hand by height and compare each cuff vertex only with the part
+  // within reach. The nearest vertex, and the first of equals, stays the same.
+  hand.sort((a,b)=>f.getY(a)-f.getY(b)||a-b);
+  const ys=Float64Array.from(hand,j=>f.getY(j)),xs=Float64Array.from(hand,j=>f.getX(j)),zs=Float64Array.from(hand,j=>f.getZ(j));
   for(let i=0;i<c.count;i++){
     p.fromBufferAttribute(c,i);
     let best=-1,near=reach*reach;
-    for(const j of hand){
-      const d=h.fromBufferAttribute(f,j).distanceToSquared(p);
-      if(d<near){near=d;best=j;}
+    let low=0,high=ys.length;
+    while(low<high){const mid=(low+high)>>1;if(ys[mid]<p.y-reach)low=mid+1;else high=mid;}
+    for(let k=low;k<ys.length&&ys[k]<=p.y+reach;k++){
+      const dx=xs[k]-p.x,dy=ys[k]-p.y,dz=zs[k]-p.z,d=dx*dx+dy*dy+dz*dz;
+      if(d<near||(d===near&&best>=0&&hand[k]<best)){near=d;best=hand[k];}
     }
     if(best<0)continue;
     h.fromBufferAttribute(f,best);m.fromBufferAttribute(n,best).normalize().multiplyScalar(flip);
