@@ -316,7 +316,7 @@ function laySeam(sleeve,seam,armEnd,edge) {
       out.p.push(...p.copy(q).addScaledVector(normal,thread*(last ? .35 : 0)).addScaledVector(dir,thread).toArray());out.n.push(...dir.toArray());
       for (let j=0;j<4;j++) {out.j.push(top[j]?.[0] ?? 0);out.w.push(top[j] ? top[j][1]/all : 0);}
       const b=t*SIDES, c=(t+1)%TURNS*SIDES, l=(k+1)%SIDES;
-      out.i.push(b+k,c+k,b+l,b+l,c+k,c+l);
+      out.i.push(b+k,b+l,c+k,b+l,c+l,c+k);
     }
   });
   const g=seam.geometry=seam.geometry.clone();
