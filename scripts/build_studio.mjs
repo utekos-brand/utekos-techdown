@@ -21,4 +21,10 @@ fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr)$/.test(file))) {
   fs.copyFileSync(path.join(assets,file),path.join(out,'assets',file));
 }
-await build({entryPoints:[path.join(root,'web/studio/studio.js')],bundle:true,minify:true,target:'es2022',outfile:path.join(out,'studio.js'),define:{MODEL_FILE:JSON.stringify(file),MODE_ROUTES:JSON.stringify(routes)}});
+// Hytteterrassens stue: bygget og bakt i Blender med scripts/hytte/stue.py og bake.py
+if(fs.existsSync(path.join(assets,'hytte'))) fs.cpSync(path.join(assets,'hytte'),path.join(out,'assets','hytte'),{recursive:true});
+// Gangen mellom stedene (hytteterrassen) bruker den samme verifiserte bevegelsen som produktviseren.
+const motions=/window\.MOTIONS\s*=\s*(\[.*?\]);/.exec(front);
+const walk=motions?JSON.parse(motions[1]).find(m=>m.id==='oppjustert-gange'):null;
+if(walk && !fs.existsSync(path.join(site,walk.url)))throw new Error('Gangen mangler: '+walk.url);
+await build({entryPoints:[path.join(root,'web/studio/studio.js')],bundle:true,minify:true,target:'es2022',outfile:path.join(out,'studio.js'),define:{MODEL_FILE:JSON.stringify(file),WALK_MOTION:JSON.stringify(walk??null),MODE_ROUTES:JSON.stringify(routes)}});
