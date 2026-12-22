@@ -105,7 +105,9 @@ function tween(from,to){
 // Man drar i en sirkel på plagget: grepene i ruten følger fingeren etter hverandre, og hendene går selv fra det ene til det neste.
 // Slipper man, fullføres grepet man er midt i, og ringen for det neste står klar som vanlig.
 var pulled=null;
-function say(){E||(h("guide-text").textContent=pulled?"Fortsett \\xE5 dra.":R().text)}
+function say(){E||(h("guide-text").textContent=pulled?"Fortsett \\xE5 dra.":told(R()))}
+// Man kan velge selv: dra, eller trykke og se grepet gå av seg selv. Sies ved første grep og står alltid på merkelappen.
+function told(X){return X.text+(b===0?" Eller trykk p\\xE5 \\xAB"+$v(X)+"\\xBB, s\\xE5 g\\xE5r det av seg selv.":"")}
 function grab(name){
   if(flow||!E)return 0;
   go(name);if(E)return 0;
@@ -149,7 +151,9 @@ function advance(){
   else if(rel&&X.from===205)pickUp(z);
   else{
     turn();let ms=Math.min(1000,Math.max(550,Math.abs(X.from-z.to)*55));
-    run(ms,k=>{pose(z.to+(X.from-z.to)*ease(k),{[z.part]:1-ease(k,0,.6),[X.part]:ease(k,.35,1)});between(flow.near,flow.far,ease(k))||o()},arrive);
+    let arms=(z.part==="fold"||X.part==="fold")&&hold.travel(()=>pose(z.to,{[z.part]:1}),()=>pose(X.from,{[X.part]:1}));
+    if(arms)run(ms*1.25,k=>{pose(z.to+(X.from-z.to)*ease(k),{});arms(ease(k));between(flow.near,flow.far,ease(k))||o()},arrive);
+    else run(ms,k=>{pose(z.to+(X.from-z.to)*ease(k),{[z.part]:1-ease(k,0,.6),[X.part]:ease(k,.35,1)});between(flow.near,flow.far,ease(k))||o()},arrive);
   }
   return!0;
 }
@@ -248,8 +252,8 @@ const edits = [
   // Når modusskiftet er ferdig, står pilene for veien videre på plagget (web/next-choices.mjs).
   ['M=Jv(i.duration,l),', 'M=(z=>l&&i.duration>=520/24-1e-6?nextChoices.addRoutes(z):z)(Jv(i.duration,l)),'],
   ['"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."',
-    'choices?.has(S().rest?.[1])?"Dra i en pil p\\xE5 plagget for \\xE5 fortsette.":"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."'],
-  [':X.text,h("guide-prev")', ':pulled?"Fortsett \\xE5 dra.":X.text,h("guide-prev")'],
+    'choices?.has(S().rest?.[1])?"Dra i en pil p\\xE5 plagget for \\xE5 fortsette, eller trykk p\\xE5 den, s\\xE5 g\\xE5r det av seg selv.":"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."'],
+  [':X.text,h("guide-prev")', ':pulled?"Fortsett \\xE5 dra.":told(X),h("guide-prev")'],
   ['waist:{left:"Trekk ut"}', 'waist:{left:"Trekk ut",right:"Slakk"}'],
   ['"Stram livet i langform":{group:1,title:"Stram livet",', () => `"Slakk livet i langform":{group:1,title:"Slakk livet",summary:"F\\xF8r sidesnoren inn igjen, s\\xE5 livet blir l\\xF8st."},"Jakke \\u2192 parkas":{group:0,title:"Jakke til parkas",summary:"Slipp kanten ned ett trinn og lukk fronten igjen."},"Stram livet i langform":{group:1,title:"Stram livet",`],
   ['</style>\n<header>', () => `${fs.readFileSync(new URL('../web/next-choices.css', import.meta.url), 'utf8')}</style>\n<header>`],

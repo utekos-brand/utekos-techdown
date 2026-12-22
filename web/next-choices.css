@@ -22,3 +22,7 @@
 @keyframes choice-in{from{opacity:0}to{opacity:1}}
 @media(max-width:600px) and (orientation:portrait){.choice-label{font-size:13px;padding:6px 10px;white-space:normal;max-width:104px}.choice-label small{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.choice,.choice:not(.held) .choice-arrow{animation:none}}
+/* «et enkelt trykk istedenfor å dra gjør at animasjonen utføres automatisk. Kan jo være lurt å informere brukeren» (22. desember kl. 20.40) */
+.callout-label::after{content:"eller trykk";display:block;margin-top:1px;font-size:11px;font-weight:400;opacity:.8}
+/* Lenken til prøverommet lå helt inntil fargemerket på bred skjerm */
+@media(min-width:900px){header .return-link{margin-inline-start:10px}}

@@ -32,10 +32,10 @@ export function createHandHold(model,timeline,anchors,align=()=>{}) {
   for (const s of ['r','l']) held.fold[s]=bone['hand_'+s].worldToLocal(pinch(s));
   // Sidesnoren og snorlåsen holdes av høyre hånd, med klippets egen håndstilling.
   for (const [part,frame] of [['waist',367],['raise',420]]) {at(frame);held[part].r=bone.hand_r.worldToLocal(pinch('r'));}
-  // Nederkanten 7 cm til hver side for midten: samme punkter på stoffet hele veien.
+  // Nederkanten 10 cm til hver side for midten: samme punkter på stoffet hele veien.
   const edge={};
   const point=new Vec();
-  for (const [s,x] of [['r',-.07],['l',.07]]) {
+  for (const [s,x] of [['r',-.1],['l',.1]]) {
     let best=-Infinity,mesh,index;
     model.traverse(node=>{
       if (node.userData.source_object!=='Hem lining | open underside') return;
@@ -59,17 +59,34 @@ export function createHandHold(model,timeline,anchors,align=()=>{}) {
     raise:{target:()=>anchors.raise[0](new Vec())}
   };
   const turnWorld=(n,r)=>{const q=wq(n.parent);n.quaternion.premultiply(q.clone().invert().multiply(r).multiply(q));n.updateMatrixWorld(true);};
+  // Nederkanten holdes utenfra («Hendene stikker ut gjennom plagget ved brystet», 22. desember kl. 20.39). Klippet fører
+  // underarmene gjennom jakken; her står albuen ut til siden og hånden foran stoffet, med tommelen over kanten.
+  const outside={r:handFrame('r'),l:handFrame('l')};
+  function handFrame(s) {
+    const out=s==='r'?-1:1; // figurens høyre side er −x
+    const h=bone['hand_'+s], q=wq(h).invert(), p=wp(h);
+    const finger=wp(bone['middle_01_'+s]).sub(p).applyQuaternion(q).normalize();
+    const thumb=wp(bone['index_01_'+s]).sub(wp(bone['pinky_01_'+s])).applyQuaternion(q);
+    return {local:frame(finger,thumb),world:frame(new Vec(-out*.86,.12,-.32),new Vec(0,1,.1)),pole:new Vec(out*.85,-.6,.35)};
+  }
+  function frame(a,b) {
+    const x=a.clone().normalize(), y=b.clone().addScaledVector(x,-b.dot(x)).normalize(), z=x.clone().cross(y);
+    const m=new bone.hand_r.matrixWorld.constructor().makeBasis(x,y,z);
+    return new Quat().setFromRotationMatrix(m);
+  }
   function reach(s,part) {
     const {target,low,high,range}=parts[part], goal=target(s);
     const u=range ? clamp((goal.y-range[0])/(range[1]-range[0])) : 0;
     if (range) all(s).forEach((n,i)=>n.quaternion.slerpQuaternions(ref[low][s][i],ref[high][s][i],u));
     const upper=bone['upperarm_'+s], lower=bone['lowerarm_'+s], hand=bone['hand_'+s];
     upper.parent.updateMatrixWorld(true);
-    const turn=wq(hand);
+    const front=part==='fold' && outside[s];
+    if (front) held.fold[s]=hand.worldToLocal(pinch(s));
+    const turn=front ? front.world.clone().multiply(front.local.clone().invert()) : wq(hand);
     goal.sub(held[part][s].clone().applyQuaternion(turn));
     const S=wp(upper),E=wp(lower),W=wp(hand),a=S.distanceTo(E),b=E.distanceTo(W);
     const dir=goal.clone().sub(S), d=Math.min(dir.length(),(a+b)*.998);dir.normalize();
-    const pole=E.clone().sub(S);pole.addScaledVector(dir,-pole.dot(dir)).normalize();
+    const pole=front ? front.pole.clone() : E.clone().sub(S);pole.addScaledVector(dir,-pole.dot(dir)).normalize();
     const x=(a*a-b*b+d*d)/(2*d), elbow=S.clone().addScaledVector(dir,x).addScaledVector(pole,Math.sqrt(Math.max(0,a*a-x*x)));
     const swing=new Quat().setFromUnitVectors(E.clone().sub(S).normalize(),elbow.clone().sub(S).normalize());
     for (const n of arm[s]) if (n.name.startsWith('upperarm')) turnWorld(n,swing);
@@ -102,6 +119,21 @@ export function createHandHold(model,timeline,anchors,align=()=>{}) {
         all(s).forEach((n,i)=>n.quaternion.copy(mix[i]));
       }
       model.updateMatrixWorld(true);
+    },
+    // Armene går rett fra ett grep til det neste. I klippet møtes hendene og går inn i hverandre på veien (bilde 297–303 og 323–327).
+    // start og end setter figuren i de to stillingene; det som kommer tilbake, kalles etter at klippet er satt til bildet.
+    travel(start,end) {
+      start();const A={r:read('r'),l:read('l')};
+      end();const B={r:read('r'),l:read('l')};
+      return k=>{
+        saved={r:read('r'),l:read('l')};
+        for (const s of ['r','l']) all(s).forEach((n,i)=>n.quaternion.slerpQuaternions(A[s][i],B[s][i],k));
+        model.updateMatrixWorld(true);
+        // Midtveis føres hendene litt fram og fra hverandre, klar av stoffet og av den andre hånden.
+        const swing=Math.sin(Math.PI*k);
+        for (const s of ['r','l']) for (const [axis,angle] of [[new Vec(1,0,0),-.26],[new Vec(0,1,0),s==='r'?-.24:.24]])
+          for (const n of arm[s]) if (n.name.startsWith('upperarm')) turnWorld(n,new Quat().setFromAxisAngle(axis,angle*swing));
+      };
     },
     // Avstand fra det hånden holder med til gripepunktet (m), til kontroll.
     gap(part) {return ['r','l'].filter(s=>held[part][s]).map(s=>bone['hand_'+s].localToWorld(held[part][s].clone()).distanceTo(parts[part].target(s)));}

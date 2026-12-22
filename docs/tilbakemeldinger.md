@@ -20,6 +20,9 @@ Tas ett punkt om gangen; prosjekteier ser over og godkjenner før neste.
 | 6.8 | «Enden på ermene er ødelagt» (skjermbilder kl. 12.13) | Taggete, åpen kant der ermet møter den svarte mansjetten. Trolig i slekt med 5.7. Ikke undersøkt. | Åpen, foreslått som neste steg |
 | 6.9 | «Patchen ligger i løse luften» (skjermbilde kl. 18.04) | Merket hadde sin egen bevegelse i klippet. Nå følger det stoffet under seg i hvert bilde (`web/sleeve-badge.mjs`). | Til gjennomsyn |
 | 6.10 | «Ikke link til filmstudio oppe til høyre. Link til prøverommet på utekos.no/fittingroom» | Lenken øverst går til prøverommet og heter «Prøverom». Studioet ligger fortsatt på /studio. | Til gjennomsyn |
+| 6.11 | «Hendene stikker ut gjennom plagget ved brystet» (skjermbilde kl. 20.39) | Hendene holdt kanten fra innsiden, og armene gikk gjennom stoffet. Nå holder de kanten utenfra, med albuene ut til siden. På vei mellom grepene går de heller ikke lenger inn i hverandre (`web/hand-hold.mjs`). | Til gjennomsyn |
+| 6.12 | «Et enkelt trykk istedenfor å dra gjør at animasjonen utføres automatisk … lurt å informere brukeren» | Merkelappen ved ringen sier «Dra ned / eller trykk», og teksten forklarer det ved første grep og når et skifte er ferdig. | Til gjennomsyn |
+| 6.13 | «Det norske flagget mangler» | Flagget ligger på høyre side etter `references/master/19-norsk-flagg/stotte-1.jpg` og mål L27 (5 cm over vannrett søm), og følger stoffet (`web/sleeve-badge.mjs`). Størrelsen (1,5 × 1,8 cm) og avstanden fra glidelåsen er beregnet fra bildet, ikke målt. | Til gjennomsyn |
 
 Merk: kilden til den publiserte forsiden (snorgrep og 3D-terreng) er ikke i repoet. Alle rettelsene i liste 6 er derfor gjort i `site/index.html` med `scripts/patch_guide_release.mjs`, som også legger inn `web/cord-release.mjs`, `web/hand-hold.mjs`, `web/next-choices.mjs` og `web/sleeve-badge.mjs`. Rettelsen må også inn i kilden på eiers Mac før siden bygges på nytt.
 
