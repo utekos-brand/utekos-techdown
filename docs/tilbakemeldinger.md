@@ -10,7 +10,7 @@ Tas ett punkt om gangen; prosjekteier ser over og godkjenner før neste.
 
 | Nr. | Punkt (prosjekteiers ord) | Tolkning og årsak | Status |
 | --- | --- | --- | --- |
-| 6.1 | «Stopper opp i situasjonen ved vedlagt bilde» (3/4 Snorløkke) | Ble løkken sluppet før 82 % av draget, sto den stille, selv om snoren så ferdig trukket ut og teksten sier «slipp». Nå fullføres grepet uansett hvor man slipper, også når nettleseren avbryter berøringen eller vinduet endrer størrelse. Runde 2, «Den blir stående og holde i snoren når den er dradd ut»: neste steg begynte i bilde 205, der hånden ennå holder. Nå slipper hånden snoren av seg selv (bilde 205–217) før guiden går videre, også motsatt vei (169–157). | Runde 2 til gjennomsyn |
+| 6.1 | «Stopper opp i situasjonen ved vedlagt bilde» (3/4 Snorløkke) | Ble løkken sluppet før 82 % av draget, sto den stille, selv om snoren så ferdig trukket ut og teksten sier «slipp». Nå fullføres grepet uansett hvor man slipper, også når nettleseren avbryter berøringen eller vinduet endrer størrelse. Runde 2, «Den blir stående og holde i snoren når den er dradd ut»: neste steg begynte i bilde 205, der hånden ennå holder. Nå slipper hånden snoren av seg selv (bilde 205–217) før guiden går videre, også motsatt vei (169–157). Runde 3, «Den bare slipper på en merkelig, slurvete måte»: i klippet krysset hendene hverandre, og snoren svingte som en stiv pinne gjennom stoffet. Nå bærer hånden løkken inn over bretten, fingrene åpner seg, snoren faller ned med tyngde, og hendene går til fronten uten å møtes mens kameraet trekker seg mykt ut (`web/cord-release.mjs`). | Runde 3 til gjennomsyn |
 | 6.2 | «Man får ikke dradd den helt ned, bare 3/4 … gjør den resten selv» (1/4 Glidelåshempe) | Ikke undersøkt ennå. | Åpen |
 | 6.3 | «Ingen piler eller fortsettelse» etter første modusskifte; flere alternativer videre | Ikke påbegynt. | Åpen |
 | 6.4 | «Jakke eller parkas må ikke være nøyaktig én lengde» | Trinnløs lengde. Ikke påbegynt. | Åpen |
@@ -19,7 +19,7 @@ Tas ett punkt om gangen; prosjekteier ser over og godkjenner før neste.
 | 6.7 | «Dukken har hakkete rygg» (skjermbilde kl. 12.14) | Sagtakker i kanten av dukkens kropp sett gjennom den åpne fronten. Trolig samme feil som 5.4 på eiers Mac. Ikke undersøkt. | Åpen, foreslått som neste steg |
 | 6.8 | «Enden på ermene er ødelagt» (skjermbilder kl. 12.13) | Taggete, åpen kant der ermet møter den svarte mansjetten. Trolig i slekt med 5.7. Ikke undersøkt. | Åpen, foreslått som neste steg |
 
-Merk: kilden til den publiserte forsiden (snorgrep og 3D-terreng) er ikke i repoet. 6.1 er derfor rettet i `site/index.html` med `scripts/patch_guide_release.mjs`. Rettelsen må også inn i kilden på eiers Mac før siden bygges på nytt.
+Merk: kilden til den publiserte forsiden (snorgrep og 3D-terreng) er ikke i repoet. 6.1 er derfor rettet i `site/index.html` med `scripts/patch_guide_release.mjs`, som også legger inn `web/cord-release.mjs`. Rettelsen må også inn i kilden på eiers Mac før siden bygges på nytt.
 
 ## 6. desember 2026, etter 3D-seksjonen på forsiden
 

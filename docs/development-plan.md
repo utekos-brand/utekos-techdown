@@ -411,6 +411,7 @@ Tidligere resultater fra 5.–8. november finnes i daterte reviewer og endringsl
 | Dato | Beslutning/endring | Grunnlag og evidens |
 | --- | --- | --- |
 | 22. desember 2026 | Claude · Snorsteget i modusguiden fullføres uansett hvor løkken slippes. | Stoppen gjenskapt i Chromium (sluppet ved 53 %, sto stille). Etter rettelsen: langform → parkas fullført med mus, bred skjerm, avbrutt berøring og endret vindusstørrelse. 88 nettester består. Ikke prøvd på fysisk telefon eller i Safari. |
+| 22. desember 2026 | Claude · Hånden legger snorløkken ned i bretten før den slipper (runde 3 av 6.1). | Bevegelsen sett gjennom bilde for bilde i Chromium på PC- og mobilformat. Hele ruten fullført med mus, bred skjerm, avbrutt berøring og endret vindu; avbrudd midt i bevegelsen (tilbake, lukk, klikk) gir riktig stilling. 88 nettester består. Ikke prøvd på fysisk telefon eller i Safari. |
 | 14. desember 2026 | Codex · Camping fra start i full bredde, zoom og rotasjon. | [Visuell kontroll og målt høyde](reviews/2026-12-14-karakterer/camping-360.md) i preview 306ba76. |
 | 14. desember 2026 | Codex · To gjenbrukbare karakterer, brystprofil og 3D-valg på campingkategorien. | [Preview, nettlesertester, kilder og separat byggavvik](reviews/2026-12-14-karakterer/README.md). |
 | 14. desember 2026 | Codex · «Kjøp TechDown» med valgt størrelse. | Preview 39dab68 og produksjon e833fa4 bekreftet READY. [Mobilvisning](reviews/2026-12-13-fittingroom/knapp-storre.png). Begge 3D-filene og R12 har uendret kontrollsum. |
