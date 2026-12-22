@@ -1,5 +1,7 @@
 # Offisiell utviklingsplan for Utekos TechDown™
 
+22. desember 2026 · Claude · Filmstudio · Godkjent av eier for publisering. Eier syntes klippene for modusendring i /studio var dårlige og ba om at de følger forsiden. Etter at de nye håndbevegelsene på forsiden ble godkjent og publisert, spiller studioet de samme: hendene holder i det de drar i, snorløkken legges rolig ned i bretten, og armmerket og flagget følger stoffet. `scripts/build_studio.mjs` leser steg, grep og hvilestillinger fra den publiserte forsiden (`scripts/published_motion.mjs`), og `web/mode-film.mjs` spiller dem med `web/hand-hold.mjs`, `web/cord-release.mjs` og `web/sleeve-badge.mjs`. Endres bevegelsene på forsiden, stopper studiobygget til de er sett over. To klipp er nye: jakke → parkas og slakk livet. Kontrollert: alle ni klippene er målt mot forsiden i Chromium; hendene følger samme bane, med opptil 2 cm forskjell der høyre hånd holder sidesnoren, fordi snoren ligger tettere på plagget i studioet. Nettestene består. Ikke prøvd i Safari.
+
 22. desember 2026 · Claude · Filmstudio · Til vurdering. Prosjekteier ba om et valg uten mannekeng. Menyen «Figur» har fått «Ingen mannekeng» (`?figure=none`). Bare figurens flater skjules i `web/studio/studio.js`. Skjelettet styrer fortsatt plagget, så alle klipp går som før. Kontrollert i Chromium med stillbilder fra ulike klipp og vinkler og i alle fem miljøene, og ved bytte tilbake til figur. I parkaslengde svever plagget over gulvet. R13, modellfiler og plaggfarger er uendret. Neste steg er eiers visuelle vurdering på forhåndsvisningen, deretter publisering.
 
 18. desember 2026 · Claude · Fittingroom · Publisert. Beina ble klippet under en lav kant: i Oppjustert og Lang står kanten ved ankelen, og leggene ble både skjult 10 cm over kanten og trukket sammen mot midten, så støvlene endte flatt og åpningen viste fôret. Når kanten står under knærne (`fitOpen` i `web/fittingroom/avatar.mjs`), vises leggene nå 28 cm inn i plagget uten å trekkes sammen, og skyggen under kanten er kortere. Ved jakke og hofte er oppførselen uendret. Kontrollert i prøverommet forfra og fra siden i Oppjustert, Parkas, Jakke og Lang, også med største bryst-, midje- og hoftemål. Testene består (88/88).
@@ -370,6 +372,8 @@ Av-/påkledning krever egen prøve med kropp, hender, tykk polstring og kollisjo
 
 ## Gjeldende status og neste handling
 
+- 22. desember · Claude · Modusguiden rettes ett punkt om gangen ([liste 6](tilbakemeldinger.md)). 6.1 (stopp ved snorløkken) ligger på preview til prosjekteiers gjennomsyn; neste punkt venter på godkjenning. Kilden til den publiserte forsiden må hentes fra eiers Mac før neste ombygging.
+
 - 14. desember · Codex · Kontroller 360°-miljøet på fysiske telefoner og vurder lastetid og utsnitt før eventuell produksjon.
 
 - 14. desember · Codex · Vurder figurene og campingmiljøet på preview. Ingen produksjonsendring i denne leveransen. Avklar separat lokal Blender-kilde med 336 988 trekanter før neste native produktbygg. Ikke endre grensen på 237 000 som del av figurarbeidet.
@@ -421,6 +425,8 @@ Tidligere resultater fra 5.–8. november finnes i daterte reviewer og endringsl
 
 | Dato | Beslutning/endring | Grunnlag og evidens |
 | --- | --- | --- |
+| 22. desember 2026 | Claude · Snorsteget i modusguiden fullføres uansett hvor løkken slippes. | Stoppen gjenskapt i Chromium (sluppet ved 53 %, sto stille). Etter rettelsen: langform → parkas fullført med mus, bred skjerm, avbrutt berøring og endret vindusstørrelse. 88 nettester består. Ikke prøvd på fysisk telefon eller i Safari. |
+| 22. desember 2026 | Claude · Hånden legger snorløkken ned i bretten før den slipper (runde 3 av 6.1). | Bevegelsen sett gjennom bilde for bilde i Chromium på PC- og mobilformat. Hele ruten fullført med mus, bred skjerm, avbrutt berøring og endret vindu; avbrudd midt i bevegelsen (tilbake, lukk, klikk) gir riktig stilling. 88 nettester består. Ikke prøvd på fysisk telefon eller i Safari. |
 | 14. desember 2026 | Codex · Camping fra start i full bredde, zoom og rotasjon. | [Visuell kontroll og målt høyde](reviews/2026-12-14-karakterer/camping-360.md) i preview 306ba76. |
 | 14. desember 2026 | Codex · To gjenbrukbare karakterer, brystprofil og 3D-valg på campingkategorien. | [Preview, nettlesertester, kilder og separat byggavvik](reviews/2026-12-14-karakterer/README.md). |
 | 14. desember 2026 | Codex · «Kjøp TechDown» med valgt størrelse. | Preview 39dab68 og produksjon e833fa4 bekreftet READY. [Mobilvisning](reviews/2026-12-13-fittingroom/knapp-storre.png). Begge 3D-filene og R12 har uendret kontrollsum. |
