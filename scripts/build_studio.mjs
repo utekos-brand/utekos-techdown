@@ -2,11 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
+import {verifiedMorphStorage} from './morph_storage_plugin.mjs';
+import {visitorSource} from './visitor_source.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const site=path.resolve(process.argv[2] || path.join(root,'site'));
-const file=fs.readFileSync(path.join(site,'index.html'),'utf8').match(/liten-[0-9a-f]+\.bin/)?.[0];
-if(!file || !fs.existsSync(path.join(site,file))) throw new Error('Bygg produktvisningen først.');
+const file=path.basename(visitorSource(site));
 const out=path.join(site,'studio');
 fs.mkdirSync(out,{recursive:true});
 for(const file of ['index.html','console.css']) fs.copyFileSync(path.join(root,'web/studio',file),path.join(out,file));
@@ -14,7 +15,7 @@ fs.mkdirSync(path.join(out,'filmer'),{recursive:true});
 fs.copyFileSync(path.join(root,'web/studio/filmer/index.html'),path.join(out,'filmer/index.html'));
 const assets=path.join(root,'assets/studio');
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
-for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr)$/.test(file))) {
+for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr|wav|glb)$/.test(file))) {
   fs.copyFileSync(path.join(assets,file),path.join(out,'assets',file));
 }
-await build({entryPoints:[path.join(root,'web/studio/studio.js')],bundle:true,minify:true,target:'es2022',outfile:path.join(out,'studio.js'),define:{MODEL_FILE:JSON.stringify(file)}});
+await build({entryPoints:[path.join(root,'web/studio/studio.js')],bundle:true,minify:true,target:'es2022',plugins:[verifiedMorphStorage()],outfile:path.join(out,'studio.js'),define:{MODEL_FILE:JSON.stringify(file)}});
