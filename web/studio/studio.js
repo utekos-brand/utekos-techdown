@@ -18,6 +18,7 @@ import {createDepthOfField, zoomFactor} from './lens.js';
 import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
 import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
+import {createModeFilm} from '../mode-film.mjs';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -76,19 +77,31 @@ async function setEnvironment(id) {
 }
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
-const frames={parka:[0,273],full:[273,0],raised:[400,520],lower:[520,400],hold:[0,0],turn:[0,0],zipper:[0,0]};
+const frames={hold:[0,0],turn:[0,0],zipper:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
-// Timed to the opening, inside lift, cord pull and closing of the real garment.
-// Hermite interpolation keeps the hands moving across the joins in both directions.
-const parkaBeats=[[0,0],[.055,0],[.235,61],[.52,157],[.75,217],[.955,273],[1,273]];
-function parkaFrame(p){
-  const slope=i=>(parkaBeats[i+1][1]-parkaBeats[i][1])/(parkaBeats[i+1][0]-parkaBeats[i][0]);
-  const tangent=i=>i===0 || i===parkaBeats.length-1 || !slope(i-1) || !slope(i)?0:2/(1/slope(i-1)+1/slope(i));
-  const i=parkaBeats.findIndex(([end],index)=>index>0 && p<=end)-1;
-  const [a,from]=parkaBeats[i], [b,to]=parkaBeats[i+1], t=(p-a)/(b-a);
-  return T.MathUtils.lerp(from,to,smooth(t))+(b-a)*t*(1-t)*((1-t)*tangent(i)-t*tangent(i+1));
+// Modusendringene spilles som på forsiden: stegene hentes derfra når studioet bygges (MODE_ROUTES settes av byggeskriptet).
+const modeShots={parka:'Langform → parkas',full:'Parkas → langform',jacket:'Parkas → jakke',unjacket:'Jakke → langform',
+  raised:'Oppjustert',lower:'Oppjustert → langform',waist:'Stram livet i langform'};
+let film, modeShot=null, plainDuration='6';
+const clipLength=()=>$('duration').value==='front'?film.length(modeShots[$('shot').value]):+$('duration').value;
+// Klippet kan være lengre enn bevegelsen (figuren står stille til slutt), men aldri så kort at bevegelsen må gå fortere.
+function syncDuration(){
+  const select=$('duration'), shot=$('shot').value, name=modeShots[shot];
+  if(!name && !isDetailShot()){
+    if(select.value==='front')select.value=plainDuration;
+  }
+  const own=[...select.options].find(o=>o.value==='front');
+  own.hidden=own.disabled=!name;
+  const length=name?film.length(name):0;
+  if(name)own.text='Hele bevegelsen · '+length.toLocaleString('nb-NO',{maximumFractionDigits:1})+' sekunder';
+  for(const option of select.options)if(option!==own && !option.hidden)option.disabled=+option.value<length;
+  if(name && (modeShot!==shot || select.selectedOptions[0]?.disabled)){
+    if(modeShot===null && select.value!=='front' && !select.selectedOptions[0]?.hidden)plainDuration=select.value;
+    if(modeShot!==null || select.selectedOptions[0]?.disabled || !query.has('duration'))select.value='front';
+  }
+  modeShot=name?shot:null;
 }
-let duration=+$('duration').value, ground, hemContact;
+let duration=+$('duration').value || 6, ground, hemContact;
 let spinAngle=0, spinTime=0, spinRate=0;
 function advanceSpin(now) {
   const elapsed=Math.max(0,now-spinTime);
@@ -131,6 +144,7 @@ function syncDetailControls(){
 }
 async function setScene() {
   syncDetailControls();
+  syncDuration();
   syncZoomPreset();
   $('blur-power').disabled=$('blur').value==='off' || isDetailShot();
   document.querySelector('output[for="blur-power"]').value=$('blur-power').value+' %';
@@ -141,9 +155,9 @@ async function setScene() {
     const label=option.text.split(' · ')[0]+' · '+size;
     if(option.text!==label)option.text=label;
   }
-  if(duration!==+$('duration').value){
-    endPlayback();time=time/duration*+$('duration').value;
-    duration=+$('duration').value;
+  if(duration!==clipLength()){
+    endPlayback();time=time/duration*clipLength();
+    duration=clipLength();
   }
   window.TOTAL=duration;$('time').max=duration;
   syncSpin();
@@ -177,12 +191,16 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   const angle=T.MathUtils.degToRad(+$('angle').value+rotation+(shot==='turn' && !$('spin').checked?48*(progress-.5):0));
   // Solve hand targets in the master's original coordinate system before placing it on set.
   mount.position.set(0,0,0);mount.rotation.y=0;mount.updateMatrixWorld(true);
+  film.clear();
   hood.reset();
-  if(frames[shot]){
+  let frame=0;
+  if(modeShots[shot]){
+    hood.clearCloth();
+    frame=film.set(modeShots[shot],time);
+  }else if(frames[shot]){
     hood.clearCloth();
     const [a,b]=frames[shot];
-    const frame=shot==='parka'?parkaFrame(p):shot==='full'?parkaFrame(1-p):T.MathUtils.lerp(a,b,progress);
-    timeline.seek(frame/24);
+    timeline.seek(T.MathUtils.lerp(a,b,progress)/24);
   }else hood.seek(shot,p*6);
   alignZippers();
   mount.updateMatrixWorld(true);
@@ -204,9 +222,8 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     return;
   }
   const framing=$('framing').value;
-  const phase=shot==='full'?1-p:p;
   const grip=followCord && (shot==='parka' || shot==='full')
-    ? smooth((phase-.38)/.15)*smooth((.86-phase)/.12) : 0;
+    ? smooth((frame-133)/24)*smooth((241-frame)/24) : 0;
   const aimY=(framing==='whole'?.99:framing==='upper'?1.63-ground:1.89-ground)+$('aim-height').valueAsNumber/100;
   const follow=framing==='whole'?1-T.MathUtils.smoothstep($('distance').valueAsNumber,35,70):1;
   const aimX=follow*mount.position.x, aimZ=follow*mount.position.z;
@@ -329,6 +346,7 @@ window.ready=(async()=>{
   contact=createFloor(0,bounds);contact.scale.set(.56,.48,1);scene.add(contact);
   finishGarment(model);
   hood=createHoodPerformance(model,timeline);
+  film=createModeFilm(model,timeline,MODE_ROUTES);
   alignZippers=installZipperClearance(model);
   macro=createZipperMacro(model,scene);
   callout=createZipperCallout(renderer);

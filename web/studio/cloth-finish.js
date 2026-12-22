@@ -51,6 +51,10 @@ function addCreases(material) {
       '#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {
           vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);
+          // Where the skin stretches between a lifted sleeve and the body, the shading normal turns away from the
+          // surface and catches the rim lights behind the garment. There the surface itself decides.
+          vec3 face=normalize(cross(dx,dy));
+          normal=normalize(mix(face,normal,smoothstep(.35,.8,dot(normal,face))));
           vec3 r1=cross(dy,normal),r2=cross(normal,dx);
           float det=dot(dx,r1);
           float here=clothCreases(vCloth);
