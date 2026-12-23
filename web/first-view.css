@@ -1,0 +1,8 @@
+/* Stillbilde av plagget med fremdrift, til 3D-visningen er klar («tar VELDIG lang tid å lase ferdig», 22. desember 2026) */
+#first-view{position:absolute;inset:0;z-index:2;overflow:hidden;background:#98b5c8;transition:opacity .35s ease-out;pointer-events:none}
+#first-view img{display:block;width:100%;height:100%;object-fit:cover}
+#first-view.done{opacity:0}
+#first-progress{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:min(260px,70%);padding:9px 14px 11px;border-radius:14px;background:rgba(6,9,16,.88);color:#fff;font-size:13px;line-height:1.3;text-align:center}
+#first-progress i{display:block;height:4px;margin-top:7px;border-radius:2px;background:linear-gradient(var(--ember),var(--ember)) no-repeat 0/var(--done,0%) 100%,rgba(255,255,255,.22)}
+@media (prefers-reduced-motion:reduce){#first-view{transition:none}}
+#stage:has(#first-view:not(.done)) .zoom{visibility:hidden}
