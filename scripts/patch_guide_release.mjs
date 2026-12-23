@@ -15,6 +15,7 @@ const holdSource = fs.readFileSync(new URL('../web/hand-hold.mjs', import.meta.u
 const handHold = minify(`var makeHandHold=(()=>{${holdSource};return createHandHold})();`);
 const badge = minify(`var makeSleeveBadge=(()=>{${fs.readFileSync(new URL('../web/sleeve-badge.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return createSleeveBadge})();`);
 const repair = minify(`var repairFigure=(()=>{${fs.readFileSync(new URL('../web/figure-repair.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return repairFigure})();`);
+const hemFloor = minify(`var hemFloor=(()=>{${fs.readFileSync(new URL('../web/hem-floor.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return {createHemFloor}})(),hemCords=[];`);
 const next = minify(`var nextChoices=(()=>{${fs.readFileSync(new URL('../web/next-choices.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return {addRoutes,createChoices}})();`);
 // Navnene fra den bygde guiden: b=steg, y=andel, T=animasjon, Oe=gripepunkter, t=kamera, r=kontroller, o=tegn, te=oppdater, N=plasser,
 // f=klippets stilling, g=ankere, M=ruter, MA=plasserer hempene, E=ferdig, ne=etikett.
@@ -244,6 +245,21 @@ function chase(){
 }
 `;
 const edits = [
+  // Kanten legger seg på gulvet og blir der når plagget trekkes ned til langform (web/hem-floor.mjs, samme rettelse i web/studio/floor-contact.js).
+  ['function _A(i,{inModelSpace:e=!1}={}){', () => `${hemFloor}function _A(i,{inModelSpace:e=!1}={}){`],
+  ['h?.userData.source_object==="Hem lining | open underside"&&s.push(l)', '["Hem lining | open underside","01 | continuous quilted body"].includes(h?.userData.source_object)&&s.push(l),h?.userData.source_object==="Bottom drawcord loop"&&hemCords.push(l)'],
+  ['let r={value:0};function o(){let l=1/0;for(let h of s)for(let u=0;u<h.geometry.attributes.position.count;u++)l=Math.min(l,h.getVertexPosition(u,n).applyMatrix4(h.matrixWorld).y);r.value=Math.max(0,t.min.y+.002-l)}o();',
+    'let{update:o,attach:r}=hemFloor.createHemFloor(s,hemCords,t.min.y,n);'],
+  ['l.uniforms.hemLift=r,l.vertexShader=`uniform float hemLift;\n`+l.vertexShader', 'l.vertexShader=l.vertexShader'],
+  [`      float aboveFloor=studioWorld.y-floorHeight;
+      float lifted=aboveFloor+hemLift*(1.-smoothstep(.28,.79,aboveFloor+hemLift));
+      transformed+=inverse(mat3(modelMatrix))*vec3(0.,max(.001,lifted)-aboveFloor,0.);
+      #include <project_vertex>\`)}`,
+    `      transformed+=inverse(mat3(modelMatrix))*hemMove(studioWorld,studioWorld.y-floorHeight);
+      #include <project_vertex>\`),r(l,this.name)}`],
+  // Snorens skygge følger den samme bevegelsen.
+  ['return c.onBeforeCompile=a,i.traverse(', 'let hardware=c.clone();return hardware.name="Zippers and hardware | shadow",hardware.onBeforeCompile=c.onBeforeCompile=a,i.traverse('],
+  ['l.customDepthMaterial=c)', 'l.customDepthMaterial=l.material.name.startsWith("Zippers and hardware")?hardware:c)'],
   // Slippes løkken etter at draget har begynt, går resten av seg selv (før: først fra 82 %).
   // Gjelder alle grep: et trykk uten drag spiller også grepet, så ingen blir stående fast («Stopper på "Dra ned"», runde 4).
   ['le=v.pull&&(!v.moved||y>=.82);', 'le=!v.moved||y>.05||v.goal>.05;'],
