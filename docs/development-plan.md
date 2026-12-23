@@ -414,6 +414,7 @@ Tidligere resultater fra 5.–8. november finnes i daterte reviewer og endringsl
 
 | Dato | Beslutning/endring | Grunnlag og evidens |
 | --- | --- | --- |
+| 23. desember 2026 | Claude · Plagget i /studio kan dreies ved å dra i bildet med mus eller finger, i alle miljøer. Bestilt av eier, til vurdering. | Prøvd i Chromium på PC-, mobil- og iPad-størrelse, også under avspilling og med 360° på. Loddrett sveip ruller siden. Detaljfilmen er låst som før. 101 nettester består. Ikke prøvd i Safari eller på fysisk telefon/iPad. Neste: eiers gjennomsyn før publisering. |
 | 22. desember 2026 | Claude · Snorsteget i modusguiden fullføres uansett hvor løkken slippes. | Stoppen gjenskapt i Chromium (sluppet ved 53 %, sto stille). Etter rettelsen: langform → parkas fullført med mus, bred skjerm, avbrutt berøring og endret vindusstørrelse. 88 nettester består. Ikke prøvd på fysisk telefon eller i Safari. |
 | 22. desember 2026 | Claude · Hånden legger snorløkken ned i bretten før den slipper (runde 3 av 6.1). | Bevegelsen sett gjennom bilde for bilde i Chromium på PC- og mobilformat. Hele ruten fullført med mus, bred skjerm, avbrutt berøring og endret vindu; avbrudd midt i bevegelsen (tilbake, lukk, klikk) gir riktig stilling. 88 nettester består. Ikke prøvd på fysisk telefon eller i Safari. |
 | 14. desember 2026 | Codex · Camping fra start i full bredde, zoom og rotasjon. | [Visuell kontroll og målt høyde](reviews/2026-12-14-karakterer/camping-360.md) i preview 306ba76. |
