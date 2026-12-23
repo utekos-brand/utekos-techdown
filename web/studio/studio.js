@@ -20,6 +20,7 @@ import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
 import {createModeFilm} from '../mode-film.mjs';
 import {createSleeveBadge} from '../sleeve-badge.mjs';
+import {repairFigure} from '../figure-repair.mjs';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -333,6 +334,8 @@ window.ready=(async()=>{
 
   const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const {scene:model,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,'');
+  // Ryggen på dukken og ermekantene, som på forsiden.
+  repairFigure(model);
   applyStudioClothFinish(model);
   mount.add(model);timeline=new ProductTimeline(model,animations);
   model.traverse(m=>{
