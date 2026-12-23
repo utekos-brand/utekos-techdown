@@ -14,6 +14,7 @@ import {createZipperCallout} from './zipper-callout.js';
 import {createClipVoice} from './clip-voice.js';
 import {createAudioBus} from './audio-bus.js';
 import {createAudioTracks} from './audio-tracks.js';
+import {attachDrag} from './drag.js';
 import {createDepthOfField, zoomFactor} from './lens.js';
 import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
 import {installZipperClearance} from '../zipper-clearance.mjs';
@@ -103,7 +104,7 @@ function syncDuration(){
   modeShot=name?shot:null;
 }
 let duration=+$('duration').value || 6, ground, hemContact;
-let spinAngle=0, spinTime=0, spinRate=0;
+let spinAngle=0, spinTime=0, spinRate=0, held=false;
 function advanceSpin(now) {
   const elapsed=Math.max(0,now-spinTime);
   if(spinTime)spinAngle=(spinAngle+elapsed*spinRate)%360;
@@ -111,7 +112,7 @@ function advanceSpin(now) {
 }
 function syncSpin(){
   advanceSpin(performance.now());
-  spinRate=$('spin').checked?360/(1000*+$('period').value):0;
+  spinRate=$('spin').checked && !held?360/(1000*+$('period').value):0;
   $('period-value').value=$('period').value+' s';
 }
 function schedule(){
@@ -145,6 +146,7 @@ function syncDetailControls(){
 }
 async function setScene() {
   syncDetailControls();
+  canvas.parentElement.toggleAttribute('data-turnable',!isDetailShot());
   syncDuration();
   syncZoomPreset();
   $('blur-power').disabled=$('blur').value==='off' || isDetailShot();
@@ -183,7 +185,7 @@ async function setScene() {
   }
 }
 function supportsRecording(){return typeof MediaRecorder!=='undefined' && typeof canvas.captureStream==='function';}
-function readyText(){return supportsRecording()?'Klar for opptak.':'Bruk skjermopptak i denne nettleseren.';}
+function readyText(){return (supportsRecording()?'Klar for opptak.':'Bruk skjermopptak i denne nettleseren.')+(isDetailShot()?'':' Dra i bildet for å dreie plagget.');}
 function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   time=T.MathUtils.clamp(t,0,duration);
   const p=time/duration, progress=smooth((p-.08)/.84);
@@ -360,6 +362,12 @@ window.ready=(async()=>{
   await setScene();window.renderAt=renderAt;
   $('settings').disabled=false;
   $('settings').oninput=setScene;
+  attachDrag(canvas.parentElement,$('angle'),{
+    enabled:()=>!$('settings').disabled && !isDetailShot(),
+    onTurn:()=>{raf||=requestAnimationFrame(tick);},
+    // Den kontinuerlige dreiingen venter mens man holder plagget.
+    onHold:active=>{held=active;syncSpin();schedule();},
+  });
   $('reset-light').onclick=()=>{lights.reset();renderAt(time,spinAngle);};
   $('shot').onchange=()=>{endPlayback();time=0;setScene();};
   $('time').oninput=e=>{endPlayback();renderAt(+e.target.value,spinAngle);};
