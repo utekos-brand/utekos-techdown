@@ -257,6 +257,9 @@ const edits = [
       #include <project_vertex>\`)}`,
     `      transformed+=inverse(mat3(modelMatrix))*hemMove(studioWorld,studioWorld.y-floorHeight);
       #include <project_vertex>\`),r(l,this.name)}`],
+  // Snorens skygge følger den samme bevegelsen.
+  ['return c.onBeforeCompile=a,i.traverse(', 'let hardware=c.clone();return hardware.name="Zippers and hardware | shadow",hardware.onBeforeCompile=c.onBeforeCompile=a,i.traverse('],
+  ['l.customDepthMaterial=c)', 'l.customDepthMaterial=l.material.name.startsWith("Zippers and hardware")?hardware:c)'],
   // Slippes løkken etter at draget har begynt, går resten av seg selv (før: først fra 82 %).
   // Gjelder alle grep: et trykk uten drag spiller også grepet, så ingen blir stående fast («Stopper på "Dra ned"», runde 4).
   ['le=v.pull&&(!v.moved||y>=.82);', 'le=!v.moved||y>.05||v.goal>.05;'],
