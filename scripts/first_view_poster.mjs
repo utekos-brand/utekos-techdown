@@ -1,13 +1,16 @@
 // Lager stillbildene som vises på forsiden mens 3D-visningen lastes, fra selve visningen.
 // Kjøres på nytt når startstillingen, plagget eller miljøet endres:
 //   node scripts/first_view_poster.mjs http://localhost:8000/ site
-// Krever Playwright med Chromium og Python med Pillow (python3).
+// Krever Playwright med Chromium og Pillow fra prosjektets .venv.
 import path from 'node:path';
 import os from 'node:os';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
 
+// Vertsverktøy bruker prosjektets .venv, der Pillow er installert.
+const venv = path.join(import.meta.dirname, '../.venv/bin/python');
+const python = fs.existsSync(venv) ? venv : 'python3';
 const [url, folder] = process.argv.slice(2);
 const {chromium} = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
@@ -20,7 +23,7 @@ await page.waitForTimeout(3000);
 const png = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'forside-')), 'forside.png');
 await page.screenshot({path: png});
 await browser.close();
-execFileSync('python3', ['-c', `
+execFileSync(python, ['-c', `
 from PIL import Image
 import sys
 a=Image.open(sys.argv[1]).convert('RGB');w,h=a.size
