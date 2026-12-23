@@ -95,16 +95,18 @@ const smooth = x => T.MathUtils.smoothstep(x,0,1);
 const modeShots={parka:'Langform → parkas',full:'Parkas → langform',jacket:'Parkas → jakke',unjacket:'Jakke → langform',tocoat:'Jakke → parkas',
   raised:'Oppjustert',lower:'Oppjustert → langform',waist:'Stram livet i langform',slack:'Slakk livet i langform'};
 let film, modeShot=null, plainDuration='6';
-const clipLength=()=>$('duration').value==='front'?film.length(modeShots[$('shot').value]):+$('duration').value;
+// Sammenhengende klipp har lengden til alle modusfilmene etter hverandre.
+const motionLength=shot=>shot==='sequence'?sequenceShots.reduce((sum,s)=>sum+film.length(modeShots[s]),0):modeShots[shot]?film.length(modeShots[shot]):0;
+const clipLength=()=>$('duration').value==='front'?motionLength($('shot').value):+$('duration').value;
 // Klippet kan være lengre enn bevegelsen (figuren står stille til slutt), men aldri så kort at bevegelsen må gå fortere.
 function syncDuration(){
-  const select=$('duration'), shot=$('shot').value, name=modeShots[shot];
+  const select=$('duration'), shot=$('shot').value, name=modeShots[shot] || (shot==='sequence'?'sequence':null);
   if(!name && !isDetailShot()){
     if(select.value==='front')select.value=plainDuration;
   }
   const own=[...select.options].find(o=>o.value==='front');
   own.hidden=own.disabled=!name;
-  const length=name?film.length(name):0;
+  const length=motionLength(shot);
   if(name)own.text='Hele bevegelsen · '+length.toLocaleString('nb-NO',{maximumFractionDigits:1})+' sekunder';
   for(const option of select.options)if(option!==own && !option.hidden)option.disabled=+option.value<length;
   if(name && (modeShot!==shot || select.selectedOptions[0]?.disabled)){
@@ -116,9 +118,10 @@ function syncDuration(){
 // Sammenhengende klipp (eiers steg 1–5) satt sammen av modusfilmene fra forsiden:
 // langform → parkas → jakke → parkas → langform → oppjustert. Hver del får plass etter sin egen lengde.
 const sequenceShots=['parka','jacket','tocoat','full','raised'];
-function sequenceAt(p){
-  const lengths=sequenceShots.map(s=>film.length(modeShots[s])), total=lengths.reduce((a,b)=>a+b,0);
-  let at=p*total;
+// Spilles i originalt tempo: er klippet lengre enn bevegelsen, står figuren stille til slutt.
+function sequenceAt(seconds){
+  const lengths=sequenceShots.map(s=>film.length(modeShots[s]));
+  let at=seconds;
   for(let i=0;i<lengths.length;i++){
     if(at<=lengths[i] || i===lengths.length-1)return {name:modeShots[sequenceShots[i]],seconds:Math.min(at,lengths[i])};
     at-=lengths[i];
@@ -223,7 +226,7 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     sofaPlace=sofa.seek(p,{seat,start:{x:0,z:0,yaw:T.MathUtils.degToRad(+$('angle').value)}});
   }else if(shot==='sequence'){
     sofa?.off();hood.clearCloth();
-    const {name,seconds}=sequenceAt(p);
+    const {name,seconds}=sequenceAt(time);
     frame=film.set(name,seconds);
   }else if(modeShots[shot]){
     sofa?.off();hood.clearCloth();
