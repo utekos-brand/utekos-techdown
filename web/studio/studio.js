@@ -9,12 +9,14 @@ import {createSetting} from './deck.js';
 import {installFloorContact} from './floor-contact.js';
 import {createFloor} from '../motions.mjs';
 import {createHoodPerformance} from './hood.js';
+import {createSofaPerformance} from './sofa.js';
 import {createZipperMacro} from './zipper-macro.js';
 import {createZipperCallout} from './zipper-callout.js';
 import {createClipVoice} from './clip-voice.js';
 import {createAudioBus} from './audio-bus.js';
 import {createAudioTracks} from './audio-tracks.js';
 import {createDepthOfField, zoomFactor} from './lens.js';
+import {attachDrag} from './drag.js';
 import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
 import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
@@ -75,25 +77,36 @@ async function setEnvironment(id) {
       throw error;
     }
   }
+  syncSeatShot();
+}
+// Sofaklippet krever et sete i miljøet (Julestuen får det ved neste baking).
+function syncSeatShot(){
+  const option=$('shot').querySelector('option[value="sofa"]');
+  if(!option) return;
+  option.disabled=!activeSet?.userData.seat;
+  option.title=option.disabled?'Krever et miljø med sete. Julestuen får sofaen ved neste baking.':'';
+  if(option.disabled && $('shot').value==='sofa') $('shot').value='hold';
 }
 const mount=new T.Group();scene.add(mount);
 const dimensions={wide:[1920,1080],tall:[1080,1920],square:[1080,1080]};
-const frames={hold:[0,0],turn:[0,0],zipper:[0,0]};
+const frames={sofa:[520,520],sequence:[0,520],hold:[0,0],turn:[0,0],zipper:[0,0]};
 const smooth = x => T.MathUtils.smoothstep(x,0,1);
 // Modusendringene spilles som på forsiden: stegene hentes derfra når studioet bygges (MODE_ROUTES settes av byggeskriptet).
 const modeShots={parka:'Langform → parkas',full:'Parkas → langform',jacket:'Parkas → jakke',unjacket:'Jakke → langform',tocoat:'Jakke → parkas',
   raised:'Oppjustert',lower:'Oppjustert → langform',waist:'Stram livet i langform',slack:'Slakk livet i langform'};
 let film, modeShot=null, plainDuration='6';
-const clipLength=()=>$('duration').value==='front'?film.length(modeShots[$('shot').value]):+$('duration').value;
+// Sammenhengende klipp har lengden til alle modusfilmene etter hverandre.
+const motionLength=shot=>shot==='sequence'?sequenceShots.reduce((sum,s)=>sum+film.length(modeShots[s]),0):modeShots[shot]?film.length(modeShots[shot]):0;
+const clipLength=()=>$('duration').value==='front'?motionLength($('shot').value):+$('duration').value;
 // Klippet kan være lengre enn bevegelsen (figuren står stille til slutt), men aldri så kort at bevegelsen må gå fortere.
 function syncDuration(){
-  const select=$('duration'), shot=$('shot').value, name=modeShots[shot];
+  const select=$('duration'), shot=$('shot').value, name=modeShots[shot] || (shot==='sequence'?'sequence':null);
   if(!name && !isDetailShot()){
     if(select.value==='front')select.value=plainDuration;
   }
   const own=[...select.options].find(o=>o.value==='front');
   own.hidden=own.disabled=!name;
-  const length=name?film.length(name):0;
+  const length=motionLength(shot);
   if(name)own.text='Hele bevegelsen · '+length.toLocaleString('nb-NO',{maximumFractionDigits:1})+' sekunder';
   for(const option of select.options)if(option!==own && !option.hidden)option.disabled=+option.value<length;
   if(name && (modeShot!==shot || select.selectedOptions[0]?.disabled)){
@@ -101,6 +114,18 @@ function syncDuration(){
     if(modeShot!==null || select.selectedOptions[0]?.disabled || !query.has('duration'))select.value='front';
   }
   modeShot=name?shot:null;
+}
+// Sammenhengende klipp (eiers steg 1–5) satt sammen av modusfilmene fra forsiden:
+// langform → parkas → jakke → parkas → langform → oppjustert. Hver del får plass etter sin egen lengde.
+const sequenceShots=['parka','jacket','tocoat','full','raised'];
+// Spilles i originalt tempo: er klippet lengre enn bevegelsen, står figuren stille til slutt.
+function sequenceAt(seconds){
+  const lengths=sequenceShots.map(s=>film.length(modeShots[s]));
+  let at=seconds;
+  for(let i=0;i<lengths.length;i++){
+    if(at<=lengths[i] || i===lengths.length-1)return {name:modeShots[sequenceShots[i]],seconds:Math.min(at,lengths[i])};
+    at-=lengths[i];
+  }
 }
 let duration=+$('duration').value || 6, ground, hemContact;
 let spinAngle=0, spinTime=0, spinRate=0;
@@ -117,7 +142,7 @@ function syncSpin(){
 function schedule(){
   if(!raf && (spinRate || start!==null))raf=requestAnimationFrame(tick);
 }
-let timeline,hood,contact,time=0,start=null,raf=0,recorder,downloadUrl;
+let timeline,hood,sofa,contact,time=0,start=null,raf=0,recorder,downloadUrl;
 let macro, callout, alignZippers, savedControls, playRequest=0;
 const bus=createAudioBus();
 const voice=createClipVoice('./assets/dual-v-zip-nb.wav',{bus});
@@ -193,22 +218,31 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   // Solve hand targets in the master's original coordinate system before placing it on set.
   mount.position.set(0,0,0);mount.rotation.y=0;mount.updateMatrixWorld(true);
   film.clear();
-  hood.reset();
-  let frame=0;
-  if(modeShots[shot]){
+  hood.reset();sofa?.reset();
+  let frame=0, sofaPlace=null;
+  const seat=shot==='sofa'?activeSet?.userData.seat:null;
+  if(seat){
     hood.clearCloth();
+    sofaPlace=sofa.seek(p,{seat,start:{x:0,z:0,yaw:T.MathUtils.degToRad(+$('angle').value)}});
+  }else if(shot==='sequence'){
+    sofa?.off();hood.clearCloth();
+    const {name,seconds}=sequenceAt(time);
+    frame=film.set(name,seconds);
+  }else if(modeShots[shot]){
+    sofa?.off();hood.clearCloth();
     frame=film.set(modeShots[shot],time);
   }else if(frames[shot]){
-    hood.clearCloth();
+    sofa?.off();hood.clearCloth();
     const [a,b]=frames[shot];
     timeline.seek(T.MathUtils.lerp(a,b,progress)/24);
-  }else hood.seek(shot,p*6);
+  }else{sofa?.off();hood.seek(shot,p*6);}
   alignZippers();
   mount.updateMatrixWorld(true);
   hemContact.update();
   mount.position.set(+$('place').value/100*camera.aspect,-ground,+$('depth').value/100);
-  contact.position.set(mount.position.x,.002,mount.position.z);
   mount.rotation.y=angle;
+  if(sofaPlace){mount.position.set(sofaPlace.x,-ground-sofaPlace.drop,sofaPlace.z);mount.rotation.y=sofaPlace.yaw;}
+  contact.position.set(mount.position.x,.002,mount.position.z);
   lights.setVisible(!detail);
   macro.setActive(detail);
   if(detail){
@@ -242,6 +276,18 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     const close=new T.Vector3(.46,.44,1).normalize().multiplyScalar(closeDistance).applyQuaternion(mount.quaternion);
     target.lerp(focus,grip);
     offset.lerp(close,grip);
+  }
+  if(sofaPlace && seat){
+    // Sofaklippet: kameraet følger figuren bort til sofaen og går så nærmere og litt høyere,
+    // slik at pakkene og Stapperen foran sofaen ikke skjuler figuren når den sitter.
+    const walk=smooth((p-.08)/.3), sit=smooth((p-.36)/.16);
+    target.x=T.MathUtils.lerp(target.x,mount.position.x,walk);
+    target.z=T.MathUtils.lerp(target.z,mount.position.z,walk);
+    target.y=T.MathUtils.lerp(target.y,.78,sit);
+    const near=Math.min(distance,(camera.aspect<1?4.4:3.7)*$('distance').valueAsNumber/100);
+    const turn=T.MathUtils.lerp(orbit,seat.yaw*.6,sit);
+    const len=T.MathUtils.lerp(distance,near,sit);
+    offset.set(len*Math.sin(turn),T.MathUtils.lerp(.07,.42,sit),len*Math.cos(turn));
   }
   camera.position.copy(target).add(offset);
   camera.lookAt(target);
@@ -351,6 +397,7 @@ window.ready=(async()=>{
   contact=createFloor(0,bounds);contact.scale.set(.56,.48,1);scene.add(contact);
   finishGarment(model);
   hood=createHoodPerformance(model,timeline);
+  sofa=createSofaPerformance(model,timeline,hood);
   const clearZippers=installZipperClearance(model), followSleeve=createSleeveBadge(model);
   film=createModeFilm(model,timeline,MODE_ROUTES,clearZippers);
   // Armmerket og flagget følger stoffet under seg, som på forsiden.
@@ -360,6 +407,7 @@ window.ready=(async()=>{
   await setScene();window.renderAt=renderAt;
   $('settings').disabled=false;
   $('settings').oninput=setScene;
+  attachDrag(canvas,$,{enabled:()=>!$('settings').disabled && !isDetailShot()});
   $('reset-light').onclick=()=>{lights.reset();renderAt(time,spinAngle);};
   $('shot').onchange=()=>{endPlayback();time=0;setScene();};
   $('time').oninput=e=>{endPlayback();renderAt(+e.target.value,spinAngle);};
