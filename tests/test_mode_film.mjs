@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {checkPlayable, flowOf, FLOW, publishedRoutes} from '../scripts/published_motion.mjs';
 import {addRoutes, NEXT} from '../web/next-choices.mjs';
 import {ease, filmAt, filmLength, filmParts, LEAD} from '../web/mode-film.mjs';
-import {CALM, RELEASE} from '../web/cord-release.mjs';
+import {CALM} from '../web/cord-release.mjs';
 
 const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const page=read('site/index.html'), routes=publishedRoutes(page), route=name=>routes.find(r=>r.name===name);
@@ -47,7 +47,16 @@ test('snorløkken legges ned og hentes opp med hånden, aldri med klippet mellom
   assert.deepEqual(kinds('Parkas → jakke'),['enter','zip','travel','fold','travel','zip','leave']);
   const ms=(name,kind)=>filmParts(route(name)).find(p=>p.kind===kind).ms;
   assert.equal(ms('Langform → parkas','putDown'),CALM.end*1000);
-  assert.equal(ms('Parkas → langform','pickUp'),RELEASE.end*720);
+  // Løkken hentes ut med den samme bevegelsen baklengs, litt raskere enn den legges ned.
+  assert.equal(ms('Parkas → langform','pickUp'),CALM.end*850);
+});
+test('løkken senkes ned i bretten før fingrene slipper, og hånden går først etterpå',()=>{
+  const {carry,lower,open,drop,lift,leave,end}=CALM;
+  assert.ok(carry[0]<lower[0] && lower[0]<carry[1] && carry[1]<lower[1]);
+  assert.ok(lower[1]<=open[0] && open[0]<drop && drop<open[1]);
+  assert.ok(drop<lift[0] && lift[0]<leave[0] && leave[1]===end);
+  // Senkingen tar over ett sekund: målt 27. desember 2026 falt enden 26 cm på sju bilder da hånden slapp ved kanten.
+  assert.ok(lower[1]-lower[0]>=1.2);
 });
 test('hvert tidspunkt i filmen har én plass, med ro først og sist',()=>{
   for (const r of routes) {

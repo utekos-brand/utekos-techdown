@@ -15,6 +15,7 @@ const holdSource = fs.readFileSync(new URL('../web/hand-hold.mjs', import.meta.u
 const handHold = minify(`var makeHandHold=(()=>{${holdSource};return createHandHold})();`);
 const badge = minify(`var makeSleeveBadge=(()=>{${fs.readFileSync(new URL('../web/sleeve-badge.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return createSleeveBadge})();`);
 const repair = minify(`var repairFigure=(()=>{${fs.readFileSync(new URL('../web/figure-repair.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return repairFigure})();`);
+const steady = minify(`var steadyArms=(()=>{${fs.readFileSync(new URL('../web/arm-steady.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return steadyArms})();`);
 const next = minify(`var nextChoices=(()=>{${fs.readFileSync(new URL('../web/next-choices.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return {addRoutes,createChoices}})();`);
 // Navnene fra den bygde guiden: b=steg, y=andel, T=animasjon, Oe=gripepunkter, t=kamera, r=kontroller, o=tegn, te=oppdater, N=plasser,
 // f=klippets stilling, g=ankere, M=ruter, MA=plasserer hempene, E=ferdig, ne=etikett.
@@ -33,7 +34,7 @@ const grips = {
   'Jakke → parkas':{rest:[345,273],at:[[339,327],[323,303],[297,281]]},
   'Slakk livet i langform':{rest:[392,346],at:[[378,358]]},
 };
-const flow = `var choices=null,hold=null,flow=null,rel,rels={},relAt=0;
+const flow = `var choices=null,hold=null,flow=null,rel,relAt=0;
 if(l&&i.duration>=520/24-1e-6){
   let was=i.time;
   hold=makeHandHold(e,i,g,()=>MA?.());
@@ -164,7 +165,7 @@ function advance(){
     run(900,k=>{pose(z.to+(rest-z.to)*ease(k,.12,1),{[z.part]:1-ease(k,0,.6)});between(flow.near,flow.far,ease(k))||o()},arrive);
     return!0;
   }
-  if(z.to===205&&X.from===217||X.from===205){let way=X.from===205?'in':'out';if(rels[way]===undefined){hold.clear();rels[way]=makeCordRelease(e,i,way==='out');V();hide()}rel=rels[way]}
+  if((z.to===205&&X.from===217||X.from===205)&&rel===undefined){hold.clear();rel=makeCordRelease(e,i);V();hide()}
   if(rel&&z.to===205&&X.from===217)putDown();
   else if(rel&&X.from===205)pickUp(z);
   else{
@@ -175,7 +176,7 @@ function advance(){
   }
   return!0;
 }
-// Hånden legger løkken rolig tilbake i bretten, slipper den der, og hendene går til hempene.
+// Hånden lar løkken gli gjennom fingrene, senker den ned i bretten og slipper den der. Så går hendene til hempene.
 function putDown(){
   hold.clear();f.clear();rel.start();relAt=205;
   let away=rel.leave[0]/rel.duration;
@@ -186,11 +187,11 @@ function putDown(){
     flow.far&&between(flow.near,flow.far,ease(k,away,1))||o();
   },arrive);
 }
-// Motsatt vei: hendene slipper det forrige, går ned til bretten og henter løkken ut.
+// Motsatt vei, samme bevegelse baklengs: hendene slipper det forrige, fingrene tar løkken ved låsen og glir ut langs den.
 function pickUp(z){
   let part=z.part,fold=z.to!==217,go=()=>{
     hold.clear();f.clear();rel.start();relAt=205;rel.set(rel.duration);
-    run(rel.duration*720,k=>{
+    run(rel.duration*850,k=>{
       hold.forget();rel.set((1-k)*rel.duration);
       if(!fold){MA?.();hold.set({zip:1-ease(k,0,.35)})}
       between(flow.near,flow.far,ease(k,0,.6))||o();
@@ -262,7 +263,9 @@ const edits = [
   ['MA=Vu(i.scene),', 'MA=(z=>{let X=Vu(i.scene);return()=>{X(),z()}})((repairFigure(i.scene),makeSleeveBadge(i.scene))),'],
   // «Ikke link til filmstudio oppe til høyre. Link til prøverommet på utekos.no/fittingroom» (22. desember, kl. 18.05).
   ['<a class="return-link" href="/studio/">Filmstudio →</a>', '<a class="return-link" href="https://utekos.no/fittingroom">Prøverom →</a>'],
-  ['function dA({timeline:i,model:e,', () => `${repair}${next}${badge}${release}${handHold}function dA({timeline:i,model:e,`],
+  // Armene glattes i klippet når modellen lastes, før tidslinjen lages (web/arm-steady.mjs).
+  ['ye=new Lr(i.scene,i.animations),', 'ye=new Lr(i.scene,steadyArms(i.animations)),'],
+  ['function dA({timeline:i,model:e,', () => `${repair}${next}${badge}${steady}${release}${handHold}function dA({timeline:i,model:e,`],
   ['function $(){if(cancelAnimationFrame(T)', () => `${flow}function $(){if(cancelAnimationFrame(T),endFlow()`],
   // Ved ferdig modusskifte vises hvilestillingen, ellers holder hendene i det som dras.
   ['function V(){let z=R();f.set(z.from+(z.to-z.from)*y,z.front&&z.front[0]+(z.front[1]-z.front[0])*y),',
