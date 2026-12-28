@@ -29,6 +29,26 @@ Bygget skriver også `public/fittingroom/studio/index.html` og `studio.js` i ute
 
 Hodeløs Chromium, 1440 × 900, 1024 × 768 og 390 × 844: de fire plaggvalgene, «Min figur», Dame og Herre, sammenligning av to størrelser, uten sidefeil. Ikke kontrollert: `scripts/fittingroom/verify.mjs` i utekos-v2 (krever lokal Next.js), Safari, fysisk mobil, Apple-versjonen, glidelås og omstilling i bevegelse.
 
+## Rommet i 3D
+
+`scripts/proverom/rom.py` bygger rommet i Blender og rendrer det i Cycles: vindusvegg i eik mot vinterfjorden med snøfjell og graner, pusset vegg, sementgulv, svevende eikebenk med ullpledd, og lav sol gjennom greiner som står utenfor bildet. Det erstatter det KI-genererte `fjord.jpg` (1024 × 1536), som ble mykt på store skjermer.
+
+Kameraet er regnet ut fra avtalen i `placeRoom()`: bakveggen møter gulvet 72,4 % ned i bildet, hjørnet står 19,2 % inn, og vinduslinjen går ned til 82,4 % i venstre kant. Skriptet måler linjene i den ferdige scenen og stopper hvis de bommer med mer enn 0,2 % av bildet. Derfor står `viewer.mjs` og `studio.css` urørt: bare bildefilen byttes.
+
+```sh
+blender -b --factory-startup -P scripts/proverom/rom.py -- <ut-mappe> --height 3072 --samples 256
+```
+
+Skriptet skriver `rom.jpg` og `rom.json` (målt avtale og innstillinger). `--check` måler bare avtalen uten å rendre. Grantreet hentes fra 3D-biblioteket (BlenderKit: bare i rendrede bilder, aldri som modellfil eller geometri i repoet). Uten biblioteket tegnes enkle kjegler.
+
+Bildet i forhåndsvisningen er 2048 × 3072, rendret lokalt (Metal) fordi poden ikke hadde ledig GPU. Skyggene på vegg og gulv kommer fra et gitter av greiner utenfor bildet, og utsikten er dempet for kameraet gjennom glasset, slik en fotograf eksponerer ute og inne hver for seg. Lyset inn i rommet er uendret av det.
+
+I utekos-v2 legges bildet inn slik, i tillegg til patchen over:
+
+```sh
+cp <ut-mappe>/fjord.jpg public/fittingroom/studio/fjord.jpg
+```
+
 ## Ikke gjort
 
-Rombildet er det samme KI-genererte bildet på 1024 × 1536. Det blir mykt på store skjermer. Neste steg er et rom bygget i 3D og rendret i høy oppløsning med samme gulvlinje og vinduslinje, så `placeRoom()` kan stå urørt.
+En master i 4096 × 6144 fra poden, og et eget, mindre bilde til mobil hvis filstørrelsen skal ned (`build.mjs` kjenner i dag bare ett filnavn).
