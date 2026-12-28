@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {ProductTimeline} from '../timeline.mjs';
+import {steadyArms} from '../arm-steady.mjs';
 import {createStudioLights} from './lights.js';
 import {winterPavilion} from './winter.js';
 import {createSetting} from './deck.js';
@@ -336,7 +337,8 @@ window.ready=(async()=>{
   const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const {scene:model,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,'');
   applyStudioClothFinish(model);
-  mount.add(model);timeline=new ProductTimeline(model,animations);
+  // Armene i klippet går i rykk mens nederkanten løftes; de glattes som på forsiden (web/arm-steady.mjs).
+  mount.add(model);timeline=new ProductTimeline(model,steadyArms(animations));
   model.traverse(m=>{
     if(!m.isMesh)return;
     m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;
