@@ -11,7 +11,8 @@ const character=name=>{
   const sum=createHash('sha256').update(readFileSync('assets/characters/'+name+'.glb')).digest('hex');
   return name.toLowerCase()+'-'+sum.slice(0,12)+'.glb';
 };
-const files=['parka-6a742ed807c2.glb',character('Eira'),character('Ask')];
+// Scenen bruker fortsatt Eira 01 (se assets/characters/README.md). Den fila ligger i utmappen.
+const files=['parka-6a742ed807c2.glb','eira-1e9493ed0fe9.glb',character('Ask')];
 for(const file of files)if(!existsSync(join(out,file)))throw Error('Mangler modell '+file);
 const offline=process.argv[3];
 const motion='liten-2195f1bf7dbf.bin';
@@ -27,7 +28,9 @@ const result=await build({
   ...source,outdir:out,format:offline?'iife':'esm',write:!offline,bundle:true,
   plugins:[verifiedMorphStorage()],minify:true,metafile:true,entryNames:'camp-[hash]',target:'es2022',
   define:{CAMP_MOTION:JSON.stringify(offline?embed(motionFile,'application/octet-stream'):motionFile),
-    CAMP_ASSETS:JSON.stringify(offline?files.map(file=>embed(file,'model/gltf-binary')):files),FIT_SIZES:JSON.stringify(sizes)}
+    CAMP_ASSETS:JSON.stringify(offline?files.map(file=>embed(file,'model/gltf-binary')):files),FIT_SIZES:JSON.stringify(sizes),
+    // Hytteterrassens bakte filer ligger hos studioet på samme nettsted. Den frittstående fila har dem ikke.
+    HYTTE_ASSETS:JSON.stringify(offline?'':'../studio/assets/hytte/')}
 });
 const template=readFileSync('web/fittingroom/camp.html','utf8');
 if(offline){

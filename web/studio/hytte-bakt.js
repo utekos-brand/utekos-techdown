@@ -3,7 +3,10 @@
 // viser grunnfarge × bakt lys. Studiolysene lyser bare figuren.
 import * as T from 'three';
 
-export const asset=file=>new URL('./assets/hytte/'+file,document.baseURI).href;
+// Studioet har filene ved siden av seg. Andre sider (prøverommet) peker hit med setAssetBase.
+let assetBase='./assets/hytte/';
+export const setAssetBase=value=>{assetBase=value;};
+export const asset=file=>new URL(assetBase+file,document.baseURI).href;
 
 // Ett felles «kameranivå» for alt bakt lys. Ute er bildet eksponert et halvt trinn lysere enn inne,
 // som i Blender-forhåndsvisningene. Nivået følger studioets eksponering, så lysoppsettet i studioet

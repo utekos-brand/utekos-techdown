@@ -4,6 +4,11 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {createSetting} from '../studio/deck.js';
+import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import {loadHytteterrasse} from '../studio/hytteterrasse.js';
+import {setAssetBase} from '../studio/hytte-bakt.js';
+import {createFilm} from '../studio/film.js';
+import {createDepthOfField} from '../studio/lens.js';
 import {sizeTable} from './fit.mjs';
 import {collar} from './grade.mjs';
 import {characters} from './body.mjs';
@@ -18,11 +23,57 @@ const el=id=>document.getElementById(id);
 const canvas=document.querySelector('canvas'),status=document.querySelector('#status');
 const controls=document.querySelector('#tools');
 const sizes=sizeTable(FIT_SIZES);
+// Hytteterrassen i skumringen er stedet. ?sted=leir viser campingplassen som før, og den brukes
+// også der de bakte filene ikke følger med (frittstående fil).
+const terrace=Boolean(HYTTE_ASSETS)&&new URLSearchParams(location.search).get('sted')!=='leir';
+if(terrace){
+  document.title='Hytteterrasse ved fjorden · Utekos';
+  status.textContent='Laster hytteterrassen …';
+  canvas.setAttribute('aria-label',canvas.getAttribute('aria-label').replace('Campingplass','Hytteterrasse'));
+  document.querySelector('nav button').textContent='Terrassen';
+  document.querySelector('aside').hidden=true;
+}
+// Lyset på figurene i skumringen, som studioets «Skumring · hytte»: varmt fra hytta forfra,
+// kjølig himmel bak og over. Nivået er lavt, så plagget står like mørkt som scenen rundt det.
+function duskLight(){
+  RectAreaLightUniformsLib.init();
+  const group=new T.Group(),rad=T.MathUtils.degToRad;
+  const place=(light,azimuth,elevation,radius,y)=>light.position.set(
+    radius*Math.sin(rad(azimuth))*Math.cos(rad(elevation)),y+radius*Math.sin(rad(elevation)),
+    radius*Math.cos(rad(azimuth))*Math.cos(rad(elevation)));
+  // Bredere kjegle enn i studioet: her står to figurer side om side.
+  const key=new T.SpotLight('#ffecd8',22,0,rad(44),1,2);
+  place(key,-46,30,3.4,1.02);key.target.position.set(0,1.02,0);
+  key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+  key.shadow.camera.near=.35;key.shadow.camera.far=12;key.shadow.normalBias=.008;key.shadow.bias=-.0001;
+  const graze=new T.SpotLight('#ffffff',4,0,rad(34),.74,2);
+  place(graze,-83,8,2.7,.99);graze.target.position.set(0,.99,0);
+  group.add(key,key.target,graze,graze.target);
+  for(const [width,height,azimuth,elevation,radius,y,colour,power] of [
+    [1.6,1.65,34,12,2.9,1.13,'#b4c6ea',4.4],[.3,2.4,-150,2,2.5,1.15,'#bccbe8',26],
+    [.3,2.4,150,2,2.5,1.15,'#bccbe8',22],[1.7,.3,180,48,2.3,1.62,'#bccbe8',4]]){
+    const panel=new T.RectAreaLight(colour,power,width,height);
+    place(panel,azimuth,elevation,radius,y);panel.lookAt(0,y,0);group.add(panel);
+  }
+  return group;
+}
+// De bakte flatene tar ikke imot skygger i sanntid. En myk kontaktskygge setter figuren på dekket.
+function contactShadow(){
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const g=c.getContext('2d'),fade=g.createRadialGradient(64,64,0,64,64,64);
+  fade.addColorStop(0,'rgba(8,7,9,.6)');fade.addColorStop(.5,'rgba(8,7,9,.27)');fade.addColorStop(1,'rgba(8,7,9,0)');
+  g.fillStyle=fade;g.fillRect(0,0,128,128);
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
+  const shadow=new T.Mesh(new T.CircleGeometry(1,48),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false}));
+  shadow.rotation.x=-Math.PI/2;shadow.scale.set(.52,.44,1);shadow.renderOrder=2;
+  return shadow;
+}
 async function start(){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-  renderer.toneMapping=T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=.84;
+  // Hytteterrassen er bakt for studioets bilde: AgX med samme eksponering som der.
+  renderer.toneMapping=terrace?T.AgXToneMapping:T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=terrace?.61:.84;
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFShadowMap;
   renderer.shadowMap.autoUpdate=false;
@@ -31,7 +82,6 @@ async function start(){
   scene.environment=pmrem.fromScene(room,.04).texture;
   scene.environmentIntensity=.58;
   room.dispose();pmrem.dispose();
-  scene.fog=new T.FogExp2('#c59483',.031);
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const sun=new T.DirectionalLight('#ffb569',4.2);
   sun.position.set(2.8,3.45,-8);
@@ -42,8 +92,25 @@ async function start(){
   const rim=new T.DirectionalLight('#ffdcbb',1.48);rim.position.set(-1,.55,2);
   const lantern=new T.PointLight('#ffad5a',2,2);lantern.position.set(1.12,.27,.35);
   const tentLight=new T.PointLight('#ff9942',19,5);tentLight.position.set(-4.55,1,-5.72);
-  scene.add(new T.HemisphereLight('#d5e3ff','#bfa680',1.05),sun,rim,lantern,tentLight,createSetting('camp',{waterfront:true}));
-  const [parka,eira,ask]=await Promise.all(CAMP_ASSETS.map(file=>loader.loadAsync('./'+file)));
+  let set=null,lens=null;
+  if(terrace){
+    setAssetBase(HYTTE_ASSETS);
+    scene.background=new T.Color('#7d8aa3');
+    scene.add(duskLight());
+  }else{
+    scene.fog=new T.FogExp2('#c59483',.031);
+    scene.add(new T.HemisphereLight('#d5e3ff','#bfa680',1.05),sun,rim,lantern,tentLight,createSetting('camp',{waterfront:true}));
+  }
+  const [parka,eira,ask,terraceSet]=await Promise.all([...CAMP_ASSETS.map(file=>loader.loadAsync('./'+file)),
+    terrace?loadHytteterrasse(renderer):null]);
+  if(terraceSet){
+    set=terraceSet;scene.add(set);
+    // Plagget speiler himmelen og terrassen, ikke et studiorom.
+    if(set.userData.environment)scene.environment=set.userData.environment;
+    scene.environmentIntensity=.12;
+    // Filmbildet (skygge i folder, glød, vignett og korn) der det er maskin til det.
+    if(matchMedia('(pointer:fine)').matches)lens=createFilm(createDepthOfField(renderer,scene,camera),renderer,scene,camera);
+  }
   const source=readSource(parka);
   function actor(gender,portrait,index,x,z,angle){
     const state={...characters[gender],gender,portrait:portrait.scene,shape:1,tone:'#bc8260'};
@@ -56,6 +123,7 @@ async function start(){
     shader.select(state,sizes[0],rig,{...fit,neck:rig.garment.position.y+collar},angle);
     rig.group.traverse(m=>{if(m.isMesh)m.castShadow=true});
     scene.add(rig.group);
+    if(set){const shadow=contactShadow();shadow.position.set(x,.004,z);scene.add(shadow);}
     return {state,rig,angle,shader,bounds:{...fit,neck:rig.garment.position.y+collar},motion:playback()};
   }
   const actors=[actor('woman',eira,1,-.39,.11,.42),actor('man',ask,2,.35,-.12,-.58)];
@@ -166,7 +234,9 @@ async function start(){
       }
       if(motion.playing)request();
     }
-    renderer.render(scene,camera);
+    set?.userData.setTime?.((time||0)/1000,null);
+    if(lens)lens.render({film:true,preset:'off',power:0,progress:0,focus:1});
+    else renderer.render(scene,camera);
     const a=selected;
     if(panel.hidden||error)pull.hide();
     else pull.place(camera,a.rig,a.shader,a.bounds,sizes[0],a.angle,a.motion,!!a.master,!!a.master);
@@ -176,6 +246,7 @@ async function start(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
     renderer.setSize(w,h,false);
+    lens?.setSize(canvas.width,canvas.height);
     camera.aspect=w/h;
     update();
   }
@@ -190,7 +261,7 @@ async function start(){
 function unavailable(error){
   console.error(error);
   document.body.classList.remove('ready');controls.hidden=true;status.hidden=false;
-  status.textContent='Kunne ikke vise campingplassen i 3D. Last siden på nytt eller åpne prøverommet.';
+  status.textContent='Kunne ikke vise '+(terrace?'hytteterrassen':'campingplassen')+' i 3D. Last siden på nytt eller åpne prøverommet.';
 }
 canvas.addEventListener('webglcontextlost',unavailable);
 start().catch(unavailable);
