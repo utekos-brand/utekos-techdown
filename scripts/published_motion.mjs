@@ -37,7 +37,7 @@ export function publishedRoutes(html, duration=520/24) {
 
 // Studioet spiller de samme bevegelsene med web/hand-hold.mjs, web/cord-release.mjs og overgangene i web/mode-film.mjs.
 // Er noe av dette endret på forsiden, stopper byggingen til web/mode-film.mjs er sett over og FLOW er satt på nytt.
-export const FLOW='27fcff0c0c9d97b1';
+export const FLOW='2b1323954052b20a';
 const moves=['pose(F,w,front)','ease(k,a=0,b=1)','enter(near,from,then)','advance()','putDown()','pickUp(z)','span()'];
 export function flowOf(html) {
   return crypto.createHash('sha256').update(moves.map(name=>{
