@@ -5,6 +5,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {ProductTimeline} from '../timeline.mjs';
 import {createStudioLights} from './lights.js';
 import {winterPavilion} from './winter.js';
+import {createStage} from './stage.js';
 import {createSetting} from './deck.js';
 import {installFloorContact} from './floor-contact.js';
 import {createFloor} from '../motions.mjs';
@@ -53,14 +54,14 @@ async function setEnvironment(id) {
   if(activeSet) activeSet.visible=false;
   activeSet=null;
   scene.environment=studioReflection;
-  scene.background=new T.Color({studio:'#000000',camp:'#98b5c8',lodge:'#322c24',winter:'#9eafbf',julestue:'#07110c'}[id]);
+  scene.background=new T.Color({studio:'#000000',stage:'#000000',camp:'#98b5c8',lodge:'#322c24',winter:'#9eafbf',julestue:'#07110c'}[id]);
   contact.visible=id!=='studio';
   const credit=$('credit');
   credit.hidden=!['winter','camp'].includes(id);
   credit.innerHTML=id==='winter'?'Skogfoto og terrassedekke fra <a href="https://polyhaven.com/a/snowy_forest_path_01">Poly Haven</a>.':id==='camp'?'Terreng © Kartverket via Mapzen · bearbeidet · <a href="https://creativecommons.org/licenses/by/4.0/deed.no">CC BY 4.0</a>.':'';
   if(id!=='studio'){
     if(!sets.has(id)){
-      const result=id==='winter'?winterPavilion(renderer):createSetting(id);
+      const result=id==='winter'?winterPavilion(renderer):id==='stage'?createStage():createSetting(id);
       sets.set(id,Promise.resolve(result).then(group=>{
         group.visible=false;scene.add(group);return group;
       }));
@@ -247,7 +248,7 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   camera.position.copy(target).add(offset);
   camera.lookAt(target);
   lights.update({environment:$('environment').value,progress:p,x:mount.position.x,z:mount.position.z});
-  activeSet?.userData.setTime?.(time);
+  activeSet?.userData.setTime?.(time,mount.position,camera);
   dof.render({preset:$('blur').value,power:$('blur-power').valueAsNumber/100,progress:p,focus:camera.position.distanceTo(target)});
   $('time').value=time;
 }

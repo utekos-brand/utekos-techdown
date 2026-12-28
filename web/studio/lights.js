@@ -68,7 +68,8 @@ export function createStudioLights(scene, renderer) {
     for(const {name,input} of knobs) input.value=String(values[name]);
   }
   function update({environment,progress,x,z}) {
-    const space = environment==='studio'?'studio':'location';
+    // Scenegulvet er samme svarte studio for lysriggen.
+    const space = environment==='studio' || environment==='stage'?'studio':'location';
     if (space !== lastSpace) {
       if(lastSpace) stored.set(lastSpace,{preset:lastPreset,levels:{...level}});
       const previous = stored.get(space);
