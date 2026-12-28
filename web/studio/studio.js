@@ -16,6 +16,7 @@ import {createClipVoice} from './clip-voice.js';
 import {createAudioBus} from './audio-bus.js';
 import {createAudioTracks} from './audio-tracks.js';
 import {createDepthOfField, zoomFactor} from './lens.js';
+import {createFilm} from './film.js';
 import {applyClothCreases, applyStudioClothFinish} from './cloth-finish.js';
 import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
@@ -30,6 +31,7 @@ for (const id of ['environment','look','shot','format','framing','figure','durat
 }
 $('spin').checked=query.get('spin')==='1';
 $('uhd').checked=query.get('uhd')==='1';
+$('film').checked=query.get('film')!=='0';
 for(const id of ['period','angle','orbit','distance','place','depth','aim-height','blur-power']){
   if(query.has(id) && Number.isFinite(Number(query.get(id)))) $(id).value=query.get(id);
 }
@@ -124,7 +126,7 @@ let macro, callout, alignZippers, savedControls, playRequest=0;
 const bus=createAudioBus();
 const voice=createClipVoice('./assets/dual-v-zip-nb.wav',{bus});
 const tracks=createAudioTracks({bus,onStatus:text=>{status.textContent=text;}});
-const dof=createDepthOfField(renderer,scene,camera);
+const dof=createFilm(createDepthOfField(renderer,scene,camera),renderer,scene,camera);
 function syncZoomPreset(){
   const preset=$('zoom-preset'), match=[...preset.options].find(o=>!o.disabled && o.value===$('distance').value);
   preset.value=match?match.value:'custom';
@@ -219,7 +221,7 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     renderer.toneMappingExposure=.42;
     const {tip}=macro.update(camera,p,camera.aspect,$('power').valueAsNumber/100);
     document.querySelector('output[for="power"]').value=$('power').value+' %';
-    renderer.render(scene,camera);
+    dof.render({film:$('film').checked});
     callout.draw(camera,tip,p);
     $('time').value=time;
     return;
@@ -249,7 +251,7 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   camera.lookAt(target);
   lights.update({environment:$('environment').value,progress:p,x:mount.position.x,z:mount.position.z});
   activeSet?.userData.setTime?.(time,mount.position,camera);
-  dof.render({preset:$('blur').value,power:$('blur-power').valueAsNumber/100,progress:p,focus:camera.position.distanceTo(target)});
+  dof.render({film:$('film').checked,preset:$('blur').value,power:$('blur-power').valueAsNumber/100,progress:p,focus:camera.position.distanceTo(target)});
   $('time').value=time;
 }
 const mannequinMaterials=new Map(), mannequinMeshes=[];
