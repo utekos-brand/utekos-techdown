@@ -1,10 +1,9 @@
 import * as T from 'three';
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
-import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
-import {blurSettings} from './lens.js';
+import {blurSettings, createBokeh} from './lens.js';
 
 // Filmbildet legges oppå det ferdige studiobildet: skygge i folder og mot gulv, glød rundt
 // lyskilder, vignett og korn. Fargen på plagget er låst, så ingenting her flytter kulør eller
@@ -104,7 +103,7 @@ export function createFilm(lens, renderer, scene, camera) {
       const linear = {type: T.HalfFloatType};
       chain.lensed = {
         beauty: scene3d(linear), flat: target(linear), blurred: target(linear),
-        bokeh: new BokehPass(scene, camera, {focus: 4, aperture: .01, maxblur: .01}), output: new OutputPass(),
+        bokeh: createBokeh(scene, camera), output: new OutputPass(),
       };
     } else if (chain.flat.width === width && chain.flat.height === height) return;
     resize();

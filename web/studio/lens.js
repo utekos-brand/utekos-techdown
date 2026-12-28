@@ -42,6 +42,52 @@ export function blurSettings(preset, power, progress, focus) {
   };
 }
 
+// three's BokehShader averages every tap in the blur disc, whatever lies there. A sharp figure in
+// front of a blurred background is then smeared outwards, which shows as a light rim around the
+// garment on a dark set. Here a tap only counts when its own blur disc reaches the pixel, so sharp
+// parts stay inside their outline. Same taps, uniforms and blur size as three's shader.
+const bokehFragment = `#include <common>
+varying vec2 vUv;
+uniform sampler2D tColor, tDepth;
+uniform float maxblur, aperture, nearClip, farClip, focus, aspect;
+#include <packing>
+const vec2 TAPS[40] = vec2[40](vec2(0,0.4),vec2(0.15,0.37),vec2(0.29,0.29),vec2(-0.37,0.15),vec2(0.4,0),vec2(0.37,-0.15),vec2(0.29,-0.29),vec2(-0.15,-0.37),vec2(0,-0.4),vec2(-0.15,0.37),vec2(-0.29,0.29),vec2(0.37,0.15),vec2(-0.4,0),vec2(-0.37,-0.15),vec2(-0.29,-0.29),vec2(0.15,-0.37),vec2(0.135,0.333),vec2(-0.333,0.135),vec2(0.333,-0.135),vec2(-0.135,-0.333),vec2(-0.135,0.333),vec2(0.333,0.135),vec2(-0.333,-0.135),vec2(0.135,-0.333),vec2(0.203,0.203),vec2(0.28,0),vec2(0.203,-0.203),vec2(0,-0.28),vec2(-0.203,0.203),vec2(-0.28,0),vec2(-0.203,-0.203),vec2(0,0.28),vec2(0.116,0.116),vec2(0.16,0),vec2(0.116,-0.116),vec2(0,-0.16),vec2(-0.116,0.116),vec2(-0.16,0),vec2(-0.116,-0.116),vec2(0,0.16));
+float blurAt(vec2 uv) {
+  #if DEPTH_PACKING == 1
+  float depth = unpackRGBAToDepth(texture2D(tDepth, uv));
+  #else
+  float depth = texture2D(tDepth, uv).x;
+  #endif
+  #if PERSPECTIVE_CAMERA == 1
+  float viewZ = perspectiveDepthToViewZ(depth, nearClip, farClip);
+  #else
+  float viewZ = orthographicDepthToViewZ(depth, nearClip, farClip);
+  #endif
+  return clamp((focus + viewZ) * aperture, -maxblur, maxblur);
+}
+void main() {
+  vec2 aspectcorrect = vec2(1., aspect);
+  float blur = blurAt(vUv), radius = abs(blur);
+  vec4 sum = texture2D(tColor, vUv);
+  float total = 1.;
+  for (int i = 0; i < 40; i++) {
+    vec2 uv = vUv + TAPS[i] * aspectcorrect * blur;
+    // The tap's own disc (.4 of its blur, as for this pixel) against its distance to this pixel.
+    float reach = .4 * abs(blurAt(uv)), away = length(TAPS[i]) * radius;
+    float weight = smoothstep(.5 * away, away, reach + 1e-6);
+    sum += texture2D(tColor, uv) * weight;
+    total += weight;
+  }
+  gl_FragColor = vec4(sum.rgb / total, 1.);
+}`;
+
+export function createBokeh(scene, camera) {
+  const pass = new BokehPass(scene, camera, {focus: 4, aperture: .01, maxblur: .01});
+  pass.materialBokeh.fragmentShader = bokehFragment;
+  pass.materialBokeh.needsUpdate = true;
+  return pass;
+}
+
 // The sharp frame is rendered at SUPERSAMPLE times the output size, tone mapped, then reduced to the
 // canvas with a light unsharp mask: thin zips, seams and quilting stay crisp without stair steps.
 export const SUPERSAMPLE = 2;
@@ -89,7 +135,7 @@ export function createDepthOfField(renderer, scene, camera) {
     const target = new T.WebGLRenderTarget(width, height, {type: T.HalfFloatType, samples: 4});
     composer = new EffectComposer(renderer, target);
     composer.addPass(new RenderPass(scene, camera));
-    bokeh = new BokehPass(scene, camera, {focus: 4, aperture: .01, maxblur: .01});
+    bokeh = createBokeh(scene, camera);
     composer.addPass(bokeh);
     composer.addPass(new OutputPass());
     composer.setSize(width, height);
