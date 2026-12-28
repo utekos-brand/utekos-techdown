@@ -1,5 +1,5 @@
 import {createHandHold} from './hand-hold.mjs';
-import {createCordRelease, CALM, RELEASE} from './cord-release.mjs';
+import {createCordRelease, CALM} from './cord-release.mjs';
 import {gripAnchors} from './grip-pose.mjs';
 
 // Modusendringene som sammenhengende film, lik forsiden når man trykker og lar grepene gå av seg selv. Stegene og grepene (routes)
@@ -19,9 +19,9 @@ export function filmParts({rest,steps}) {
     if (!next) parts.push({kind:'leave',ms:900,step,rest:rest[1]});
     else if (step.to===205 && next.from===217) parts.push({kind:'putDown',ms:CALM.end*1000,step,next});
     else if (next.from===205) {
-      // Fra jakke går plagget først mykt til parkaslengde med åpen front.
+      // Fra jakke slipper hendene nederkanten og går rett til snoren; da er veien ut til fronten ikke med.
       if (step.to!==217) parts.push({kind:'unfold',ms:900,step,next});
-      parts.push({kind:'pickUp',ms:RELEASE.end*720,step,next});
+      parts.push({kind:'pickUp',ms:(step.to!==217?CALM.lift[1]:CALM.end)*850,step,next});
     } else {
       const ms=Math.min(1000,Math.max(550,Math.abs(next.from-step.to)*55)), travel=step.part==='fold' || next.part==='fold';
       parts.push({kind:travel?'travel':'glide',ms:travel?ms*1.25:ms,step,next});
@@ -47,7 +47,8 @@ export function createModeFilm(model,timeline,routes,align=()=>{}) {
   const hold=createHandHold(model,timeline,gripAnchors(model),align);
   timeline.seek(time);
   if (!hold) throw new Error('Modellen mangler hendene som utfører modusendringene.');
-  const releases={}, arms=new Map();
+  const arms=new Map();
+  let made=null;
   let loose=null; // snoren som er løs i bildet som vises
   function clear() {
     if (loose) {hold.forget();timeline.seek(205/FPS);loose.stop(205);loose=null;}
@@ -61,23 +62,22 @@ export function createModeFilm(model,timeline,routes,align=()=>{}) {
     align();hold.set(weights);
     return frame;
   }
-  function release(calm) {
-    const key=calm?'out':'in';
-    if (!releases[key]) {
+  function release() {
+    if (!made) {
       let top=model;while (top.parent) top=top.parent;
-      const before=new Set(top.children), made=createCordRelease(model,timeline,calm);
+      const before=new Set(top.children);
+      made=createCordRelease(model,timeline);
       if (!made) throw new Error('Modellen mangler snorløkken.');
       // Den løse snoren lages i verdensrommet. I studioet flyttes og snus figuren, og da skal snoren være med.
       for (const cord of top.children.filter(n=>!before.has(n))) {cord.castShadow=cord.receiveShadow=true;(model.parent ?? model).add(cord);}
       made.start();timeline.seek(205/FPS);made.stop(205);
-      releases[key]=made;
     }
-    return releases[key];
+    return made;
   }
-  function showCord(calm,seconds) {
+  function showCord(seconds,direct) {
     clear();
-    const cord=release(calm);
-    timeline.seek(205/FPS);cord.resume();loose=cord;cord.set(seconds);
+    const cord=release();
+    timeline.seek(205/FPS);cord.resume();loose=cord;cord.set(seconds,direct);
     return cord;
   }
   const draw={
@@ -92,23 +92,24 @@ export function createModeFilm(model,timeline,routes,align=()=>{}) {
       arms.get(part)(ease(k));
       return frame;
     },
-    // Hånden legger løkken rolig ned i bretten, slipper den der og går til hempen.
+    // Hånden lar løkken gli gjennom fingrene, senker den ned i bretten, slipper den der og går til hempen.
     putDown(part,k) {
-      const cord=showCord(true,k*CALM.end), away=cord.leave[0]/cord.duration;
+      const cord=showCord(k*CALM.end), away=cord.leave[0]/cord.duration;
       if (k>away) {align();hold.set({zip:ease(k,away+.05,1)});}
       return 205+12*ease(k,away,1);
     },
     unfold({step},k) {
       clear();
-      const cord=release(false);
-      loose=cord;cord.blend(step.to,ease(k,.2,1));
-      align();hold.set({[step.part]:1-ease(k,0,.6)});
-      return step.to+(217-step.to)*ease(k,.2,1);
+      const cord=release();
+      loose=cord;cord.blend(step.to,ease(k),()=>{align();hold.set({[step.part]:1});hold.forget();});
+      align();
+      return step.to+(217-step.to)*ease(k);
     },
-    // Motsatt vei: hendene går ned til bretten og henter løkken ut.
+    // Motsatt vei, samme bevegelse baklengs: fingrene tar løkken ved låsen og glir ut langs den.
     pickUp({step},k) {
-      showCord(false,(1-k)*RELEASE.end);
-      if (step.to===217) {align();hold.set({zip:1-ease(k,0,.35)});}
+      const direct=step.to!==217;
+      showCord((1-k)*(direct?CALM.lift[1]:CALM.end),direct);
+      if (!direct) {align();hold.set({zip:1-ease(k,0,.35)});}
       return 217-12*ease(k);
     }
   };
