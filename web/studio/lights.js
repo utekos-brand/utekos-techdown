@@ -1,4 +1,4 @@
-import {Group, MathUtils, RectAreaLight, SpotLight, Vector3} from 'three';
+import {Color, Group, MathUtils, RectAreaLight, SpotLight, Vector3} from 'three';
 import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
 
 // Percentages refer to the same calibrated lamp in every setup.
@@ -10,6 +10,8 @@ const presets = {
   soft:      {key:82, fill:54, left:50, right:48, top:46, graze:0, bounce:57},
   daylight:  {key:72, fill:72, left:34, right:31, top:34, graze:8, bounce:59},
   sunset:    {key:92, fill:45, left:40, right:54, top:24, graze:14, bounce:46},
+  // Hytteterrassen i skumringen: lavt nivå, så plagget står like mørkt som scenen rundt det.
+  dusk:      {key:37, fill:26, left:44, right:38, top:20, graze:5, bounce:32},
 };
 
 function positionFromAngles(light, angle, elevation, radius, centerY) {
@@ -62,19 +64,20 @@ export function createStudioLights(scene, renderer) {
     return {name,input,output:document.querySelector('output[for="'+input.id+'"]')};
   });
   const level = {};
+  const warmFill = new Color(0xffd2a6);
   const stored = new Map();
   let lastSpace, lastPreset;
   function applyLevels(values) {
     for(const {name,input} of knobs) input.value=String(values[name]);
   }
-  function update({environment,progress,x,z}) {
-    // Scenegulvet er samme svarte studio for lysriggen.
-    const space = environment==='studio' || environment==='stage'?'studio':'location';
+  function update({environment,progress,x,z,indoors=0}) {
+    // Scenegulvet er samme svarte studio for lysriggen. Hytteterrassen har sitt eget kveldslys.
+    const space = environment==='studio' || environment==='stage'?'studio':environment==='hytteterrasse'?'dusk':'location';
     if (space !== lastSpace) {
       if(lastSpace) stored.set(lastSpace,{preset:lastPreset,levels:{...level}});
       const previous = stored.get(space);
       const useLinkPreset = !lastSpace && new URLSearchParams(location.search).has('look');
-      const preset = previous?.preset || (useLinkPreset?select.value:space==='studio'?'editorial':'soft');
+      const preset = previous?.preset || (useLinkPreset?select.value:space==='studio'?'editorial':space==='dusk'?'dusk':'soft');
       select.value = preset;
       applyLevels(previous?.levels || presets[preset]);
     } else if (select.value !== lastPreset) {
@@ -98,8 +101,12 @@ export function createStudioLights(scene, renderer) {
     group.position.set(x,0,z);
     positionFromAngles(key,angle,tilt,3.2,center.y);
     const daylight=lastPreset==='daylight';
-    key.color.setHex(sun?0xffbc87:daylight?0xbfe7ff:0xffffff);
-    fill.color.setHex(sun?0xb6cfff:daylight?0x93cfe6:0xffffff);
+    const dusk=lastPreset==='dusk';
+    // Kveldslys: varmt skjær fra hytta forfra, kjølig himmel bak og over. Inne er også fyllet varmt.
+    key.color.setHex(sun?0xffbc87:daylight?0xbfe7ff:dusk?0xffdcb8:0xffffff);
+    if(dusk) fill.color.setHex(0xb4c6ea).lerp(warmFill,indoors);
+    else fill.color.setHex(sun?0xb6cfff:daylight?0x93cfe6:0xffffff);
+    for(const rim of [left,right,top]) rim.color.setHex(dusk?0xbccbe8:0xffffff);
     key.intensity=90*level.key*scale*fade;
     fill.intensity=26*level.fill*scale;
     left.intensity=80*level.left*scale;

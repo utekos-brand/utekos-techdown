@@ -308,8 +308,9 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
   }
   camera.position.copy(target).add(offset);
   camera.lookAt(target);
-  lights.update({environment:$('environment').value,progress:p,x:mount.position.x+stride.x,z:mount.position.z+stride.z});
+  // Settet først: det vet om figuren står ute eller inne, og lyset følger det.
   activeSet?.userData.setTime?.(time,{x:mount.position.x+stride.x,z:mount.position.z+stride.z,walking},camera);
+  lights.update({environment:$('environment').value,progress:p,x:mount.position.x+stride.x,z:mount.position.z+stride.z,indoors:activeSet?.userData.indoors ?? 0});
   dof.render({film:$('film').checked,preset:$('blur').value,power:$('blur-power').valueAsNumber/100,progress:p,focus:camera.position.distanceTo(target)});
   $('time').value=time;
 }

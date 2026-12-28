@@ -244,6 +244,7 @@ export function hytteterrasse(renderer){
     // Kameraet eksponerer for der figuren står: et halvt trinn lysere ute enn inne.
     const indoors=T.MathUtils.smoothstep(e,.35,.8);
     setLevel(T.MathUtils.lerp(OUTSIDE,INSIDE_LEVEL,indoors));
+    group.userData.indoors=indoors;
     glassGain.value=1-.8*indoors;
     spill.intensity=26*(1-.6*e);eave.intensity=9*(1-e);
     skyLight.intensity=1.35*(1-.6*e);dusk.intensity=.55*(1-.95*e);
