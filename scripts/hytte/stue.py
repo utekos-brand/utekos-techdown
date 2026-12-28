@@ -74,7 +74,8 @@ def materials():
     M.rug = rug_material('Ullteppe')
     M.steel = L.plain('Svart stål', '#161616', rough=.5)
     M.cast = L.stone('Støpejern', '#1b1b1b', vein='#262626', rough=.6, scale=30., veins=.0, speck=.4, bump=.3)
-    M.brick = L.stone('Ildfast', '#b9a388', vein='#8d7a66', rough=.9, scale=8., veins=.1, speck=.3, bump=.3)
+    # Sotet ildfast stein: lys stein ble bakt som en lys ferskenfarget flate bak flammene.
+    M.brick = L.stone('Ildfast', '#3b3028', vein='#1e1814', rough=.9, scale=8., veins=.1, speck=.3, bump=.3)
     M.slate = L.stone('Skifer', '#2b2d2f', vein='#4a4d50', rough=.55, scale=5., veins=.12, speck=.25, bump=.25)
     M.brass = L.plain('Messing', '#a47f3c', rough=.35)
     M.ceramic = L.stone('Steingods', '#d6cfc0', vein='#b9b0a0', rough=.4, scale=40., veins=.0, speck=.35, bump=.1)
