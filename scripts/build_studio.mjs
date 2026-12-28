@@ -21,4 +21,5 @@ fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr)$/.test(file))) {
   fs.copyFileSync(path.join(assets,file),path.join(out,'assets',file));
 }
+fs.copyFileSync(path.join(root,'assets/characters/Atelier.glb'),path.join(out,'assets/atelier.glb'));
 await build({entryPoints:[path.join(root,'web/studio/studio.js')],bundle:true,minify:true,target:'es2022',outfile:path.join(out,'studio.js'),define:{MODEL_FILE:JSON.stringify(file),MODE_ROUTES:JSON.stringify(routes)}});

@@ -20,6 +20,7 @@ import {installZipperClearance} from '../zipper-clearance.mjs';
 import {finishGarment} from '../garment-trim.mjs';
 import {createModeFilm} from '../mode-film.mjs';
 import {createSleeveBadge} from '../sleeve-badge.mjs';
+import {createAtelier} from '../atelier-figure.mjs';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -252,12 +253,16 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
 }
 const mannequinMaterials=new Map(), mannequinMeshes=[];
 const graphite=new T.Color('#535358');
-let lastFinish;
+let lastFinish, atelier;
 function setFigure() {
-  const selected=$('figure').value;
+  let selected=$('figure').value;
+  const sculpted=['atelier','stone'].includes(selected);
+  // Uten Atelier-figuren vises den enkle figuren, så klippene alltid kan spilles.
+  if(sculpted && !atelier)selected='graphite';
   if(selected===lastFinish)return;
+  atelier?.show(sculpted?selected:null);
   // Only the drawn figure goes away. The rig keeps driving the garment.
-  for(const mesh of mannequinMeshes)mesh.visible=selected!=='none';
+  for(const mesh of mannequinMeshes)mesh.visible=selected!=='none' && !(sculpted && atelier);
   for(const [mat,rest] of mannequinMaterials){
     mat.color.copy(selected==='original'?rest.color:graphite);
     mat.roughness=selected==='original'?rest.roughness:.85;
@@ -328,6 +333,7 @@ async function record(){
 }
 window.TOTAL=duration;
 window.ready=(async()=>{
+  const sculpture=new GLTFLoader().loadAsync('./assets/atelier.glb').catch(()=>null);
   const response=await fetch('../'+MODEL_FILE);
   if(!response.ok) throw new Error('Modellen svarte med HTTP '+response.status);
 
@@ -357,6 +363,8 @@ window.ready=(async()=>{
   alignZippers=()=>{clearZippers();followSleeve();};
   macro=createZipperMacro(model,scene);
   callout=createZipperCallout(renderer);
+  const figure=await sculpture;
+  atelier=figure && createAtelier(model,figure.scene);
   await setScene();window.renderAt=renderAt;
   $('settings').disabled=false;
   $('settings').oninput=setScene;

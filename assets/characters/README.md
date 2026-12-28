@@ -51,3 +51,16 @@ node scripts/fittingroom_portrait.mjs "<figurarkiv>/eira-5eee5cfbff71.glb"
 ```
 
 Ask er ikke bygget på nytt.
+
+## Atelier · 28. desember 2026
+
+`Atelier.glb` er mannekengen til filmstudioet: figuren fra den publiserte TechDown-modellen med skulpturert hode, ullundertøy med høy hals og støvler. Kropp, hender, skjelett og vekter er masterens egne, så figuren følger alle bevegelsene som før. Hodet er Eiras hode uten hår og bryn, og støvlene er Eiras `shoes03`, begge fra CC0-pakken over. Filen har tre flater som studioet farger selv: `Atelier | hud`, `Atelier | ull` og `Atelier | støvel`. Den har ingen teksturer og ingen UV.
+
+Nettleseren binder figuren til masterens skjelett etter beinnavn (`web/atelier-figure.mjs`). Masteren, riggen og plagget endres ikke, og den opprinnelige figuren kan fortsatt velges i studioet. `tests/test_atelier_figure.mjs` kontrollerer at bindestillingen og hendene er uendret.
+
+Bygg på nytt med Node og Blender 5.2:
+
+```sh
+node scripts/figur/extract_figure.mjs site/liten-<hash>.bin /tmp/figur-kilde.glb
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python scripts/figur/build_atelier.py -- /tmp/figur-kilde.glb assets/characters/Eira.glb assets/characters/Atelier.glb
+```
