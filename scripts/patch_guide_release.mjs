@@ -188,11 +188,12 @@ function putDown(){
   },arrive);
 }
 // Motsatt vei, samme bevegelse baklengs: hendene slipper det forrige, fingrene tar løkken ved låsen og glir ut langs den.
+// Fra jakke (fold) går hendene rett fra nederkanten til snoren, uten veien ut til fronten.
 function pickUp(z){
-  let part=z.part,fold=z.to!==217,go=()=>{
-    hold.clear();f.clear();rel.start();relAt=205;rel.set(rel.duration);
-    run(rel.duration*850,k=>{
-      hold.forget();rel.set((1-k)*rel.duration);
+  let part=z.part,fold=z.to!==217,T=fold?rel.reach:rel.duration,go=()=>{
+    hold.clear();f.clear();rel.start();relAt=205;rel.set(T,fold);
+    run(T*850,k=>{
+      hold.forget();rel.set((1-k)*T,fold);
       if(!fold){MA?.();hold.set({zip:1-ease(k,0,.35)})}
       between(flow.near,flow.far,ease(k,0,.6))||o();
     },arrive);
@@ -200,7 +201,7 @@ function pickUp(z){
   turn();
   if(!fold){go();return}
   relAt=205;
-  run(900,k=>{hold.forget();rel.blend(z.to,ease(k,.2,1));MA?.();hold.set({[part]:1-ease(k,0,.6)});o()},go);
+  run(900,k=>{hold.forget();rel.blend(z.to,ease(k),()=>{MA?.();hold.set({[part]:1});hold.forget()});MA?.();o()},go);
 }
 `;
 // Hvor langt gripepunktet flytter seg på skjermen gjennom steget. Stillheten før og etter bevegelsen går av seg selv.

@@ -49,6 +49,9 @@ test('snorløkken legges ned og hentes opp med hånden, aldri med klippet mellom
   assert.equal(ms('Langform → parkas','putDown'),CALM.end*1000);
   // Løkken hentes ut med den samme bevegelsen baklengs, litt raskere enn den legges ned.
   assert.equal(ms('Parkas → langform','pickUp'),CALM.end*850);
+  // Fra jakke går hendene rett fra nederkanten til snoren (prosjekteier 28. desember 2026), uten veien ut til fronten.
+  assert.equal(ms('Jakke → langform','pickUp'),CALM.lift[1]*850);
+  assert.ok(CALM.lift[1]<CALM.leave[1] && CALM.rise>0 && CALM.rise<1);
 });
 test('løkken senkes ned i bretten før fingrene slipper, og hånden går først etterpå',()=>{
   const {carry,lower,open,drop,lift,leave,end}=CALM;

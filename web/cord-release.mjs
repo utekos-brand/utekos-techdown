@@ -5,8 +5,11 @@
 // falt 25 cm. Nå lar hånden løkken gli gjennom fingrene mens den går tilbake mot låsen, så løkken henger fra fingrene. Den
 // senkes ned i bretten, foran linningen, og henger alt på plass når fingrene åpner seg. Først da går hendene til fronten.
 // Den samme bevegelsen spilles baklengs når løkken hentes ut: fingrene tar løkken ved låsen og glir ut langs den til enden.
+// Fra jakke kommer hendene rett fra nederkanten (prosjekteier 28. desember 2026: «en merkelig bevegelse med armene rundt 5 sek,
+// like etter å ha sluppet ned»). Før gikk de 27 cm ut til hver side og inn igjen. Nå går venstre hånd rett til låsen og høyre
+// rett inn over bretten (direct), en tredel opp til der den ellers løftes (rise), og derfra ned etter løkken.
 // Ingen import: klassene hentes fra modellen, så modulen også kan legges inn i den bygde siden.
-export const CALM = {carry:[.15,1.75], lower:[1.6,2.9], open:[2.9,3.35], drop:3.1, lift:[3.25,3.9], leave:[3.6,5], end:5};
+export const CALM = {carry:[.15,1.75], lower:[1.6,2.9], open:[2.9,3.35], drop:3.1, lift:[3.25,3.9], leave:[3.6,5], end:5, rise:.35};
 export function createCordRelease(model,timeline,from=205,to=217) {
   const T0=CALM;
   const nodes=[], bone={};
@@ -98,8 +101,8 @@ export function createCordRelease(model,timeline,from=205,to=217) {
   // Over bretten peker fingrene ned og litt inn mot kroppen, med håndleddet over åpningen, og albuen løftes fram.
   // Da går verken underarmen eller mansjetten gjennom jakkekanten eller bretten.
   const into=new Vec(.3,-.85,-.4).normalize(), still=new Quat(), grip=new Vec(), reachOut=new Vec(), scale=new Vec();
-  const carryTo=t=>{ // høyre arm til tidspunktet t: inn over bretten, ned i åpningen og ut igjen
-    const k=smooth(t,T0.carry), down=smooth(t,T0.lower), up=smooth(t,T0.lift), aim=k*(1-up);
+  const carryTo=(t,rise=1)=>{ // høyre arm til tidspunktet t: inn over bretten, ned i åpningen og ut igjen
+    const k=smooth(t,T0.carry), down=smooth(t,T0.lower), up=rise*smooth(t,T0.lift), aim=k*(1-up);
     for (const i of rightArm) nodes[i].quaternion.slerpQuaternions(A[i].q,N[i].q,k);
     bone.upperarm_r.parent.updateMatrixWorld(true);
     reachOut.copy(held).multiply(bone.hand_r.getWorldScale(scale)).applyQuaternion(wq(bone.hand_r));
@@ -108,6 +111,11 @@ export function createCordRelease(model,timeline,from=205,to=217) {
   };
   write(A);model.updateMatrixWorld(true);carryTo(T0.lift[1]);const lifted=snapshot();
   const outR=apart('r',lifted,new Vec(-.27,1.32,.25)), outL=apart('l',A,new Vec(.27,1.32,.25));
+  write(A);model.updateMatrixWorld(true);
+  // Rett fra nederkanten: venstre hånd ved låsen og høyre over bretten, mens løkken henger i ro nede i bretten.
+  const loopAt=nodes.indexOf(loop);
+  pose(T0.lift[1],true);const near=snapshot();near[loopAt].w=B[loopAt].w;
+  write(near);const loopNear=loopPoints(), nearZ=wp(bone.hand_r).z;
   write(A);model.updateMatrixWorld(true);
   // Egen snor uten skjelett mens den er løs.
   const Mesh=Object.getPrototypeOf(loop.constructor), geometry=loop.geometry.clone();
@@ -165,10 +173,10 @@ export function createCordRelease(model,timeline,from=205,to=217) {
     if (part<=0 || part>=1) return lerp(seen.points,x,V);
     return x-k<part?V.copy(seen.points[k]).lerp(seen.pin,(x-k)/part):V.copy(seen.pin).lerp(seen.points[k+1],(x-k-part)/(1-part));
   };
-  function pose(t) {
-    const go=smooth(t,T0.leave);
-    const open=smooth(t,T0.open), close=smooth(t,[T0.leave[0]+.35,T0.leave[1]]);
-    const left=smooth(t,[T0.leave[0]+.12,T0.leave[1]]);
+  function pose(t,direct) { // direct: hendene går ikke ut til fronten, de kommer rett fra nederkanten
+    const go=direct?0:smooth(t,T0.leave);
+    const open=smooth(t,T0.open), close=direct?0:smooth(t,[T0.leave[0]+.35,T0.leave[1]]);
+    const left=direct?0:smooth(t,[T0.leave[0]+.12,T0.leave[1]]);
     for (const i of moving) {
       const n=nodes[i],a=A[i],b=B[i];
       if (rightArm.has(i)) continue;
@@ -179,7 +187,7 @@ export function createCordRelease(model,timeline,from=205,to=217) {
       }
     }
     // Resten av veien til hempen tar hand-hold.mjs.
-    model.updateMatrixWorld(true);carryTo(t);
+    model.updateMatrixWorld(true);carryTo(t,direct?T0.rise:1);
     if (go) for (const i of rightArm) nodes[i].quaternion.slerp(outR[i].q,go);
     for (const i of rightFingers) nodes[i].quaternion.slerp(O[i].q,(/^(index|thumb)/.test(nodes[i].name)?.45:.12)*open*(1-close));
     const ease=smooth(t,[T0.leave[0],T0.leave[0]+.35]);
@@ -187,33 +195,39 @@ export function createCordRelease(model,timeline,from=205,to=217) {
     model.updateMatrixWorld(true);
   }
   return {
-    duration:T0.end, leave:T0.leave,
+    duration:T0.end, leave:T0.leave, reach:T0.lift[1],
     // Snorens vei er den samme hver gang, så den regnes ut én gang og brukes begge veier.
     start() {timeline.seek(from/24);write(A);loop.visible=false;cord.visible=true;},
     // Etter at guiden har byttet steg midt i bevegelsen: snoren er fortsatt løs.
     resume() {loop.visible=false;cord.visible=true;},
-    set(t) {
+    set(t,direct) {
       // Lagres første gang, så bevegelsen også kan spilles baklengs (hånden henter løkken ut).
       while (recorded+step<=Math.min(t,T0.drop)+1e-9) {recorded+=step;pose(recorded);history.push(hang(recorded));}
-      pose(t);
+      pose(t,direct);
       const seen=history[Math.min(history.length,Math.round(Math.min(t,T0.drop)/step))-1] ?? first;
       // Løkken henger alt nede i bretten når fingrene åpner seg, og legger seg det siste stykket til ro.
       const settle=smooth(t,[T0.drop-.1,T0.drop+.6]), fade=1-smooth(t,[0,.6]), position=geometry.attributes.position;
       offsets.forEach((offset,i)=>{
         along2(seen,along[i]).addScaledVector(lerp(bow,along[i]*(count-1),bend),fade);tangent(seen.points,along[i],T);
-        V.add(v.copy(offset).applyQuaternion(q.setFromUnitVectors(tangents[i],T))).lerp(loopB[i],settle);
+        V.add(v.copy(offset).applyQuaternion(q.setFromUnitVectors(tangents[i],T))).lerp((direct?loopNear:loopB)[i],settle);
         position.setXYZ(i,V.x,V.y,V.z);
       });
       position.needsUpdate=true;geometry.computeVertexNormals();
     },
-    // Mykt fra en annen stilling med samme plagg (bilde 303) til stillingen bevegelsen ender i: plagget som i bilde 217
-    // og armene ute foran hoftene. Derfra hentes løkken ut uten at armene flytter seg i ett sprang.
-    blend(frame,k) {
-      if (blendFrom?.frame!==frame) {timeline.seek(frame/24);blendFrom={frame,pose:snapshot()};}
-      nodes.forEach((n,i)=>{const a=blendFrom.pose[i],b=B[i],turn=rightArm.has(i)?outR[i].q:leftArm.has(i)?outL[i].q:b.q;
-        n.position.lerpVectors(a.p,b.p,k);n.quaternion.slerpQuaternions(a.q,turn,k);
+    // Mykt fra bildet der hendene slipper nederkanten (303) til at venstre hånd holder låsen og høyre står over bretten.
+    // grip stiller hendene der de holder kanten, så armene går rett derfra. Derfra hentes løkken ut med set(t,true) fra reach.
+    blend(frame,k,grip) {
+      if (blendFrom?.frame!==frame) {
+        timeline.seek(frame/24);grip?.();model.updateMatrixWorld(true);blendFrom={frame,pose:snapshot(),z:wp(bone.hand_r).z};
+      }
+      nodes.forEach((n,i)=>{const a=blendFrom.pose[i],b=near[i];
+        n.position.lerpVectors(a.p,b.p,k);n.quaternion.slerpQuaternions(a.q,b.q,k);
         a.w?.forEach((w,j)=>{n.morphTargetInfluences[j]=w+(b.w[j]-w)*k;});});
       model.updateMatrixWorld(true);
+      // Høyre hånd står nede i bretten når den slipper kanten. Den løftes rett opp og kommer først fram når den er over
+      // kanten på bretten; ellers går håndbaken ut gjennom stoffet på veien.
+      const wrist=wp(bone.hand_r);wrist.z=blendFrom.z+(nearZ-blendFrom.z)*smooth(k,[.55,1]);
+      solve('r',wrist,still);model.updateMatrixWorld(true);
     },
     // Stillingen i klippet på nytt; tidslinjen skriver bare det som er endret siden sist.
     stop(frame=from) {write(frame===to?B:A);loop.visible=true;cord.visible=false;model.updateMatrixWorld(true);}

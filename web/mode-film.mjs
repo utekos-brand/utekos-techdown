@@ -19,9 +19,9 @@ export function filmParts({rest,steps}) {
     if (!next) parts.push({kind:'leave',ms:900,step,rest:rest[1]});
     else if (step.to===205 && next.from===217) parts.push({kind:'putDown',ms:CALM.end*1000,step,next});
     else if (next.from===205) {
-      // Fra jakke går plagget først mykt til parkaslengde med åpen front.
+      // Fra jakke slipper hendene nederkanten og går rett til snoren; da er veien ut til fronten ikke med.
       if (step.to!==217) parts.push({kind:'unfold',ms:900,step,next});
-      parts.push({kind:'pickUp',ms:CALM.end*850,step,next});
+      parts.push({kind:'pickUp',ms:(step.to!==217?CALM.lift[1]:CALM.end)*850,step,next});
     } else {
       const ms=Math.min(1000,Math.max(550,Math.abs(next.from-step.to)*55)), travel=step.part==='fold' || next.part==='fold';
       parts.push({kind:travel?'travel':'glide',ms:travel?ms*1.25:ms,step,next});
@@ -74,10 +74,10 @@ export function createModeFilm(model,timeline,routes,align=()=>{}) {
     }
     return made;
   }
-  function showCord(seconds) {
+  function showCord(seconds,direct) {
     clear();
     const cord=release();
-    timeline.seek(205/FPS);cord.resume();loose=cord;cord.set(seconds);
+    timeline.seek(205/FPS);cord.resume();loose=cord;cord.set(seconds,direct);
     return cord;
   }
   const draw={
@@ -101,14 +101,15 @@ export function createModeFilm(model,timeline,routes,align=()=>{}) {
     unfold({step},k) {
       clear();
       const cord=release();
-      loose=cord;cord.blend(step.to,ease(k,.2,1));
-      align();hold.set({[step.part]:1-ease(k,0,.6)});
-      return step.to+(217-step.to)*ease(k,.2,1);
+      loose=cord;cord.blend(step.to,ease(k),()=>{align();hold.set({[step.part]:1});hold.forget();});
+      align();
+      return step.to+(217-step.to)*ease(k);
     },
     // Motsatt vei, samme bevegelse baklengs: fingrene tar løkken ved låsen og glir ut langs den.
     pickUp({step},k) {
-      showCord((1-k)*CALM.end);
-      if (step.to===217) {align();hold.set({zip:1-ease(k,0,.35)});}
+      const direct=step.to!==217;
+      showCord((1-k)*(direct?CALM.lift[1]:CALM.end),direct);
+      if (!direct) {align();hold.set({zip:1-ease(k,0,.35)});}
       return 217-12*ease(k);
     }
   };
