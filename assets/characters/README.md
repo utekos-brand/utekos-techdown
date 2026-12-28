@@ -58,6 +58,8 @@ Ask er ikke bygget på nytt.
 
 Nettleseren binder figuren til masterens skjelett etter beinnavn (`web/atelier-figure.mjs`). Masteren, riggen og plagget endres ikke, og den opprinnelige figuren kan fortsatt velges i studioet. `tests/test_atelier_figure.mjs` kontrollerer at bindestillingen og hendene er uendret.
 
+Forsiden bruker samme fil (`site/studio/assets/atelier.glb`) i den lyse overflaten. Kilden til forsiden ligger ikke i repoet, så koblingen legges inn i den bygde siden med `node scripts/patch_atelier_front.mjs`. Skriptet kan kjøres flere ganger, og må kjøres på nytt når `web/atelier-figure.mjs` endres eller forsiden bygges på nytt. Der figurens punkter er masterens egne, arver de vektene fra figuren slik forsiden har rettet den (`web/figure-repair.mjs`), så hendene følger mansjettene. Kan filen ikke lastes, vises den opprinnelige figuren. `tests/test_atelier_front.mjs` kontrollerer bindingen og koblingen.
+
 Bygg på nytt med Node og Blender 5.2:
 
 ```sh

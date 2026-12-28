@@ -30,6 +30,8 @@ SEGMENTS = 64
 SHAFT_FROM, SHAFT_FULL = 0.11, 0.16   # støvelskaftet legges inntil leggen mellom disse høydene over sålen (donormål)
 SHAFT_GAP = 0.0035      # skaftets tykkelse utenpå leggen
 LEG_INSIDE = 0.02       # leggen slutter så langt nede i skaftet
+LEG_BELOW = 0.9         # under denne høyden er alt i kroppen bein (skrittet ligger høyere)
+RIM_BAND = 0.06         # skaftets øvre kant ligger innenfor dette båndet under støvelens topp
 
 
 def bounds(points):
@@ -270,7 +272,7 @@ def main():
     boots = parts["Boots"]
     weld(boots)
     boot_points = [v.co.copy() for v in boots.data.vertices]
-    made, tops = [], []
+    made, tops, rims = [], [], []
     for side, sign in (("l", 1), ("r", -1)):
         foot = [p for p, name in zip(original.points, region) if name in (f"foot_{side}", f"ball_{side}")]
         leg = [p for p, name in zip(original.points, region) if name in (f"foot_{side}", f"calf_{side}")]
@@ -305,6 +307,8 @@ def main():
             out = Vector((location.x - centre.x, location.y - centre.y, 0)).normalized()
             v.co = v.co.lerp(Vector((location.x, location.y, v.co.z)) + out * SHAFT_GAP, amount)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        top = max(v.co.z for v in bm.verts)
+        rims.append(min(v.co.z for e in bm.edges if e.is_boundary for v in e.verts if v.co.z > top - RIM_BAND))
         mesh = bpy.data.meshes.new(f"støvel_{side}")
         bm.to_mesh(mesh)
         bm.free()
@@ -316,12 +320,16 @@ def main():
         tops.append(max(v.co.z for v in mesh.vertices))
         report[f"boot_{side}"] = {"scale": round(grow, 4), "turn_deg": round(math.degrees(turn), 2), "top": round(tops[-1], 4)}
     bpy.data.objects.remove(boots)
-    # Leggen slutter nede i skaftet, så den åpne enden aldri vises.
-    leg_end = min(tops) - LEG_INSIDE
+    # Leggen slutter nede i skaftet, så den åpne enden aldri vises. Skaftet er høyere bak enn foran, så leggen måles
+    # fra det laveste punktet på kanten og skjæres rett av der; å slette hele ringer lot den slutte over kanten.
+    leg_end = min(rims) - LEG_INSIDE
     bm = bmesh.new()
     bm.from_mesh(body.data)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < leg_end and abs(v.co.x) > 0.03], context="VERTS")
+    legs = [f for f in bm.faces if all(v.co.z < LEG_BELOW for v in f.verts)]
+    geom = legs + list({e for f in legs for e in f.edges}) + list({v for f in legs for v in f.verts})
+    bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0, 0, leg_end), plane_no=(0, 0, 1), clear_inner=True)
     bm.to_mesh(body.data)
+    report["leg_end"] = round(leg_end, 4)
     bm.free()
     body.data.update()
 

@@ -364,7 +364,8 @@ window.ready=(async()=>{
   macro=createZipperMacro(model,scene);
   callout=createZipperCallout(renderer);
   const figure=await sculpture;
-  atelier=figure && createAtelier(model,figure.scene);
+  atelier=figure && createAtelier(model,figure.scene,T);
+  canvas.parentElement.dataset.figure=atelier ? 'atelier' : 'enkel';
   await setScene();window.renderAt=renderAt;
   $('settings').disabled=false;
   $('settings').oninput=setScene;
