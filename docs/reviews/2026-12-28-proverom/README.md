@@ -41,13 +41,19 @@ blender -b --factory-startup -P scripts/proverom/rom.py -- <ut-mappe> --height 3
 
 Skriptet skriver `rom.jpg` og `rom.json` (målt avtale og innstillinger). `--check` måler bare avtalen uten å rendre. Grantreet hentes fra 3D-biblioteket (BlenderKit: bare i rendrede bilder, aldri som modellfil eller geometri i repoet). Uten biblioteket tegnes enkle kjegler.
 
-Bildet i forhåndsvisningen er 2048 × 3072, rendret lokalt (Metal) fordi poden ikke hadde ledig GPU. Skyggene på vegg og gulv kommer fra et gitter av greiner utenfor bildet, og utsikten er dempet for kameraet gjennom glasset, slik en fotograf eksponerer ute og inne hver for seg. Lyset inn i rommet er uendret av det.
+Bildet i forhåndsvisningen er 2048 × 3072 og 345 kB (dagens er 1024 × 1536 og 353 kB), rendret lokalt (Metal, 256 prøver, ti minutter, 8,6 GB minne) fordi poden ikke hadde ledig GPU. Skyggene på vegg og gulv kommer fra et gitter av greiner utenfor bildet, og utsikten er dempet for kameraet gjennom glasset, slik en fotograf eksponerer ute og inne hver for seg. Lyset inn i rommet er uendret av det.
 
-I utekos-v2 legges bildet inn slik, i tillegg til patchen over:
+Det ferdige bildet ligger her som `fjord.jpg`. I utekos-v2 legges det inn slik, i tillegg til patchen over:
 
 ```sh
-cp <ut-mappe>/fjord.jpg public/fittingroom/studio/fjord.jpg
+cp <denne mappen>/fjord.jpg public/fittingroom/studio/fjord.jpg
 ```
+
+Fra en ny rendring lages nettbildet med `ffmpeg -i <ut-mappe>/rom.jpg -q:v 3 -pix_fmt yuvj444p fjord.jpg` (SSIM 0,986 mot rendringen).
+
+Første rendring ble satt inn i prøverommet og sammenlignet med dagens bilde i utsnittet en pc viser (radene 44–86 % av bildet). Den var skarp, men flatere. Derfor har puss og sement fått flekker på håndsbredde og fint korn, sola ujevne skygger, granene snø i klatter, og lia faller brattere så fjorden synes over grantoppene.
+
+Kontrollert med det nye rommet i hodeløs Chromium: 1440 × 900 (2x), 1920 × 1080, 1024 × 768 og 390 × 844 (2x), de fire plaggvalgene, sammenligning av to størrelser og `?figur=person`, uten sidefeil. Ikke kontrollert: Safari og fysisk mobil.
 
 ## Ikke gjort
 

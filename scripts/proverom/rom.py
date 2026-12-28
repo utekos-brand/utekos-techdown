@@ -350,12 +350,12 @@ SEEN = (12., 27.)      # kilen av landskapet som synes gjennom glasset (16 til 2
 def landscape(haze, fine=1.):
     land = land_material(haze)
     # Kilen som synes: tett rutenett helt fra glasset til fjellene.
-    th = np.radians(np.linspace(*SEEN, round(900 * fine)))
+    th = np.radians(np.linspace(*SEEN, round(720 * fine)))
     # Tettest der fjellene står: der er hver rute ellers flere hundre meter lang innover, og
     # bratte sider blir til loddrette striper.
     rr = np.concatenate([3. * 100. ** np.linspace(0, 1, round(240 * fine), endpoint=False),
                          np.linspace(300., 8600., round(70 * fine), endpoint=False),
-                         np.linspace(8600., 26000., round(1300 * fine))])
+                         np.linspace(8600., 26000., round(900 * fine))])
     T, R = np.meshgrid(th, rr)
     X, Y = CAM[0] - R * np.sin(T), CAM[1] + R * np.cos(T)
     grid('Utsikt', X, Y, height(X, Y), land)
