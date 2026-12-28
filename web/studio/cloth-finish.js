@@ -26,7 +26,7 @@ const creaseNoise = `
     // A few long slack folds cross the chambers at a slant.
     vec3 slant=vec3(q.x+.55*q.y,q.y,q.z-.4*q.y);
     float slack=clothNoise(slant*vec3(30.,11.,30.)+21.)*smoothstep(.35,.8,clothNoise(p*vec3(9.,7.,9.)+5.));
-    return .0031*gathers*(.10+.90*clothSeam(p.y))+.0036*slack;
+    return .0024*gathers*(.03+.97*clothSeam(p.y))+.0014*slack;
   }
 `;
 
