@@ -26,6 +26,7 @@ const sizes=sizeTable(FIT_SIZES);
 // Hytteterrassen i skumringen er stedet. ?sted=leir viser campingplassen som før, og den brukes
 // også der de bakte filene ikke følger med (frittstående fil).
 const terrace=Boolean(HYTTE_ASSETS)&&new URLSearchParams(location.search).get('sted')!=='leir';
+const sculpted=terrace&&new URLSearchParams(location.search).get('figur')!=='person';
 if(terrace){
   document.title='Hytteterrasse ved fjorden · Utekos';
   status.textContent='Laster hytteterrassen …';
@@ -113,7 +114,8 @@ async function start(){
   }
   const source=readSource(parka);
   function actor(gender,portrait,index,x,z,angle){
-    const state={...characters[gender],gender,portrait:portrait.scene,shape:1,tone:'#bc8260'};
+    // På hytteterrassen står plagget på mannekenger i grafitt, som i studioet. ?figur=person gir Eira og Ask.
+    const state={...characters[gender],gender,portrait:portrait.scene,shape:1,tone:sculpted?'#3d3e44':'#bc8260',sculpted};
     const rig=createRig(source,sizes[0],sizes[index],'parka');
     const shader=createDressing();
     shader.prepare(rig.garment,false);

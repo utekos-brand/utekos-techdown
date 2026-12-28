@@ -125,7 +125,7 @@ export function accessories(){
   const other=boot.clone();
   boots.add(boot,other);
   let attached,skin,hair,neck;
-  function dressHead({portrait,tone,gender}){
+  function dressHead({portrait,tone,gender,sculpted}){
     if(!portrait)return;
     if(attached!==portrait){
       skin?.dispose();hair?.dispose();neck?.dispose();
@@ -136,13 +136,23 @@ export function accessories(){
       head.position.z=-.014;
       head.position.y+=.008;
       const face=head.getObjectByName('Skin');
-      skin=face.material=face.material.clone();
+      // Mannekeng: hodet er støpt i ett materiale, som Atelier-figuren i studioet.
+      skin=face.material=sculpted?new THREE.MeshPhysicalMaterial({roughness:.5,clearcoat:.22,clearcoatRoughness:.45}):face.material.clone();
       neck=face.geometry=slimNeck(face.geometry.clone(),characters[gender].height/100-.266);
       const locks=head.getObjectByName('Hair');
       hair=locks.geometry=tuckHair(locks.geometry.clone());
+      if(sculpted){
+        locks.visible=false;
+        const brow=head.getObjectByName('Brow'),eyes=head.getObjectByName('Eyes');
+        if(brow)brow.visible=false;
+        if(eyes)eyes.material=skin;
+      }
       cap.add(head);attached=portrait;
     }
-    skin.color.set(tone).multiply(new THREE.Color(1.55,2.25,3.25));
+    // Mannekengen har mørke støvler, som Atelier-figuren. Personene beholder de brune.
+    upper.color.set(sculpted?'#17171a':'#423930');
+    if(sculpted)skin.color.set(tone);
+    else skin.color.set(tone).multiply(new THREE.Color(1.55,2.25,3.25));
   }
   return {cap,boots,dressHead,place(height,shape,ratio,underHem){
     cap.position.y=height;
