@@ -56,12 +56,14 @@ Finpussing av sanntidsbildet lukker ikke dette gapet. Mannekengen og de selvbygd
 
 ## Bildene
 
-`scripts/film/studio_film.py`, masteren v3, bilde 1 (langform):
+`scripts/film/studio_film.py` slik det sto i commit 3373139, masteren v3, bilde 1 (langform):
 
 ```sh
 blender -b source/master/techdown-master-v3.blend -P scripts/film/studio_film.py -- <ut-mappe> \
   --shot kamre --w 1920 --h 1080 --samples 200 --lys .3 --krøll .0022 --ph .003 --p1 .494 --sub 2
 ```
+
+Skriptet heter senere `scripts/film/techdown_film.py`, og stoffet er endret etter disse bildene (se «Etter eiers ja» nederst). Bildene her gjenskapes derfor med skriptet fra commit 3373139, ikke med dagens.
 
 `--shot` er `hel`, `skra`, `overkropp`, `kamre`, `merke`, `glidelas` eller `hette`. Skarpheten settes der siktelinjen treffer stoffet. `--sub 2` brukes i nærbildene, `--sub 1` ellers. I `merke` speiles lyset så merket står på den belyste siden.
 
@@ -93,3 +95,14 @@ Første sett (runde 11) ble holdt mot referansene og forkastet før det ble vist
 - Naturmiljø: ikke påbegynt, venter på nedlasting.
 - Prøverommet trenger en figur for å vise passform. Der står valget mellom mannekeng og person fortsatt åpent hos eier.
 - Eier har ikke sett eller godkjent bildene.
+
+
+## Etter eiers ja (28.12. kveld)
+
+Eier svarte ja til retningen, til nedlasting av ti CC0-pakker fra polyhaven.com og til den dyrere renderpoden for filmen når utseendet er godkjent. Deretter:
+
+- **Stoffet.** Holdt mot det ekte produktbildet (`references/master/03-helhet-skraa`) så hovedbildet fortsatt ut som oppblåst plast: harde lysstriper og glatte kamre. Ruheten er satt tilbake til masterens egen (`--ruhet 1.`, før 0,64). Sømrynkene følger nå sømmene: skriptet finner sømmene der flaten er innsvinget, lar nærheten til søm bre seg utover flaten og legger langstrakte rynker på tvers av sømmen, sterkest inntil den. Retningen lagres uten fortegn, så mønsteret ikke får skjøter. Inntil stikninger holdes stoffet i ro, så trådene ikke synker ned i det. Tre prøverunder i nærbilde (kamre, overkropp) før det var rent; første forsøk ga igjen pelsaktige streker og ble forkastet.
+- **Skogen.** `--miljo skog` bygger skannet skogbunn, gran i tre former (290 trær), stein, stubbe, vindfall og ca. 480 bregner, med dis som ligger som en banke bak plagget, himmellys fra `misty_pines`, høy sol og en lyskaster bakfra under trekronene. Fire prøverunder i lav oppløsning (800×450): første var flat og grå, andre viste en lampe som lysende flate og vasket ut plagget i disen, tredje var for mørk, fjerde er dagslys i tåkeskog med plagget tydelig marineblått. Ikke holdt mot referansene i full oppløsning ennå, og ikke vist eier.
+- **Blender på Macen er stoppet.** Eier skrev kl. 22.41 UTC «Ikke åpne Blender.app». Fem av skogrendringene var da allerede avsluttet utenfra. All videre rendring går på renderpoden med `scripts/film/kjor-pod.sh`.
+- **Filene fra Poly Haven** ligger utenfor repoet i `~/blender/polyhaven-cc0/` (61 filer, 668 MB, MD5 kontrollert). To av dem har en innebygd tekstblokk med skript; skriptet henter bare objekter og materialer og stopper hvis en tekstblokk følger med.
+
