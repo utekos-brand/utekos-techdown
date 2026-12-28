@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <title>Prøverom · Utekos TechDown™</title>
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <!-- Indexed as part of /fittingroom, not as a page of its own. -->
+    <meta name="robots" content="noindex, indexifembedded" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- Chrome 146+: 1rem follows the text size set in Android. -->
+    <meta name="text-scale" content="scale" />
+    <link rel="preload" as="fetch" crossorigin href="../parka-f87dbf2cf36a.glb?v=f87dbf2cf36a" />
+    <link rel="preload" as="fetch" crossorigin href="eira-2813b1f5484e.glb?v=2813b1f5484e" />
+    <style>:root {
+  color: #16201e;
+  background: #efe9e0;
+  letter-spacing: -0.025em;
+  --ink: #102925;
+  --warm: #ae440c;
+  --edge: clamp(14px, 4.8vw, 24px);
+  --safe: env(safe-area-inset-top, 0px);
+  --base: env(safe-area-inset-bottom, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  overscroll-behavior: none;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  line-height: 1.24;
+}
+/* Text size follows the reader: Chrome scales 1rem with the Android setting
+   through <meta name="text-scale">, and on iPhone the body text style follows
+   Dynamic Type. Sizes are capped at twice the design size so the 3D room
+   keeps its place on the screen. */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  :root {
+    font: -apple-system-body;
+  }
+}
+button,
+a,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+select {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: min(0.875rem, 28px);
+  font-weight: 570;
+  transition:
+    transform 0.18s,
+    background-color 0.22s,
+    color 0.22s;
+}
+button:active,
+a:active {
+  transform: scale(0.96);
+}
+:focus-visible {
+  outline: 3px solid #ce591b;
+  outline-offset: 2px;
+}
+svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+main {
+  height: 100dvh;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: hidden;
+}
+#room {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #d6c2aa url(fjord.jpg?v=cd2158b2cd4d) center/100% 100% no-repeat;
+  padding: calc(var(--safe) + 55px) 0 69px;
+}
+#room:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: linear-gradient(
+    #fff6 0,
+    transparent 22%,
+    transparent 80%,
+    #dfcbb635
+  );
+}
+#stage {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+canvas {
+  display: block;
+  position: absolute;
+  width: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+header {
+  position: absolute;
+  inset: calc(var(--safe) + 10px) var(--edge) auto;
+  text-align: center;
+}
+h1 {
+  font-size: min(1.125rem, 36px);
+  letter-spacing: -0.045em;
+  font-weight: 690;
+}
+header span {
+  font-weight: 490;
+  font-size: min(0.75rem, 24px);
+  display: block;
+  margin-top: 1px;
+}
+.glass,
+#motionNote,
+#load,
+#fallback {
+  background: #faf8f2a8;
+  backdrop-filter: saturate(155%) blur(17px);
+  -webkit-backdrop-filter: saturate(155%) blur(17px);
+  border: 1px solid #ffffff83;
+  box-shadow:
+    inset 0 1px 1px #fff8,
+    0 2px 14px #46240312;
+  border-radius: 32px;
+}
+.circle {
+  width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+#tools {
+  position: absolute;
+  right: var(--edge);
+  bottom: 22%;
+  display: grid;
+  padding: 2px;
+}
+#tools button {
+  width: 44px;
+  border-radius: 50%;
+}
+#tools button[aria-pressed="true"],
+#compare[aria-pressed="true"],
+#bare[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+#tools [aria-pressed="true"] .plus,
+.pair ~ #tools {
+  display: none;
+}
+#load,
+#fallback,
+#motionNote,
+#motionBar,
+#modes {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: min(0.875rem, 28px);
+}
+#load,
+#fallback {
+  top: 45%;
+  text-align: center;
+  padding: 14px 20px;
+  width: max-content;
+  max-width: 85%;
+}
+#modes,
+#motionBar {
+  bottom: 15px;
+  padding: 4px;
+  display: flex;
+  width: calc(100% - 2 * var(--edge));
+  max-width: 380px;
+}
+#modes button {
+  flex: 1;
+  padding: 0 8px;
+  border-radius: 24px;
+  min-height: 40px;
+  font-size: min(0.8125rem, 26px);
+}
+#modes button[aria-pressed="true"],
+#view button[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 5px #35180721;
+}
+#modes:has(+ #motionBar:not([hidden])) {
+  visibility: hidden;
+}
+#motionBar {
+  display: block;
+  padding: 6px 15px;
+  text-align: center;
+  border-radius: 24px;
+}
+#motionBar button {
+  flex: none;
+}
+#motionNote {
+  bottom: 74px;
+  padding: 8px 14px;
+  max-width: 85%;
+  width: max-content;
+  text-align: center;
+}
+.zipPull {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  background: #fffa;
+  border-radius: 50%;
+  width: 44px;
+}
+#labels .pick {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: min(0.75rem, 24px);
+  background: #fffc;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 560;
+}
+#scale {
+  position: absolute;
+  left: var(--edge);
+  width: 12px;
+  border-left: 1px solid #16201e88;
+  background: repeating-linear-gradient(
+    to bottom,
+    #16201e99 0 1px,
+    transparent 1px var(--step)
+  );
+  pointer-events: none;
+}
+#scale span {
+  position: absolute;
+  top: 49%;
+  left: -8px;
+  white-space: nowrap;
+  background: #fffe;
+  border-radius: 18px;
+  padding: 7px 10px;
+  font-size: min(0.8125rem, 26px);
+  font-weight: 600;
+}
+#scale.muted {
+  display: none;
+}
+#panel {
+  position: relative;
+  background: #fffefc;
+  border-radius: 29px 29px 0 0;
+  padding: 16px var(--edge) calc(15px + var(--base));
+  margin-top: -1px;
+  box-shadow: 0 46px 0 45px #fffefc;
+}
+#panel:before {
+  content: "";
+  position: absolute;
+  inset: 0 -1px;
+  z-index: -1;
+  background: #decdb9;
+}
+#summary {
+  display: grid;
+  gap: 14px;
+}
+#customize {
+  gap: 10px;
+  text-align: left;
+  font-size: min(1.0625rem, 34px);
+  font-weight: 650;
+}
+small {
+  display: block;
+  font-size: min(0.8125rem, 26px);
+  font-weight: 450;
+  color: #626967;
+  margin-top: 3px;
+}
+.arrow {
+  width: 15px;
+  color: #656e69;
+}
+.portrait,
+#close {
+  border-radius: 50%;
+  background: #efefeb;
+  height: 43px;
+  width: 43px;
+  display: grid;
+  place-items: center;
+}
+#compare {
+  font-size: min(0.8125rem, 26px);
+  gap: 5px;
+  border-radius: 22px;
+  padding: 0 9px;
+  background: #f2f2ef;
+}
+#compare svg {
+  width: 17px;
+}
+#choices,
+#view {
+  background: #f1f1ee;
+  border-radius: 17px;
+  padding: 4px;
+  display: flex;
+  gap: 2px;
+}
+#choices button,
+#view button {
+  flex: 1;
+  border-radius: 13px;
+  display: block;
+  font-size: min(0.875rem, 28px);
+}
+#choices button[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 6px #18221322;
+  color: var(--ink);
+  font-weight: 720;
+}
+#choices button.paired {
+  background: #d8dfdb;
+}
+#choices small {
+  font-size: min(0.6875rem, 22px);
+  margin-top: 1px;
+}
+#compareRow {
+  font-size: min(0.875rem, 28px);
+}
+select {
+  padding-inline: 10px;
+}
+#fit {
+  display: block;
+  text-align: left;
+  font-weight: 650;
+  font-size: min(0.9375rem, 30px);
+  line-height: 1.22;
+}
+#fit small,
+#autoSize,
+#restore,
+#cancel,
+#gallery button,
+#options button {
+  color: #24544a;
+}
+#result.alert {
+  color: var(--warm);
+}
+#shop,
+#save,
+#reality {
+  background: var(--ink);
+  border-radius: 28px;
+  color: white;
+  padding: 0 19px;
+  min-height: 49px;
+  font-size: min(0.9375rem, 30px);
+  flex: none;
+}
+#shop svg {
+  width: 17px;
+}
+#editor {
+  max-height: min(43dvh, 395px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#editor > .row:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fffefc;
+  padding-bottom: 7px;
+}
+#save {
+  font-size: min(0.875rem, 28px);
+  padding: 0 15px;
+  min-height: 40px;
+}
+h2 {
+  font-size: min(1.1875rem, 38px);
+  letter-spacing: -0.04em;
+}
+#view button {
+  min-height: 40px;
+}
+#sliders {
+  margin-top: 8px;
+}
+.measurement {
+  display: grid;
+  grid-template-columns: 78px 1fr 63px;
+  align-items: center;
+  gap: 8px;
+  font-size: min(0.875rem, 28px);
+}
+.measurement output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 630;
+}
+input[type="range"] {
+  width: 100%;
+  min-width: 20px;
+  margin: 0;
+  accent-color: #184339;
+  height: 44px;
+}
+input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: #184339;
+}
+#moreMeasures label {
+  font-size: min(0.875rem, 28px);
+  min-height: 44px;
+}
+p {
+  font-size: min(0.875rem, 28px);
+  line-height: 1.45;
+  color: #515957;
+  margin: 10px 0;
+}
+#tones {
+  display: flex;
+  gap: 6px;
+}
+#tones button {
+  width: 44px;
+}
+#tones button:after {
+  content: "";
+  width: 31px;
+  height: 31px;
+  background: var(--tone);
+  border-radius: 50%;
+}
+#tones button[aria-pressed="true"]:after {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+dialog {
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  width: min(100%, 480px);
+  padding: 18px var(--edge) calc(20px + var(--base));
+  margin: auto auto 0;
+  max-height: 86dvh;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #101e1d55;
+  backdrop-filter: blur(5px);
+}
+dialog[open] {
+  animation: present 0.32s cubic-bezier(0.2, 0.75, 0.18, 1);
+}
+@keyframes present {
+  from {
+    transform: translateY(35%);
+    opacity: 0.2;
+  }
+}
+#options button,
+#options #zipRow {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 52px;
+  border-bottom: 1px solid #eee;
+  font-size: min(1rem, 32px);
+}
+#zipRow {
+  padding-top: 14px;
+}
+#reality {
+  width: 100%;
+  margin: 10px 0;
+}
+#reality img {
+  height: 24px;
+  width: 24px;
+  border-radius: 7px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: min(0.875rem, 28px);
+  line-height: 1.21;
+}
+th,
+td {
+  text-align: right;
+  padding: 10px 0;
+  border-bottom: 1px solid #ececea;
+}
+th:first-child {
+  text-align: left;
+  font-weight: 480;
+}
+td.tight {
+  color: var(--warm);
+  font-weight: 630;
+}
+#own {
+  font-size: min(0.875rem, 28px);
+}
+#width {
+  width: 77px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px;
+}
+#photo {
+  width: 100%;
+  height: 55dvh;
+  object-fit: contain;
+}
+#photoLabel {
+  font-size: min(0.8125rem, 26px);
+  text-align: center;
+}
+@media (max-height: 730px) {
+  #summary {
+    gap: 8px;
+  }
+  #panel {
+    padding-block: 10px calc(9px + var(--base));
+  }
+  #room {
+    padding: calc(47px + var(--safe)) 0 57px;
+  }
+  #modes {
+    bottom: 8px;
+  }
+  header {
+    top: calc(4px + var(--safe));
+  }
+}
+@media (max-width: 365px) {
+  :root {
+    --edge: 12px;
+  }
+  #customize {
+    gap: 5px;
+    font-size: min(0.9375rem, 30px);
+  }
+  #customize .portrait {
+    display: none;
+  }
+  #shop {
+    padding: 0 12px;
+    font-size: min(0.875rem, 28px);
+  }
+  #fit {
+    font-size: min(0.875rem, 28px);
+  }
+  #modes button {
+    font-size: min(0.75rem, 24px);
+    padding: 0 5px;
+  }
+  #compare {
+    font-size: min(0.75rem, 24px);
+  }
+}
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  main {
+    flex-direction: row;
+    max-width: 1320px;
+    margin: auto;
+    min-height: 360px;
+  }
+  #room {
+    background-size: 100% 100%;
+  }
+  #panel {
+    width: min(39%, 420px);
+    align-self: stretch;
+    border-radius: 0;
+    display: grid;
+    align-content: center;
+    box-shadow: none;
+    overflow: auto;
+  }
+  #editor {
+    max-height: 90dvh;
+  }
+  #summary {
+    gap: 24px;
+  }
+  #panel:before {
+    display: none;
+  }
+  #tools {
+    bottom: 30%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #faf9f6;
+  }
+}
+.native header .circle {
+  visibility: hidden;
+}
+.native header {
+  justify-content: center;
+}
+#view #bare {
+  color: var(--ink);
+  flex: 1.45;
+}
+#view #bare[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+#panel {
+  background: linear-gradient(#fffefb, #faf9f6);
+}
+#editor > .row:first-child {
+  background: linear-gradient(#fffefb 90%, #fffefb00);
+}
+#editor {
+  scrollbar-width: thin;
+}
+#room {
+  padding-top: calc(var(--safe) + 66px);
+  padding-bottom: 74px;
+}
+@media (max-height: 730px) {
+  #room {
+    padding-top: calc(var(--safe) + 55px);
+    padding-bottom: 62px;
+  }
+}
+#stage[aria-busy="true"]:not(:has(#load:not([hidden]))):after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  margin-left: -9px;
+  border: 2px solid #fff8;
+  border-top-color: var(--ink);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#stage:has(#zones:not([hidden])) ~ #tools {
+  bottom: 14%;
+}
+#stage:has(#zones:not([hidden])) ~ #tools button:not(#measure) {
+  display: none;
+}
+#zones button {
+  position: absolute;
+  right: 12px;
+  display: block;
+  width: 100px;
+  transform: translateY(-50%);
+  border-radius: 14px;
+  background: #fefdf9f2;
+  box-shadow: 0 3px 14px #43230519;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  padding: 5px 9px;
+  font-size: min(0.8125rem, 26px);
+  line-height: 1.2;
+  min-height: 44px;
+}
+#zones button:before {
+  content: "";
+  position: absolute;
+  top: calc(50% + var(--anchor));
+  width: calc(50vw - 138px);
+  height: 1px;
+  background: #fffb;
+  right: 100%;
+}
+#zones button:after {
+  content: "";
+  position: absolute;
+  top: calc(50% + var(--anchor) - 4px);
+  right: calc(100% + 50vw - 138px);
+  background: white;
+  box-shadow: 0 0 0 3px #fffa;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+}
+#zones small {
+  font-size: min(0.6875rem, 22px);
+  margin-top: 1px;
+}
+#zones .tight small {
+  color: var(--warm);
+}
+#room {
+  container-type: inline-size;
+}
+#zones button:before {
+  width: calc(50cqw - 138px);
+}
+#zones button:after {
+  right: calc(100% + 50cqw - 138px);
+}
+@media (max-height: 670px) {
+  #zones button {
+    font-size: min(0.75rem, 24px);
+    min-height: 39px;
+  }
+  #stage:has(#zones:not([hidden])) ~ #tools {
+    right: 8px;
+    bottom: 65px;
+  }
+}
+#zones button {
+  width: 109px;
+}
+#zones button:before {
+  width: max(12px, calc(50cqw - 147px));
+}
+#zones button:after {
+  right: calc(100% + max(12px, 50cqw - 147px));
+}
+@media (max-width: 355px) {
+  #zones button {
+    width: 99px;
+    right: 6px;
+    font-size: min(0.75rem, 24px);
+  }
+  #zones small {
+    font-size: min(0.65625rem, 21px);
+  }
+}
+@media (min-width: 680px) and (min-aspect-ratio: 1/1) {
+  #room {
+    background-size: cover;
+    background-position: center 62%;
+  }
+  #tools {
+    bottom: 22%;
+  }
+}
+@media (min-aspect-ratio: 3/2) and (max-height: 520px) {
+  main {
+    min-height: 310px;
+    flex-direction: row;
+  }
+  #panel {
+    width: 45%;
+    max-width: 370px;
+    align-content: center;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: auto;
+  }
+  #editor {
+    max-height: 88dvh;
+  }
+  #room {
+    padding-top: 50px;
+  }
+  #panel:before {
+    display: none;
+  }
+  #zones button {
+    min-height: 35px;
+    font-size: min(0.6875rem, 22px);
+    padding-block: 2px;
+  }
+}
+
+/* ── Layered glass ───────────────────────────────────────────────────
+   Inspired by Apple's Liquid Glass guidance (HIG › Materials): controls
+   float on one glass layer above the 3D scene, the regular variant carries
+   text, and the scene stays visible underneath. Utekos tokens from
+   DESIGN.md: ink surface #001715, ember #b94700, mist #f0eee9. */
+:root {
+  --ink: #001715;
+  --ember: #b94700;
+  --ember-hover: #c85a17;
+  --muted: #4c5c59;
+  --glass: linear-gradient(
+    168deg,
+    rgb(255 255 255 / 0.7),
+    rgb(250 246 239 / 0.5) 55%,
+    rgb(246 240 231 / 0.56)
+  );
+  --glass-thin: linear-gradient(
+    168deg,
+    rgb(255 255 255 / 0.56),
+    rgb(250 246 239 / 0.34)
+  );
+  --glass-blur: blur(26px) saturate(185%);
+  --glass-edge: rgb(255 255 255 / 0.62);
+  --glass-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(255 255 255 / 0.28),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.35),
+    0 1px 2px rgb(0 23 21 / 0.06),
+    0 10px 24px -8px rgb(0 23 21 / 0.18),
+    0 30px 60px -24px rgb(0 23 21 / 0.28);
+  --thumb:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgb(0 23 21 / 0.12),
+    0 4px 12px -4px rgb(0 23 21 / 0.22);
+  --side: 0px;
+  color: var(--ink);
+}
+.glass,
+#motionNote,
+#load,
+#fallback,
+#panel,
+dialog {
+  background: var(--glass-thin);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+#panel,
+dialog {
+  background: var(--glass);
+}
+/* Specular rim: a soft highlight that sits on the glass, not on content. */
+.glass,
+#panel {
+  position: relative;
+}
+#tools,
+#modes,
+#motionBar {
+  position: absolute;
+}
+.glass::after,
+#panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      120% 60% at 18% -10%,
+      rgb(255 255 255 / 0.55),
+      transparent 55%
+    ),
+    radial-gradient(
+      80% 50% at 110% 120%,
+      rgb(255 255 255 / 0.22),
+      transparent 60%
+    );
+  mix-blend-mode: soft-light;
+}
+#panel:before {
+  display: none;
+}
+#panel {
+  border-radius: 30px 30px 0 0;
+  border-bottom: 0;
+  margin-top: -30px;
+  z-index: 2;
+}
+#room {
+  padding-bottom: 104px;
+}
+#modes {
+  bottom: 44px;
+}
+#motionNote {
+  bottom: 104px;
+}
+main {
+  background: #cdb89f url(fjord.jpg?v=cd2158b2cd4d) center bottom / cover no-repeat;
+}
+header h1 {
+  letter-spacing: -0.04em;
+}
+header span {
+  color: var(--muted);
+}
+/* Segmented controls: an inset track with a raised glass thumb. */
+#choices,
+#view,
+#modes {
+  background: rgb(0 23 21 / 0.06);
+  box-shadow: inset 0 1px 2px rgb(0 23 21 / 0.08);
+}
+#modes {
+  background: var(--glass-thin);
+  box-shadow: var(--glass-shadow);
+}
+#choices button[aria-pressed="true"],
+#modes button[aria-pressed="true"],
+#view button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #fff, #fbf9f5);
+  box-shadow: var(--thumb);
+  color: var(--ink);
+}
+#choices button,
+#modes button,
+#view button {
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s,
+    color 0.25s;
+}
+#choices button.paired {
+  background: rgb(185 71 0 / 0.12);
+  color: var(--ink);
+}
+#compare,
+.portrait,
+#close {
+  background: rgb(0 23 21 / 0.06);
+  box-shadow: inset 0 0 0 0.5px rgb(0 23 21 / 0.08);
+}
+#tools button[aria-pressed="true"],
+#compare[aria-pressed="true"],
+#bare[aria-pressed="true"],
+#view #bare[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--mist, #f0eee9);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+small,
+p {
+  color: var(--muted);
+}
+#fit small,
+#autoSize,
+#restore,
+#cancel,
+#gallery button,
+#options button {
+  color: #7c2e00;
+}
+#result.alert,
+td.tight,
+#zones .tight small {
+  color: #9a3b00;
+}
+/* Primary action in Utekos ember, with a lit top edge like the glass. */
+#shop,
+#save,
+#reality {
+  /* #b94700 → #a23f00 keeps white label text at ≥5.3:1 across the gradient. */
+  background: linear-gradient(180deg, var(--ember), #a23f00);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 1px 2px rgb(87 30 0 / 0.25),
+    0 8px 20px -8px rgb(185 71 0 / 0.55);
+}
+#shop:hover,
+#save:hover {
+  background: #a23f00;
+}
+input[type="range"],
+input[type="checkbox"] {
+  accent-color: var(--ember);
+}
+#editor > .row:first-child,
+#editor > .row:first-child {
+  background: none;
+}
+#editor > .row:first-child {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#options button,
+#options #zipRow,
+th,
+td {
+  border-color: rgb(0 23 21 / 0.08);
+}
+#width {
+  background: rgb(255 255 255 / 0.6);
+  border-color: rgb(0 23 21 / 0.14);
+}
+dialog {
+  color: var(--ink);
+  border-bottom: 0;
+}
+dialog::backdrop {
+  background: rgb(0 23 21 / 0.28);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+#zones button,
+#labels .pick,
+#scale span {
+  background: var(--glass-thin);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--glass-edge);
+}
+#panel {
+  background: var(--glass);
+}
+/* Wide screens: the panel floats on the glass layer over the scene. The
+   3D stage keeps its own column so the figure is never hidden behind it. */
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  :root {
+    --panel: min(400px, 40vw);
+    --side: calc(var(--panel) + 2 * var(--edge));
+  }
+  main {
+    position: relative;
+    max-width: none;
+    background: #cdb89f url(fjord.jpg?v=cd2158b2cd4d) center 62% / cover no-repeat;
+  }
+  #room {
+    position: absolute;
+    inset: 0;
+    padding-right: var(--side);
+    background: none;
+  }
+  #room:before {
+    display: none;
+  }
+  header {
+    right: var(--side);
+  }
+  #tools {
+    right: var(--side);
+  }
+  #motionNote,
+  #motionBar,
+  #modes {
+    left: calc((100% - var(--side)) / 2);
+  }
+  #modes {
+    bottom: 22px;
+  }
+  #panel {
+    position: absolute;
+    top: var(--edge);
+    right: var(--edge);
+    bottom: auto;
+    max-height: calc(100% - 2 * var(--edge));
+    overflow: auto;
+    width: var(--panel);
+    margin: 0;
+    border-radius: 30px;
+    border-bottom: 1px solid var(--glass-edge);
+    padding: 22px 22px 20px;
+  }
+  dialog {
+    border-radius: 30px;
+    margin: auto;
+    border-bottom: 1px solid var(--glass-edge);
+  }
+}
+@media (min-aspect-ratio: 3/2) and (max-height: 520px) {
+  #panel {
+    margin-top: 0;
+    border-radius: 0;
+  }
+  #room {
+    padding-bottom: 69px;
+  }
+  #modes {
+    bottom: 15px;
+  }
+}
+@media (max-height: 730px) and (max-aspect-ratio: 1/1) {
+  #room {
+    padding-bottom: 88px;
+  }
+  #modes {
+    bottom: 36px;
+  }
+}
+/* Accessibility: system settings win over the material. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  #motionNote,
+  #load,
+  #fallback,
+  #panel,
+  dialog,
+  #zones button,
+  #labels .pick,
+  #scale span {
+    background: #f7f4ee;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glass::after,
+  #panel::after {
+    display: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .glass,
+  #panel,
+  dialog {
+    background: #fbf9f5;
+    border-color: var(--ink);
+  }
+  small,
+  p,
+  header span {
+    color: var(--ink);
+  }
+}
+#lede {
+  display: none;
+}
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  #panel {
+    display: flex;
+    flex-direction: column;
+    align-content: normal;
+  }
+  #summary {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  #lede {
+    display: block;
+    padding: 6px 2px 4px;
+  }
+  #lede h2 {
+    font-size: min(1.625rem, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    font-weight: 720;
+  }
+  #lede p {
+    margin: 8px 0 0;
+    font-size: min(0.9375rem, 30px);
+  }
+  #summary > #action {
+    padding-top: 16px;
+    border-top: 1px solid rgb(0 23 21 / 0.08);
+  }
+  #editor {
+    max-height: none;
+  }
+}
+#modes button {
+  min-height: 44px;
+}
+/* ── Room first ──────────────────────────────────────────────────────
+   The figure owns the screen. Sizes are chosen on the stage with the
+   system picker, one per figure, and the panel keeps only what leads to a
+   decision. Help text lives in pop-overs and the native size list. */
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+header {
+  pointer-events: none;
+}
+header > * {
+  pointer-events: auto;
+}
+#room {
+  padding-top: calc(var(--safe) + 10px);
+  /* The photo sits on main, placed by the viewer so the floor meets the feet. */
+  background: none;
+}
+#labels {
+  position: absolute;
+  inset: auto 0 0;
+}
+#labels .pick {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 10px 0 16px;
+  border-radius: 22px;
+  font-size: min(0.9375rem, 30px);
+  font-weight: 640;
+  white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+}
+#labels .pick svg {
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+#labels select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  /* iOS zooms into focused fields under 16px. */
+  font-size: 16px;
+}
+#labels .pick:has(select:focus-visible) {
+  outline: 3px solid #ce591b;
+  outline-offset: 2px;
+}
+#panel {
+  padding-top: 26px;
+}
+#grip {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 40px);
+  width: 80px;
+  min-height: 26px;
+  height: 26px;
+  z-index: 1;
+}
+#grip::before {
+  content: "";
+  width: 38px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(0 23 21 / 0.24);
+}
+#panel.folded #figureRow,
+#panel.folded #editor > :not(:first-child),
+#panel.folded .more {
+  display: none;
+}
+#summary {
+  gap: 10px;
+}
+#figureRow,
+#action {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+#customize {
+  gap: 10px;
+  font-size: min(1rem, 32px);
+  font-weight: 640;
+}
+#customize b {
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 3px;
+}
+#fit {
+  display: inline-flex;
+  gap: 6px;
+  padding: 0 12px 0 16px;
+  border-radius: 24px;
+  min-height: 48px;
+  background: rgb(0 23 21 / 0.06);
+  box-shadow: inset 0 0 0 0.5px rgb(0 23 21 / 0.08);
+  font-size: min(0.9375rem, 30px);
+  font-weight: 640;
+}
+#fit svg {
+  width: 19px;
+  height: 19px;
+  color: var(--muted);
+}
+#result.alert + svg {
+  color: #9a3b00;
+}
+#compare {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: min(0.875rem, 28px);
+}
+#editor {
+  max-height: min(30dvh, 290px);
+}
+/* Help text opens on demand next to the setting it explains. */
+/* 44 px to tap like every other control. The negative margin keeps the
+   icon where it sat at 32 px, so the rows do not grow. */
+.info {
+  min-height: 44px;
+  width: 44px;
+  margin: -6px;
+  border-radius: 50%;
+  vertical-align: middle;
+  color: var(--muted);
+}
+.info svg {
+  width: 19px;
+  height: 19px;
+}
+.tip {
+  margin: auto;
+  max-width: min(22rem, calc(100vw - 32px));
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-edge);
+  background: #fbf9f5;
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  font-size: min(0.9375rem, 30px);
+  line-height: 1.4;
+}
+.tip::backdrop {
+  background: rgb(0 23 21 / 0.18);
+}
+/* A quiet nudge says the list goes on. It rests, dips once every few
+   seconds, stops moving once the reader has scrolled and leaves at the end. */
+.more {
+  position: sticky;
+  bottom: 0;
+  height: 0;
+  z-index: 2;
+}
+.more button {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--glass-thin);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  animation: nudge 4s ease-in-out 1.5s infinite;
+}
+.more.seen button {
+  animation: none;
+}
+.more svg {
+  width: 20px;
+  height: 20px;
+}
+@keyframes nudge {
+  0%,
+  70%,
+  100% {
+    transform: translateX(-50%);
+  }
+  80% {
+    transform: translate(-50%, 6px);
+  }
+  90% {
+    transform: translate(-50%, 1px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more button {
+    animation: none;
+  }
+}
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  #grip {
+    display: none;
+  }
+  #panel {
+    padding-top: 22px;
+  }
+}
+/* Four modes share one row. Let them grow to 1.5× before the row overflows. */
+#modes button {
+  min-width: 0;
+  padding: 0 4px;
+  font-size: min(0.8125rem, 19.5px);
+}
+/* Size pickers are title chips in the top bar, made of the same glass as
+   the round buttons beside them. The viewer places them and keeps the
+   figure clear of them. */
+#labels {
+  inset: 0 0 auto;
+  height: 0;
+  z-index: 3;
+}
+#labels .pick {
+  top: 0;
+  bottom: auto;
+  transform: translateX(-50%);
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px 0 18px;
+  border-radius: 22px;
+  font-size: min(0.9375rem, 30px);
+  font-weight: 640;
+}
+#labels .pick svg {
+  transition: transform 0.2s;
+}
+#labels .pick[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+#labels .pick:focus-visible {
+  outline: 3px solid #ce591b;
+  outline-offset: 2px;
+}
+#sizeMenu {
+  position: fixed;
+  z-index: 40;
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  min-width: min(15.5rem, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  border-radius: 24px;
+  background: var(--glass);
+  animation: menu-in 0.2s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+#sizeMenu[hidden] {
+  display: none;
+}
+#sizeMenu button {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 12px 6px 10px;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+#sizeMenu button:hover,
+#sizeMenu button:focus-visible {
+  background: rgb(0 23 21 / 0.06);
+  outline: none;
+}
+#sizeMenu button:focus-visible {
+  box-shadow: inset 0 0 0 2px #ce591b;
+}
+#sizeMenu svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+#sizeMenu [aria-selected="true"] svg {
+  visibility: visible;
+}
+#sizeMenu b {
+  display: block;
+  font-size: min(1rem, 32px);
+  font-weight: 650;
+}
+#sizeMenu small {
+  display: block;
+  margin-top: 1px;
+  font-size: min(0.8125rem, 26px);
+  font-weight: 500;
+  color: var(--muted);
+}
+#sizeMenu i {
+  font-style: normal;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 12px;
+  font-size: min(0.75rem, 24px);
+  font-weight: 600;
+  color: var(--muted);
+  background: rgb(0 23 21 / 0.06);
+}
+#sizeMenu i.hint {
+  color: #8f3a07;
+  background: rgb(206 89 27 / 0.12);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sizeMenu {
+    animation: none;
+  }
+}
+/* The editor keeps its title row fixed and scrolls only the settings, which
+   fade out beneath it. No separate band of colour behind the title. */
+#editor:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  max-height: none;
+  overflow: visible;
+}
+#editor > .row:first-child {
+  position: static;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 0 12px;
+  background: none;
+}
+#cancel {
+  min-height: 44px;
+  margin-left: -10px;
+  padding: 0 10px;
+}
+#editorBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  max-height: min(30dvh, 290px);
+}
+#editorBody.scrolled {
+  -webkit-mask-image: linear-gradient(transparent, #000 18px);
+  mask-image: linear-gradient(transparent, #000 18px);
+}
+/* The sheet is dragged by its handle or its own surface. The settings list
+   still scrolls on its own. */
+#grip {
+  left: calc(50% - 60px);
+  width: 120px;
+  height: 30px;
+  min-height: 30px;
+  cursor: grab;
+  touch-action: none;
+}
+#panel.folded {
+  cursor: pointer;
+}
+#panel.folded button,
+#panel.folded a {
+  cursor: pointer;
+}
+@media not all and (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  #panel {
+    touch-action: none;
+  }
+  #editorBody {
+    touch-action: pan-y;
+  }
+}
+@media (min-width: 700px) and (min-aspect-ratio: 1/1),
+  (min-aspect-ratio: 3/2) and (max-height: 520px) {
+  #editorBody {
+    max-height: none;
+  }
+}
+/* The pickers live in the header for reading order; header text styles
+   are for its title, not for them. */
+#labels .pick span {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+#labels.compact .len {
+  display: none;
+}
+/* Hover for mouse and trackpad. Touch screens keep no hover state, so it
+   never sticks after a tap. Glass gets lighter, inset controls darker,
+   and nothing moves. */
+@media (hover: hover) and (pointer: fine) {
+  header .circle.glass:hover,
+  #labels .pick:hover,
+  .more button:hover {
+    background-color: rgb(255 255 255 / 0.3);
+  }
+  #tools button:not([aria-pressed="true"]):hover,
+  #modes button:not([aria-pressed="true"]):hover,
+  #view button:not([aria-pressed="true"]):hover,
+  .info:hover,
+  #close:hover {
+    background-color: rgb(0 23 21 / 0.07);
+  }
+  #compare:not([aria-pressed="true"]):hover,
+  #fit:hover,
+  #customize:hover .portrait {
+    background-color: rgb(0 23 21 / 0.11);
+  }
+  #tools button[aria-pressed="true"]:hover,
+  #compare[aria-pressed="true"]:hover,
+  #view #bare[aria-pressed="true"]:hover {
+    background: #0d302c;
+  }
+  #cancel:hover,
+  #restore:hover,
+  #autoSize:hover,
+  #options button:hover,
+  #gallery button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #tones button:not([aria-pressed="true"]):hover::after {
+    outline: 2px solid rgb(0 23 21 / 0.3);
+    outline-offset: 3px;
+  }
+  #grip:hover::before {
+    background: rgb(0 23 21 / 0.4);
+  }
+  #panel.folded:hover {
+    background-color: rgb(255 255 255 / 0.18);
+  }
+}
+</style>
+  </head>
+  <body>
+    <main>
+      <div id="room">
+        <div id="stage" aria-busy="true">
+          <canvas
+            id="model"
+            tabindex="0"
+            aria-label="TechDown i 3D. Dra for å snu, knip for å zoome eller bruk piltastene og pluss og minus."
+          ></canvas>
+          <div id="scale" hidden><span id="readout"></span></div>
+          <div id="zones" hidden>
+            <button></button><button></button><button></button>
+          </div>
+          <div id="load" role="status">Henter TechDown …</div>
+          <div id="fallback" hidden>
+            3D kunne ikke vises. Du kan fortsatt sjekke målene og sammenligne
+            størrelser. <button id="retry">Prøv igjen</button>
+          </div>
+        </div>
+        <header class="row">
+          <a
+            class="circle glass"
+            aria-label="Til produktet"
+            id="back"
+            target="_top"
+            href="https://utekos.no/produkter/utekos-techdown"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 5-7 7 7 7" /></svg
+          ></a>
+          <h1 class="hide">Prøverom for Utekos TechDown™</h1>
+          <div id="labels">
+            <button
+              type="button"
+              class="pick glass"
+              id="sizePick"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="sizeMenu"
+            >
+              <span></span><span class="len"></span
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="pick glass"
+              id="otherPick"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="sizeMenu"
+              hidden
+            >
+              <span></span><span class="len"></span
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </button>
+          </div>
+          <button class="circle glass" id="more" aria-label="Visningsvalg">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-width="3.4" d="M5 12h.01M12 12h.01M19 12h.01" />
+            </svg>
+          </button>
+        </header>
+        <aside id="tools" class="glass">
+          <button id="spin" aria-label="Rotér automatisk" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 7C.5 8 .1 15 9 16m6-9c9 1 9 8 0 9m2-3-3 3 3 3M7 4l3 3-3 3"
+              />
+            </svg>
+          </button>
+          <button id="magnify" aria-label="Forstørr" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.2" cy="10.2" r="6.7" />
+              <path d="m15 15 6 6M7.6 10.2h5.2" />
+              <path class="plus" d="M10.2 7.6v5.2" />
+            </svg>
+          </button>
+          <button
+            id="measure"
+            aria-label="Vis passform på figuren"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 15 15 2l7 7L9 22zM6 11l3 3m0-6 2 2m1-5 3 3" />
+            </svg>
+          </button>
+        </aside>
+        <div id="motionNote" role="status" hidden></div>
+        <div class="modes glass" id="modes" role="group" aria-label="Bruksmåte">
+          <button data-mode="full">Lang</button
+          ><button data-mode="raised">Oppjustert</button
+          ><button data-mode="parka">Parkas</button
+          ><button data-mode="jacket">Jakke</button>
+        </div>
+        <div id="motionBar" class="glass" hidden>
+          <div id="step"></div>
+          <div class="row">
+            <button id="pauseMotion">Pause</button
+            ><input type="range" id="progress" /><button id="skipMotion">
+              Hopp over
+            </button>
+          </div>
+        </div>
+      </div>
+      <section id="panel">
+        <button
+          id="grip"
+          aria-label="Skjul valg"
+          aria-expanded="true"
+          aria-controls="panel"
+        ></button>
+        <div id="summary">
+          <div class="row" id="figureRow">
+            <button id="customize">
+              <span class="portrait"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-8 16-8 16 0" /></svg></span
+              ><span>Min figur <b id="intro"></b></span
+              ><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+            <button id="compare" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="7" height="16" rx="2" />
+                <rect x="14" y="4" width="7" height="16" rx="2" /></svg
+              ><span>Sammenlign</span>
+            </button>
+          </div>
+          <div class="row" id="action">
+            <button id="fit" title="Se passform">
+              <span id="result" aria-live="polite"></span
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v6M12 7.5v.01" /></svg
+            ></button
+            ><a id="shop" target="_top"
+              >Se produkt
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+            ></a>
+          </div>
+        </div>
+        <div id="editor" hidden>
+          <div class="row">
+            <button class="subtle" id="cancel">Avbryt</button>
+            <h2>Min figur</h2>
+            <button id="save">Ferdig</button>
+          </div>
+          <div id="editorBody">
+          <div class="row" id="view">
+            <button data-gender="woman">Dame</button
+            ><button data-gender="man">Herre</button>
+            <button id="bare" aria-pressed="false">Uten plagg</button>
+          </div>
+          <div id="sliders"></div>
+          <div id="moreMeasures">
+            <label class="row"
+              ><span
+                >Eget mål fra nakke til gulv
+                <button
+                  class="info"
+                  type="button"
+                  popovertarget="napeHelp"
+                  aria-label="Om målet"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 11v6M12 7.5v.01" /></svg></button></span
+              ><input type="checkbox" id="manualNeck"
+            /></label>
+            <p id="napeHelp" class="tip" popover>
+              Mål stående fra nakkekulen rett ned til gulvet. Uten mål bruker vi
+              høyden din minus 26,6 cm.
+            </p>
+            <div id="nape" hidden></div>
+            <div id="tones" role="group" aria-label="Hudtone"></div>
+            <div class="row">
+              <button id="restore">Tilbakestill eksempel</button>
+              <button
+                class="info"
+                type="button"
+                popovertarget="privacy"
+                aria-label="Om målene dine"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v6M12 7.5v.01" />
+                </svg>
+              </button>
+            </div>
+            <p id="privacy" class="tip" popover>
+              Figuren viser et anslag. Kroppsmålene behandles lokalt og
+              forsvinner når du laster siden på nytt.
+            </p>
+          </div>
+          </div>
+        </div>
+      </section>
+      <div id="sizeMenu" class="glass" role="listbox" tabindex="-1" hidden></div>
+    </main>
+    <dialog id="details" aria-labelledby="dialogTitle">
+      <div class="row">
+        <h2 id="dialogTitle">Passform</h2>
+        <button class="circle" id="close" aria-label="Lukk">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </div>
+      <div id="analysis">
+        <p id="note"></p>
+        <div id="tables"></div>
+        <p id="prediction"></p>
+        <button id="autoSize">Bruk foreslått størrelse</button>
+        <p>
+          Veiledende passform. Plaggvidden er beregnet fra flate mål og slakk
+          snor. Isolasjon, kroppsform og klær under tar plass. Ermet måles fra
+          midt bak i nakken over skulderen til mansjetten.
+        </p>
+        <label class="row" id="own"
+          >Brystbredde på egen jakke
+          <input
+            type="number"
+            id="width"
+            placeholder="cm"
+            min="25"
+            max="120"
+            step=".5"
+        /></label>
+        <p id="widthNote">Mål flatt fra armhule til armhule.</p>
+      </div>
+      <div id="options">
+        <button id="home">Tilbakestill visning</button>
+        <button data-mode="waist">Stram livet i langform</button>
+        <button id="playMotion">Se omstilling · 30 MB</button>
+        <div id="zipRow">
+          <label for="zip" class="row"
+            >Glidelås <output id="zipValue"></output></label
+          ><input type="range" min="0" max="100" value="0" id="zip" />
+        </div>
+        <button id="photos">Se plagget på mennesker</button>
+        <button id="ar">Vis i rommet med Apple Quick Look</button>
+        <p>
+          Dra for å snu figuren. Knip eller dobbelttrykk for å zoome. Linjalen
+          viser passform og høyde. Glidelåsen og omstillingen bruker samme
+          animasjon på 30 MB. Du kan sammenligne to størrelser på samme figur.
+        </p>
+      </div>
+      <div id="gallery" hidden>
+        <img id="photo" alt="" />
+        <div class="row">
+          <button id="prev">Forrige</button><span id="photoLabel"></span
+          ><button id="next">Neste</button>
+        </div>
+      </div>
+      <div id="quick" hidden>
+        <p>
+          Se eksempelmodellen i skala 1:1. Eira er 168 cm høy og har på TechDown
+          i Middels som parkas. Dine egne mål følger ikke med.
+        </p>
+        <a id="reality" rel="ar" href="TechDown.usdz#allowsContentScaling=0"
+          ><img src="fjord.jpg?v=cd2158b2cd4d" alt="" />Åpne i Apple Quick Look</a
+        >
+      </div>
+    </dialog>
+    <script src="studio.js?v=ca25260ca8d6"></script>
+  </body>
+</html>

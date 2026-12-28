@@ -21,6 +21,10 @@ TECHDOWN_STUDIO=<denne grenen> STANDALONE=/tmp/proverom.html node scripts/fittin
 
 Bygget skriver også `public/fittingroom/studio/index.html` og `studio.js` i utekos-v2. De skal ikke skyves uten eiers ja, siden main der er publisert.
 
+## Hvor forhåndsvisningen ligger
+
+`site/forhandsvisning/proverom/studio/index.html` på denne grenen er bygget med oppskriften over (mannekeng som standard, `?figur=person` for personen). Mappen er bare til gjennomsyn og skal fjernes før grenen flettes til main.
+
 ## Kontrollert
 
 Hodeløs Chromium, 1440 × 900, 1024 × 768 og 390 × 844: de fire plaggvalgene, «Min figur», Dame og Herre, sammenligning av to størrelser, uten sidefeil. Ikke kontrollert: `scripts/fittingroom/verify.mjs` i utekos-v2 (krever lokal Next.js), Safari, fysisk mobil, Apple-versjonen, glidelås og omstilling i bevegelse.
