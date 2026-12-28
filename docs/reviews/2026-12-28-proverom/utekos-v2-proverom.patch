@@ -1,0 +1,118 @@
+diff --git a/scripts/fittingroom/app.mjs b/scripts/fittingroom/app.mjs
+index c64968e..8cc1391 100644
+--- a/scripts/fittingroom/app.mjs
++++ b/scripts/fittingroom/app.mjs
+@@ -31,6 +31,9 @@ const clampBody = (s) => {
+     s[key] = Math.min(max, Math.max(min, s[key]));
+   }
+ };
++// The garment is shown on a mannequin cast in one material, with the customer's own measures.
++// ?figur=person brings back the portrait figure with skin tones.
++const mannequin = new URLSearchParams(location.search).get("figur") !== "person";
+ const initial = (gender) => {
+   const { height, chest, waist, hips, projection } = characters[gender];
+   return {
+@@ -40,7 +43,8 @@ const initial = (gender) => {
+     hips,
+     projection,
+     gender,
+-    tone: "#d7a381",
++    tone: mannequin ? "#9c9388" : "#d7a381",
++    sculpted: mannequin,
+     neckFloor: null,
+     example: true,
+   };
+@@ -439,6 +443,7 @@ el("bare").onclick = () => {
+   state.bodyOnly = !state.bodyOnly;
+   update();
+ };
++el("tones").hidden = mannequin;
+ const tones = ["#efd0b4", "#d7a381", "#bc8260", "#885137", "#553126"].map(
+   (tone, i) => {
+     const b = button("tones", "", () => {
+diff --git a/scripts/fittingroom/viewer.mjs b/scripts/fittingroom/viewer.mjs
+index fbefa85..05d58eb 100644
+--- a/scripts/fittingroom/viewer.mjs
++++ b/scripts/fittingroom/viewer.mjs
+@@ -14,15 +14,21 @@ import { prepareGraphics } from "./graphics.mjs";
+ 
+ const el = (id) => document.getElementById(id);
+ function contact() {
+-  const plane = new THREE.PlaneGeometry(1.32, 0.135);
++  const plane = new THREE.PlaneGeometry(2.4, 0.21);
+   const material = new THREE.ShaderMaterial({
+     transparent: true,
+     depthWrite: false,
++    uniforms: { fall: { value: 1 }, edge: { value: 9 } },
+     vertexShader:
+       "varying vec2 q; void main(){ q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+-    fragmentShader: `varying vec2 q; void main(){ float r=dot(q,q);
+-    vec2 boot=vec2(abs(q.x)-.17,q.y);
+-    gl_FragColor=vec4(.12,.105,.09,(.34*exp(-3.*r)+.27*exp(-14.*r)+.54*exp(-60.*boot.x*boot.x-10.*boot.y*boot.y))*(1.-smoothstep(.7,1.,r))); }`,
++    // p: the contact shadow in its original size. The window is to the left, so a soft
++    // shadow also falls to the right of the figure, as the light does in the room photo.
++    fragmentShader: `varying vec2 q; uniform float fall; uniform float edge; void main(){ vec2 p=q*vec2(2.4/1.32,.21/.135); float r=dot(p,p);
++    vec2 boot=vec2(abs(p.x)-.17,p.y);
++    float under=(.34*exp(-3.*r)+.27*exp(-14.*r)+.54*exp(-60.*boot.x*boot.x-10.*boot.y*boot.y))*(1.-smoothstep(.7,1.,r));
++    float away=fall*.2*exp(-1.5*(p.x-.62)*(p.x-.62)-2.6*(p.y+.12)*(p.y+.12))*(1.-smoothstep(.72,1.,abs(q.x)))*(1.-smoothstep(.5,1.,abs(q.y)))
++      *(1.-smoothstep(edge-.45,edge-.04,q.x*1.2));
++    gl_FragColor=vec4(.12,.105,.09,under+away*(1.-under)); }`,
+   });
+   const mesh = new THREE.Mesh(plane, material);
+   mesh.position.z = -0.34;
+@@ -74,16 +80,18 @@ export function createViewer(files, base, motionUrl, { interrupted, failed }) {
+     room.dispose();
+   }
+   reflectRoom();
+-  scene.environmentIntensity = 1.16;
++  scene.environmentIntensity = 0.9;
+   const lighting = (x, y, z, intensity, color) => {
+     const light = new THREE.DirectionalLight(color, intensity);
+     light.position.set(x, y, z);
+     scene.add(light);
+     return light;
+   };
+-  const main = lighting(-3, 4, 3, 1.55, 0xfff5e9);
+-  const back = lighting(2, 2, -3, 3.1, 0xebf3ff);
+-  const front = lighting(2, 0, 4, 0.38, 0xfff5ed);
++  // The room photo is lit by the window wall on the left. The figure gets the same: daylight
++  // from the left, an edge of it from behind on that side, and the room's warm bounce in front.
++  const main = lighting(-4.5, 2.6, 1.6, 2.2, 0xf4f7ff);
++  const back = lighting(-2.6, 2.2, -3, 1.7, 0xe6f0ff);
++  const front = lighting(2.5, 0.6, 3.5, 0.55, 0xffe6cc);
+   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
+   const shadow = contact();
+   scene.add(shadow);
+@@ -313,14 +321,14 @@ export function createViewer(files, base, motionUrl, { interrupted, failed }) {
+           ? [-5, 1, 0.35]
+           : look === "soft"
+             ? [-1, 2, 5]
+-            : [-3, 4, 3]),
++            : [-4.5, 2.6, 1.6]),
+     );
+-    main.color.setHex(sun ? 0xffbc87 : day ? 0xbfe7ff : 0xfff5e9);
+-    front.color.setHex(sun ? 0xb6cfff : day ? 0x93cfe6 : 0xfff5ed);
+-    main.intensity = (((1.55 * key) / 50) * power) / 100;
+-    front.intensity = (((0.38 * fill) / 10) * power) / 100;
+-    back.intensity = (((3.1 * rim) / 80) * power) / 100;
+-    scene.environmentIntensity = (((1.16 * ambient) / 80) * power) / 100;
++    main.color.setHex(sun ? 0xffbc87 : day ? 0xbfe7ff : 0xf4f7ff);
++    front.color.setHex(sun ? 0xb6cfff : day ? 0x93cfe6 : 0xffe6cc);
++    main.intensity = (((2.2 * key) / 50) * power) / 100;
++    front.intensity = (((0.55 * fill) / 10) * power) / 100;
++    back.intensity = (((1.7 * rim) / 80) * power) / 100;
++    scene.environmentIntensity = (((0.9 * ambient) / 80) * power) / 100;
+   }
+   function setSharpness(value) {
+     if (renderer.getPixelRatio() === value) return;
+@@ -403,6 +411,10 @@ export function createViewer(files, base, motionUrl, { interrupted, failed }) {
+     if (!zoomed && Math.abs(view.tilt) < 0.01) placeRoom(h * (0.5 + focus / span), h / span, rigs.length);
+     stage.classList.toggle("detail", zoomed || view.frame === "manual");
+     shadow.visible = !zoomed && Math.abs(view.tilt) < 8;
++    // Side by side, each figure has only its own half: the shadow that falls away would be cut off.
++    shadow.material.uniforms.fall.value = pair ? 0 : 1;
++    // The drawing ends at the edge of the stage. Let the shadow fade out before it gets there.
++    shadow.material.uniforms.edge.value = camera.right;
+     shadow.quaternion.copy(camera.quaternion);
+     // Clip each garment to its own half so close-ups cannot overlap.
+     renderer.setScissorTest(pair);

@@ -55,11 +55,28 @@ export function createAvatar(portrait,gender){
   const cover={value:new T.Vector4(3,0,0,1)};
   let hipScale=1;
   const base=new Set(['Outfit','Boots']);
+  // Mannekeng (state.sculpted): hode og hender støpt i ett materiale, mørk ull og mørke støvler,
+  // uten hår og bryn. Målene og formen er kundens, som for personen.
+  const cast=new Set(['Hair','Brow']);
+  let sculpted=false;
+  function sculpt(){
+    sculpted=true;
+    for(const mesh of group.children){
+      const mat=mesh.material;
+      if(mesh.name==='Eyes'){mesh.material=materials[0];continue;}
+      if(!['Skin','Hands','Outfit','Boots'].includes(mesh.name))continue;
+      mat.map=null;
+      if(mesh.name==='Outfit'){mat.color.set('#2b2a2c');mat.roughness=.92;}
+      else if(mesh.name==='Boots'){mat.color.set('#1c1714');mat.roughness=.5;}
+      else mat.roughness=.5;
+      mat.needsUpdate=true;
+    }
+  }
   // The hood uses the same portrait with tucked hair. The cuff rig supplies
   // articulated fingers. The rest stays in this one body coordinate system.
   function dress(hem,neck,opening=0,width=1){
     const dressed=hem!==undefined;
-    for(const mesh of group.children)mesh.visible=!dressed||base.has(mesh.name);
+    for(const mesh of group.children)mesh.visible=(!dressed||base.has(mesh.name))&&!(sculpted&&cast.has(mesh.name));
     // Tuck a whole cross section together. A per-vertex hard stop
     // pinches the outside of each leg at the edge of the coat.
     const tuck=Math.min(1,.85*width/Math.max(.94,hipScale));
@@ -111,7 +128,8 @@ export function createAvatar(portrait,gender){
     const rings=torso(state);
     const weights=rings.map(({radii,offset},i)=>[radii[0]/rest[i].radii[0],radii[1]/rest[i].radii[1],offset-rest[i].offset]);
     hipScale=1+(weights[2][0]-1)*.43;
-    for(const mat of materials)mat.color.set(state.tone).multiply(skinBalance);
+    if(state.sculpted&&!sculpted)sculpt();
+    for(const mat of materials){mat.color.set(state.tone);if(!sculpted)mat.color.multiply(skinBalance);}
     for(const child of group.children)child.position.y=parts.some(p=>p.mesh===child)?0:H-height0;
     for(const {mesh,original} of parts){
       const geo=mesh.geometry,p=geo.attributes.position;

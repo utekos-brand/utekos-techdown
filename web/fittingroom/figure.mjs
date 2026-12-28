@@ -110,6 +110,19 @@ export function slimNeck(geometry,seam,amount=.3){
   geometry.computeVertexNormals();
   return geometry;
 }
+// A mannequin has no hair to press flat, and the bare skull is wider than the hood where it closes in
+// behind the temples. Draw the skull in there; the face keeps its shape.
+export function tuckSkull(geometry,crown,amount=.12){
+  const p=geometry.attributes.position,{smoothstep}=THREE.MathUtils;
+  for(let i=0;i<p.count;i++){
+    const z=p.getZ(i),f=amount*smoothstep(p.getY(i),crown-.13,crown-.07)*smoothstep(-z,-.05,.02);
+    p.setX(i,p.getX(i)*(1-f));
+    p.setZ(i,z*(1-f));
+  }
+  p.needsUpdate=true;
+  geometry.computeVertexNormals();
+  return geometry;
+}
 const cloth=color=>new THREE.MeshStandardMaterial({color,roughness:.86});
 export function accessories(){
   const boots=new THREE.Group(),cap=new THREE.Group();
@@ -142,6 +155,7 @@ export function accessories(){
       const locks=head.getObjectByName('Hair');
       hair=locks.geometry=tuckHair(locks.geometry.clone());
       if(sculpted){
+        tuckSkull(neck,characters[gender].height/100);
         locks.visible=false;
         const brow=head.getObjectByName('Brow'),eyes=head.getObjectByName('Eyes');
         if(brow)brow.visible=false;
