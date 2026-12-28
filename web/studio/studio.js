@@ -251,7 +251,8 @@ function renderAt(t,rotation=spinRate*t*1000,followCord=false) {
     mount.position.x+=placing.x;mount.position.z+=placing.z;
     if(walking){
       const at=walkTime(time,duration,w.duration);
-      w.timeline.seek(at);w.contact.update();
+      // Beinene må stå i den nye stillingen før falden måles, ellers blir gulvløftet fra forrige bilde.
+      w.timeline.seek(at);w.model.updateMatrixWorld(true);w.contact.update();
       mount.rotation.y=placing.yaw;mount.position.y=-w.ground;
       const turn=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),placing.yaw);
       stride.copy(w.travelAt(at)).applyQuaternion(turn);
