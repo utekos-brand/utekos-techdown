@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {ProductTimeline} from '../timeline.mjs';
+import {steadyArms} from '../arm-steady.mjs';
 import {createStudioLights} from './lights.js';
 import {winterPavilion} from './winter.js';
 import {loadHytteterrasse} from './hytteterrasse.js';
@@ -394,7 +395,8 @@ window.ready=(async()=>{
   // Full anisotropic filtering on the garment maps: quilting and weave stay sharp where the cloth turns away from the camera.
   const maxAniso=renderer.capabilities.getMaxAnisotropy();
   model.traverse(m=>{if(!m.isMesh)return;for(const mat of [m.material].flat())for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap'])if(mat[key]){mat[key].anisotropy=maxAniso;mat[key].needsUpdate=true;}});
-  mount.add(model);figureModel=model;timeline=new ProductTimeline(model,animations);
+  // Armene i klippet går i rykk mens nederkanten løftes; de glattes som på forsiden (web/arm-steady.mjs).
+  mount.add(model);figureModel=model;timeline=new ProductTimeline(model,steadyArms(animations));
   model.traverse(m=>{
     if(!m.isMesh)return;
     m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;
