@@ -13,7 +13,11 @@ export function view({shot,yaw,pitch,zoom},aspect){
     y:focus+distance*Math.sin(angle),depth:z+distance*Math.cos(yaw)*Math.cos(angle)};
 }
 
-export function navigation(canvas,camera,draw){
+// limits: for a place built to be seen from one side (the cabin terrace). turn gives, per shot, the least
+// and most the camera may swing in radians; wall is the least x it may reach, so it never enters the cabin.
+// Without limits (the camping site) the camera circles all the way round.
+export function navigation(canvas,camera,draw,limits){
+  const swing=shot=>limits?.turn[shot]??[-Infinity,Infinity];
   const byId=id=>document.getElementById(id);
   const buttons=[...document.querySelectorAll('nav button')];
   const state={shot:0,yaw:0,pitch:.095,zoom:1};
@@ -24,7 +28,7 @@ export function navigation(canvas,camera,draw){
     const v=view(state,camera.aspect);
     const origin=actor?.rig.group.position;
     const x=origin?.x??0,z=origin?.z??0;
-    camera.position.set(v.x+x,v.y,v.depth+z);
+    camera.position.set(Math.max(v.x+x,limits?.wall??-Infinity),v.y,v.depth+z);
     camera.lookAt(x,v.focus,v.z+z);
     camera.fov=v.fov;
     camera.clearViewOffset();
@@ -44,13 +48,13 @@ export function navigation(canvas,camera,draw){
     draw();
   }
   function preset(shot){
-    Object.assign(state,{shot,yaw:actor?.angle??0,pitch:[.095,.018,.016][shot],zoom:1});
+    Object.assign(state,{shot,yaw:clamp(actor?.angle??0,...swing(shot)),pitch:[.095,.018,.016][shot],zoom:1});
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===shot)));
     update();
   }
   function adjust(turn,tilt,factor=1){
     byId('hint').hidden=true;
-    state.yaw+=turn;
+    state.yaw=clamp(state.yaw+turn,...swing(state.shot));
     state.pitch=clamp(state.pitch+tilt,-.12,.88);
     state.zoom=clamp(state.zoom*factor,min,max);
     update();

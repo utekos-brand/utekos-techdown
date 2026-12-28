@@ -5,7 +5,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {createSetting} from '../studio/deck.js';
 import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import {loadHytteterrasse} from '../studio/hytteterrasse.js';
+import {loadHytteterrasse,WALL} from '../studio/hytteterrasse.js';
 import {setAssetBase} from '../studio/hytte-bakt.js';
 import {createFilm} from '../studio/film.js';
 import {createDepthOfField} from '../studio/lens.js';
@@ -51,8 +51,8 @@ function duskLight(){
   place(graze,-83,8,2.7,.99);graze.target.position.set(0,.99,0);
   group.add(key,key.target,graze,graze.target);
   for(const [width,height,azimuth,elevation,radius,y,colour,power] of [
-    [1.6,1.65,34,12,2.9,1.13,'#b4c6ea',4.4],[.3,2.4,-150,2,2.5,1.15,'#bccbe8',26],
-    [.3,2.4,150,2,2.5,1.15,'#bccbe8',22],[1.7,.3,180,48,2.3,1.62,'#bccbe8',4]]){
+    [1.6,1.65,34,12,2.9,1.13,'#b4c6ea',4.4],[.3,2.4,-150,2,2.5,1.15,'#bccbe8',18],
+    [.3,2.4,150,2,2.5,1.15,'#bccbe8',17],[1.7,.3,180,48,2.3,1.62,'#bccbe8',4]]){
     const panel=new T.RectAreaLight(colour,power,width,height);
     place(panel,azimuth,elevation,radius,y);panel.lookAt(0,y,0);group.add(panel);
   }
@@ -133,7 +133,8 @@ async function start(){
   let selected=actors[0],loading,waiting=false,note=waitText(),error='',frame=0;
   const pull=pullHandle(canvas,changeZip);
   const request=()=>{frame||=requestAnimationFrame(render)};
-  const update=navigation(canvas,camera,request);
+  // Terrassen ses fra dekket: ikke inn i hytta til venstre, og ikke rundt til baksiden av utsikten.
+  const update=navigation(canvas,camera,request,terrace?{turn:[[-.6,1.45],[-.5,.5],[-.6,1.45]],wall:WALL+.4}:undefined);
   const choices=Object.entries(names).map(([key,name])=>{
     const button=document.createElement('button');
     button.textContent=name;button.dataset.mode=key;
