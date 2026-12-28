@@ -785,28 +785,30 @@ def mix(a, b, t):
 
 def shot(t):
     """Stiller kameraet for opptaket. t går fra 0 (a) til 1 (b) i samme kamerabevegelse."""
-    e = t * t * (3 - 2 * t)
+    # I film er kameraet alt i bevegelse når klippet starter; i stillbilder brukes en myk overgang.
+    e = t if BILDER > 1 else t * t * (3 - 2 * t)
     c = Vector((cx, cy, cz))
     if SHOT == 'hel':
         d = fit(size.z, 85.)
-        aim((cx - .22 * d, cy - .975 * d, cz - .25), c, 85., 5.6)
+        aim(mix((cx - .22 * d, cy - .975 * d, cz - .25), (cx - .16 * d, cy - .95 * d, cz - .1), e), c, 85., 5.6)
     elif SHOT == 'skra':
         d = fit(size.z, 85., 1.1)
-        aim((cx - .56 * d, cy - .83 * d, cz - .1), c, 85., 5.6)
+        aim(mix((cx - .56 * d, cy - .83 * d, cz - .1), (cx - .50 * d, cy - .84 * d, cz + .05), e), c, 85., 5.6)
     elif SHOT == 'overkropp':
-        aim((cx - 1.25, cy - 2.6, hi.z - .62), (cx, cy, hi.z - .48), 85., 2.8, (cx - .1, lo.y + .05, hi.z - .48))
+        aim(mix((cx - 1.25, cy - 2.6, hi.z - .62), (cx - 1.08, cy - 2.4, hi.z - .58), e), (cx, cy, hi.z - .48), 85., 2.8,
+            (cx - .1, lo.y + .05, hi.z - .48))
     elif SHOT in ('merke', 'skog-merke'):
         p = part('07 | oval sleeve badge')
         aim(p + mix((.50, -.46, .08), (.44, -.52, .05), e), p + Vector((-.02, 0, -.01)), 100., 4. if MILJO == 'studio' else 2.8, p)
     elif SHOT == 'glidelas':
         p = part('Zipper pull 1')
-        aim(p + Vector((-.16, -.62, .16)), p + Vector((0, 0, -.03)), 100., 4., p)
+        aim(p + mix((-.16, -.62, .16), (-.12, -.54, .13), e), p + Vector((0, 0, -.03)), 100., 4., p)
     elif SHOT == 'kamre':
         p = Vector((cx + .02, cy, cz - .25))
-        aim(p + Vector((-.62, -.95, -.22)), p, 85., 4.)
+        aim(p + mix((-.62, -.95, -.22), (-.52, -.99, -.17), e), p, 85., 4.)
     elif SHOT == 'hette':
         p = part('04 | hood outer shell')
-        aim(p + Vector((-.75, -1.25, .06)), p + Vector((0, 0, -.06)), 100., 2.8, p + Vector((0, -.1, 0)))
+        aim(p + mix((-.75, -1.25, .06), (-.62, -1.31, .1), e), p + Vector((0, 0, -.06)), 100., 2.8, p + Vector((0, -.1, 0)))
     elif SHOT == 'skog-hel':
         # Rolig innkjøring mot plagget mellom stammene.
         aim(mix((cx - 1.9, cy - 7.2, .92), (cx - 1.6, cy - 6.0, .98), e), (cx + .5, cy, 1.14), 40., 2., c)
