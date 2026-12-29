@@ -20,14 +20,19 @@ function railSections(tape,side,start,end,count){
   const geometry=tape.geometry,index=geometry.index;
   const rest=Array.from({length:geometry.attributes.position.count},(_,i)=>tape.getVertexPosition(i,vec()).applyMatrix4(tape.matrixWorld));
   const sections=[];
+  const triangles=[];
+  for(let k=0;k<(index?.count||rest.length);k+=3){
+    const ids=[k,k+1,k+2].map(i=>index?index.getX(i):i);
+    const points=ids.map(i=>rest[i]);
+    const ys=points.map(p=>p.y);
+    triangles.push({ids,points,low:Math.min(...ys),high:Math.max(...ys)});
+  }
   for(let row=0;row<count;row++){
     const y=start+(end-start)*(count===1?0:row/(count-1));
     const tris=[];
     let left=Infinity,right=-Infinity;
-    for(let k=0;k<(index?.count||rest.length);k+=3){
-      const ids=[k,k+1,k+2].map(i=>index?index.getX(i):i);
-      const points=ids.map(i=>rest[i]);
-      if(points.every(p=>p.y>y)||points.every(p=>p.y<y))continue;
+    for(const {ids,points,low,high} of triangles){
+      if(low>y||high<y)continue;
       for(let j=0;j<3;j++){
         const a=points[j],b=points[(j+1)%3];
         if((a.y-y)*(b.y-y)>0 || a.y===b.y)continue;
