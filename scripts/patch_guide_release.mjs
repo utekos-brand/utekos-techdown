@@ -17,6 +17,7 @@ const badge = minify(`var makeSleeveBadge=(()=>{${fs.readFileSync(new URL('../we
 const repair = minify(`var repairFigure=(()=>{${fs.readFileSync(new URL('../web/figure-repair.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return repairFigure})();`);
 const hemFloor = minify(`var hemFloor=(()=>{${fs.readFileSync(new URL('../web/hem-floor.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return {createHemFloor}})(),hemCords=[];`);
 const steady = minify(`var steadyArms=(()=>{${fs.readFileSync(new URL('../web/arm-steady.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return steadyArms})();`);
+const freeLength = minify(`var freeLength=(()=>{${fs.readFileSync(new URL('../web/free-length.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return {createFreeLength,foldBody,FOLD_HEAD,snap,NAMED,uniforms}})(),hemFold=freeLength.uniforms();`);
 const next = minify(`var nextChoices=(()=>{${fs.readFileSync(new URL('../web/next-choices.mjs', import.meta.url), 'utf8').replaceAll('export ', '')};return {addRoutes,createChoices}})();`);
 // Navnene fra den bygde guiden: b=steg, y=andel, T=animasjon, Oe=gripepunkter, t=kamera, r=kontroller, o=tegn, te=oppdater, N=plasser,
 // f=klippets stilling, g=ankere, M=ruter, MA=plasserer hempene, E=ferdig, ne=etikett.
@@ -35,7 +36,7 @@ const grips = {
   'Jakke → parkas':{rest:[345,273],at:[[339,327],[323,303],[297,281]]},
   'Slakk livet i langform':{rest:[392,346],at:[[378,358]]},
 };
-const flow = `var choices=null,hold=null,flow=null,rel,relAt=0;
+const flow = `var choices=null,hold=null,flow=null,rel,relAt=0,len=null,lenLong=1;
 if(l&&i.duration>=520/24-1e-6){
   let was=i.time;
   hold=makeHandHold(e,i,g,()=>MA?.());
@@ -44,9 +45,47 @@ if(l&&i.duration>=520/24-1e-6){
   let plan=${JSON.stringify(grips)};
   for(let X of M){let q=plan[X.route.name];if(!q||!hold)continue;
     X.route={...X.route,rest:q.rest,steps:X.route.steps.map((z,k)=>q.at[k]?{...z,from:q.at[k][0],to:q.at[k][1]}:z)}}
+  // Nederkanten i langform, som den trinnløse lengden regnes fra (web/free-length.mjs).
+  if(hold){
+    let low=1/0,sole=1/0,at=new I;i.seek(1/24);e.updateMatrixWorld(!0);
+    e.traverse(z=>{
+      if(!z.isMesh||z.material.name.startsWith("Zippers"))return;
+      let body=z.material.name.startsWith("Mannekeng");
+      for(let k=0;k<z.geometry.attributes.position.count;k+=2){let y=z.getVertexPosition(k,at).applyMatrix4(z.matrixWorld).y;body?sole=Math.min(sole,y):low=Math.min(low,y)}
+    });
+    if(low<sole&&sole<1/0)len=freeLength.createFreeLength(hemFold,low,sole);
+  }
   i.seek(was);
-  if(hold)choices=nextChoices.createChoices({stage:n,camera:t,box:m,Vec:I,start:(X,q)=>go(X,q,!0),pull:{begin:grab,move(q){if(pulled)pulled.want=q*S().steps.length},end:letGo}});
+  if(hold)choices=nextChoices.createChoices({stage:n,camera:t,box:m,Vec:I,start:(X,q)=>go(X,q,!0),pull:{begin:grab,move(q){if(pulled)pulled.want=q*S().steps.length},end:letGo},
+    length:len&&{begin:lenBegin,move:lenMove,end:lenEnd,to:lenTo,key:lenKey,hint:lenHint,hem:()=>len.on?len.hem:len.hemAt(S().rest?.[1]),cm:()=>len.cm}});
 }
+// Trinnløs lengde: sirkelen på nederkanten dras opp eller ned, og plagget står i den lengden man slipper på. Nær en av de tre
+// ferdige lengdene blir det den, med hvilestillingen fra klippet.
+function lenSay(){h("guide-title").textContent="Egen lengde \\xB7 "+Math.round(len.cm)+" cm";h("guide-text").textContent="Dra sirkelen nederst p\\xE5 plagget opp eller ned, eller trykk p\\xE5 en av de ferdige lengdene."}
+function lenHint(){h("guide-text").textContent="Dra sirkelen opp eller ned for \\xE5 stille lengden akkurat som du vil, fra 80 til 152 cm."}
+function lenBegin(){
+  if(flow||!E||T||!len)return!1;
+  if(!len.on){
+    let F=S().rest?.[1],cm=F===273?103:F===345?80:[1,346,400].includes(F)?152:0;
+    if(!cm)return!1;
+    lenLong=cm===152?F:1;len.set(cm);
+  }
+  V();lenSay();return!0;
+}
+function lenMove(hem){len.lift(hem);V();lenSay()}
+function lenNamed(F){
+  let k=M.findIndex(X=>X.route.rest?.[1]===F);len.off();
+  if(k<0){V();return}
+  d.selectedIndex=k;b=S().steps.length-1;y=1;E=!0;te(!1);
+}
+function lenEnd(near){let to=freeLength.snap(len.cm,near);if(to)lenNamed(to===152?lenLong:freeLength.NAMED[to]);else{V();lenSay();N()}}
+function lenTo(F){
+  if(flow||T||!len?.on)return;
+  let a=len.cm,z=F===273?103:F===345?80:152;
+  flow={};r.enabled=!1;
+  run(Math.min(1100,350+Math.abs(z-a)*12),k=>{len.set(a+(z-a)*ease(k));V();lenSay()},()=>{endFlow();lenNamed(F===1?lenLong:F)});
+}
+function lenKey(step){if(!lenBegin())return;len.set(Math.round(len.cm)+step);lenEnd(.01)}
 function pose(F,w,front){
   hold?.clear();f.set(F,front);if(!hold)return;
   // Høyre hånd holder snorlåsen til venstre hånd overtar (bilde 445).
@@ -247,8 +286,11 @@ function chase(){
 }
 `;
 const edits = [
+  // Forlater man hvilestillingen, er den egne lengden borte; står man i den, sier teksten det.
+  ['function te(z=!0){F.sync();', 'function te(z=!0){E||len?.off();F.sync();'],
+  ['V(),z&&c(E?"result":X.part,g[X.part][0](p).clone()),N()}', 'V(),z&&c(E?"result":X.part,g[X.part][0](p).clone()),N(),len?.on&&lenSay()}'],
   // Kanten legger seg på gulvet og blir der når plagget trekkes ned til langform (web/hem-floor.mjs, samme rettelse i web/studio/floor-contact.js).
-  ['function _A(i,{inModelSpace:e=!1}={}){', () => `${hemFloor}function _A(i,{inModelSpace:e=!1}={}){`],
+  ['function _A(i,{inModelSpace:e=!1}={}){', () => `${hemFloor}${freeLength}function _A(i,{inModelSpace:e=!1}={}){`],
   ['h?.userData.source_object==="Hem lining | open underside"&&s.push(l)', '["Hem lining | open underside","01 | continuous quilted body"].includes(h?.userData.source_object)&&s.push(l),h?.userData.source_object==="Bottom drawcord loop"&&hemCords.push(l)'],
   ['let r={value:0};function o(){let l=1/0;for(let h of s)for(let u=0;u<h.geometry.attributes.position.count;u++)l=Math.min(l,h.getVertexPosition(u,n).applyMatrix4(h.matrixWorld).y);r.value=Math.max(0,t.min.y+.002-l)}o();',
     'let{update:o,attach:r}=hemFloor.createHemFloor(s,hemCords,t.min.y,n);'],
@@ -257,8 +299,10 @@ const edits = [
       float lifted=aboveFloor+hemLift*(1.-smoothstep(.28,.79,aboveFloor+hemLift));
       transformed+=inverse(mat3(modelMatrix))*vec3(0.,max(.001,lifted)-aboveFloor,0.);
       #include <project_vertex>\`)}`,
-    `      transformed+=inverse(mat3(modelMatrix))*hemMove(studioWorld,studioWorld.y-floorHeight);
-      #include <project_vertex>\`),r(l,this.name)}`],
+    `\${freeLength.foldBody(!this.isMeshDepthMaterial)}
+      vec3 foldLift=hemMove(studioWorld,studioWorld.y-floorHeight);foldLift.y*=foldKeep;
+      transformed+=inverse(mat3(modelMatrix))*foldLift;
+      #include <project_vertex>\`),r(l,this.name),l.uniforms.foldCut=hemFold.cut,l.uniforms.foldKeep=hemFold.keep,l.vertexShader=freeLength.FOLD_HEAD+l.vertexShader}`],
   // Snorens skygge følger den samme bevegelsen.
   ['return c.onBeforeCompile=a,i.traverse(', 'let hardware=c.clone();return hardware.name="Zippers and hardware | shadow",hardware.onBeforeCompile=c.onBeforeCompile=a,i.traverse('],
   ['l.customDepthMaterial=c)', 'l.customDepthMaterial=l.material.name.startsWith("Zippers and hardware")?hardware:c)'],
@@ -286,8 +330,8 @@ const edits = [
   ['function $(){if(cancelAnimationFrame(T)', () => `${flow}function $(){if(cancelAnimationFrame(T),endFlow()`],
   // Ved ferdig modusskifte vises hvilestillingen, ellers holder hendene i det som dras.
   ['function V(){let z=R();f.set(z.from+(z.to-z.from)*y,z.front&&z.front[0]+(z.front[1]-z.front[0])*y),',
-    'function V(){let z=R();E&&S().rest?pose(S().rest[1],{}):pose(z.from+(z.to-z.from)*y,{[z.part]:1},z.front&&z.front[0]+(z.front[1]-z.front[0])*y),'],
-  ['F.close(!1),$(),f.clear()', 'F.close(!1),pulled=auto=null,choices?.release(),$(),hold?.clear(),f.clear()'],
+    'function V(){let z=R();E&&S().rest?pose(len?.on?lenLong:S().rest[1],{}):pose(z.from+(z.to-z.from)*y,{[z.part]:1},z.front&&z.front[0]+(z.front[1]-z.front[0])*y),'],
+  ['F.close(!1),$(),f.clear()', 'F.close(!1),pulled=auto=null,choices?.release(),$(),len?.off(),hold?.clear(),f.clear()'],
   // Når modusskiftet er ferdig, står pilene for veien videre på plagget (web/next-choices.mjs).
   ['M=Jv(i.duration,l),', 'M=(z=>l&&i.duration>=520/24-1e-6?nextChoices.addRoutes(z):z)(Jv(i.duration,l)),'],
   ['"Velg et nytt modusskifte, eller pr\\xF8v h\\xE5ndgrepet igjen."',
@@ -299,7 +343,7 @@ const edits = [
   ['function we(){$(),b=0,y=0,E=!1,te()}', 'function we(){pulled=auto=null,choices?.release(),b=0,y=0,E=!1,$(),te(),enter()}'],
   ['if(v||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture', 'if(v||flow||pulled||!X.isPrimary||X.button!==0)return;$(),X.preventDefault(),z.setPointerCapture'],
   ['.includes(X.key))return;X.preventDefault(),$();let le=', '.includes(X.key)||flow||pulled)return;X.preventDefault(),$();let le='],
-  ['function N(){if(u.hidden||E){', 'function N(){choices?.place(E&&!flow&&!u.hidden?S().rest?.[1]:null);if(u.hidden||E||flow){'],
+  ['function N(){if(u.hidden||E){', 'function N(){choices?.place(E&&!flow&&!u.hidden?len?.on?"fri":S().rest?.[1]:null);if(u.hidden||E||flow){'],
   // Når grepet spilles av seg selv, følger ringen med, men teksten er borte.
   ['if(D()){let{x:j,y:q}=ce[0];', 'if(T&&!v){ne.hidden=!0;return}if(D()){let{x:j,y:q}=ce[0];'],
   ['be.textContent="",be.setAttribute("aria-label"', 'be.style.opacity="",be.textContent="",be.setAttribute("aria-label"'],

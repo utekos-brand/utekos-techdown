@@ -36,7 +36,8 @@ test('hver modusendring går fra hvilestilling til hvilestilling, og filmen dekk
     'Jakke → parkas':[345,273],'Oppjustert':[400,520],'Oppjustert → langform':[520,400],
     'Stram livet i langform':[346,392],'Slakk livet i langform':[392,346]};
   assert.deepEqual(Object.fromEntries(routes.map(r=>[r.name,r.rest])),ends);
-  for (const {route:name} of Object.values(NEXT).flat()) assert.ok(route(name),name);
+  // Lengdesirkelen og de ferdige lengdene i egen lengde er ikke modusendringer, og har ingen film.
+  for (const {route:name} of Object.values(NEXT).flat().filter(c=>c.route)) assert.ok(route(name),name);
   const studio=read('web/studio/studio.js');
   for (const name of Object.keys(ends)) assert.ok(studio.includes(`'${name}'`),name+' kan velges i studioet');
 });
