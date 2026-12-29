@@ -4,6 +4,8 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {ProductTimeline} from '../timeline.mjs';
 import {steadyArms} from '../arm-steady.mjs';
+import {downloadModel} from '../model-download.mjs';
+import {prepareGpu} from '../gpu-start.mjs';
 import {createStudioLights} from './lights.js';
 import {winterPavilion} from './winter.js';
 import {loadHytteterrasse} from './hytteterrasse.js';
@@ -38,6 +40,7 @@ const canvas=$('c'), status=$('status');
 let renderer;
 try { renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true}); }
 catch(error) { status.textContent='3D-visningen krever WebGL 2. Åpne produktvisningen eller bruk en nettleser med maskinvareakselerasjon.'; throw error; }
+renderer.debug.checkShaderErrors=false; // Kontrollen låser siden mens hvert program bygges.
 renderer.toneMapping=T.AgXToneMapping;
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -175,6 +178,7 @@ function syncDetailControls(){
   for(const control of document.querySelectorAll('.lamps input,.lamps button,#period')) control.disabled=active;
   if(!active)savedControls=null;
 }
+let gpuReady=false;
 async function setScene() {
   syncDetailControls();
   syncDuration();
@@ -212,6 +216,10 @@ async function setScene() {
   prepareWalk();
   setFigure();
   if(!pendingSetting){
+    if(!gpuReady){
+      gpuReady=true;
+      await prepareGpu(renderer,()=>renderAt(time,spinAngle));
+    }
     renderAt(time,spinAngle);schedule();canvas.parentElement.dataset.ready='true';
   }
 }
@@ -387,10 +395,11 @@ async function record(){
 }
 window.TOTAL=duration;
 window.ready=(async()=>{
-  const response=await fetch('../'+MODEL_FILE);
-  if(!response.ok) throw new Error('Modellen svarte med HTTP '+response.status);
-
-  const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const data=await downloadModel('../'+MODEL_FILE,{bytes:MODEL_BYTES,onProgress(share){
+    const text='Laster modellen … '+Math.round(share*100)+' %';
+    if(status.textContent!==text)status.textContent=text;
+  }});
+  status.textContent='Klargjør modellen …';
   const {scene:model,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,'');
   applyStudioClothFinish(model);
   // Full anisotropic filtering on the garment maps: quilting and weave stay sharp where the cloth turns away from the camera.
