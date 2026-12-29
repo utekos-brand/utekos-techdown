@@ -25,6 +25,7 @@ import {finishGarment} from '../garment-trim.mjs';
 import {createWalker, walkTime} from './walk.js';
 import {createModeFilm} from '../mode-film.mjs';
 import {createSleeveBadge} from '../sleeve-badge.mjs';
+import {repairFigure} from '../figure-repair.mjs';
 
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -401,6 +402,8 @@ window.ready=(async()=>{
   }});
   status.textContent='Klargjør modellen …';
   const {scene:model,animations}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data,'');
+  // Ryggen på dukken og ermekantene, som på forsiden.
+  repairFigure(model);
   applyStudioClothFinish(model);
   // Full anisotropic filtering on the garment maps: quilting and weave stay sharp where the cloth turns away from the camera.
   const maxAniso=renderer.capabilities.getMaxAnisotropy();
