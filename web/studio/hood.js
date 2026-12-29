@@ -1,34 +1,35 @@
-import {Vector3, Quaternion, Float32BufferAttribute, MathUtils, Matrix4, Object3D} from 'three';
+import {Vector3, Quaternion, Float32BufferAttribute, MathUtils, Matrix4, Object3D, DoubleSide} from 'three';
 import {prepareShoulders} from './shoulder.js';
 
-function foldPoint(v,amount,angle=amount*1.67) {
-  const height = v.y - 1.745;
-  const depth = v.z + .092;
-  const weight = MathUtils.smoothstep(height,-.014,.108);
-  const y = height * Math.cos(angle) + depth * Math.sin(angle);
-  const z = depth * Math.cos(angle) - height * Math.sin(angle);
-  v.y += weight * (y * (1-.42*amount) - height - .012*Math.sin(Math.PI*amount) + .022*amount);
-  v.z += weight * (z * (1-.54*amount) - depth);
-  v.x *= 1 + .22*amount*weight;
-  const crown=MathUtils.smoothstep(height,.12,.31);
-  v.y-=amount*.036*crown;
-  v.z+=amount*.052*crown;
-  // The hands lift the rim over the crown before pulling it back (IMG_1373).
-  // Maintain clearance around the head through the middle of the gesture.
-  v.y+=.058*Math.sin(Math.PI*amount)*crown;
-  // As the load leaves the crown, the rear panel settles onto the upper back.
-  const rear=MathUtils.smoothstep(-v.z,.095,.25)*amount;
-  v.z+=.076*rear;
-  v.y-=.060*rear;
-  if(amount>0 && weight>0){
-    const x=v.x/.089,y=(v.y-1.862)/.166,z=(v.z-.018)/.105;
-    const r=Math.hypot(x,y,z);
-    if(r>0 && r<1){
-      const lift=(1/r-1)*weight*MathUtils.smoothstep(amount,0,.10);
-      v.x+=lift*v.x;
-      v.y+=lift*(v.y-1.862);
-      v.z+=lift*(v.z-.018);
-    }
+// Hetta av (referanse IMG_3334–3338): hendene skyver hetta opp og bakover fra tinningene, så slipper de.
+// Uten hode i seg faller hetta sammen og blir liggende som en myk bylt i nakken: issen henger ned mot
+// ryggen, ytterstoffet vender ut og åpningen med foret ligger inn mot nakken. Første halvdel er en
+// vipp bakover rundt kragesømmen; andre halvdel glir over i den sammenfalte bylten.
+const HINGE_Y=1.705, HINGE_Z=-.105, TILT=1.40, DEPTH=.24;
+const HEAD={y:1.862,z:.018,rx:.089,ry:.166,rz:.105};
+const backAt=y=>-.118-.040*MathUtils.smoothstep(HINGE_Y-y,0,.32);
+const tilted=new Vector3(), dropped=new Vector3();
+function foldPoint(v,amount) {
+  if(amount<=0)return v;
+  const height=v.y-HINGE_Y, depth=v.z-HINGE_Z;
+  const weight=MathUtils.smoothstep(height,-.012,.11);
+  if(weight<=0)return v;
+  // Vippet bakover: mer jo lenger opp mot issen, så stoffet bøyer seg i en bue.
+  const lift=MathUtils.smoothstep(amount,0,.55);
+  const theta=TILT*lift*weight*(.85+.15*MathUtils.smoothstep(height,.05,.32));
+  const reach=1+.18*Math.sin(Math.PI*lift)*weight;
+  const h=height*reach, d=depth*reach;
+  tilted.set(v.x*(1+.04*lift*weight),HINGE_Y+h*Math.cos(theta)+d*Math.sin(theta),HINGE_Z+d*Math.cos(theta)-h*Math.sin(theta));
+  // Sammenfalt bylt: issen ned, bakpanelet ytterst, åpningen inn mot nakken.
+  const y=HINGE_Y+.055-height*.55;
+  dropped.set(v.x*1.06,y,backAt(y)-.012-.28*Math.max(0,DEPTH-depth));
+  const fall=MathUtils.smoothstep(amount,.45,1)*weight;
+  v.copy(tilted).lerp(dropped,fall);
+  // Hold stoffet utenfor hodet hele veien.
+  const x=v.x/HEAD.rx,yy=(v.y-HEAD.y)/HEAD.ry,z=(v.z-HEAD.z)/HEAD.rz,r=Math.hypot(x,yy,z);
+  if(r>0 && r<1.08){
+    const push=(1.08/r-1)*weight;
+    v.x+=push*v.x;v.y+=push*(v.y-HEAD.y);v.z+=push*(v.z-HEAD.z);
   }
   return v;
 }
@@ -44,6 +45,10 @@ function createHood(model) {
     if (!/hood/i.test(source?.userData.source_object || mesh.name)) return;
     const geometry = mesh.geometry.clone();
     mesh.geometry = geometry;
+    // Den sammenfalte bylten er speilvendt, så begge sider av stoffet må tegnes.
+    // clone() tar ikke med shader-hookene (stoffrynker, gulvkontakt), så de kopieres over.
+    const twoSided=m=>Object.assign(m.clone(),{side:DoubleSide,onBeforeCompile:m.onBeforeCompile,customProgramCacheKey:m.customProgramCacheKey});
+    mesh.material = Array.isArray(mesh.material) ? mesh.material.map(twoSided) : twoSided(mesh.material);
     const attribute = geometry.attributes.position;
     const rest = Array.from({length:attribute.count}, (_, i) => new Vector3().fromBufferAttribute(attribute,i));
     const matrix = mesh.matrixWorld.clone();
@@ -59,11 +64,10 @@ function createHood(model) {
   return amount => {
     if (previous === amount) return;
     previous = amount;
-    const angle = amount * 1.67;
     for (const {geometry,positions,rest,matrix,inverse,normals} of parts) {
       for (let i=0; i<rest.length; i++) {
         v.copy(rest[i]).applyMatrix4(matrix);
-        foldPoint(v,amount,angle);
+        foldPoint(v,amount);
         v.applyMatrix4(inverse);
         positions.setXYZ(i,v.x,v.y,v.z);
       }
@@ -95,7 +99,7 @@ function basis(axis,across) {
   return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x,y,z));
 }
 
-function armFor(model,side) {
+export function armFor(model,side) {
   const bone = name => model.getObjectByName(name+'_'+side);
   function digit(name){
     const joints=['01','02','03'].map(n=>bone(name+'_'+n));
@@ -115,7 +119,7 @@ function armFor(model,side) {
   };
 }
 
-function solveArm(arm,goal,direction,weight) {
+export function solveArm(arm,goal,direction,weight) {
   if(weight<=0) return;
   const {upper,lower,hand,sign}=arm;
   const shoulder=point(upper), restElbow=point(lower), restWrist=point(hand);
@@ -207,16 +211,6 @@ export function createHoodPerformance(model,timeline) {
     const source=node.userData.source_object;
     if(source && /^(07 \||Badge sewn edge)/.test(source)) arms[0].badge.push(node);
   });
-  // Sample the relaxed parkas stance once. During opening, keep the garment tracks
-  // from the parkas zipper segment and perform the reference hand gesture independently.
-  const poseTime=timeline.time;
-  timeline.seek(273/24);
-  const stance=[];
-  const badges=new Set(arms[0].badge);
-  model.traverse(node=>{
-    if(node.isBone || badges.has(node)) stance.push([node,node.position.clone(),node.quaternion.clone(),node.scale.clone()]);
-  });
-  timeline.seek(poseTime);
   const head=model.getObjectByName('head');
   const saved=new Map();
   function save(node) {
@@ -229,36 +223,33 @@ export function createHoodPerformance(model,timeline) {
       // Only rewind cloth on leaving a hood shot; consecutive hood samples are rest-space evaluations.
     },
     clearCloth(){hood(0);shoulders(false);},
-    seek(shot,t) {
+    // Bare stoffet: hetta nede (1) eller oppe (0), uten armbevegelse. Brukes av sofasekvensen.
+    cloth(amount){hood(amount);shoulders(amount>0);},
+    seek(shot,t,{frame=273}={}) {
+      // Begge hender griper hettekanten ved kinnene, fører den opp over issen og bak, og slipper.
+      // Glidelåsen foran står lukket hele tiden (parkas, bilde 273).
       const removing=shot==='off';
       shoulders(true);
-      const unzip=removing?ramp(1.65,2.9,t):0;
-      timeline.seek((273-56*unzip)/24);
-      if(unzip) for(const [node,p,q,s] of stance){
-        save(node);node.position.copy(p);node.quaternion.copy(q);node.scale.copy(s);
-      }
+      timeline.seek(frame/24);
       model.updateWorldMatrix(true,true);
-      const phase=removing?ramp(2.25,3.8,t):1-ramp(2,3.45,t);
+      const phase=removing?ramp(1.75,3.75,t):1-ramp(1.85,3.85,t);
       hood(phase);
-      const bow=(removing?.08:.135)*Math.sin(Math.PI*ramp(1.30,4.35,t));
+      const bow=.09*Math.sin(Math.PI*ramp(1.2,4.4,t));
       save(head);head.rotateX(bow);head.updateWorldMatrix(false,true);
       for(const arm of arms) {
         for(const node of [arm.upper,arm.lower,arm.hand,arm.thumbBase,...arm.twists,...arm.badge,...arm.fingers,...arm.pinch.flatMap(d=>d.joints)]) save(node);
-        const direction=new Vector3(-arm.sign*.50,.84,-.18+phase*.36).normalize();
+        // Håndflaten peker inn mot hodet og følger kanten bakover.
+        const direction=new Vector3(-arm.sign*.50,.84,-.18+(removing?phase:1-phase)*.30).normalize();
         const rim=rims[arm.sign>0?0:1]();
         const target=rim.clone().addScaledVector(direction,-.102);
         target.x+=arm.sign*.010;
-        let weight;
-        if(removing && arm.sign<0){
-          // Right hand steadies the front; the left sweeps the rim behind the head.
-          target.set(.060-.015*unzip,1.72-.35*unzip,.17+.028*unzip);
-          weight=ramp(.45,1.55,t)*(1-ramp(2.75,3.72,t));
-        }else{
-          const offset=arm.sign>0?.06:0;
-          weight=ramp(.5+offset,1.85+offset,t)*(1-ramp(removing?3.86:3.52,removing?4.95:4.52,t));
-        }
+        const offset=arm.sign>0?.05:0;
+        // Slipp før kanten er helt bak nakken, slik en person gjør.
+        const weight=removing
+          ? ramp(.45+offset,1.6+offset,t)*(1-ramp(3.15,4.35,t))
+          : ramp(.40+offset,1.50+offset,t)*(1-ramp(3.55,4.75,t));
         solveArm(arm,target,direction,weight);
-        if(!removing || arm.sign>0)pinchRim(arm,rim,ramp(.72,.99,weight));
+        pinchRim(arm,rim,ramp(.72,.99,weight));
       }
     }
   };

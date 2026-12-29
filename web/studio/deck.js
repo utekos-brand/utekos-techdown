@@ -2,7 +2,7 @@ import * as T from 'three';
 import {finish,box,batch} from './set-materials.js';
 import {addFjord} from './fjord.js';
 import {addLodge} from './lodge.js';
-import {addJulestue} from './julestue.js';
+import {loadJulestue} from './julestue.js';
 import {addCaravanPitch} from './caravan.js';
 import {campsite} from './evening.js';
 
@@ -91,8 +91,6 @@ export function createSetting(name,{orbit=false,waterfront=false}={}){
   if(name==='lodge'){
     const group=new T.Group();addLodge(group);return batch(group);
   }
-  if(name==='julestue'){
-    const group=new T.Group();addJulestue(group);return batch(group);
-  }
+  if(name==='julestue') return loadJulestue(); // bakt i Blender, lastes asynkront
   throw new Error('Ukjent studiomiljø: '+name);
 }

@@ -25,4 +25,6 @@ fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 for(const file of fs.readdirSync(assets).filter(file=>/\.(webp|hdr)$/.test(file))) {
   fs.copyFileSync(path.join(assets,file),path.join(out,'assets',file));
 }
+// Julestuen: bakt i Blender og pakket med scripts/pack_julestue_studio.py
+fs.cpSync(path.join(assets,'julestue'),path.join(out,'assets','julestue'),{recursive:true});
 await build({entryPoints:[path.join(root,'web/studio/studio.js')],bundle:true,minify:true,target:'es2022',plugins:[verifiedMorphStorage({slots:true})],outfile:path.join(out,'studio.js'),define:{MODEL_FILE:JSON.stringify(file),MODEL_BYTES:String(fs.statSync(path.join(site,file)).size),MODE_ROUTES:JSON.stringify(routes)}});
