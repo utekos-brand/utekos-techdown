@@ -373,6 +373,7 @@ Av-/påkledning krever egen prøve med kropp, hender, tykk polstring og kollisjo
 ## Gjeldende status og neste handling
 
 - 23. desember · Claude · Bunnen av plagget i «Jakke → langform» ([liste 6](tilbakemeldinger.md), 6.14) er rettet i `web/hem-floor.mjs` og ligger på forhåndsvisning til prosjekteiers gjennomsyn. Løftet over gulvet måles på det laveste stoffet i 32 retninger, ikke på fôrkanten alene. Kontrollert i Chromium: bevegelsen sett bilde for bilde før og etter, alle 25 steg i guiden på 1280 × 800 uten feil, nettestene består. Ikke prøvd i Safari eller på fysisk telefon. Skyggen av snoren og dreid figur i studioet rettes i studiotrådens PR. Neste: eiers godkjenning, deretter 6.4 (trinnløs lengde). 29. desember: godkjent av prosjekteier og publisert sammen med studioklippene (PR 14).
+- 29. desember · Claude · Trinnløs lengde ([liste 6](tilbakemeldinger.md), 6.4): sirkelen «Still lengden» på nederkanten dras opp eller ned, og plagget kan stå på hvilken som helst lengde mellom 80 og 152 cm. Ligger på forhåndsvisning til prosjekteiers gjennomsyn, ikke publisert.
 
 - 22. desember · Claude · Modusguiden rettes ett punkt om gangen ([liste 6](tilbakemeldinger.md)). 6.1 (stopp ved snorløkken) ligger på preview til prosjekteiers gjennomsyn; neste punkt venter på godkjenning. Kilden til den publiserte forsiden må hentes fra eiers Mac før neste ombygging.
 
