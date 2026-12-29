@@ -21,7 +21,9 @@ export function installFloorContact(model) {
   if(!hem.length)throw new Error('Fant ikke falden for gulvtilpasningen.');
   const {update,attach}=createHemFloor(hem,cord,soles.min.y,point);
   // Kanten måles før figuren flyttes og dreies. Løftet må derfor slås opp i holderens eget rom, ikke i verdensrommet.
-  const holder={value:model.parent?.matrixWorld ?? new Matrix4()};
+  // Holderen slås opp ved hver tegning: gangmodellen (walk.js) måles før den henges i figurfestet.
+  const alone=new Matrix4();
+  const holder={get value(){return model.parent?.matrixWorld ?? alone;}};
   // Lift the entire 27 cm pocket with the hem. Distribute excess length above
   // its mouth, and release the lift as soon as the animated hem clears the sole.
   function floorShader(shader){

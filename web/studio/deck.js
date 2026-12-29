@@ -5,6 +5,7 @@ import {addLodge} from './lodge.js';
 import {addJulestue} from './julestue.js';
 import {addCaravanPitch} from './caravan.js';
 import {campsite} from './evening.js';
+import {hytteterrasse} from './hytteterrasse.js';
 
 // Foreground in camera space is real geometry so the model, decking and lantern share the light rig.
 export function createDeck() {
@@ -94,5 +95,7 @@ export function createSetting(name,{orbit=false,waterfront=false}={}){
   if(name==='julestue'){
     const group=new T.Group();addJulestue(group);return batch(group);
   }
+  // Hytteterrassen lager eget refleksjonsmiljø og hentes med renderer fra studio.js.
+  if(name==='hytteterrasse')return hytteterrasse(null);
   throw new Error('Ukjent studiomiljø: '+name);
 }
